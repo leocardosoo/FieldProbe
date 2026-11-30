@@ -1,6 +1,7 @@
 using System.Collections.ObjectModel;
 using System.IO;
 using System.Windows.Input;
+using FieldProbe.App.Localization;
 using FieldProbe.App.Mvvm;
 using FieldProbe.App.Services;
 using FieldProbe.Core;
@@ -81,6 +82,10 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         SaveProjectCommand = new RelayCommand(() => SaveProject(false));
         SaveProjectAsCommand = new RelayCommand(() => SaveProject(true));
         AboutCommand = new RelayCommand(DialogService.ShowAbout);
+        SetLanguageCommand = new RelayCommand<string>(code =>
+            Loc.Apply(code == "en" ? AppLanguage.English : AppLanguage.Portuguese));
+        // Textos montados em código (título, resumo, ajuda...) são recalculados no novo idioma
+        Loc.LanguageChanged += (_, _) => OnPropertyChanged(string.Empty);
         ToggleThemeCommand = new RelayCommand(() =>
         {
             ThemeManager.Toggle();
@@ -274,6 +279,10 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     public ICommand SaveProjectAsCommand { get; }
     public ICommand AboutCommand { get; }
     public ICommand ToggleThemeCommand { get; }
+    public ICommand SetLanguageCommand { get; }
+
+    public bool IsPortuguese => Loc.Language == AppLanguage.Portuguese;
+    public bool IsEnglish => Loc.Language == AppLanguage.English;
 
     public bool IsDarkTheme => ThemeManager.Current == AppTheme.Dark;
 

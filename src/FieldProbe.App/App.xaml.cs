@@ -17,6 +17,7 @@ public partial class App : Application
     protected override void OnStartup(StartupEventArgs e)
     {
         RegisterDrivers();
+        Localization.Loc.Initialize();
         Services.ThemeManager.Initialize(this);
 
         DispatcherUnhandledException += OnUnhandledException;

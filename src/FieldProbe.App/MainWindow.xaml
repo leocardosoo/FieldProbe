@@ -3,6 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:vm="clr-namespace:FieldProbe.App.ViewModels"
         xmlns:controls="clr-namespace:FieldProbe.App.Controls"
+        xmlns:l="clr-namespace:FieldProbe.App.Localization"
         Title="{Binding Title}" Height="880" Width="1520" MinWidth="1000" MinHeight="620"
         WindowStartupLocation="CenterScreen" Icon="Assets/fieldprobe.ico"
         FontFamily="Segoe UI" FontSize="12.5" Background="{DynamicResource WindowBackground}"
@@ -69,6 +70,12 @@
             <MenuItem Header="E_xibir">
                 <MenuItem Header="Tema _escuro" IsCheckable="True" IsChecked="{Binding IsDarkTheme, Mode=OneWay}"
                           Command="{Binding ToggleThemeCommand}" InputGestureText="Ctrl+Shift+T" />
+                <MenuItem Header="{l:T Menu.Language}">
+                    <MenuItem Header="Português" IsCheckable="True" IsChecked="{Binding IsPortuguese, Mode=OneWay}"
+                              Command="{Binding SetLanguageCommand}" CommandParameter="pt" />
+                    <MenuItem Header="English" IsCheckable="True" IsChecked="{Binding IsEnglish, Mode=OneWay}"
+                              Command="{Binding SetLanguageCommand}" CommandParameter="en" />
+                </MenuItem>
             </MenuItem>
             <MenuItem Header="A_juda">
                 <MenuItem Header="_Sobre o FieldProbe" Command="{Binding AboutCommand}" />

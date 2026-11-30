@@ -1,4 +1,4 @@
-; Instalador do FieldProbe (Inno Setup 6 · https://jrsoftware.org/isinfo.php)
+﻿; Instalador do FieldProbe (Inno Setup 6 · https://jrsoftware.org/isinfo.php)
 ; Compile depois de rodar build\publish.ps1:
 ;     iscc build\installer.iss /DAppVersion=1.0.0
 
@@ -35,9 +35,17 @@ ChangesAssociations=yes
 Name: "brazilianportuguese"; MessagesFile: "compiler:Languages\BrazilianPortuguese.isl"
 Name: "english"; MessagesFile: "compiler:Default.isl"
 
+[CustomMessages]
+brazilianportuguese.AssocFpx=Associar arquivos de projeto .fpx ao FieldProbe
+brazilianportuguese.FilesGroup=Arquivos:
+brazilianportuguese.ProjectFileType=Projeto FieldProbe
+english.AssocFpx=Associate .fpx project files with FieldProbe
+english.FilesGroup=Files:
+english.ProjectFileType=FieldProbe project
+
 [Tasks]
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"
-Name: "fpxassoc"; Description: "Associar arquivos de projeto .fpx ao FieldProbe"; GroupDescription: "Arquivos:"
+Name: "fpxassoc"; Description: "{cm:AssocFpx}"; GroupDescription: "{cm:FilesGroup}"
 
 [Files]
 Source: "..\artifacts\publish\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
@@ -48,9 +56,25 @@ Name: "{autodesktop}\{#AppName}"; Filename: "{app}\{#AppExe}"; Tasks: desktopico
 
 [Registry]
 Root: HKA; Subkey: "Software\Classes\.fpx"; ValueType: string; ValueName: ""; ValueData: "FieldProbe.Project"; Flags: uninsdeletevalue; Tasks: fpxassoc
-Root: HKA; Subkey: "Software\Classes\FieldProbe.Project"; ValueType: string; ValueName: ""; ValueData: "Projeto FieldProbe"; Flags: uninsdeletekey; Tasks: fpxassoc
+Root: HKA; Subkey: "Software\Classes\FieldProbe.Project"; ValueType: string; ValueName: ""; ValueData: "{cm:ProjectFileType}"; Flags: uninsdeletekey; Tasks: fpxassoc
 Root: HKA; Subkey: "Software\Classes\FieldProbe.Project\DefaultIcon"; ValueType: string; ValueName: ""; ValueData: "{app}\{#AppExe},0"; Tasks: fpxassoc
 Root: HKA; Subkey: "Software\Classes\FieldProbe.Project\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{app}\{#AppExe}"" ""%1"""; Tasks: fpxassoc
 
 [Run]
 Filename: "{app}\{#AppExe}"; Description: "{cm:LaunchProgram,{#AppName}}"; Flags: nowait postinstall skipifsilent
+
+[Code]
+// O idioma escolhido no instalador vira o idioma inicial do app
+// (%LocalAppData%\FieldProbe\language.json). Não sobrescreve uma escolha já feita no app.
+procedure CurStepChanged(CurStep: TSetupStep);
+var
+  Dir, FileName, Language: String;
+begin
+  if CurStep <> ssPostInstall then Exit;
+  Dir := ExpandConstant('{localappdata}\FieldProbe');
+  FileName := Dir + '\language.json';
+  if FileExists(FileName) then Exit;
+  if ActiveLanguage = 'english' then Language := 'English' else Language := 'Portuguese';
+  ForceDirectories(Dir);
+  SaveStringToFile(FileName, '{"Language":"' + Language + '"}', False);
+end;

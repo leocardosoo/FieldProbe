@@ -1,3 +1,4 @@
+using FieldProbe.App.Localization;
 using System.Windows;
 using System.Windows.Input;
 using FieldProbe.Core;
@@ -16,7 +17,7 @@ public partial class TypeDetectorWindow : Window
         InitializeComponent();
         _inspector = inspector;
         _address = address;
-        HeaderText.Text = $"Detectar tipo · {title}";
+        HeaderText.Text = Loc.F("TypeDet.Header", title);
         Loaded += async (_, _) => await LoadAsync();
     }
 
@@ -24,7 +25,7 @@ public partial class TypeDetectorWindow : Window
 
     private async Task LoadAsync()
     {
-        StatusText.Text = "Lendo registradores...";
+        StatusText.Text = Loc.T("TypeDet.Reading");
         RawText.Text = string.Empty;
         ResultsGrid.ItemsSource = null;
 
@@ -45,15 +46,15 @@ public partial class TypeDetectorWindow : Window
             }
 
             var regs = registers!;
-            RawText.Text = "Registradores brutos:  " + string.Join("   ", regs.Select((r, i) => $"[{i}] {r}  (0x{r:X4})"));
+            RawText.Text = Loc.T("TypeDet.Raw") + string.Join("   ", regs.Select((r, i) => $"[{i}] {r}  (0x{r:X4})"));
 
             var items = TypeDetector.Interpret(regs).OrderByDescending(x => x.Plausible).ToList();
             ResultsGrid.ItemsSource = items;
-            StatusText.Text = $"{items.Count(x => x.Plausible)} interpretações plausíveis de {items.Count}. Lido em {DateTime.Now:HH:mm:ss}.";
+            StatusText.Text = Loc.F("TypeDet.Plausible", items.Count(x => x.Plausible), items.Count, DateTime.Now);
         }
         catch (Exception ex)
         {
-            StatusText.Text = $"Falha na leitura: {ex.Message}";
+            StatusText.Text = Loc.F("TypeDet.ReadFailed", ex.Message);
         }
     }
 
@@ -63,7 +64,7 @@ public partial class TypeDetectorWindow : Window
     {
         if (ResultsGrid.SelectedItem is not TypeInterpretation selected)
         {
-            StatusText.Text = "Selecione uma linha.";
+            StatusText.Text = Loc.T("TypeDet.SelectRow");
             return;
         }
         Selected = selected;

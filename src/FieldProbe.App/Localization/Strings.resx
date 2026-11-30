@@ -2216,4 +2216,49 @@ valor: {1} {2}</value>
   <data name="Packet.Response" xml:space="preserve">
     <value>resposta</value>
   </data>
+  <data name="TypeDet.DetectarTipo" xml:space="preserve">
+    <value>Detectar tipo</value>
+  </data>
+  <data name="TypeDet.LerNovamente" xml:space="preserve">
+    <value>Ler novamente</value>
+  </data>
+  <data name="TypeDet.Cancelar" xml:space="preserve">
+    <value>Cancelar</value>
+  </data>
+  <data name="TypeDet.UsarSelecionado" xml:space="preserve">
+    <value>Usar selecionado</value>
+  </data>
+  <data name="TypeDet.CompareComOValorEsperado" xml:space="preserve">
+    <value>Compare com o valor esperado (painel da máquina, IHM, manual do fabricante) e escolha a linha que bate. ✔ = interpretação com valor plausível.</value>
+  </data>
+  <data name="TypeDet.Tipo" xml:space="preserve">
+    <value>Tipo</value>
+  </data>
+  <data name="TypeDet.Ordem" xml:space="preserve">
+    <value>Ordem</value>
+  </data>
+  <data name="TypeDet.Valor" xml:space="preserve">
+    <value>Valor</value>
+  </data>
+  <data name="TypeDet.Observacao" xml:space="preserve">
+    <value>Observação</value>
+  </data>
+  <data name="TypeDet.Header" xml:space="preserve">
+    <value>Detectar tipo · {0}</value>
+  </data>
+  <data name="TypeDet.Reading" xml:space="preserve">
+    <value>Lendo registradores...</value>
+  </data>
+  <data name="TypeDet.Raw" xml:space="preserve">
+    <value>Registradores brutos:  </value>
+  </data>
+  <data name="TypeDet.Plausible" xml:space="preserve">
+    <value>{0} interpretações plausíveis de {1}. Lido em {2:HH:mm:ss}.</value>
+  </data>
+  <data name="TypeDet.ReadFailed" xml:space="preserve">
+    <value>Falha na leitura: {0}</value>
+  </data>
+  <data name="TypeDet.SelectRow" xml:space="preserve">
+    <value>Selecione uma linha.</value>
+  </data>
 </root>

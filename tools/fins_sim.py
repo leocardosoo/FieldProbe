@@ -29,6 +29,8 @@ import struct
 import threading
 import time
 
+from _lang import T
+
 # código de área -> (nome, é bit?, nome da memória)
 AREAS = {
     0x82: ("D", False, "D"), 0x02: ("D", True, "D"),
@@ -96,19 +98,19 @@ class Memory:
 
 
 MAP = [
-    ("D0", "INT", "contador de ciclos (sobe 1 por segundo em RUN/MONITOR)"),
-    ("D2", "INT", "velocidade em rpm (leitura e escrita)"),
-    ("D10", "REAL", "temperatura em °C (usa D10 e D11: palavra baixa primeiro)"),
-    ("D20", "DINT", "produção total (usa D20 e D21)"),
-    ("D30", "String", "nome da máquina, 8 caracteres (D30 a D33)"),
-    ("D100", "INT", "setpoint livre (leitura e escrita)"),
-    ("0.00-0.07", "BOOL", "entradas (sensores aleatórios)"),
-    ("100.00", "BOOL", "saída do motor (segue o W0.00)"),
-    ("W0.00", "BOOL", "motor ligado (liga e desliga sozinho a cada 5 s; pode escrever)"),
-    ("W0.01", "BOOL", "comando livre (leitura e escrita)"),
-    ("H0", "INT", "receita (área retentiva)"),
-    ("T0", "INT", "temporizador: valor atual descendo de 100"),
-    ("C0", "INT", "contador: peças da caixa (0 a 50)"),
+    ("D0", "INT", T("contador de ciclos (sobe 1 por segundo em RUN/MONITOR)", "cycle counter (goes up 1 per second in RUN/MONITOR)")),
+    ("D2", "INT", T("velocidade em rpm (leitura e escrita)", "speed in rpm (read and write)")),
+    ("D10", "REAL", T("temperatura em °C (usa D10 e D11: palavra baixa primeiro)", "temperature in °C (uses D10 and D11: low word first)")),
+    ("D20", "DINT", T("produção total (usa D20 e D21)", "total production (uses D20 and D21)")),
+    ("D30", "String", T("nome da máquina, 8 caracteres (D30 a D33)", "machine name, 8 characters (D30 to D33)")),
+    ("D100", "INT", T("setpoint livre (leitura e escrita)", "free setpoint (read and write)")),
+    ("0.00-0.07", "BOOL", T("entradas (sensores aleatórios)", "inputs (random sensors)")),
+    ("100.00", "BOOL", T("saída do motor (segue o W0.00)", "motor output (follows W0.00)")),
+    ("W0.00", "BOOL", T("motor ligado (liga e desliga sozinho a cada 5 s; pode escrever)", "motor on (toggles by itself every 5 s; writable)")),
+    ("W0.01", "BOOL", T("comando livre (leitura e escrita)", "free command (read and write)")),
+    ("H0", "INT", T("receita (área retentiva)", "recipe (holding area)")),
+    ("T0", "INT", T("temporizador: valor atual descendo de 100", "timer: present value counting down from 100")),
+    ("C0", "INT", T("contador: peças da caixa (0 a 50)", "counter: parts in the box (0 to 50)")),
 ]
 
 
@@ -158,7 +160,7 @@ def handle_fins(mem, frame, args):
         flags = (0x80 if mem.fatal else 0) | (0x40 if mem.nonfatal else 0)
 
     if args.verbose:
-        print("  %s -> %s" % (describe(mrc, src, params), "OK" if end == 0 else "ERRO 0x%04X" % end))
+        print("  %s -> %s" % (describe(mrc, src, params), "OK" if end == 0 else T("ERRO 0x%04X", "ERROR 0x%04X") % end))
 
     # resposta: ICF de resposta, troca origem e destino, mesmo SID
     response = bytearray(header)
@@ -249,7 +251,7 @@ def tcp_packet(command, payload, error=0):
 
 
 def tcp_client(conn, addr, mem, args, nodes):
-    print("Cliente FINS/TCP conectado: %s:%d" % addr)
+    print(T("Cliente FINS/TCP conectado: %s:%d", "FINS/TCP client connected: %s:%d") % addr)
     try:
         while True:
             header = recv_exact(conn, 16)
@@ -264,7 +266,7 @@ def tcp_client(conn, addr, mem, args, nodes):
                     client_node = wanted or nodes["next"]
                     if not wanted:
                         nodes["next"] = 239 if nodes["next"] <= 2 else nodes["next"] - 1
-                print("  handshake: nó do PC = %d, nó do CLP = %d" % (client_node, args.no))
+                print(T("  handshake: nó do PC = %d, nó do CLP = %d", "  handshake: PC node = %d, PLC node = %d") % (client_node, args.no))
                 conn.sendall(tcp_packet(1, struct.pack(">II", client_node, args.no)))
             elif command == 2:
                 response = handle_fins(mem, body, args)
@@ -276,7 +278,7 @@ def tcp_client(conn, addr, mem, args, nodes):
         pass
     finally:
         conn.close()
-        print("Cliente FINS/TCP desconectado: %s:%d" % addr)
+        print(T("Cliente FINS/TCP desconectado: %s:%d", "FINS/TCP client disconnected: %s:%d") % addr)
 
 
 def udp_loop(sock, mem, args, stop_event):
@@ -291,16 +293,16 @@ def udp_loop(sock, mem, args, stop_event):
 
 
 def print_map():
-    print("CPU simulada: CJ2M-CPU33 · FINS TCP/UDP")
+    print(T("CPU simulada: CJ2M-CPU33 · FINS TCP/UDP", "Simulated CPU: CJ2M-CPU33 · FINS TCP/UDP"))
     for address, kind, note in MAP:
         print("  %-10s %-7s %s" % (address, kind, note))
 
 
 def main():
-    parser = argparse.ArgumentParser(description="CLP Omron simulado (FINS TCP e UDP)")
+    parser = argparse.ArgumentParser(description=T("CLP Omron simulado (FINS TCP e UDP)", "Simulated Omron PLC (FINS TCP and UDP)"))
     parser.add_argument("--port", type=int, default=9600)
-    parser.add_argument("--no", type=int, default=1, help="nó FINS do CLP")
-    parser.add_argument("--sem-tcp", action="store_true", help="só FINS/UDP")
+    parser.add_argument("--no", type=int, default=1, help=T("nó FINS do CLP", "PLC FINS node"))
+    parser.add_argument("--sem-tcp", action="store_true", help=T("só FINS/UDP", "FINS/UDP only"))
     parser.add_argument("--mapa", action="store_true")
     parser.add_argument("-v", "--verbose", action="store_true")
     args = parser.parse_args()
@@ -342,8 +344,8 @@ def main():
         threading.Thread(target=accept_loop, daemon=True).start()
 
     print_map()
-    print("Escutando FINS/%s na porta %d (nó do CLP %d). Comandos: program, monitor, run, erro, fatal, limpar, sair"
-          % ("UDP" if args.sem_tcp else "TCP e UDP", args.port, args.no))
+    print(T("Escutando FINS/%s na porta %d (nó do CLP %d). Comandos: program, monitor, run, erro, fatal, limpar, sair", "Listening for FINS/%s on port %d (PLC node %d). Commands: program, monitor, run, erro, fatal, limpar, sair")
+          % ("UDP" if args.sem_tcp else T("TCP e UDP", "TCP and UDP"), args.port, args.no))
 
     try:
         while True:
@@ -351,23 +353,23 @@ def main():
             with mem.lock:
                 if command in MODES:
                     mem.mode = MODES[command]
-                    print("    CPU em %s" % command.upper())
+                    print(T("    CPU em %s", "    CPU in %s") % command.upper())
                 elif command == "erro":
                     mem.nonfatal = 0x0010
                     mem.message = "BATERIA FRACA"
-                    print("    erro não fatal ligado")
+                    print(T("    erro não fatal ligado", "    non-fatal error set"))
                 elif command == "fatal":
                     mem.fatal = 0x4000
                     mem.message = "ERRO DE MEMORIA"
-                    print("    erro fatal ligado")
+                    print(T("    erro fatal ligado", "    fatal error set"))
                 elif command == "limpar":
                     mem.fatal = mem.nonfatal = 0
                     mem.message = ""
-                    print("    erros limpos")
+                    print(T("    erros limpos", "    errors cleared"))
                 elif command in ("sair", "exit", "quit"):
                     break
                 elif command:
-                    print("    comandos: program, monitor, run, erro, fatal, limpar, sair")
+                    print(T("    comandos: program, monitor, run, erro, fatal, limpar, sair", "    commands: program, monitor, run, erro, fatal, limpar, sair"))
     except (EOFError, KeyboardInterrupt):
         try:
             while True:

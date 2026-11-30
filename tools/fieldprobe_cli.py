@@ -23,6 +23,8 @@ import subprocess
 import sys
 import time
 
+from _lang import T
+
 # =====================================================================
 #  Conversão de tipos (registradores de 16 bits <-> valores)
 # =====================================================================
@@ -224,6 +226,20 @@ Tipos: bool i16 u16 i32 u32 f32 f64 str  |  Ordens: ABCD CDAB BADC DCBA
 Endereços: HR:0 IR:0 CO:0 DI:0 (0-based) ou 40001 30001 00001 10001 (1-based)
 """
 
+MODBUS_HELP_EN = """
+Commands:
+  r  <addr> [type] [order] [len]  read         e.g. r HR:0 | r IR:1 f32 | r IR:3 f32 CDAB | r HR:10 str 5
+  w  <addr> <value> [type] [order] write       e.g. w HR:0 500 | w HR:1 3.14 f32 | w CO:0 1
+  watch <addr>[:type[:order]] ... monitor      e.g. watch IR:0 IR:1:f32 DI:0   (Ctrl+C to stop)
+  scan [area] [qty]               scan area    e.g. scan HR 20 | scan (every area, 10 each)
+  unit <id>                       changes the Unit ID
+  raw                             toggles hex traffic
+  stats                           session statistics
+  q                               quit
+Types: bool i16 u16 i32 u32 f32 f64 str  |  Orders: ABCD CDAB BADC DCBA
+Addresses: HR:0 IR:0 CO:0 DI:0 (0-based) or 40001 30001 00001 10001 (1-based)
+"""
+
 
 class Stats:
     def __init__(self):
@@ -267,7 +283,7 @@ def modbus_command(client, stats, tokens):
             print(f"{area}:{off} ({dtype} {order}) = {fmt(value)}   [{ms:.1f} ms]")
         except ModbusError as ex:
             stats.add()
-            print(f"ERRO: {ex}")
+            print(T(f"ERRO: {ex}", f"ERROR: {ex}"))
 
     elif cmd in ("w", "write"):
         area, off, dtype, order, length = addr_with_opts(args[0], args[2:])
@@ -277,7 +293,7 @@ def modbus_command(client, stats, tokens):
             print(f"OK: {area}:{off} <= {args[1]} ({dtype} {order})   [{ms:.1f} ms]")
         except (ModbusError, ValueError) as ex:
             stats.add()
-            print(f"ERRO: {ex}")
+            print(T(f"ERRO: {ex}", f"ERROR: {ex}"))
 
     elif cmd == "watch":
         interval = 1.0
@@ -287,7 +303,7 @@ def modbus_command(client, stats, tokens):
                 interval = float(a.split("=")[1])
             else:
                 items.append((a, parse_address(a)))
-        print(f"Monitorando a cada {interval}s (Ctrl+C para parar)")
+        print(T(f"Monitorando a cada {interval}s (Ctrl+C para parar)", f"Monitoring every {interval}s (Ctrl+C to stop)"))
         try:
             while True:
                 line = [time.strftime("%H:%M:%S")]
@@ -302,7 +318,7 @@ def modbus_command(client, stats, tokens):
                 print("  ".join(line))
                 time.sleep(interval)
         except KeyboardInterrupt:
-            print("\nParado.")
+            print(T("\nParado.", "\nStopped."))
 
     elif cmd == "scan":
         areas = [args[0].upper()] if args else list(AREAS)
@@ -326,13 +342,13 @@ def modbus_command(client, stats, tokens):
         print(f"Unit ID = {client.unit}")
     elif cmd == "raw":
         client.show_raw = not client.show_raw
-        print(f"Tráfego bruto: {'ligado' if client.show_raw else 'desligado'}")
+        print(T(f"Tráfego bruto: {'ligado' if client.show_raw else 'desligado'}", f"Raw traffic: {'on' if client.show_raw else 'off'}"))
     elif cmd == "stats":
         print(stats)
     elif cmd in ("h", "help", "?"):
-        print(MODBUS_HELP)
+        print(T(MODBUS_HELP, MODBUS_HELP_EN))
     else:
-        print("Comando desconhecido. Digite 'help'.")
+        print(T("Comando desconhecido. Digite 'help'.", "Unknown command. Type 'help'."))
 
 
 def run_modbus(args):
@@ -340,9 +356,9 @@ def run_modbus(args):
     stats = Stats()
     try:
         client.connect()
-        print(f"Conectado em {args.host}:{args.port} (Unit ID {args.unit})")
+        print(T(f"Conectado em {args.host}:{args.port} (Unit ID {args.unit})", f"Connected to {args.host}:{args.port} (Unit ID {args.unit})"))
     except OSError as ex:
-        print(f"Falha ao conectar em {args.host}:{args.port}: {ex}")
+        print(T(f"Falha ao conectar em {args.host}:{args.port}: {ex}", f"Failed to connect to {args.host}:{args.port}: {ex}"))
         return 1
 
     if args.command:
@@ -350,7 +366,7 @@ def run_modbus(args):
         client.close()
         return 0
 
-    print("Digite 'help' para ver os comandos.")
+    print(T("Digite 'help' para ver os comandos.", "Type 'help' to see the commands."))
     while True:
         try:
             line = input("modbus> ").strip()
@@ -363,7 +379,7 @@ def run_modbus(args):
         try:
             modbus_command(client, stats, line.split())
         except (IndexError, ValueError) as ex:
-            print(f"Comando inválido ({ex}). Digite 'help'.")
+            print(T(f"Comando inválido ({ex}). Digite 'help'.", f"Invalid command ({ex}). Type 'help'."))
     print(stats)
     client.close()
     return 0
@@ -380,6 +396,15 @@ Comandos:
   w  <nodeid> <valor>   escrever (o tipo é lido do servidor)       ex.: w ns=2;s=Setpoint 42,5
   sub <nodeid> ...      subscription (notificação por mudança, Ctrl+C para parar)
   q                     sair
+"""
+
+OPCUA_HELP_EN = """
+Commands:
+  ls [nodeid]           browse (no argument = Objects folder)        e.g. ls ns=2;i=1
+  r  <nodeid>           read value                                   e.g. r ns=2;s=Temperatura
+  w  <nodeid> <value>   write (the type is read from the server)     e.g. w ns=2;s=Setpoint 42.5
+  sub <nodeid> ...      subscription (notification on change, Ctrl+C to stop)
+  q                     quit
 """
 
 
@@ -401,7 +426,7 @@ async def opcua_info(url, timeout):
     from asyncua import Client
     client = Client(url, timeout=timeout)
     endpoints = await client.connect_and_get_server_endpoints()
-    print(f"{len(endpoints)} endpoint(s) em {url}:\n")
+    print(T(f"{len(endpoints)} endpoint(s) em {url}:\n", f"{len(endpoints)} endpoint(s) at {url}:\n"))
     weak = []
     for ep in endpoints:
         policy = ep.SecurityPolicyUri.split("#")[-1]
@@ -415,11 +440,11 @@ async def opcua_info(url, timeout):
         if "Anonymous" in tokens:
             weak.append(f"Acesso anônimo permitido ({policy}/{mode})")
     if weak:
-        print("\nPontos de atenção:")
+        print(T("\nPontos de atenção:", "\nWarnings:"))
         for w in sorted(set(weak)):
             print(f"  ! {w}")
     else:
-        print("\nNenhum ponto de atenção básico encontrado.")
+        print(T("\nNenhum ponto de atenção básico encontrado.", "\nNo basic warning found."))
 
 
 async def opcua_command(client, tokens):
@@ -445,8 +470,8 @@ async def opcua_command(client, tokens):
         t0 = time.perf_counter()
         dv = await node.read_data_value()
         ms = (time.perf_counter() - t0) * 1000
-        print(f"{args[0]} = {dv.Value.Value!r}  ({dv.Value.VariantType.name}, {dv.StatusCode.name}, "
-              f"origem {dv.SourceTimestamp})   [{ms:.1f} ms]")
+        print(T(f"{args[0]} = {dv.Value.Value!r}  ({dv.Value.VariantType.name}, {dv.StatusCode.name}, "
+              f"origem {dv.SourceTimestamp})   [{ms:.1f} ms]", f"{args[0]} = {dv.Value.Value!r}  ({dv.Value.VariantType.name}, {dv.StatusCode.name}, source {dv.SourceTimestamp})   [{ms:.1f} ms]"))
 
     elif cmd in ("w", "write"):
         node = client.get_node(args[0])
@@ -462,21 +487,21 @@ async def opcua_command(client, tokens):
 
         sub = await client.create_subscription(500, Handler())
         await sub.subscribe_data_change([client.get_node(a) for a in args])
-        print("Subscription ativa (Enter para parar)")
+        print(T("Subscription ativa (Enter para parar)", "Subscription active (Enter to stop)"))
         await loop.run_in_executor(None, input)
         await sub.delete()
 
     elif cmd in ("h", "help", "?"):
-        print(OPCUA_HELP)
+        print(T(OPCUA_HELP, OPCUA_HELP_EN))
     else:
-        print("Comando desconhecido. Digite 'help'.")
+        print(T("Comando desconhecido. Digite 'help'.", "Unknown command. Type 'help'."))
 
 
 async def run_opcua_async(args):
     try:
         from asyncua import Client
     except ImportError:
-        print("Para OPC UA instale a biblioteca:  pip install asyncua")
+        print(T("Para OPC UA instale a biblioteca:  pip install asyncua", "For OPC UA install the library:  pip install asyncua"))
         return 1
 
     if args.command and args.command[0].lower() == "info":
@@ -490,16 +515,16 @@ async def run_opcua_async(args):
     try:
         await client.connect()
     except Exception as ex:
-        print(f"Falha ao conectar em {args.url}: {ex}")
-        print("Dica: rode com 'info' para ver as políticas de segurança aceitas pelo servidor.")
+        print(T(f"Falha ao conectar em {args.url}: {ex}", f"Failed to connect to {args.url}: {ex}"))
+        print(T("Dica: rode com 'info' para ver as políticas de segurança aceitas pelo servidor.", "Tip: run with 'info' to see the security policies accepted by the server."))
         return 1
-    print(f"Conectado em {args.url}")
+    print(T(f"Conectado em {args.url}", f"Connected to {args.url}"))
 
     try:
         if args.command:
             await opcua_command(client, args.command)
             return 0
-        print("Digite 'help' para ver os comandos.")
+        print(T("Digite 'help' para ver os comandos.", "Type 'help' to see the commands."))
         loop = asyncio.get_running_loop()
         while True:
             try:
@@ -513,7 +538,7 @@ async def run_opcua_async(args):
             try:
                 await opcua_command(client, line.split())
             except Exception as ex:
-                print(f"ERRO: {ex}")
+                print(T(f"ERRO: {ex}", f"ERROR: {ex}"))
     finally:
         await client.disconnect()
     return 0
@@ -534,9 +559,9 @@ def run_check(args):
     flag = "-n" if sys.platform.startswith("win") else "-c"
     try:
         ok = subprocess.run(["ping", flag, "1", args.host], capture_output=True, timeout=5).returncode == 0
-        print(f"Ping {args.host}: {'OK' if ok else 'sem resposta (o device pode bloquear ICMP)'}")
+        print(T(f"Ping {args.host}: {'OK' if ok else 'sem resposta (o device pode bloquear ICMP)'}", f"Ping {args.host}: {'OK' if ok else 'no response (the device may block ICMP)'}"))
     except Exception:
-        print("Ping: não disponível")
+        print(T("Ping: não disponível", "Ping: not available"))
 
     ports = args.ports or [p for p in COMMON_PORTS if p != 47808]
     for port in ports:
@@ -562,7 +587,7 @@ def add_modbus_options(p, suppress=False):
     p.add_argument("--port", type=int, default=d(502))
     p.add_argument("--unit", type=int, default=d(1))
     p.add_argument("--timeout", type=float, default=d(2.0))
-    p.add_argument("--raw", action="store_true", default=d(False), help="mostra os frames em hex")
+    p.add_argument("--raw", action="store_true", default=d(False), help=T("mostra os frames em hex", "shows the frames in hex"))
 
 
 def add_opcua_options(p, suppress=False):
@@ -573,20 +598,20 @@ def add_opcua_options(p, suppress=False):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="FieldProbe CLI - teste rápido de comunicação OT")
+    parser = argparse.ArgumentParser(description=T("FieldProbe CLI - teste rápido de comunicação OT", "FieldProbe CLI - quick OT communication test"))
     sub = parser.add_subparsers(dest="mode", required=True)
 
     m = sub.add_parser("modbus", help="Modbus TCP")
     m.add_argument("host")
     add_modbus_options(m)
-    m.add_argument("command", nargs=argparse.REMAINDER, help="comando único (sem isso abre o shell)")
+    m.add_argument("command", nargs=argparse.REMAINDER, help=T("comando único (sem isso abre o shell)", "single command (without it, opens the shell)"))
 
-    o = sub.add_parser("opcua", help="OPC UA (requer asyncua)")
-    o.add_argument("url", help="ex.: opc.tcp://192.168.0.20:4840")
+    o = sub.add_parser("opcua", help=T("OPC UA (requer asyncua)", "OPC UA (requires asyncua)"))
+    o.add_argument("url", help=T("ex.: opc.tcp://192.168.0.20:4840", "e.g. opc.tcp://192.168.0.20:4840"))
     add_opcua_options(o)
     o.add_argument("command", nargs=argparse.REMAINDER)
 
-    c = sub.add_parser("check", help="ping + portas industriais")
+    c = sub.add_parser("check", help=T("ping + portas industriais", "ping + industrial ports"))
     c.add_argument("host")
     c.add_argument("ports", nargs="*", type=int)
     c.add_argument("--timeout", type=float, default=1.5)

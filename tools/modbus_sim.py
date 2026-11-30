@@ -38,6 +38,8 @@ import random
 import struct
 import time
 
+from _lang import T
+
 SIZE = 10000
 
 ILLEGAL_FUNCTION = 0x01
@@ -187,7 +189,7 @@ def handle_pdu(store, pdu):
 
 async def handle_client(reader, writer, store, args):
     peer = writer.get_extra_info("peername")
-    print(f"[+] Cliente conectado: {peer}")
+    print(T(f"[+] Cliente conectado: {peer}", f"[+] Client connected: {peer}"))
     try:
         while True:
             header = await reader.readexactly(7)
@@ -203,7 +205,7 @@ async def handle_client(reader, writer, store, args):
                 continue  # Unit ID errado: não responde (como um gateway real costuma fazer)
             if args.drop and random.uniform(0, 100) < args.drop:
                 if args.verbose:
-                    print("    (resposta descartada de propósito)")
+                    print(T("    (resposta descartada de propósito)", "    (response dropped on purpose)"))
                 continue
             if args.delay:
                 await asyncio.sleep(args.delay / 1000)
@@ -214,7 +216,7 @@ async def handle_client(reader, writer, store, args):
     except (asyncio.IncompleteReadError, ConnectionResetError):
         pass
     finally:
-        print(f"[-] Cliente desconectado: {peer}")
+        print(T(f"[-] Cliente desconectado: {peer}", f"[-] Client disconnected: {peer}"))
         writer.close()
 
 
@@ -226,25 +228,25 @@ async def simulate(store):
 
 
 async def main():
-    parser = argparse.ArgumentParser(description="Simulador Modbus TCP para testes")
+    parser = argparse.ArgumentParser(description=T("Simulador Modbus TCP para testes", "Modbus TCP simulator for testing"))
     parser.add_argument("--host", default="0.0.0.0")
     parser.add_argument("--port", type=int, default=502)
-    parser.add_argument("--unit", type=int, default=0, help="Unit ID aceito (0 = qualquer)")
-    parser.add_argument("--delay", type=int, default=0, help="Atraso por resposta em ms")
-    parser.add_argument("--drop", type=float, default=0, help="Porcentagem de respostas descartadas")
+    parser.add_argument("--unit", type=int, default=0, help=T("Unit ID aceito (0 = qualquer)", "Accepted Unit ID (0 = any)"))
+    parser.add_argument("--delay", type=int, default=0, help=T("Atraso por resposta em ms", "Delay per response in ms"))
+    parser.add_argument("--drop", type=float, default=0, help=T("Porcentagem de respostas descartadas", "Percentage of dropped responses"))
     parser.add_argument("--mapa-real", action="store_true",
-                        help="Só HR:0-19, HR:100-149, IR:0-9, CO:0-15, DI:0-7 existem (o resto responde Illegal Data Address)")
+                        help=T("Só HR:0-19, HR:100-149, IR:0-9, CO:0-15, DI:0-7 existem (o resto responde Illegal Data Address)", "Only HR:0-19, HR:100-149, IR:0-9, CO:0-15, DI:0-7 exist (the rest answers Illegal Data Address)"))
     parser.add_argument("-v", "--verbose", action="store_true")
     args = parser.parse_args()
 
     global VALID
     if args.mapa_real:
         VALID = REAL_MAP
-        print("Mapa real: HR:0-19, HR:100-149, IR:0-9, CO:0-15, DI:0-7 (o resto não existe)")
+        print(T("Mapa real: HR:0-19, HR:100-149, IR:0-9, CO:0-15, DI:0-7 (o resto não existe)", "Real map: HR:0-19, HR:100-149, IR:0-9, CO:0-15, DI:0-7 (the rest does not exist)"))
 
     store = DataStore()
     server = await asyncio.start_server(lambda r, w: handle_client(r, w, store, args), args.host, args.port)
-    print(f"Simulador Modbus TCP ouvindo em {args.host}:{args.port} (Ctrl+C para sair)")
+    print(T(f"Simulador Modbus TCP ouvindo em {args.host}:{args.port} (Ctrl+C para sair)", f"Modbus TCP simulator listening on {args.host}:{args.port} (Ctrl+C to quit)"))
     asyncio.create_task(simulate(store))
     async with server:
         await server.serve_forever()
@@ -254,4 +256,4 @@ if __name__ == "__main__":
     try:
         asyncio.run(main())
     except KeyboardInterrupt:
-        print("\nEncerrado.")
+        print(T("\nEncerrado.", "\nStopped."))

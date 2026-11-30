@@ -41,6 +41,8 @@ import struct
 import threading
 import time
 
+from _lang import T
+
 TYPES = {"BOOL": (0xC1, "<B", 1), "SINT": (0xC2, "<b", 1), "INT": (0xC3, "<h", 2),
          "DINT": (0xC4, "<i", 4), "REAL": (0xCA, "<f", 4)}
 
@@ -140,7 +142,7 @@ class CipServer:
 
     def handle(self, msg):
         service = msg[0]
-        self.log(f"CIP serviço 0x{service:02X} · caminho {msg[2:2 + msg[1] * 2].hex(' ')}")
+        self.log(T(f"CIP serviço 0x{service:02X} · caminho {msg[2:2 + msg[1] * 2].hex(' ')}", f"CIP service 0x{service:02X} · path {msg[2:2 + msg[1] * 2].hex(' ')}"))
         path_words = msg[1]
         path = msg[2:2 + path_words * 2]
         body = msg[2 + path_words * 2:]
@@ -163,7 +165,7 @@ class CipServer:
         if service in (0x4C, 0x52, 0x4D, 0x53):
             return self.tag_service(service, path, body)
 
-        self.log(f"Serviço 0x{service:02X} não simulado -> CIP 0x08")
+        self.log(T(f"Serviço 0x{service:02X} não simulado -> CIP 0x08", f"Service 0x{service:02X} not simulated -> CIP 0x08"))
         return reply(service, 0x08)
 
     def list_tags(self, path, body):
@@ -205,7 +207,7 @@ class CipServer:
                     data += struct.pack("<H", size)
                 elif attribute == 8:
                     data += struct.pack("<III", dim0, 0, 0)
-        self.log(f"Lista de tags{f' de {program}' if program else ''}: {len(entries)} símbolos (atributos {attributes})")
+        self.log(T(f"Lista de tags{f' de {program}' if program else ''}: {len(entries)} símbolos (atributos {attributes})", f"Tag list{f' of {program}' if program else ''}: {len(entries)} symbols (attributes {attributes})"))
         return reply(0x55, 0x00, (), data)
 
     def unconnected_send(self, body):
@@ -215,7 +217,7 @@ class CipServer:
         route_words = body[pos]
         route = body[pos + 2:pos + 2 + route_words * 2]
         if not self.route_ok(route):
-            self.log(f"Unconnected Send recusado: Path {list(route)} (CPU no slot {self.slot})")
+            self.log(T(f"Unconnected Send recusado: Path {list(route)} (CPU no slot {self.slot})", f"Unconnected Send refused: Path {list(route)} (CPU in slot {self.slot})"))
             return reply(0x52, 0x01, (0x0312,), b"\x00")
         return self.handle(embedded)
 
@@ -230,11 +232,11 @@ class CipServer:
         route_words = body[pos]
         route = body[pos + 1:pos + 1 + route_words * 2]
         if not self.route_ok(route):
-            self.log(f"Forward Open recusado: Path {list(route)} (CPU no slot {self.slot})")
+            self.log(T(f"Forward Open recusado: Path {list(route)} (CPU no slot {self.slot})", f"Forward Open refused: Path {list(route)} (CPU in slot {self.slot})"))
             return reply(service, 0x01, (0x0312,), b"\x00")
         o_t_id = struct.pack("<I", random.randint(0x10000000, 0x7FFFFFFF))
         self.connections[o_t_id] = t_o_id
-        self.log(f"{'Large ' if large else ''}Forward Open aceito")
+        self.log(T(f"{'Large ' if large else ''}Forward Open aceito", f"{'Large ' if large else ''}Forward Open accepted"))
         data = o_t_id + t_o_id + serial + vendor + orig_serial + struct.pack("<II", 100000, 100000) + b"\x00\x00"
         return reply(service, 0x00, (), data)
 
@@ -257,17 +259,17 @@ class CipServer:
     def tag_service(self, service, path, body):
         parsed = parse_symbolic(path)
         if parsed is None:
-            self.log("Caminho do tag mal formado -> 0x04")
+            self.log(T("Caminho do tag mal formado -> 0x04", "Malformed tag path -> 0x04"))
             return reply(service, 0x04, (), b"\x00")
         name, indexes = parsed
         with self.ctl.lock:
             tag = self.ctl.tags.get(name.lower())
             if tag is None:
-                self.log(f"'{name}' não existe -> CIP 0x05")
+                self.log(T(f"'{name}' não existe -> CIP 0x05", f"'{name}' does not exist -> CIP 0x05"))
                 return reply(service, 0x05, (), b"\x00")
             start = indexes[0] if indexes else 0
             if start >= tag.count:
-                self.log(f"'{name}[{start}]' fora da faixa -> CIP 0xFF/0x2105")
+                self.log(T(f"'{name}[{start}]' fora da faixa -> CIP 0xFF/0x2105", f"'{name}[{start}]' out of range -> CIP 0xFF/0x2105"))
                 return reply(service, 0xFF, (0x2105,))
 
             if service in (0x4C, 0x52):  # leitura
@@ -278,21 +280,21 @@ class CipServer:
                 if service == 0x52:
                     offset = struct.unpack("<I", body[2:6])[0]
                     data = data[offset:]
-                self.log(f"Leitura '{name}{f'[{start}]' if indexes else ''}' ({tag.type_name} x{count})")
+                self.log(T(f"Leitura '{name}{f'[{start}]' if indexes else ''}' ({tag.type_name} x{count})", f"Read '{name}{f'[{start}]' if indexes else ''}' ({tag.type_name} x{count})"))
                 return reply(service, 0x00, (), struct.pack("<H", tag.code) + data)
 
             # escrita
             type_code, count = struct.unpack("<HH", body[0:4])
             data = body[8:] if service == 0x53 else body[4:]
             if type_code != tag.code:
-                self.log(f"Escrita em '{name}' com tipo 0x{type_code:X2} -> CIP 0xFF/0x2107")
+                self.log(T(f"Escrita em '{name}' com tipo 0x{type_code:X2} -> CIP 0xFF/0x2107", f"Write to '{name}' with type 0x{type_code:X2} -> CIP 0xFF/0x2107"))
                 return reply(service, 0xFF, (0x2107,))
             if len(data) < tag.size * count:
                 return reply(service, 0x13)
             for i in range(count):
                 if start + i < tag.count:
                     tag.values[start + i] = struct.unpack(tag.fmt, data[i * tag.size:(i + 1) * tag.size])[0]
-            print(f"    escrita '{name}{f'[{start}]' if indexes else ''}' = {tag.values[start]}")
+            print(T(f"    escrita '{name}{f'[{start}]' if indexes else ''}' = {tag.values[start]}", f"    write '{name}{f'[{start}]' if indexes else ''}' = {tag.values[start]}"))
             return reply(service, 0x00)
 
 
@@ -317,7 +319,7 @@ def recv_exact(conn, n):
 
 
 def client_thread(conn, peer, server):
-    print(f"[+] Cliente conectado: {peer}")
+    print(T(f"[+] Cliente conectado: {peer}", f"[+] Client connected: {peer}"))
     session = 0
     try:
         while True:
@@ -325,7 +327,7 @@ def client_thread(conn, peer, server):
             command, length, handle, status = struct.unpack("<HHII", header[:12])
             context = header[12:20]
             data = recv_exact(conn, length) if length else b""
-            server.log(f"Encapsulamento 0x{command:04X} ({length} bytes)")
+            server.log(T(f"Encapsulamento 0x{command:04X} ({length} bytes)", f"Encapsulation 0x{command:04X} ({length} bytes)"))
 
             def send(payload, cmd=command, sess=None, st=0):
                 conn.sendall(struct.pack("<HHII", cmd, len(payload), session if sess is None else sess, st)
@@ -368,15 +370,15 @@ def client_thread(conn, peer, server):
                                + struct.pack("<HH", 0x00B1, len(answer) + 2) + sequence + answer)
                 send(payload)
             else:
-                server.log(f"Comando de encapsulamento 0x{command:04X} não simulado")
+                server.log(T(f"Comando de encapsulamento 0x{command:04X} não simulado", f"Encapsulation command 0x{command:04X} not simulated"))
                 send(b"", st=0x0001)
     except (ConnectionError, OSError):
         pass
     except (StopIteration, struct.error, IndexError) as ex:
-        print(f"    pedido não entendido pelo simulador: {ex!r}")
+        print(T(f"    pedido não entendido pelo simulador: {ex!r}", f"    request not understood by the simulator: {ex!r}"))
     finally:
         conn.close()
-        print(f"[-] Cliente desconectado: {peer}")
+        print(T(f"[-] Cliente desconectado: {peer}", f"[-] Client disconnected: {peer}"))
 
 
 def console_commands():
@@ -388,22 +390,22 @@ def console_commands():
             return
         if command == "falha":
             IDENTITY.update(status=0x0450, state=4)
-            print("    Falha grave recuperável (major fault)")
+            print(T("    Falha grave recuperável (major fault)", "    Recoverable major fault"))
         elif command == "leve":
             IDENTITY.update(status=0x0160, state=3)
-            print("    Falha leve recuperável (minor fault)")
+            print(T("    Falha leve recuperável (minor fault)", "    Recoverable minor fault"))
         elif command == "ok":
             IDENTITY.update(status=0x0060, state=3)
-            print("    Controlador normal")
+            print(T("    Controlador normal", "    Controller normal"))
         elif command:
-            print("    Comandos: falha · leve · ok")
+            print(T("    Comandos: falha · leve · ok", "    Commands: falha · leve · ok"))
 
 
 def main():
-    parser = argparse.ArgumentParser(description="CLP EtherNet/IP (CompactLogix) simulado para testes")
+    parser = argparse.ArgumentParser(description=T("CLP EtherNet/IP (CompactLogix) simulado para testes", "Simulated EtherNet/IP PLC (CompactLogix) for testing"))
     parser.add_argument("--host", default="0.0.0.0")
     parser.add_argument("--port", type=int, default=44818)
-    parser.add_argument("--slot", type=int, default=0, help="Slot da CPU (Path 1,<slot>)")
+    parser.add_argument("--slot", type=int, default=0, help=T("Slot da CPU (Path 1,<slot>)", "CPU slot (Path 1,<slot>)"))
     parser.add_argument("-v", "--verbose", action="store_true")
     args = parser.parse_args()
 
@@ -415,18 +417,18 @@ def main():
     sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
     sock.bind((args.host, args.port))
     sock.listen()
-    print(f"CompactLogix 1769-L33ER simulado em {args.host}:{args.port} · CPU no slot {args.slot} (Path 1,{args.slot}) · Ctrl+C para sair")
-    print("Tags: Contador · Temperatura · Ligado · Setpoint (escrita) · Valores[0..9] · Program:MainProgram.Etapa")
-    print("Erros de teste: Inexistente (0x05) · Valores[50] (0xFF/0x2105) · Path errado (0x01/0x0312)")
+    print(T(f"CompactLogix 1769-L33ER simulado em {args.host}:{args.port} · CPU no slot {args.slot} (Path 1,{args.slot}) · Ctrl+C para sair", f"CompactLogix 1769-L33ER simulated on {args.host}:{args.port} · CPU in slot {args.slot} (Path 1,{args.slot}) · Ctrl+C to quit"))
+    print(T("Tags: Contador · Temperatura · Ligado · Setpoint (escrita) · Valores[0..9] · Program:MainProgram.Etapa", "Tags: Contador · Temperatura · Ligado · Setpoint (write) · Valores[0..9] · Program:MainProgram.Etapa"))
+    print(T("Erros de teste: Inexistente (0x05) · Valores[50] (0xFF/0x2105) · Path errado (0x01/0x0312)", "Test errors: Inexistente (0x05) · Valores[50] (0xFF/0x2105) · wrong Path (0x01/0x0312)"))
     threading.Thread(target=console_commands, daemon=True).start()
-    print("Comandos: falha · leve · ok (digite e tecle Enter)")
+    print(T("Comandos: falha · leve · ok (digite e tecle Enter)", "Commands: falha · leve · ok (type and press Enter)"))
     try:
         while True:
             conn, peer = sock.accept()
             conn.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
             threading.Thread(target=client_thread, args=(conn, f"{peer[0]}:{peer[1]}", server), daemon=True).start()
     except KeyboardInterrupt:
-        print("\nEncerrado.")
+        print(T("\nEncerrado.", "\nStopped."))
 
 
 if __name__ == "__main__":

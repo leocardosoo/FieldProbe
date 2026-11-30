@@ -48,6 +48,8 @@ import struct
 import threading
 import time
 
+from _lang import T
+
 CPUS = {
     "1200": {"type": "CPU 1214C DC/DC/DC", "order": "6ES7 214-1AG40-0XB0", "fw": (4, 5, 0)},
     "1500": {"type": "CPU 1516-3 PN/DP", "order": "6ES7 516-3AN02-0AB0", "fw": (2, 9, 4)},
@@ -257,7 +259,7 @@ def handle_job(s7, memory, verbose):
                     out += bytes([code, 0x00, 0x00, 0x00])
                     # varredura (vários itens por pedido, ex.: "Procurar DBs"): só mostra o que não for "não existe"
                     if verbose or len(items) == 1 or code != RC_NOT_EXIST:
-                        print(f"    leitura {where} recusada: {ERRORS[code]}")
+                        print(T(f"    leitura {where} recusada: {ERRORS[code]}", f"    read {where} refused: {ERRORS[code]}"))
                 elif transport == 0x01:  # bit
                     value = (buf[byte] >> bit) & 1
                     out += b"\xff\x03\x00\x01" + bytes([value])
@@ -265,7 +267,7 @@ def handle_job(s7, memory, verbose):
                     chunk = bytes(buf[byte:byte + size])
                     out += b"\xff\x04" + struct.pack(">H", len(chunk) * 8) + chunk
                 if verbose and code == RC_OK:
-                    print(f"    leitura {where} ({size} bytes)")
+                    print(T(f"    leitura {where} ({size} bytes)", f"    read {where} ({size} bytes)"))
                 if len(out) % 2 and i < len(items) - 1:
                     out += b"\x00"
         return ack(bytes([0x04, len(items)]), out)
@@ -283,14 +285,14 @@ def handle_job(s7, memory, verbose):
                 code, buf = memory.locate(area, db_number, byte, size)
                 if code != RC_OK:
                     results += bytes([code])
-                    print(f"    escrita {AREAS.get(area, hex(area))}{db_number if area == 0x84 else ''} byte {byte} recusada: {ERRORS[code]}")
+                    print(T(f"    escrita {AREAS.get(area, hex(area))}{db_number if area == 0x84 else ''} byte {byte} recusada: {ERRORS[code]}", f"    write {AREAS.get(area, hex(area))}{db_number if area == 0x84 else ''} byte {byte} refused: {ERRORS[code]}"))
                     continue
                 if item_transport == 0x03:
                     buf[byte] = (buf[byte] | (1 << bit)) if value[0] else (buf[byte] & ~(1 << bit))
                 else:
                     buf[byte:byte + size] = value
                 results += b"\xff"
-                print(f"    escrita {AREAS.get(area, hex(area))}{db_number if area == 0x84 else ''} byte {byte}: {value.hex(' ')}")
+                print(T(f"    escrita {AREAS.get(area, hex(area))}{db_number if area == 0x84 else ''} byte {byte}: {value.hex(' ')}", f"    write {AREAS.get(area, hex(area))}{db_number if area == 0x84 else ''} byte {byte}: {value.hex(' ')}"))
         return ack(bytes([0x05, len(items)]), results)
 
     return None
@@ -310,7 +312,7 @@ def recv_exact(conn, n):
 
 
 def client_thread(conn, peer, memory, cpu, name, verbose):
-    print(f"[+] Cliente conectado: {peer}")
+    print(T(f"[+] Cliente conectado: {peer}", f"[+] Client connected: {peer}"))
     try:
         while True:
             head = recv_exact(conn, 4)
@@ -324,7 +326,7 @@ def client_thread(conn, peer, memory, cpu, name, verbose):
                             0xC0, 0x01, 0x0A, 0xC1, 0x02, 0x01, 0x00, 0xC2, 0x02]) + tsap
                 conn.sendall(struct.pack(">BBH", 3, 0, len(cc) + 4) + cc)
                 if verbose:
-                    print(f"    COTP aceito (rack 0 / slot {tsap[1] & 0x1F})")
+                    print(T(f"    COTP aceito (rack 0 / slot {tsap[1] & 0x1F})", f"    COTP accepted (rack 0 / slot {tsap[1] & 0x1F})"))
                 continue
 
             s7 = body[3:]
@@ -335,7 +337,7 @@ def client_thread(conn, peer, memory, cpu, name, verbose):
             elif s7[1] == 0x07:
                 response = handle_userdata(s7, cpu, name)
                 if verbose and response:
-                    print(f"    identificação lida (SZL 0x{struct.unpack('>H', s7[10 + struct.unpack('>H', s7[6:8])[0] + 4:][:2])[0]:04X})")
+                    print(T(f"    identificação lida (SZL 0x{struct.unpack('>H', s7[10 + struct.unpack('>H', s7[6:8])[0] + 4:][:2])[0]:04X})", f"    identification read (SZL 0x{struct.unpack('>H', s7[10 + struct.unpack('>H', s7[6:8])[0] + 4:][:2])[0]:04X})"))
             else:
                 response = None
             if response:
@@ -344,7 +346,7 @@ def client_thread(conn, peer, memory, cpu, name, verbose):
         pass
     finally:
         conn.close()
-        print(f"[-] Cliente desconectado: {peer}")
+        print(T(f"[-] Cliente desconectado: {peer}", f"[-] Client disconnected: {peer}"))
 
 
 def console_commands():
@@ -356,26 +358,26 @@ def console_commands():
             return
         if command == "stop":
             CPU_STATE.set_running(False, [0x4304])
-            print("    CPU em STOP (comando do PG)")
+            print(T("    CPU em STOP (comando do PG)", "    CPU in STOP (PG command)"))
         elif command == "run":
             CPU_STATE.set_running(True, [0x4301, 0x4302])
-            print("    CPU em RUN")
+            print(T("    CPU em RUN", "    CPU in RUN"))
         elif command == "erro":
             CPU_STATE.set_running(False, [0x2942, 0x4563])
-            print("    Falha de acesso à periferia registrada · CPU em STOP")
+            print(T("    Falha de acesso à periferia registrada · CPU em STOP", "    I/O access failure recorded · CPU in STOP"))
         elif command:
-            print("    Comandos: stop · run · erro")
+            print(T("    Comandos: stop · run · erro", "    Commands: stop · run · erro"))
 
 
 def main():
-    parser = argparse.ArgumentParser(description="CLP Siemens S7 simulado para testes")
+    parser = argparse.ArgumentParser(description=T("CLP Siemens S7 simulado para testes", "Simulated Siemens S7 PLC for testing"))
     parser.add_argument("--host", default="0.0.0.0")
     parser.add_argument("--port", type=int, default=102)
-    parser.add_argument("--cpu", choices=CPUS.keys(), default="1200", help="Modelo simulado")
-    parser.add_argument("--name", default="PLC_Linha3", help="Nome da CPU no projeto")
-    parser.add_argument("--dbs", default="1", help="DBs que existem, ex.: 1,10,100 (padrão: 1)")
-    parser.add_argument("--otimizado", default="", help="DBs com acesso otimizado (recusam PUT/GET), ex.: 10")
-    parser.add_argument("--sem-putget", action="store_true", help="CPU com PUT/GET desabilitado")
+    parser.add_argument("--cpu", choices=CPUS.keys(), default="1200", help=T("Modelo simulado", "Simulated model"))
+    parser.add_argument("--name", default="PLC_Linha3", help=T("Nome da CPU no projeto", "CPU name in the project"))
+    parser.add_argument("--dbs", default="1", help=T("DBs que existem, ex.: 1,10,100 (padrão: 1)", "DBs that exist, e.g. 1,10,100 (default: 1)"))
+    parser.add_argument("--otimizado", default="", help=T("DBs com acesso otimizado (recusam PUT/GET), ex.: 10", "DBs with optimized access (refuse PUT/GET), e.g. 10"))
+    parser.add_argument("--sem-putget", action="store_true", help=T("CPU com PUT/GET desabilitado", "CPU with PUT/GET disabled"))
     parser.add_argument("-v", "--verbose", action="store_true")
     args = parser.parse_args()
 
@@ -391,13 +393,13 @@ def main():
     server.bind((args.host, args.port))
     server.listen()
     major, minor, patch = cpu["fw"]
-    print(f"Siemens {cpu['type']} ({cpu['order']} · FW V{major}.{minor}.{patch}) simulado em {args.host}:{args.port} · Ctrl+C para sair")
-    print("Variáveis: DB1.DBW0 contador · DB1.DBD2 temperatura · DB1.DBD6 pressão · DB1.DBX10.0 em operação · DB1.DBD12 setpoint (escrita)")
+    print(T(f"Siemens {cpu['type']} ({cpu['order']} · FW V{major}.{minor}.{patch}) simulado em {args.host}:{args.port} · Ctrl+C para sair", f"Siemens {cpu['type']} ({cpu['order']} · FW V{major}.{minor}.{patch}) simulated on {args.host}:{args.port} · Ctrl+C to quit"))
+    print(T("Variáveis: DB1.DBW0 contador · DB1.DBD2 temperatura · DB1.DBD6 pressão · DB1.DBX10.0 em operação · DB1.DBD12 setpoint (escrita)", "Variables: DB1.DBW0 counter · DB1.DBD2 temperature · DB1.DBD6 pressure · DB1.DBX10.0 running · DB1.DBD12 setpoint (write)"))
     dbs = ", ".join(f"DB{n} ({len(b)} bytes{', otimizado' if n in memory.optimized else ''})" for n, b in sorted(memory.db.items()))
-    print(f"DBs no programa: {dbs}{' · PUT/GET DESABILITADO' if not memory.putget else ''}")
+    print(T(f"DBs no programa: {dbs}{' · PUT/GET DESABILITADO' if not memory.putget else ''}", f"DBs in the program: {dbs}{' · PUT/GET DISABLED' if not memory.putget else ''}"))
 
     threading.Thread(target=console_commands, daemon=True).start()
-    print("Comandos: stop · run · erro (digite e tecle Enter)")
+    print(T("Comandos: stop · run · erro (digite e tecle Enter)", "Commands: stop · run · erro (type and press Enter)"))
 
     try:
         while True:
@@ -406,7 +408,7 @@ def main():
             threading.Thread(target=client_thread, args=(conn, f"{peer[0]}:{peer[1]}", memory, cpu, args.name, args.verbose),
                              daemon=True).start()
     except KeyboardInterrupt:
-        print("\nEncerrado.")
+        print(T("\nEncerrado.", "\nStopped."))
 
 
 if __name__ == "__main__":

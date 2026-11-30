@@ -27,6 +27,8 @@ import random
 import struct
 import time
 
+from _lang import T
+
 clients = {}      # writer -> {"id": str, "subs": [(filtro, qos)]}
 retained = {}     # tópico -> payload (bytes)
 args = None
@@ -133,7 +135,7 @@ async def handle(reader, writer):
             code = 4
         writer.write(packet(0x20, bytes([0, code])))
         await writer.drain()
-        print(f"[+] {peer} CONNECT clientId={client_id} user={user} keepAlive={keepalive}s -> {'aceito' if code == 0 else f'recusado ({code})'}")
+        print(T(f"[+] {peer} CONNECT clientId={client_id} user={user} keepAlive={keepalive}s -> {'aceito' if code == 0 else f'recusado ({code})'}", f"[+] {peer} CONNECT clientId={client_id} user={user} keepAlive={keepalive}s -> {'accepted' if code == 0 else f'refused ({code})'}"))
         if code:
             return
 
@@ -200,7 +202,7 @@ async def handle(reader, writer):
         pass
     finally:
         clients.pop(writer, None)
-        print(f"[-] {peer} desconectado")
+        print(T(f"[-] {peer} desconectado", f"[-] {peer} disconnected"))
         writer.close()
 
 
@@ -242,7 +244,7 @@ async def simulate():
 
 async def main():
     global args
-    parser = argparse.ArgumentParser(description="Broker MQTT simulado para testes")
+    parser = argparse.ArgumentParser(description=T("Broker MQTT simulado para testes", "Simulated MQTT broker for testing"))
     parser.add_argument("--host", default="0.0.0.0")
     parser.add_argument("--port", type=int, default=1883)
     parser.add_argument("--user")
@@ -251,7 +253,7 @@ async def main():
     args = parser.parse_args()
 
     server = await asyncio.start_server(handle, args.host, args.port)
-    print(f"Broker MQTT simulado em {args.host}:{args.port}{' (com login)' if args.user else ''} · Ctrl+C para sair")
+    print(T(f"Broker MQTT simulado em {args.host}:{args.port}{' (com login)' if args.user else ''} · Ctrl+C para sair", f"Simulated MQTT broker on {args.host}:{args.port}{' (with login)' if args.user else ''} · Ctrl+C to quit"))
     asyncio.create_task(simulate())
     async with server:
         await server.serve_forever()
@@ -261,4 +263,4 @@ if __name__ == "__main__":
     try:
         asyncio.run(main())
     except KeyboardInterrupt:
-        print("\nEncerrado.")
+        print(T("\nEncerrado.", "\nStopped."))

@@ -35,6 +35,8 @@ from pathlib import Path
 
 from asyncua import Server, ua
 
+from _lang import T
+
 
 async def _maybe_await(result):
     if inspect.isawaitable(result):
@@ -66,7 +68,7 @@ async def setup_certificate(server, app_uri):
 
 
 async def main():
-    parser = argparse.ArgumentParser(description="Servidor OPC UA simulado")
+    parser = argparse.ArgumentParser(description=T("Servidor OPC UA simulado", "Simulated OPC UA server"))
     parser.add_argument("--port", type=int, default=4840)
     args = parser.parse_args()
 
@@ -79,9 +81,9 @@ async def main():
     server.set_security_policy([ua.SecurityPolicyType.NoSecurity])
     try:
         await setup_certificate(server, app_uri)
-        print("Certificado do servidor carregado (pasta tools/opcua_sim_pki).")
+        print(T("Certificado do servidor carregado (pasta tools/opcua_sim_pki).", "Server certificate loaded (tools/opcua_sim_pki folder)."))
     except Exception as ex:
-        print(f"Aviso: não foi possível gerar/carregar o certificado ({ex}). Alguns clientes podem recusar a conexão.")
+        print(T(f"Aviso: não foi possível gerar/carregar o certificado ({ex}). Alguns clientes podem recusar a conexão.", f"Warning: could not create/load the certificate ({ex}). Some clients may refuse the connection."))
 
     idx = await server.register_namespace("urn:fieldprobe:simulator")
     objects = server.nodes.objects
@@ -106,8 +108,8 @@ async def main():
     rpm = await motor.add_variable(nid("Linha2.Motor.Rpm"), "Rpm", 0, ua.VariantType.Int32)
     corrente = await motor.add_variable(nid("Linha2.Motor.Corrente"), "Corrente", 0.0)
 
-    print(f"Servidor OPC UA em opc.tcp://localhost:{args.port}/fieldprobe/  (namespace ns={idx}) · Ctrl+C para sair")
-    print(f"Exemplos de NodeId: {nid('Linha1.Temperatura')}  |  {nid('Linha1.Setpoint')} (escrevível)")
+    print(T(f"Servidor OPC UA em opc.tcp://localhost:{args.port}/fieldprobe/  (namespace ns={idx}) · Ctrl+C para sair", f"OPC UA server at opc.tcp://localhost:{args.port}/fieldprobe/  (namespace ns={idx}) · Ctrl+C to quit"))
+    print(T(f"Exemplos de NodeId: {nid('Linha1.Temperatura')}  |  {nid('Linha1.Setpoint')} (escrevível)", f"Example NodeIds: {nid('Linha1.Temperatura')}  |  {nid('Linha1.Setpoint')} (writable)"))
 
     async with server:
         tick = 0
@@ -130,4 +132,4 @@ if __name__ == "__main__":
     try:
         asyncio.run(main())
     except KeyboardInterrupt:
-        print("\nEncerrado.")
+        print(T("\nEncerrado.", "\nStopped."))

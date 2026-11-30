@@ -28,6 +28,8 @@ import struct
 import threading
 import time
 
+from _lang import T
+
 # Código do dispositivo -> (símbolo, é bit?, quantidade de pontos)
 DEVICES = {
     0x91: ("SM", True, 4096), 0xA9: ("SD", False, 4096),
@@ -132,21 +134,21 @@ class Memory:
 D, M, X, Y, SM, SD = 0xA8, 0x90, 0x9C, 0x9D, 0x91, 0xA9
 
 MAP = [
-    ("D0", "Int16", "contador de ciclos (sobe 1 por segundo em RUN)"),
-    ("D2", "Int16", "velocidade em rpm (escreva para mudar; 0 a 3000)"),
-    ("D10", "Float32", "temperatura do óleo em °C (usa D10 e D11)"),
-    ("D20", "Int32", "produção total (usa D20 e D21)"),
-    ("D30", "String", "nome da máquina, 8 caracteres (D30 a D33)"),
-    ("D100", "Int16", "setpoint livre (leitura e escrita)"),
-    ("D100.0", "Bool", "bit 0 do D100 (teste de bit de palavra)"),
-    ("M0", "Bool", "motor ligado (liga e desliga sozinho a cada 5 s; pode escrever)"),
-    ("M10", "Bool", "comando livre (leitura e escrita)"),
-    ("X0-X7", "Bool", "sensores (aleatórios)"),
-    ("Y0", "Bool", "saída do motor (segue o M0)"),
-    ("SM400", "Bool", "sempre ligado em RUN"),
-    ("SM412", "Bool", "pulso de 1 s"),
-    ("SD0", "Int16", "código do último erro (terminal: 'erro' / 'limpar')"),
-    ("SD203", "Int16", "estado da CPU: 0 = RUN, 2 = STOP"),
+    ("D0", "Int16", T("contador de ciclos (sobe 1 por segundo em RUN)", "cycle counter (goes up 1 per second in RUN)")),
+    ("D2", "Int16", T("velocidade em rpm (escreva para mudar; 0 a 3000)", "speed in rpm (write to change; 0 to 3000)")),
+    ("D10", "Float32", T("temperatura do óleo em °C (usa D10 e D11)", "oil temperature in °C (uses D10 and D11)")),
+    ("D20", "Int32", T("produção total (usa D20 e D21)", "total production (uses D20 and D21)")),
+    ("D30", "String", T("nome da máquina, 8 caracteres (D30 a D33)", "machine name, 8 characters (D30 to D33)")),
+    ("D100", "Int16", T("setpoint livre (leitura e escrita)", "free setpoint (read and write)")),
+    ("D100.0", "Bool", T("bit 0 do D100 (teste de bit de palavra)", "bit 0 of D100 (word bit test)")),
+    ("M0", "Bool", T("motor ligado (liga e desliga sozinho a cada 5 s; pode escrever)", "motor on (toggles by itself every 5 s; writable)")),
+    ("M10", "Bool", T("comando livre (leitura e escrita)", "free command (read and write)")),
+    ("X0-X7", "Bool", T("sensores (aleatórios)", "sensors (random)")),
+    ("Y0", "Bool", T("saída do motor (segue o M0)", "motor output (follows M0)")),
+    ("SM400", "Bool", T("sempre ligado em RUN", "always on in RUN")),
+    ("SM412", "Bool", T("pulso de 1 s", "1 s pulse")),
+    ("SD0", "Int16", T("código do último erro (terminal: 'erro' / 'limpar')", "last error code (terminal: 'erro' / 'limpar')")),
+    ("SD203", "Int16", T("estado da CPU: 0 = RUN, 2 = STOP", "CPU state: 0 = RUN, 2 = STOP")),
 ]
 
 
@@ -266,12 +268,12 @@ def recv_exact(conn, size):
 
 
 def client_thread(conn, addr, mem, args):
-    print("Cliente conectado: %s:%d" % addr)
+    print(T("Cliente conectado: %s:%d", "Client connected: %s:%d") % addr)
     try:
         while True:
             header = recv_exact(conn, 9)
             if header[0:2] != b"\x50\x00":
-                print("  pacote que não é MC 3E binário (%s): conexão fechada" % header[:2].hex(" "))
+                print(T("  pacote que não é MC 3E binário (%s): conexão fechada", "  packet that is not binary MC 3E (%s): connection closed") % header[:2].hex(" "))
                 return
             length = struct.unpack_from("<H", header, 7)[0]
             rest = recv_exact(conn, length)
@@ -281,7 +283,7 @@ def client_thread(conn, addr, mem, args):
             else:
                 end, data = handle_request(mem, frame, args)
             if args.verbose:
-                print("  %s -> %s" % (describe(frame, args), "OK" if end == 0 else "ERRO 0x%04X" % end))
+                print("  %s -> %s" % (describe(frame, args), "OK" if end == 0 else T("ERRO 0x%04X", "ERROR 0x%04X") % end))
             if end == 0:
                 payload = struct.pack("<H", 0) + data
             else:
@@ -293,24 +295,24 @@ def client_thread(conn, addr, mem, args):
         pass
     finally:
         conn.close()
-        print("Cliente desconectado: %s:%d" % addr)
+        print(T("Cliente desconectado: %s:%d", "Client disconnected: %s:%d") % addr)
 
 
 def print_map(args):
     name, _ = MODELS[args.serie]
-    print("CPU simulada: %s · MC Protocol 3E binário" % name)
+    print(T("CPU simulada: %s · MC Protocol 3E binário", "Simulated CPU: %s · binary MC Protocol 3E") % name)
     for address, kind, note in MAP:
         print("  %-8s %-8s %s" % (address, kind, note))
     if args.serie == "iqf":
-        print("  (iQ-F: X e Y são octais. No FieldProbe escolha a série 'iQ-F (FX5)'.)")
+        print(T("  (iQ-F: X e Y são octais. No FieldProbe escolha a série 'iQ-F (FX5)'.)", "  (iQ-F: X and Y are octal. In FieldProbe choose the 'iQ-F (FX5)' series.)"))
 
 
 def main():
-    parser = argparse.ArgumentParser(description="CLP Mitsubishi simulado (MC Protocol 3E binário)")
+    parser = argparse.ArgumentParser(description=T("CLP Mitsubishi simulado (MC Protocol 3E binário)", "Simulated Mitsubishi PLC (binary MC Protocol 3E)"))
     parser.add_argument("--port", type=int, default=5000)
     parser.add_argument("--serie", choices=["q", "iqr", "iqf"], default="q")
-    parser.add_argument("--sem-escrita-run", action="store_true", help="recusa escrita com a CPU em RUN (0x0055)")
-    parser.add_argument("--mapa", action="store_true", help="mostra o mapa de variáveis e sai")
+    parser.add_argument("--sem-escrita-run", action="store_true", help=T("recusa escrita com a CPU em RUN (0x0055)", "refuses writes with the CPU in RUN (0x0055)"))
+    parser.add_argument("--mapa", action="store_true", help=T("mostra o mapa de variáveis e sai", "shows the variable map and exits"))
     parser.add_argument("-v", "--verbose", action="store_true")
     args = parser.parse_args()
 
@@ -342,7 +344,7 @@ def main():
 
     threading.Thread(target=accept_loop, daemon=True).start()
     print_map(args)
-    print("Escutando na porta %d. Comandos: stop, run, erro, limpar, sair" % args.port)
+    print(T("Escutando na porta %d. Comandos: stop, run, erro, limpar, sair", "Listening on port %d. Commands: stop, run, erro, limpar, sair") % args.port)
 
     try:
         while True:
@@ -350,20 +352,20 @@ def main():
             with mem.lock:
                 if command == "stop":
                     mem.running = False
-                    print("    CPU em STOP")
+                    print(T("    CPU em STOP", "    CPU in STOP"))
                 elif command == "run":
                     mem.running = True
-                    print("    CPU em RUN")
+                    print(T("    CPU em RUN", "    CPU in RUN"))
                 elif command == "erro":
                     mem.words[SD][0] = 2110
-                    print("    SD0 = 2110 (erro simulado)")
+                    print(T("    SD0 = 2110 (erro simulado)", "    SD0 = 2110 (simulated error)"))
                 elif command == "limpar":
                     mem.words[SD][0] = 0
                     print("    SD0 = 0")
                 elif command in ("sair", "exit", "quit"):
                     break
                 elif command:
-                    print("    comandos: stop, run, erro, limpar, sair")
+                    print(T("    comandos: stop, run, erro, limpar, sair", "    commands: stop, run, erro, limpar, sair"))
     except (EOFError, KeyboardInterrupt):
         # sem terminal (rodando em segundo plano): fica no ar até ser encerrado
         try:

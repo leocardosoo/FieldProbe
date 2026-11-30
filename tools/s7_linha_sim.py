@@ -42,6 +42,8 @@ import time
 import s7_sim
 from s7_sim import CPU_STATE, CPUS, PlcMemory, RC_ACCESS_DENIED, RC_NOT_EXIST, RC_OK, RC_OUT_OF_RANGE
 
+from _lang import T
+
 # ============================================================================================
 # Estrutura dos DBs (como no TIA Portal, com "Optimized block access" desmarcado)
 # Tipos: BOOL, INT, WORD, DINT, REAL, STRING[n]  ·  "E" = escrevível pelo FieldProbe
@@ -637,13 +639,13 @@ class LineMemory(PlcMemory):
         self.add(16, "Total_Alarmes_Turno")
         if db == 4 and random.random() < 0.5:
             self.set(9, "Falha", True)  # às vezes a parada da prensa derruba o robô junto
-        print(f"    ALARME: {STATION_DBS[db]} em falha (código {code}) · linha parada · 'reset' ou DB16.DBX0.0 = 1 para reconhecer")
+        print(T(f"    ALARME: {STATION_DBS[db]} em falha (código {code}) · linha parada · 'reset' ou DB16.DBX0.0 = 1 para reconhecer", f"    ALARM: {STATION_DBS[db]} faulted (code {code}) · line stopped · 'reset' or DB16.DBX0.0 = 1 to acknowledge"))
 
     def _clear_fault(self, db):
         self.faults.pop(db, None)
         self.set(9, "Falha", False)
         self.set(10, "Falha", False)
-        print(f"    {STATION_DBS[db]}: falha reconhecida, linha voltando")
+        print(T(f"    {STATION_DBS[db]}: falha reconhecida, linha voltando", f"    {STATION_DBS[db]}: fault acknowledged, line restarting"))
 
     def _load_recipe(self, recipe):
         recipes = {
@@ -658,7 +660,7 @@ class LineMemory(PlcMemory):
         s(18, "Nome_Receita", name); s(18, "Torque_Alvo_Nm", torque); s(18, "Forca_Alvo_kN", force)
         s(18, "Tempo_Ciclo_Alvo_s", cycle)
         s(5, "Torque_Min_Nm", torque - 1.0); s(5, "Torque_Max_Nm", torque + 1.0)
-        print(f"    Receita {recipe} carregada: {name}")
+        print(T(f"    Receita {recipe} carregada: {name}", f"    Recipe {recipe} loaded: {name}"))
 
     def _update_oee(self):
         g, s = self.get, self.set
@@ -690,36 +692,36 @@ def console(memory):
             memory.reset_request = True
         elif command == "parar":
             memory.running_line = False
-            print("    Linha parada pelo operador")
+            print(T("    Linha parada pelo operador", "    Line stopped by the operator"))
         elif command == "partir":
             memory.running_line = True
-            print("    Linha em produção")
+            print(T("    Linha em produção", "    Line in production"))
         elif command == "stop":
             CPU_STATE.set_running(False, [0x4304])
-            print("    CPU em STOP (comando do PG)")
+            print(T("    CPU em STOP (comando do PG)", "    CPU in STOP (PG command)"))
         elif command == "run":
             CPU_STATE.set_running(True, [0x4301, 0x4302])
-            print("    CPU em RUN")
+            print(T("    CPU em RUN", "    CPU in RUN"))
         elif command == "erro":
             CPU_STATE.set_running(False, [0x2942, 0x4563])
-            print("    Falha de acesso à periferia registrada · CPU em STOP")
+            print(T("    Falha de acesso à periferia registrada · CPU em STOP", "    I/O access failure recorded · CPU in STOP"))
         elif command:
-            print("    Comandos: mapa · falha · reset · parar · partir · stop · run · erro")
+            print(T("    Comandos: mapa · falha · reset · parar · partir · stop · run · erro", "    Commands: mapa · falha · reset · parar · partir · stop · run · erro"))
 
 
 def main():
-    parser = argparse.ArgumentParser(description="CLP Siemens S7 simulando uma linha de montagem (DB1 a DB20)")
+    parser = argparse.ArgumentParser(description=T("CLP Siemens S7 simulando uma linha de montagem (DB1 a DB20)", "Simulated Siemens S7 PLC running an assembly line (DB1 to DB20)"))
     parser.add_argument("--host", default="0.0.0.0")
     parser.add_argument("--port", type=int, default=102)
-    parser.add_argument("--cpu", choices=CPUS.keys(), default="1500", help="Modelo simulado (padrão: 1500)")
-    parser.add_argument("--name", default="PLC_Linha_Montagem", help="Nome da CPU no projeto")
-    parser.add_argument("--otimizado", default="", help="DBs com acesso otimizado (recusam PUT/GET), ex.: 17")
-    parser.add_argument("--sem-putget", action="store_true", help="CPU com PUT/GET desabilitado")
-    parser.add_argument("--mapa", action="store_true", help="Mostra o mapa de endereços e sai")
+    parser.add_argument("--cpu", choices=CPUS.keys(), default="1500", help=T("Modelo simulado (padrão: 1500)", "Simulated model (default: 1500)"))
+    parser.add_argument("--name", default="PLC_Linha_Montagem", help=T("Nome da CPU no projeto", "CPU name in the project"))
+    parser.add_argument("--otimizado", default="", help=T("DBs com acesso otimizado (recusam PUT/GET), ex.: 17", "DBs with optimized access (refuse PUT/GET), e.g. 17"))
+    parser.add_argument("--sem-putget", action="store_true", help=T("CPU com PUT/GET desabilitado", "CPU with PUT/GET disabled"))
+    parser.add_argument("--mapa", action="store_true", help=T("Mostra o mapa de endereços e sai", "Shows the address map and exits"))
     parser.add_argument("--falhas", type=float, default=0.0,
-                        help="Falhas sozinhas, em média 1 a cada N minutos (padrão 0 = só com o comando 'falha')")
+                        help=T("Falhas sozinhas, em média 1 a cada N minutos (padrão 0 = só com o comando 'falha')", "Faults by themselves, on average 1 every N minutes (default 0 = only with the 'falha' command)"))
     parser.add_argument("--auto-reset", type=float, default=0.0,
-                        help="Reconhece a falha sozinho depois de N segundos (padrão 0 = só com 'reset')")
+                        help=T("Reconhece a falha sozinho depois de N segundos (padrão 0 = só com 'reset')", "Acknowledges the fault by itself after N seconds (default 0 = only with 'reset')"))
     parser.add_argument("-v", "--verbose", action="store_true")
     args = parser.parse_args()
 
@@ -742,12 +744,12 @@ def main():
 
     total_vars = sum(len(v) for v in LAYOUT.values())
     major, minor, patch = cpu["fw"]
-    print(f"Siemens {cpu['type']} (FW V{major}.{minor}.{patch}) · {args.name} · {args.host}:{args.port} · Ctrl+C para sair")
-    print(f"Linha de montagem: 20 DBs, {total_vars} variáveis, {sum(SIZES.values())} bytes no total")
+    print(T(f"Siemens {cpu['type']} (FW V{major}.{minor}.{patch}) · {args.name} · {args.host}:{args.port} · Ctrl+C para sair", f"Siemens {cpu['type']} (FW V{major}.{minor}.{patch}) · {args.name} · {args.host}:{args.port} · Ctrl+C to quit"))
+    print(T(f"Linha de montagem: 20 DBs, {total_vars} variáveis, {sum(SIZES.values())} bytes no total", f"Assembly line: 20 DBs, {total_vars} variables, {sum(SIZES.values())} bytes in total"))
     for db, (title, _) in DBS.items():
         note = " · OTIMIZADO" if db in optimized else ""
         print(f"  DB{db:<3} {title:<26} {SIZES[db]:>3} bytes{note}")
-    print("Comandos: mapa · falha · reset · parar · partir · stop · run · erro")
+    print(T("Comandos: mapa · falha · reset · parar · partir · stop · run · erro", "Commands: mapa · falha · reset · parar · partir · stop · run · erro"))
     threading.Thread(target=console, args=(memory,), daemon=True).start()
 
     try:
@@ -758,7 +760,7 @@ def main():
                              args=(conn, f"{peer[0]}:{peer[1]}", memory, cpu, args.name, args.verbose),
                              daemon=True).start()
     except KeyboardInterrupt:
-        print("\nEncerrado.")
+        print(T("\nEncerrado.", "\nStopped."))
 
 
 if __name__ == "__main__":

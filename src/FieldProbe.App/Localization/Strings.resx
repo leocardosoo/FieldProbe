@@ -2162,4 +2162,19 @@ valor: {1} {2}</value>
   <data name="Faceplate.Fechar" xml:space="preserve">
     <value>Fechar</value>
   </data>
+  <data name="Diag.CopiarRelatorio" xml:space="preserve">
+    <value>Copiar relatório</value>
+  </data>
+  <data name="Diag.Fechar" xml:space="preserve">
+    <value>Fechar</value>
+  </data>
+  <data name="Diag.Categoria" xml:space="preserve">
+    <value>Categoria</value>
+  </data>
+  <data name="Diag.Resultado" xml:space="preserve">
+    <value>Resultado</value>
+  </data>
+  <data name="Diag.GeneratedAt" xml:space="preserve">
+    <value>Gerado em {0:dd/MM/yyyy HH:mm:ss} pelo FieldProbe</value>
+  </data>
 </root>

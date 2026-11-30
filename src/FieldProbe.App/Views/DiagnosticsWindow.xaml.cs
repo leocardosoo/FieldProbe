@@ -1,3 +1,4 @@
+using FieldProbe.App.Localization;
 using System.Text;
 using System.Windows;
 using FieldProbe.Core;
@@ -24,7 +25,7 @@ public partial class DiagnosticsWindow : Window
     {
         var sb = new StringBuilder();
         sb.AppendLine(_title);
-        sb.AppendLine($"Gerado em {DateTime.Now:dd/MM/yyyy HH:mm:ss} pelo FieldProbe");
+        sb.AppendLine(Loc.F("Diag.GeneratedAt", DateTime.Now));
         sb.AppendLine();
         foreach (var item in _items)
             sb.AppendLine($"[{item.Severity}] {item.Category}: {item.Message}");

@@ -1,7 +1,8 @@
 <Window x:Class="FieldProbe.App.Views.WatchItemDialog"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Editar item" Width="560" SizeToContent="Height" MaxHeight="940" WindowStartupLocation="CenterOwner"
+        xmlns:l="clr-namespace:FieldProbe.App.Localization"
+        Title="{l:T ItemDlg.EditarItem}" Width="560" SizeToContent="Height" MaxHeight="940" WindowStartupLocation="CenterOwner"
         ResizeMode="NoResize" ShowInTaskbar="False"
         FontFamily="Segoe UI" FontSize="12.5" Background="{DynamicResource WindowBackground}"
         Foreground="{DynamicResource TextBrush}">
@@ -15,8 +16,8 @@
 
     <DockPanel Margin="16">
         <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,14,0,0">
-            <Button Content="Cancelar" IsCancel="True" MinWidth="90" />
-            <Button Content="Salvar" Style="{StaticResource PrimaryButton}" IsDefault="True" MinWidth="90" Margin="0" Click="Save_Click" />
+            <Button Content="{l:T ItemDlg.Cancelar}" IsCancel="True" MinWidth="90" />
+            <Button Content="{l:T ItemDlg.Salvar}" Style="{StaticResource PrimaryButton}" IsDefault="True" MinWidth="90" Margin="0" Click="Save_Click" />
         </StackPanel>
 
         <TextBlock DockPanel.Dock="Bottom" Text="{Binding Error}" Foreground="{DynamicResource BadBrush}" FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,10,0,0" />
@@ -38,13 +39,13 @@
                         <RowDefinition Height="Auto" />
                     </Grid.RowDefinitions>
 
-                    <TextBlock Grid.ColumnSpan="2" Text="Identificação" Style="{StaticResource SectionTitle}" />
+                    <TextBlock Grid.ColumnSpan="2" Text="{l:T ItemDlg.Identificacao}" Style="{StaticResource SectionTitle}" />
 
-                    <TextBlock Grid.Row="1" Text="Nome" Style="{StaticResource Label}" />
+                    <TextBlock Grid.Row="1" Text="{l:T ItemDlg.Nome}" Style="{StaticResource Label}" />
                     <TextBox Grid.Row="1" Grid.Column="1" Margin="0,3" Text="{Binding DisplayName, UpdateSourceTrigger=PropertyChanged}"
-                             ToolTip="Ex.: Temperatura do forno. Vazio = mostra o endereço." />
+                             ToolTip="{l:T ItemDlg.ExTemperaturaDoFornoVazio}" />
 
-                    <TextBlock Grid.Row="2" Text="Endereço" Style="{StaticResource Label}" />
+                    <TextBlock Grid.Row="2" Text="{l:T ItemDlg.Endereco}" Style="{StaticResource Label}" />
                     <StackPanel Grid.Row="2" Grid.Column="1" Margin="0,3">
                         <TextBox Text="{Binding Address, UpdateSourceTrigger=PropertyChanged}" FontFamily="{StaticResource MonoFont}" />
                         <TextBlock Text="{Binding AddressHelp}" Style="{StaticResource Muted}" Margin="0,3,0,0" />
@@ -66,25 +67,25 @@
                         <RowDefinition Height="Auto" />
                     </Grid.RowDefinitions>
 
-                    <TextBlock Grid.ColumnSpan="2" Text="Leitura" Style="{StaticResource SectionTitle}" />
+                    <TextBlock Grid.ColumnSpan="2" Text="{l:T ItemDlg.Leitura}" Style="{StaticResource SectionTitle}" />
 
-                    <TextBlock Grid.Row="1" Text="Tipo / Ordem" Style="{StaticResource Label}" />
+                    <TextBlock Grid.Row="1" Text="{l:T ItemDlg.TipoOrdem}" Style="{StaticResource Label}" />
                     <StackPanel Grid.Row="1" Grid.Column="1" Orientation="Horizontal" Margin="0,3">
                         <ComboBox Width="110" ItemsSource="{Binding DataTypes}" SelectedItem="{Binding DataType}" Margin="0,0,8,0" />
                         <ComboBox Width="80" ItemsSource="{Binding ByteOrders}" SelectedItem="{Binding ByteOrder}" IsEnabled="{Binding ByteOrderEnabled}" Margin="0,0,8,0" />
                         <Button Command="{Binding DetectCommand}" Visibility="{Binding CanDetect, Converter={StaticResource BoolToVis}}"
-                                ToolTip="Lê os registradores e mostra todas as interpretações possíveis">
-                            <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Glyph}" Text="&#xE721;" FontSize="12" /><TextBlock Text="Detectar tipo" /></StackPanel>
+                                ToolTip="{l:T ItemDlg.LeOsRegistradoresEMostra}">
+                            <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Glyph}" Text="&#xE721;" FontSize="12" /><TextBlock Text="{l:T ItemDlg.DetectarTipo}" /></StackPanel>
                         </Button>
                     </StackPanel>
 
-                    <TextBlock Grid.Row="2" Text="Tamanho" Style="{StaticResource Label}" />
+                    <TextBlock Grid.Row="2" Text="{l:T ItemDlg.Tamanho}" Style="{StaticResource Label}" />
                     <StackPanel Grid.Row="2" Grid.Column="1" Orientation="Horizontal" Margin="0,3">
                         <TextBox Width="60" Text="{Binding Length, UpdateSourceTrigger=PropertyChanged}" />
-                        <TextBlock Text="strings: nº de registradores (Modbus) ou caracteres (S7)" Style="{StaticResource Muted}" VerticalAlignment="Center" Margin="8,0,0,0" />
+                        <TextBlock Text="{l:T ItemDlg.StringsNoDeRegistradoresModbus}" Style="{StaticResource Muted}" VerticalAlignment="Center" Margin="8,0,0,0" />
                     </StackPanel>
 
-                    <TextBlock Grid.Row="3" Text="Ciclo (ms)" Style="{StaticResource Label}" />
+                    <TextBlock Grid.Row="3" Text="{l:T ItemDlg.CicloMs}" Style="{StaticResource Label}" />
                     <TextBox Grid.Row="3" Grid.Column="1" Width="80" HorizontalAlignment="Left" Margin="0,3" Text="{Binding IntervalMs, UpdateSourceTrigger=PropertyChanged}" />
                 </Grid>
             </Border>
@@ -103,19 +104,19 @@
                         <RowDefinition Height="Auto" />
                     </Grid.RowDefinitions>
 
-                    <TextBlock Grid.ColumnSpan="2" Text="Escala e unidade" Style="{StaticResource SectionTitle}" />
+                    <TextBlock Grid.ColumnSpan="2" Text="{l:T ItemDlg.EscalaEUnidade}" Style="{StaticResource SectionTitle}" />
 
-                    <TextBlock Grid.Row="1" Text="Escala (×)" Style="{StaticResource Label}" />
+                    <TextBlock Grid.Row="1" Text="{l:T ItemDlg.Escala}" Style="{StaticResource Label}" />
                     <TextBox Grid.Row="1" Grid.Column="1" Width="120" HorizontalAlignment="Left" Margin="0,3" Text="{Binding ScaleText, UpdateSourceTrigger=PropertyChanged}" />
 
                     <TextBlock Grid.Row="2" Text="Offset (+)" Style="{StaticResource Label}" />
                     <TextBox Grid.Row="2" Grid.Column="1" Width="120" HorizontalAlignment="Left" Margin="0,3" Text="{Binding OffsetText, UpdateSourceTrigger=PropertyChanged}" />
 
-                    <TextBlock Grid.Row="3" Text="Unidade" Style="{StaticResource Label}" />
+                    <TextBlock Grid.Row="3" Text="{l:T ItemDlg.Unidade}" Style="{StaticResource Label}" />
                     <StackPanel Grid.Row="3" Grid.Column="1" Margin="0,3">
-                        <TextBox Width="120" HorizontalAlignment="Left" Text="{Binding Unit, UpdateSourceTrigger=PropertyChanged}" ToolTip="Ex.: °C, bar, rpm, A, kWh" />
+                        <TextBox Width="120" HorizontalAlignment="Left" Text="{Binding Unit, UpdateSourceTrigger=PropertyChanged}" ToolTip="{l:T ItemDlg.ExCBarRpmA}" />
                         <TextBlock Style="{StaticResource Muted}" Margin="0,6,0,0"
-                                   Text="Valor exibido = valor bruto × escala + offset. Ex.: registrador 724 com escala 0,1 → 72,4 °C. Na escrita, o valor digitado é convertido de volta para o bruto." />
+                                   Text="{l:T ItemDlg.ValorExibidoValorBrutoEscala}" />
                     </StackPanel>
                 </Grid>
             </Border>
@@ -134,19 +135,19 @@
                         <RowDefinition Height="Auto" />
                     </Grid.RowDefinitions>
 
-                    <TextBlock Grid.ColumnSpan="2" Text="Alarmes" Style="{StaticResource SectionTitle}" />
+                    <TextBlock Grid.ColumnSpan="2" Text="{l:T ItemDlg.Alarmes}" Style="{StaticResource SectionTitle}" />
 
-                    <TextBlock Grid.Row="1" Text="Limite alto (&gt;)" Style="{StaticResource Label}" />
+                    <TextBlock Grid.Row="1" Text="{l:T ItemDlg.LimiteAlto}" Style="{StaticResource Label}" />
                     <StackPanel Grid.Row="1" Grid.Column="1" Orientation="Horizontal" Margin="0,3">
                         <TextBox Width="120" Text="{Binding AlarmHighText, UpdateSourceTrigger=PropertyChanged}" />
-                        <TextBlock Text="vazio = desligado · usa o valor com escala" Style="{StaticResource Muted}" VerticalAlignment="Center" Margin="8,0,0,0" />
+                        <TextBlock Text="{l:T ItemDlg.VazioDesligadoUsaOValor}" Style="{StaticResource Muted}" VerticalAlignment="Center" Margin="8,0,0,0" />
                     </StackPanel>
 
-                    <TextBlock Grid.Row="2" Text="Limite baixo (&lt;)" Style="{StaticResource Label}" />
+                    <TextBlock Grid.Row="2" Text="{l:T ItemDlg.LimiteBaixo}" Style="{StaticResource Label}" />
                     <TextBox Grid.Row="2" Grid.Column="1" Width="120" HorizontalAlignment="Left" Margin="0,3" Text="{Binding AlarmLowText, UpdateSourceTrigger=PropertyChanged}" />
 
                     <CheckBox Grid.Row="3" Grid.Column="1" Margin="0,6,0,0" IsChecked="{Binding AlarmOnCommFailure}"
-                              Content="Alarmar quando perder a comunicação ou o equipamento entrar em falha (ex.: CPU em STOP)" />
+                              Content="{l:T ItemDlg.AlarmarQuandoPerderAComunicacao}" />
                 </Grid>
             </Border>
         </StackPanel>

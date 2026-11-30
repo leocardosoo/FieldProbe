@@ -875,4 +875,100 @@ Confirme que a escrita é segura para o processo/máquina.</value>
   <data name="Net.PortError" xml:space="preserve">
     <value>Porta {0}:{1}: erro ({2})</value>
   </data>
+  <data name="ItemDlg.EditarItem" xml:space="preserve">
+    <value>Editar item</value>
+  </data>
+  <data name="ItemDlg.Cancelar" xml:space="preserve">
+    <value>Cancelar</value>
+  </data>
+  <data name="ItemDlg.Salvar" xml:space="preserve">
+    <value>Salvar</value>
+  </data>
+  <data name="ItemDlg.Identificacao" xml:space="preserve">
+    <value>Identificação</value>
+  </data>
+  <data name="ItemDlg.Nome" xml:space="preserve">
+    <value>Nome</value>
+  </data>
+  <data name="ItemDlg.ExTemperaturaDoFornoVazio" xml:space="preserve">
+    <value>Ex.: Temperatura do forno. Vazio = mostra o endereço.</value>
+  </data>
+  <data name="ItemDlg.Endereco" xml:space="preserve">
+    <value>Endereço</value>
+  </data>
+  <data name="ItemDlg.Leitura" xml:space="preserve">
+    <value>Leitura</value>
+  </data>
+  <data name="ItemDlg.TipoOrdem" xml:space="preserve">
+    <value>Tipo / Ordem</value>
+  </data>
+  <data name="ItemDlg.LeOsRegistradoresEMostra" xml:space="preserve">
+    <value>Lê os registradores e mostra todas as interpretações possíveis</value>
+  </data>
+  <data name="ItemDlg.DetectarTipo" xml:space="preserve">
+    <value>Detectar tipo</value>
+  </data>
+  <data name="ItemDlg.Tamanho" xml:space="preserve">
+    <value>Tamanho</value>
+  </data>
+  <data name="ItemDlg.StringsNoDeRegistradoresModbus" xml:space="preserve">
+    <value>strings: nº de registradores (Modbus) ou caracteres (S7)</value>
+  </data>
+  <data name="ItemDlg.CicloMs" xml:space="preserve">
+    <value>Ciclo (ms)</value>
+  </data>
+  <data name="ItemDlg.EscalaEUnidade" xml:space="preserve">
+    <value>Escala e unidade</value>
+  </data>
+  <data name="ItemDlg.Escala" xml:space="preserve">
+    <value>Escala (×)</value>
+  </data>
+  <data name="ItemDlg.Unidade" xml:space="preserve">
+    <value>Unidade</value>
+  </data>
+  <data name="ItemDlg.ExCBarRpmA" xml:space="preserve">
+    <value>Ex.: °C, bar, rpm, A, kWh</value>
+  </data>
+  <data name="ItemDlg.ValorExibidoValorBrutoEscala" xml:space="preserve">
+    <value>Valor exibido = valor bruto × escala + offset. Ex.: registrador 724 com escala 0,1 → 72,4 °C. Na escrita, o valor digitado é convertido de volta para o bruto.</value>
+  </data>
+  <data name="ItemDlg.Alarmes" xml:space="preserve">
+    <value>Alarmes</value>
+  </data>
+  <data name="ItemDlg.LimiteAlto" xml:space="preserve">
+    <value>Limite alto (&gt;)</value>
+  </data>
+  <data name="ItemDlg.VazioDesligadoUsaOValor" xml:space="preserve">
+    <value>vazio = desligado · usa o valor com escala</value>
+  </data>
+  <data name="ItemDlg.LimiteBaixo" xml:space="preserve">
+    <value>Limite baixo (&lt;)</value>
+  </data>
+  <data name="ItemDlg.AlarmarQuandoPerderAComunicacao" xml:space="preserve">
+    <value>Alarmar quando perder a comunicação ou o equipamento entrar em falha (ex.: CPU em STOP)</value>
+  </data>
+  <data name="ItemDlg.BitNoType" xml:space="preserve">
+    <value>Coils e Discrete Inputs são bits: não há tipo para detectar.</value>
+  </data>
+  <data name="ItemDlg.AddressRequired" xml:space="preserve">
+    <value>Informe o endereço.</value>
+  </data>
+  <data name="ItemDlg.MinCycle" xml:space="preserve">
+    <value>O ciclo mínimo é 20 ms.</value>
+  </data>
+  <data name="ItemDlg.InvalidScale" xml:space="preserve">
+    <value>Escala inválida (use um número diferente de zero, ex.: 0,1).</value>
+  </data>
+  <data name="ItemDlg.InvalidOffset" xml:space="preserve">
+    <value>Offset inválido (ex.: 0 ou -40).</value>
+  </data>
+  <data name="ItemDlg.InvalidHigh" xml:space="preserve">
+    <value>Limite alto inválido (deixe vazio para desativar).</value>
+  </data>
+  <data name="ItemDlg.InvalidLow" xml:space="preserve">
+    <value>Limite baixo inválido (deixe vazio para desativar).</value>
+  </data>
+  <data name="ItemDlg.LowAboveHigh" xml:space="preserve">
+    <value>O limite baixo precisa ser menor que o limite alto.</value>
+  </data>
 </root>

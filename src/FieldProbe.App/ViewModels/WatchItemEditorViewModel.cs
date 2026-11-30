@@ -1,3 +1,4 @@
+using FieldProbe.App.Localization;
 using System.Globalization;
 using System.Windows.Input;
 using FieldProbe.App.Mvvm;
@@ -81,7 +82,7 @@ public sealed class WatchItemEditorViewModel : ObservableObject
         {
             if (FieldProbe.Drivers.Modbus.ModbusAddress.Parse(Address).IsBit)
             {
-                Error = "Coils e Discrete Inputs são bits: não há tipo para detectar.";
+                Error = Loc.T("ItemDlg.BitNoType");
                 return;
             }
         }
@@ -104,38 +105,38 @@ public sealed class WatchItemEditorViewModel : ObservableObject
     {
         if (Address.Trim().Length == 0)
         {
-            Error = "Informe o endereço.";
+            Error = Loc.T("ItemDlg.AddressRequired");
             return false;
         }
         if (IntervalMs < 20)
         {
-            Error = "O ciclo mínimo é 20 ms.";
+            Error = Loc.T("ItemDlg.MinCycle");
             return false;
         }
         if (!TryParse(ScaleText, out var scale) || scale == 0)
         {
-            Error = "Escala inválida (use um número diferente de zero, ex.: 0,1).";
+            Error = Loc.T("ItemDlg.InvalidScale");
             return false;
         }
         if (!TryParse(OffsetText, out var offset))
         {
-            Error = "Offset inválido (ex.: 0 ou -40).";
+            Error = Loc.T("ItemDlg.InvalidOffset");
             return false;
         }
 
         if (!TryParseOptional(AlarmHighText, out var alarmHigh))
         {
-            Error = "Limite alto inválido (deixe vazio para desativar).";
+            Error = Loc.T("ItemDlg.InvalidHigh");
             return false;
         }
         if (!TryParseOptional(AlarmLowText, out var alarmLow))
         {
-            Error = "Limite baixo inválido (deixe vazio para desativar).";
+            Error = Loc.T("ItemDlg.InvalidLow");
             return false;
         }
         if (alarmHigh.HasValue && alarmLow.HasValue && alarmLow >= alarmHigh)
         {
-            Error = "O limite baixo precisa ser menor que o limite alto.";
+            Error = Loc.T("ItemDlg.LowAboveHigh");
             return false;
         }
 

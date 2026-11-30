@@ -875,4 +875,100 @@ Confirm that writing is safe for the process/machine.</value>
   <data name="Net.PortError" xml:space="preserve">
     <value>Port {0}:{1}: error ({2})</value>
   </data>
+  <data name="ItemDlg.EditarItem" xml:space="preserve">
+    <value>Edit item</value>
+  </data>
+  <data name="ItemDlg.Cancelar" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="ItemDlg.Salvar" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="ItemDlg.Identificacao" xml:space="preserve">
+    <value>Identification</value>
+  </data>
+  <data name="ItemDlg.Nome" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="ItemDlg.ExTemperaturaDoFornoVazio" xml:space="preserve">
+    <value>E.g. Oven temperature. Empty = shows the address.</value>
+  </data>
+  <data name="ItemDlg.Endereco" xml:space="preserve">
+    <value>Address</value>
+  </data>
+  <data name="ItemDlg.Leitura" xml:space="preserve">
+    <value>Reading</value>
+  </data>
+  <data name="ItemDlg.TipoOrdem" xml:space="preserve">
+    <value>Type / Order</value>
+  </data>
+  <data name="ItemDlg.LeOsRegistradoresEMostra" xml:space="preserve">
+    <value>Reads the registers and shows every possible interpretation</value>
+  </data>
+  <data name="ItemDlg.DetectarTipo" xml:space="preserve">
+    <value>Detect type</value>
+  </data>
+  <data name="ItemDlg.Tamanho" xml:space="preserve">
+    <value>Length</value>
+  </data>
+  <data name="ItemDlg.StringsNoDeRegistradoresModbus" xml:space="preserve">
+    <value>strings: number of registers (Modbus) or characters (S7)</value>
+  </data>
+  <data name="ItemDlg.CicloMs" xml:space="preserve">
+    <value>Cycle (ms)</value>
+  </data>
+  <data name="ItemDlg.EscalaEUnidade" xml:space="preserve">
+    <value>Scale and unit</value>
+  </data>
+  <data name="ItemDlg.Escala" xml:space="preserve">
+    <value>Scale (×)</value>
+  </data>
+  <data name="ItemDlg.Unidade" xml:space="preserve">
+    <value>Unit</value>
+  </data>
+  <data name="ItemDlg.ExCBarRpmA" xml:space="preserve">
+    <value>E.g. °C, bar, rpm, A, kWh</value>
+  </data>
+  <data name="ItemDlg.ValorExibidoValorBrutoEscala" xml:space="preserve">
+    <value>Displayed value = raw value × scale + offset. E.g. register 724 with scale 0.1 → 72.4 °C. When writing, the value you type is converted back to raw.</value>
+  </data>
+  <data name="ItemDlg.Alarmes" xml:space="preserve">
+    <value>Alarms</value>
+  </data>
+  <data name="ItemDlg.LimiteAlto" xml:space="preserve">
+    <value>High limit (&gt;)</value>
+  </data>
+  <data name="ItemDlg.VazioDesligadoUsaOValor" xml:space="preserve">
+    <value>empty = off · uses the scaled value</value>
+  </data>
+  <data name="ItemDlg.LimiteBaixo" xml:space="preserve">
+    <value>Low limit (&lt;)</value>
+  </data>
+  <data name="ItemDlg.AlarmarQuandoPerderAComunicacao" xml:space="preserve">
+    <value>Alarm when communication is lost or the device goes into fault (e.g. CPU in STOP)</value>
+  </data>
+  <data name="ItemDlg.BitNoType" xml:space="preserve">
+    <value>Coils and Discrete Inputs are bits: there is no type to detect.</value>
+  </data>
+  <data name="ItemDlg.AddressRequired" xml:space="preserve">
+    <value>Enter the address.</value>
+  </data>
+  <data name="ItemDlg.MinCycle" xml:space="preserve">
+    <value>The minimum cycle is 20 ms.</value>
+  </data>
+  <data name="ItemDlg.InvalidScale" xml:space="preserve">
+    <value>Invalid scale (use a non-zero number, e.g. 0.1).</value>
+  </data>
+  <data name="ItemDlg.InvalidOffset" xml:space="preserve">
+    <value>Invalid offset (e.g. 0 or -40).</value>
+  </data>
+  <data name="ItemDlg.InvalidHigh" xml:space="preserve">
+    <value>Invalid high limit (leave empty to disable).</value>
+  </data>
+  <data name="ItemDlg.InvalidLow" xml:space="preserve">
+    <value>Invalid low limit (leave empty to disable).</value>
+  </data>
+  <data name="ItemDlg.LowAboveHigh" xml:space="preserve">
+    <value>The low limit must be lower than the high limit.</value>
+  </data>
 </root>

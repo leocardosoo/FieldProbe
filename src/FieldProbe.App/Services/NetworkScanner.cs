@@ -1,3 +1,4 @@
+using FieldProbe.App.Localization;
 using System.Buffers.Binary;
 using System.Net;
 using System.Net.NetworkInformation;
@@ -21,8 +22,8 @@ public sealed record ScanFinding(DiagnosticSeverity Severity, string Category, s
 {
     public string SeverityText => Severity switch
     {
-        DiagnosticSeverity.Critical => "Crítico",
-        DiagnosticSeverity.Warning => "Atenção",
+        DiagnosticSeverity.Critical => Loc.T("Sev.Critical"),
+        DiagnosticSeverity.Warning => Loc.T("Sev.Warning"),
         DiagnosticSeverity.Ok => "OK",
         _ => "Info"
     };
@@ -63,8 +64,8 @@ public sealed class ScanResult
 
     public string SeverityText => WorstSeverity switch
     {
-        DiagnosticSeverity.Critical => "Crítico",
-        DiagnosticSeverity.Warning => "Atenção",
+        DiagnosticSeverity.Critical => Loc.T("Sev.Critical"),
+        DiagnosticSeverity.Warning => Loc.T("Sev.Warning"),
         _ => "OK"
     };
 
@@ -74,7 +75,7 @@ public sealed class ScanResult
         {
             var critical = Findings.Count(f => f.Severity == DiagnosticSeverity.Critical);
             var warning = Findings.Count(f => f.Severity == DiagnosticSeverity.Warning);
-            return critical + warning == 0 ? "nenhum risco" : $"{critical} crítico(s) · {warning} atenção";
+            return critical + warning == 0 ? Loc.T("Sev.NoRisk") : Loc.F("Sev.Summary", critical, warning);
         }
     }
 
@@ -84,7 +85,7 @@ public sealed class ScanResult
         get
         {
             var name = Identity.FirstOrDefault()?.Split('(')[0].Trim();
-            return string.IsNullOrWhiteSpace(name) || name.StartsWith("porta", StringComparison.OrdinalIgnoreCase) ? Ip : $"{name} {Ip}";
+            return string.IsNullOrWhiteSpace(name) || (name.StartsWith("porta", StringComparison.OrdinalIgnoreCase) || name.StartsWith("port ", StringComparison.OrdinalIgnoreCase)) ? Ip : $"{name} {Ip}";
         }
     }
 }
@@ -246,8 +247,8 @@ public sealed class NetworkScanner
                     // FC 43 é opcional no Modbus: muitos devices não respondem
                 }
                 r.Findings.Add(new(DiagnosticSeverity.Warning, "Modbus TCP",
-                    "Porta 502 aberta: Modbus TCP não tem autenticação nem criptografia; qualquer cliente na rede pode ler e escrever.",
-                    "Restringir o acesso à porta 502 por firewall/VLAN, permitindo somente o SCADA/IHM autorizado."));
+                    Loc.T("Find.Modbus"),
+                    Loc.T("Find.Modbus.Rec")));
                 break;
 
             case 44818:
@@ -262,34 +263,34 @@ public sealed class NetworkScanner
                     // segue sem identificação
                 }
                 r.Findings.Add(new(DiagnosticSeverity.Warning, "EtherNet/IP",
-                    "Porta 44818 aberta: EtherNet/IP/CIP clássico não autentica clientes (leitura, escrita e comandos ao controlador).",
-                    "Segmentar a rede do controlador e liberar a 44818 só para estações de engenharia/SCADA; avaliar CIP Security."));
+                    Loc.T("Find.Eip"),
+                    Loc.T("Find.Eip.Rec")));
                 break;
 
             case 102:
                 r.Protocols.Add("Siemens S7 (ISO-TSAP)");
                 var s7 = await Probes.S7CotpAsync(ip, timeoutMs, ct).ConfigureAwait(false);
-                r.Identity.Add(s7 ?? "porta 102 aberta (ISO-TSAP); a CPU não aceitou rack/slot testados");
+                r.Identity.Add(s7 ?? Loc.T("Scan.S7NoRackSlot"));
                 if (s7?.Contains("CPU em STOP", StringComparison.Ordinal) == true)
                     r.Findings.Add(new(DiagnosticSeverity.Warning, "Siemens S7",
-                        "A CPU está em STOP: o programa não está rodando.",
-                        "Verifique o buffer de diagnóstico (Diagnóstico da conexão S7 ou TIA Portal) antes de colocar em RUN."));
+                        Loc.T("Find.S7Stop"),
+                        Loc.T("Find.S7Stop.Rec")));
                 r.Findings.Add(new(DiagnosticSeverity.Warning, "Siemens S7",
-                    "A CPU aceita conexões S7 na porta 102. Se o acesso PUT/GET estiver habilitado, dados podem ser lidos e escritos sem senha.",
-                    "Desabilitar PUT/GET quando não for necessário, configurar o nível de proteção de acesso da CPU e segmentar a rede."));
+                    Loc.T("Find.S7"),
+                    Loc.T("Find.S7.Rec")));
                 break;
 
             case 4840:
                 var isUa = await Probes.OpcUaHelloAsync(ip, 4840, timeoutMs, ct).ConfigureAwait(false);
-                r.Protocols.Add(isUa ? "OPC UA" : "porta 4840 (sem resposta OPC UA)");
+                r.Protocols.Add(isUa ? "OPC UA" : Loc.T("Scan.Port4840NoUa"));
                 if (!isUa) break;
 
                 var ua = await OpcUaDiscovery.GetServerInfoAsync(ip, 4840, timeoutMs, ct).ConfigureAwait(false);
                 if (ua is null)
                 {
                     r.Findings.Add(new(DiagnosticSeverity.Info, "OPC UA",
-                        "Servidor OPC UA encontrado. Conecte e rode o Diagnóstico para verificar política de segurança e login anônimo.",
-                        "Exigir Basic256Sha256 ou superior, desabilitar login anônimo e gerenciar a lista de certificados confiáveis."));
+                        Loc.T("Find.UaFound"),
+                        Loc.T("Find.UaFound.Rec")));
                     break;
                 }
 
@@ -297,48 +298,48 @@ public sealed class NetworkScanner
                 if (!string.IsNullOrWhiteSpace(uaName)) r.Identity.Add($"OPC UA: {uaName}");
 
                 r.Findings.Add(new(DiagnosticSeverity.Info, "OPC UA",
-                    $"Servidor OPC UA '{uaName ?? "-"}' · políticas oferecidas: {string.Join(", ", ua.Policies)}.",
-                    "Manter apenas Basic256Sha256 ou superior e gerenciar a lista de certificados confiáveis."));
+                    Loc.F("Find.UaPolicies", uaName ?? "-", string.Join(", ", ua.Policies)),
+                    Loc.T("Find.UaPolicies.Rec")));
                 if (ua.AllowsNoSecurity)
                     r.Findings.Add(new(DiagnosticSeverity.Warning, "OPC UA",
-                        "O servidor aceita conexões sem criptografia nem assinatura (SecurityPolicy None).",
-                        "Desabilitar o endpoint None e exigir Sign ou SignAndEncrypt."));
+                        Loc.T("Find.UaNone"),
+                        Loc.T("Find.UaNone.Rec")));
                 if (ua.AllowsAnonymous)
                     r.Findings.Add(new(DiagnosticSeverity.Warning, "OPC UA",
-                        "O servidor aceita login anônimo: qualquer cliente na rede pode ler (e talvez escrever).",
-                        "Desabilitar o login anônimo e exigir usuário/senha ou certificado."));
+                        Loc.T("Find.UaAnon"),
+                        Loc.T("Find.UaAnon.Rec")));
                 break;
 
             case 1883:
                 var code = await Probes.MqttAnonymousAsync(ip, 1883, timeoutMs, ct).ConfigureAwait(false);
-                r.Protocols.Add(code is null ? "porta 1883 (sem resposta MQTT)" : "MQTT");
+                r.Protocols.Add(code is null ? Loc.T("Scan.Port1883NoMqtt") : "MQTT");
                 if (code == 0)
                     r.Findings.Add(new(DiagnosticSeverity.Critical, "MQTT",
-                        "O broker MQTT aceitou conexão anônima e sem TLS: qualquer cliente pode ler e publicar mensagens.",
-                        "Exigir usuário/senha ou certificado de cliente, habilitar TLS (porta 8883) e ACLs por tópico."));
+                        Loc.T("Find.MqttAnon"),
+                        Loc.T("Find.MqttAnon.Rec")));
                 else if (code is 4 or 5)
                     r.Findings.Add(new(DiagnosticSeverity.Warning, "MQTT",
-                        "O broker exige autenticação, mas a porta 1883 não usa TLS: usuário e senha trafegam em texto aberto.",
-                        "Migrar os clientes para TLS (8883) e desativar a 1883."));
+                        Loc.T("Find.MqttNoTls"),
+                        Loc.T("Find.MqttNoTls.Rec")));
                 break;
 
             case 8883:
                 r.Protocols.Add("MQTT TLS");
-                r.Findings.Add(new(DiagnosticSeverity.Ok, "MQTT", "Broker MQTT com TLS disponível (porta 8883).", string.Empty));
+                r.Findings.Add(new(DiagnosticSeverity.Ok, "MQTT", Loc.T("Find.MqttTls"), string.Empty));
                 break;
 
             case 20000:
                 r.Protocols.Add("DNP3");
                 r.Findings.Add(new(DiagnosticSeverity.Warning, "DNP3",
-                    "DNP3 sem Secure Authentication não autentica comandos de controle.",
-                    "Segmentar e restringir o acesso; avaliar DNP3 SAv5 ou túnel seguro."));
+                    Loc.T("Find.Dnp3"),
+                    Loc.T("Find.Dnp3.Rec")));
                 break;
 
             case 2404:
                 r.Protocols.Add("IEC 60870-5-104");
                 r.Findings.Add(new(DiagnosticSeverity.Warning, "IEC 104",
-                    "IEC 60870-5-104 não possui autenticação nativa.",
-                    "Restringir a porta 2404 aos centros de controle autorizados; avaliar IEC 62351."));
+                    Loc.T("Find.Iec104"),
+                    Loc.T("Find.Iec104.Rec")));
                 break;
 
             case 9600:
@@ -346,21 +347,21 @@ public sealed class NetworkScanner
                 var fins = await Probes.FinsAsync(ip, 9600, timeoutMs, ct).ConfigureAwait(false);
                 if (fins is null)
                 {
-                    r.Protocols.Add("porta 9600 (sem resposta FINS/TCP; pode ser FINS/UDP)");
+                    r.Protocols.Add(Loc.T("Scan.Port9600NoFins"));
                     r.Findings.Add(new(DiagnosticSeverity.Info, "Omron FINS",
-                        "Porta 9600 aberta, mas sem resposta ao FINS/TCP. CLPs Omron que só falam FINS/UDP não aparecem por TCP.",
-                        "Se for um CLP Omron, crie uma conexão Omron FINS com transporte UDP para confirmar."));
+                        Loc.T("Find.FinsNoTcp"),
+                        Loc.T("Find.FinsNoTcp.Rec")));
                     break;
                 }
                 r.Protocols.Add(FinsProtocolName);
                 r.Identity.Add(fins.Model is null ? "Omron · FINS/TCP" : $"Omron {fins.Model}");
                 if (fins.Mode is { } finsMode && finsMode != "RUN")
                     r.Findings.Add(new(DiagnosticSeverity.Warning, "Omron FINS",
-                        $"A CPU está em {finsMode}{(finsMode == "PROGRAM" ? ": o programa não está rodando" : ": aceita alterações online")}.",
-                        "Confirme com a manutenção se esse modo é esperado."));
+                        Loc.F("Find.FinsMode", finsMode, Loc.T(finsMode == "PROGRAM" ? "Find.FinsMode.Program" : "Find.FinsMode.Monitor")),
+                        Loc.T("Find.FinsMode.Rec")));
                 r.Findings.Add(new(DiagnosticSeverity.Warning, "Omron FINS",
-                    "A CPU aceita FINS/TCP na porta 9600 sem autenticação: qualquer PC da rede lê e escreve memória e pode mudar o modo (RUN/PROGRAM).",
-                    "Restringir a porta 9600 por firewall/VLAN e habilitar a proteção por IP da porta FINS/TCP no CX-Programmer."));
+                    Loc.T("Find.Fins"),
+                    Loc.T("Find.Fins.Rec")));
                 break;
 
             case 5000:
@@ -369,79 +370,78 @@ public sealed class NetworkScanner
                 var melsec = await Probes.MelsecAsync(ip, port, timeoutMs, ct).ConfigureAwait(false);
                 if (melsec is null)
                 {
-                    r.Protocols.Add($"porta {port} (não é MC Protocol)");
+                    r.Protocols.Add(Loc.F("Scan.PortNotMc", port));
                     break;
                 }
                 r.Protocols.Add($"{McProtocolName} ({port})");
-                r.Identity.Add(melsec.Model is null ? $"Mitsubishi MELSEC · MC Protocol na porta {port}" : $"Mitsubishi {melsec.Model}");
+                r.Identity.Add(melsec.Model is null ? Loc.F("Scan.MelsecOnPort", port) : $"Mitsubishi {melsec.Model}");
                 if (melsec.Series is { } series) r.SuggestedOptions["Series"] = series;
                 r.Findings.Add(new(DiagnosticSeverity.Warning, "Mitsubishi MC",
-                    $"A CPU aceita MC Protocol/SLMP na porta {port}: sem autenticação, qualquer PC da rede lê e escreve dispositivos (D, M, Y...).",
-                    "Restringir a porta por firewall/VLAN, usar senha remota (remote password) na porta e desabilitar a escrita em RUN se não for necessária."));
+                    Loc.F("Find.Mc", port),
+                    Loc.T("Find.Mc.Rec")));
                 break;
 
             case 5007:
                 r.Protocols.Add("Mitsubishi GX Works (MELSOFT)");
                 r.Findings.Add(new(DiagnosticSeverity.Warning, "Mitsubishi",
-                    "Porta de engenharia do GX Works (MELSOFT) aberta: indica um CLP Mitsubishi que aceita conexão de programação pela rede.",
-                    "Restringir a porta às estações de engenharia e proteger a CPU com senha (security key/remote password). " +
-                    "Para ler dados com o FieldProbe, abra uma conexão MC Protocol/SLMP no GX Works (ex.: porta 5000)."));
+                    Loc.T("Find.GxWorks"),
+                    Loc.T("Find.GxWorks.Rec")));
                 break;
 
             case 23:
                 r.Protocols.Add("Telnet");
                 r.Findings.Add(new(DiagnosticSeverity.Critical, "Telnet",
-                    "Telnet aberto: credenciais e comandos trafegam em texto aberto.",
-                    "Desabilitar o Telnet e usar SSH; se não for possível, isolar o equipamento."));
+                    Loc.T("Find.Telnet"),
+                    Loc.T("Find.Telnet.Rec")));
                 break;
 
             case 21:
                 r.Protocols.Add("FTP");
                 r.Findings.Add(new(DiagnosticSeverity.Warning, "FTP",
-                    "FTP aberto: credenciais em texto aberto (comum para troca de programas e firmware).",
-                    "Desabilitar quando não usado ou trocar por SFTP/FTPS; trocar senhas padrão."));
+                    Loc.T("Find.Ftp"),
+                    Loc.T("Find.Ftp.Rec")));
                 break;
 
             case 80:
                 r.Protocols.Add("HTTP");
-                r.Findings.Add(new(DiagnosticSeverity.Warning, "Interface web",
-                    "Interface web sem HTTPS (porta 80).",
-                    "Usar HTTPS quando disponível e trocar a senha padrão do fabricante."));
+                r.Findings.Add(new(DiagnosticSeverity.Warning, Loc.T("Cat.WebUi"),
+                    Loc.T("Find.Http"),
+                    Loc.T("Find.Http.Rec")));
                 break;
 
             case 443:
                 r.Protocols.Add("HTTPS");
-                r.Findings.Add(new(DiagnosticSeverity.Info, "Interface web", "Interface web com HTTPS (porta 443).", "Confirmar que a senha padrão foi trocada."));
+                r.Findings.Add(new(DiagnosticSeverity.Info, Loc.T("Cat.WebUi"), Loc.T("Find.Https"), Loc.T("Find.Https.Rec")));
                 break;
 
             case 22:
                 r.Protocols.Add("SSH");
-                r.Findings.Add(new(DiagnosticSeverity.Info, "SSH", "SSH disponível (porta 22).", "Usar chaves ou senhas fortes e limitar a origem dos acessos."));
+                r.Findings.Add(new(DiagnosticSeverity.Info, "SSH", Loc.T("Find.Ssh"), Loc.T("Find.Ssh.Rec")));
                 break;
 
             case 445:
                 r.Protocols.Add("SMB");
                 r.Findings.Add(new(DiagnosticSeverity.Warning, "SMB",
-                    "Compartilhamento de arquivos SMB aberto na rede OT.",
-                    "Confirmar que o SMBv1 está desabilitado, restringir compartilhamentos e manter o Windows atualizado."));
+                    Loc.T("Find.Smb"),
+                    Loc.T("Find.Smb.Rec")));
                 break;
 
             case 3389:
                 r.Protocols.Add("RDP");
-                r.Findings.Add(new(DiagnosticSeverity.Warning, "Acesso remoto",
-                    "Área de trabalho remota (RDP) exposta na rede.",
-                    "Centralizar o acesso remoto em jump server/VPN com MFA e restringir a origem."));
+                r.Findings.Add(new(DiagnosticSeverity.Warning, Loc.T("Cat.RemoteAccess"),
+                    Loc.T("Find.Rdp"),
+                    Loc.T("Find.Rdp.Rec")));
                 break;
 
             case 5900:
                 r.Protocols.Add("VNC");
-                r.Findings.Add(new(DiagnosticSeverity.Warning, "Acesso remoto",
-                    "VNC exposto (comum em IHMs e painéis).",
-                    "Exigir senha forte, restringir a origem e preferir acesso via jump server."));
+                r.Findings.Add(new(DiagnosticSeverity.Warning, Loc.T("Cat.RemoteAccess"),
+                    Loc.T("Find.Vnc"),
+                    Loc.T("Find.Vnc.Rec")));
                 break;
 
             default:
-                r.Protocols.Add($"porta {port}");
+                r.Protocols.Add(Loc.F("Scan.PortLabel", port));
                 break;
         }
     }
@@ -529,7 +529,7 @@ public static class IpRangeParser
                 var slash = part.IndexOf('/');
                 var baseIp = ToUInt(IPAddress.Parse(part[..slash]));
                 var prefix = int.Parse(part[(slash + 1)..]);
-                if (prefix is < 20 or > 32) throw new FormatException("Use máscaras entre /20 e /32 (no máximo 4096 hosts).");
+                if (prefix is < 20 or > 32) throw new FormatException(Loc.T("Range.Mask"));
 
                 var mask = prefix == 32 ? uint.MaxValue : ~((1u << (32 - prefix)) - 1);
                 var network = baseIp & mask;
@@ -563,7 +563,7 @@ public static class IpRangeParser
                 var a = ToUInt(start);
                 var b = ToUInt(end);
                 if (b < a) (a, b) = (b, a);
-                if (b - a >= MaxHosts) throw new FormatException($"Faixa grande demais (máximo {MaxHosts} hosts).");
+                if (b - a >= MaxHosts) throw new FormatException(Loc.F("Range.TooLarge", MaxHosts));
                 for (var i = a; i <= b; i++) result.Add(i);
             }
             else
@@ -571,7 +571,7 @@ public static class IpRangeParser
                 result.Add(ToUInt(IPAddress.Parse(part)));
             }
 
-            if (result.Count > MaxHosts) throw new FormatException($"Faixa grande demais (máximo {MaxHosts} hosts).");
+            if (result.Count > MaxHosts) throw new FormatException(Loc.F("Range.TooLarge", MaxHosts));
         }
 
         return result.Distinct().Select(FromUInt).ToList();
@@ -605,7 +605,7 @@ public static class IpRangeParser
     private static uint ToUInt(IPAddress ip)
     {
         var bytes = ip.GetAddressBytes();
-        if (bytes.Length != 4) throw new FormatException("Somente IPv4 é suportado.");
+        if (bytes.Length != 4) throw new FormatException(Loc.T("Range.Ipv4Only"));
         return BinaryPrimitives.ReadUInt32BigEndian(bytes);
     }
 

@@ -1097,4 +1097,322 @@ Confirm that writing is safe for the process/machine.</value>
   <data name="Common.Null" xml:space="preserve">
     <value>(null)</value>
   </data>
+  <data name="Scan.ScannerDeRedeOT" xml:space="preserve">
+    <value>OT network scanner</value>
+  </data>
+  <data name="Scan.FaixaDeIPs" xml:space="preserve">
+    <value>IP range</value>
+  </data>
+  <data name="Scan.Ex19216810" xml:space="preserve">
+    <value>E.g. 192.168.1.0/24 · 192.168.1.10-50 · 10.0.0.1-10.0.0.20 · 10.0.0.5, 10.0.0.9</value>
+  </data>
+  <data name="Scan.TempoDeEsperaPorPorta" xml:space="preserve">
+    <value>Wait time per port. Slow networks/VPN: 800+</value>
+  </data>
+  <data name="Scan.Paralelo" xml:space="preserve">
+    <value>Parallel</value>
+  </data>
+  <data name="Scan.HostsVerificadosAoMesmoTempo" xml:space="preserve">
+    <value>Hosts checked at the same time. Sensitive OT networks: use 8 to 16.</value>
+  </data>
+  <data name="Scan.IniciarVarredura" xml:space="preserve">
+    <value>Start scan</value>
+  </data>
+  <data name="Scan.Parar" xml:space="preserve">
+    <value>Stop</value>
+  </data>
+  <data name="Scan.Industriais" xml:space="preserve">
+    <value>Industrial</value>
+  </data>
+  <data name="Scan.SoOsProtocolosDeAutomacao" xml:space="preserve">
+    <value>Automation protocols only</value>
+  </data>
+  <data name="Scan.Todas" xml:space="preserve">
+    <value>All</value>
+  </data>
+  <data name="Scan.Nenhuma" xml:space="preserve">
+    <value>None</value>
+  </data>
+  <data name="Scan.PortasAVerificar" xml:space="preserve">
+    <value>Ports to check</value>
+  </data>
+  <data name="Scan.ProtocolosIndustriais" xml:space="preserve">
+    <value>Industrial protocols</value>
+  </data>
+  <data name="Scan.TIEAcessoRemoto" xml:space="preserve">
+    <value>IT and remote access</value>
+  </data>
+  <data name="Scan.UseSomenteEmRedesQue" xml:space="preserve">
+    <value>⚠ Only use on networks you are authorized to analyze. The scan only opens TCP connections and performs identification handshakes, but older devices can be sensitive: in production, prefer low parallelism.</value>
+  </data>
+  <data name="Scan.ExportarCSV" xml:space="preserve">
+    <value>Export CSV</value>
+  </data>
+  <data name="Scan.CriaAConexaoNoProjeto" xml:space="preserve">
+    <value>Creates the connection in the project with the most complete protocol found</value>
+  </data>
+  <data name="Scan.CriarConexao" xml:space="preserve">
+    <value>Create connection</value>
+  </data>
+  <data name="Scan.Fechar" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="Scan.Risco" xml:space="preserve">
+    <value>Risk</value>
+  </data>
+  <data name="Scan.Protocolos" xml:space="preserve">
+    <value>Protocols</value>
+  </data>
+  <data name="Scan.Identificacao" xml:space="preserve">
+    <value>Identification</value>
+  </data>
+  <data name="Scan.Portas" xml:space="preserve">
+    <value>Ports</value>
+  </data>
+  <data name="Scan.Achados" xml:space="preserve">
+    <value>Findings</value>
+  </data>
+  <data name="Scan.Achados2" xml:space="preserve">
+    <value>Findings ·</value>
+  </data>
+  <data name="Scan.StatusInitial" xml:space="preserve">
+    <value>Enter the range and click Start scan.</value>
+  </data>
+  <data name="Scan.SelectedPorts" xml:space="preserve">
+    <value>{0} of {1} selected</value>
+  </data>
+  <data name="Scan.InvalidRange" xml:space="preserve">
+    <value>Invalid range: {0} E.g. 192.168.1.0/24, 192.168.1.10-50 or 10.0.0.5</value>
+  </data>
+  <data name="Scan.NeedIpAndPort" xml:space="preserve">
+    <value>Enter at least one IP and one port.</value>
+  </data>
+  <data name="Scan.Scanning" xml:space="preserve">
+    <value>Scanning {0} hosts × {1} ports...</value>
+  </data>
+  <data name="Scan.Progress" xml:space="preserve">
+    <value>{0}/{1} hosts · {2} assets found · last: {3}</value>
+  </data>
+  <data name="Scan.Interrupted" xml:space="preserve">
+    <value>Interrupted</value>
+  </data>
+  <data name="Scan.Completed" xml:space="preserve">
+    <value>Completed</value>
+  </data>
+  <data name="Scan.Done" xml:space="preserve">
+    <value>{0} in {1:F1} s · {2} assets · {3} critical · {4} warnings. Use 'Audit report' to generate the document.</value>
+  </data>
+  <data name="Scan.ConnCreatedFor" xml:space="preserve">
+    <value>{0} connection created for {1}. Connect from the main window.</value>
+  </data>
+  <data name="Scan.Exported" xml:space="preserve">
+    <value>Exported: {0}</value>
+  </data>
+  <data name="Sev.Critical" xml:space="preserve">
+    <value>Critical</value>
+  </data>
+  <data name="Sev.Warning" xml:space="preserve">
+    <value>Warning</value>
+  </data>
+  <data name="Sev.NoRisk" xml:space="preserve">
+    <value>no risk</value>
+  </data>
+  <data name="Sev.Summary" xml:space="preserve">
+    <value>{0} critical · {1} warning(s)</value>
+  </data>
+  <data name="Scan.PortLabel" xml:space="preserve">
+    <value>port {0}</value>
+  </data>
+  <data name="Scan.S7NoRackSlot" xml:space="preserve">
+    <value>port 102 open (ISO-TSAP); the CPU did not accept the rack/slot tested</value>
+  </data>
+  <data name="Scan.Port4840NoUa" xml:space="preserve">
+    <value>port 4840 (no OPC UA response)</value>
+  </data>
+  <data name="Scan.Port1883NoMqtt" xml:space="preserve">
+    <value>port 1883 (no MQTT response)</value>
+  </data>
+  <data name="Scan.Port9600NoFins" xml:space="preserve">
+    <value>port 9600 (no FINS/TCP response; may be FINS/UDP)</value>
+  </data>
+  <data name="Scan.PortNotMc" xml:space="preserve">
+    <value>port {0} (not MC Protocol)</value>
+  </data>
+  <data name="Scan.MelsecOnPort" xml:space="preserve">
+    <value>Mitsubishi MELSEC · MC Protocol on port {0}</value>
+  </data>
+  <data name="Cat.WebUi" xml:space="preserve">
+    <value>Web interface</value>
+  </data>
+  <data name="Cat.RemoteAccess" xml:space="preserve">
+    <value>Remote access</value>
+  </data>
+  <data name="Find.Modbus" xml:space="preserve">
+    <value>Port 502 open: Modbus TCP has no authentication or encryption; any client on the network can read and write.</value>
+  </data>
+  <data name="Find.Modbus.Rec" xml:space="preserve">
+    <value>Restrict access to port 502 with a firewall/VLAN, allowing only the authorized SCADA/HMI.</value>
+  </data>
+  <data name="Find.Eip" xml:space="preserve">
+    <value>Port 44818 open: classic EtherNet/IP/CIP does not authenticate clients (reads, writes and controller commands).</value>
+  </data>
+  <data name="Find.Eip.Rec" xml:space="preserve">
+    <value>Segment the controller network and allow 44818 only for engineering/SCADA stations; consider CIP Security.</value>
+  </data>
+  <data name="Find.S7Stop" xml:space="preserve">
+    <value>The CPU is in STOP: the program is not running.</value>
+  </data>
+  <data name="Find.S7Stop.Rec" xml:space="preserve">
+    <value>Check the diagnostic buffer (S7 connection Diagnostics or TIA Portal) before switching to RUN.</value>
+  </data>
+  <data name="Find.S7" xml:space="preserve">
+    <value>The CPU accepts S7 connections on port 102. If PUT/GET access is enabled, data can be read and written without a password.</value>
+  </data>
+  <data name="Find.S7.Rec" xml:space="preserve">
+    <value>Disable PUT/GET when not needed, configure the CPU access protection level and segment the network.</value>
+  </data>
+  <data name="Find.UaFound" xml:space="preserve">
+    <value>OPC UA server found. Connect and run Diagnostics to check the security policy and anonymous login.</value>
+  </data>
+  <data name="Find.UaFound.Rec" xml:space="preserve">
+    <value>Require Basic256Sha256 or higher, disable anonymous login and manage the trusted certificate list.</value>
+  </data>
+  <data name="Find.UaPolicies.Rec" xml:space="preserve">
+    <value>Keep only Basic256Sha256 or higher and manage the trusted certificate list.</value>
+  </data>
+  <data name="Find.UaNone" xml:space="preserve">
+    <value>The server accepts connections without encryption or signing (SecurityPolicy None).</value>
+  </data>
+  <data name="Find.UaNone.Rec" xml:space="preserve">
+    <value>Disable the None endpoint and require Sign or SignAndEncrypt.</value>
+  </data>
+  <data name="Find.UaAnon" xml:space="preserve">
+    <value>The server accepts anonymous login: any client on the network can read (and maybe write).</value>
+  </data>
+  <data name="Find.UaAnon.Rec" xml:space="preserve">
+    <value>Disable anonymous login and require username/password or a certificate.</value>
+  </data>
+  <data name="Find.MqttAnon" xml:space="preserve">
+    <value>The MQTT broker accepted an anonymous connection without TLS: any client can read and publish messages.</value>
+  </data>
+  <data name="Find.MqttAnon.Rec" xml:space="preserve">
+    <value>Require username/password or a client certificate, enable TLS (port 8883) and per-topic ACLs.</value>
+  </data>
+  <data name="Find.MqttNoTls" xml:space="preserve">
+    <value>The broker requires authentication, but port 1883 does not use TLS: username and password travel in clear text.</value>
+  </data>
+  <data name="Find.MqttNoTls.Rec" xml:space="preserve">
+    <value>Move clients to TLS (8883) and disable 1883.</value>
+  </data>
+  <data name="Find.MqttTls" xml:space="preserve">
+    <value>MQTT broker with TLS available (port 8883).</value>
+  </data>
+  <data name="Find.Dnp3" xml:space="preserve">
+    <value>DNP3 without Secure Authentication does not authenticate control commands.</value>
+  </data>
+  <data name="Find.Dnp3.Rec" xml:space="preserve">
+    <value>Segment and restrict access; consider DNP3 SAv5 or a secure tunnel.</value>
+  </data>
+  <data name="Find.Iec104" xml:space="preserve">
+    <value>IEC 60870-5-104 has no native authentication.</value>
+  </data>
+  <data name="Find.Iec104.Rec" xml:space="preserve">
+    <value>Restrict port 2404 to authorized control centers; consider IEC 62351.</value>
+  </data>
+  <data name="Find.FinsNoTcp" xml:space="preserve">
+    <value>Port 9600 open, but no FINS/TCP response. Omron PLCs that only speak FINS/UDP do not show up over TCP.</value>
+  </data>
+  <data name="Find.FinsNoTcp.Rec" xml:space="preserve">
+    <value>If it is an Omron PLC, create an Omron FINS connection with UDP transport to confirm.</value>
+  </data>
+  <data name="Find.FinsMode.Rec" xml:space="preserve">
+    <value>Check with maintenance whether this mode is expected.</value>
+  </data>
+  <data name="Find.Fins" xml:space="preserve">
+    <value>The CPU accepts FINS/TCP on port 9600 without authentication: any PC on the network can read and write memory and change the mode (RUN/PROGRAM).</value>
+  </data>
+  <data name="Find.Fins.Rec" xml:space="preserve">
+    <value>Restrict port 9600 with a firewall/VLAN and enable IP protection on the FINS/TCP port in CX-Programmer.</value>
+  </data>
+  <data name="Find.Mc.Rec" xml:space="preserve">
+    <value>Restrict the port with a firewall/VLAN, use a remote password on the port and disable writing in RUN if not needed.</value>
+  </data>
+  <data name="Find.GxWorks" xml:space="preserve">
+    <value>GX Works (MELSOFT) engineering port open: indicates a Mitsubishi PLC that accepts programming connections over the network.</value>
+  </data>
+  <data name="Find.Telnet" xml:space="preserve">
+    <value>Telnet open: credentials and commands travel in clear text.</value>
+  </data>
+  <data name="Find.Telnet.Rec" xml:space="preserve">
+    <value>Disable Telnet and use SSH; if not possible, isolate the device.</value>
+  </data>
+  <data name="Find.Ftp" xml:space="preserve">
+    <value>FTP open: credentials in clear text (common for program and firmware transfer).</value>
+  </data>
+  <data name="Find.Ftp.Rec" xml:space="preserve">
+    <value>Disable when not used or replace with SFTP/FTPS; change default passwords.</value>
+  </data>
+  <data name="Find.Http" xml:space="preserve">
+    <value>Web interface without HTTPS (port 80).</value>
+  </data>
+  <data name="Find.Http.Rec" xml:space="preserve">
+    <value>Use HTTPS when available and change the manufacturer's default password.</value>
+  </data>
+  <data name="Find.Https" xml:space="preserve">
+    <value>Web interface with HTTPS (port 443).</value>
+  </data>
+  <data name="Find.Https.Rec" xml:space="preserve">
+    <value>Confirm that the default password has been changed.</value>
+  </data>
+  <data name="Find.Ssh" xml:space="preserve">
+    <value>SSH available (port 22).</value>
+  </data>
+  <data name="Find.Ssh.Rec" xml:space="preserve">
+    <value>Use keys or strong passwords and limit where access comes from.</value>
+  </data>
+  <data name="Find.Smb" xml:space="preserve">
+    <value>SMB file sharing open on the OT network.</value>
+  </data>
+  <data name="Find.Smb.Rec" xml:space="preserve">
+    <value>Confirm SMBv1 is disabled, restrict shares and keep Windows up to date.</value>
+  </data>
+  <data name="Find.Rdp" xml:space="preserve">
+    <value>Remote desktop (RDP) exposed on the network.</value>
+  </data>
+  <data name="Find.Rdp.Rec" xml:space="preserve">
+    <value>Centralize remote access through a jump server/VPN with MFA and restrict the source.</value>
+  </data>
+  <data name="Find.Vnc" xml:space="preserve">
+    <value>VNC exposed (common on HMIs and panels).</value>
+  </data>
+  <data name="Find.Vnc.Rec" xml:space="preserve">
+    <value>Require a strong password, restrict the source and prefer access via a jump server.</value>
+  </data>
+  <data name="Find.UaPolicies" xml:space="preserve">
+    <value>OPC UA server '{0}' · policies offered: {1}.</value>
+  </data>
+  <data name="Find.FinsMode" xml:space="preserve">
+    <value>The CPU is in {0}{1}.</value>
+  </data>
+  <data name="Find.FinsMode.Program" xml:space="preserve">
+    <value>: the program is not running</value>
+  </data>
+  <data name="Find.FinsMode.Monitor" xml:space="preserve">
+    <value>: accepts online changes</value>
+  </data>
+  <data name="Find.Mc" xml:space="preserve">
+    <value>The CPU accepts MC Protocol/SLMP on port {0}: without authentication, any PC on the network can read and write devices (D, M, Y...).</value>
+  </data>
+  <data name="Find.GxWorks.Rec" xml:space="preserve">
+    <value>Restrict the port to engineering stations and protect the CPU with a password (security key/remote password). To read data with FieldProbe, open an MC Protocol/SLMP connection in GX Works (e.g. port 5000).</value>
+  </data>
+  <data name="Range.Mask" xml:space="preserve">
+    <value>Use masks between /20 and /32 (at most 4096 hosts).</value>
+  </data>
+  <data name="Range.TooLarge" xml:space="preserve">
+    <value>Range too large (maximum {0} hosts).</value>
+  </data>
+  <data name="Range.Ipv4Only" xml:space="preserve">
+    <value>Only IPv4 is supported.</value>
+  </data>
 </root>

@@ -1,3 +1,4 @@
+using FieldProbe.App.Localization;
 using System.Collections.ObjectModel;
 using System.Diagnostics;
 using System.IO;
@@ -37,7 +38,7 @@ public sealed class ScannerViewModel : ObservableObject
     private int _timeoutMs = 400;
     private int _parallelism = 32;
     private double _progress;
-    private string _statusText = "Informe a faixa e clique em Iniciar varredura.";
+    private string _statusText = Loc.T("Scan.StatusInitial");
     private bool _isRunning;
     private ScanResult? _selectedResult;
 
@@ -56,7 +57,7 @@ public sealed class ScannerViewModel : ObservableObject
                 if (e.PropertyName == nameof(PortOption.IsSelected)) RaisePortSelection();
             };
 
-        StartCommand = new AsyncRelayCommand(ScanAsync, ex => StatusText = $"Erro: {ex.Message}", () => !IsRunning);
+        StartCommand = new AsyncRelayCommand(ScanAsync, ex => StatusText = Loc.F("Status.Error", ex.Message), () => !IsRunning);
         StopCommand = new RelayCommand(() => _cts?.Cancel(), () => IsRunning);
         CreateConnectionCommand = new RelayCommand(CreateConnection, () => SelectedResult?.SuggestedProtocol is not null);
         ExportCommand = new RelayCommand(Export, () => Results.Count > 0 && !IsRunning);
@@ -80,7 +81,7 @@ public sealed class ScannerViewModel : ObservableObject
     public IReadOnlyList<PortOption> IndustrialPorts { get; }
     public IReadOnlyList<PortOption> ItPorts { get; }
 
-    public string SelectedPortsText => $"{Ports.Count(p => p.IsSelected)} de {Ports.Count} selecionadas";
+    public string SelectedPortsText => Loc.F("Scan.SelectedPorts", Ports.Count(p => p.IsSelected), Ports.Count);
     public bool IsIndustrialPreset => Ports.All(p => p.IsSelected == p.Definition.Industrial);
     public bool IsAllPreset => Ports.All(p => p.IsSelected);
     public bool IsNonePreset => Ports.All(p => !p.IsSelected);
@@ -133,14 +134,14 @@ public sealed class ScannerViewModel : ObservableObject
         }
         catch (Exception ex) when (ex is FormatException or OverflowException)
         {
-            StatusText = $"Faixa inválida: {ex.Message} Ex.: 192.168.1.0/24, 192.168.1.10-50 ou 10.0.0.5";
+            StatusText = Loc.F("Scan.InvalidRange", ex.Message);
             return;
         }
 
         var ports = Ports.Where(p => p.IsSelected).Select(p => p.Definition.Port).ToList();
         if (hosts.Count == 0 || ports.Count == 0)
         {
-            StatusText = "Informe ao menos um IP e uma porta.";
+            StatusText = Loc.T("Scan.NeedIpAndPort");
             return;
         }
 
@@ -150,12 +151,12 @@ public sealed class ScannerViewModel : ObservableObject
         IsRunning = true;
         _cts = new CancellationTokenSource();
         var sw = Stopwatch.StartNew();
-        StatusText = $"Varrendo {hosts.Count} hosts × {ports.Count} portas...";
+        StatusText = Loc.F("Scan.Scanning", hosts.Count, ports.Count);
 
         var progress = new Progress<ScanProgress>(p =>
         {
             Progress = 100.0 * p.Done / Math.Max(1, p.Total);
-            StatusText = $"{p.Done}/{p.Total} hosts · {p.Found} ativos encontrados · último: {p.Current}";
+            StatusText = Loc.F("Scan.Progress", p.Done, p.Total, p.Found, p.Current);
         });
 
         try
@@ -176,7 +177,7 @@ public sealed class ScannerViewModel : ObservableObject
         var interrupted = _cts.IsCancellationRequested;
         var critical = Results.Sum(r => r.Findings.Count(f => f.Severity == DiagnosticSeverity.Critical));
         var warning = Results.Sum(r => r.Findings.Count(f => f.Severity == DiagnosticSeverity.Warning));
-        StatusText = $"{(interrupted ? "Interrompido" : "Concluído")} em {sw.Elapsed.TotalSeconds:F1} s · {Results.Count} ativos · {critical} críticos · {warning} pontos de atenção. Use 'Relatório de auditoria' para gerar o documento.";
+        StatusText = Loc.F("Scan.Done", Loc.T(interrupted ? "Scan.Interrupted" : "Scan.Completed"), sw.Elapsed.TotalSeconds, Results.Count, critical, warning);
         Progress = interrupted ? Progress : 100;
         _completed();
     }
@@ -196,7 +197,7 @@ public sealed class ScannerViewModel : ObservableObject
         };
         foreach (var (key, value) in result.SuggestedOptions) settings.Options[key] = value;
         _createConnection(settings);
-        StatusText = $"Conexão {info.Protocol} criada para {result.Ip}. Conecte-se pela janela principal.";
+        StatusText = Loc.F("Scan.ConnCreatedFor", info.Protocol, result.Ip);
     }
 
     private void Export()
@@ -218,6 +219,6 @@ public sealed class ScannerViewModel : ObservableObject
               .Append('\n');
         }
         File.WriteAllText(path, sb.ToString(), new UTF8Encoding(true));
-        StatusText = $"Exportado: {path}";
+        StatusText = Loc.F("Scan.Exported", path);
     }
 }

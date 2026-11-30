@@ -1,7 +1,8 @@
 <Window x:Class="FieldProbe.App.Views.ScannerWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Scanner de rede OT" Width="1180" Height="780" MinWidth="900" MinHeight="560"
+        xmlns:l="clr-namespace:FieldProbe.App.Localization"
+        Title="{l:T Scan.ScannerDeRedeOT}" Width="1180" Height="780" MinWidth="900" MinHeight="560"
         WindowStartupLocation="CenterOwner" Icon="/Assets/fieldprobe.ico"
         FontFamily="Segoe UI" FontSize="12.5" Background="{DynamicResource WindowBackground}"
         Foreground="{DynamicResource TextBrush}">
@@ -69,31 +70,31 @@
                             <Setter Property="Foreground" Value="{DynamicResource MutedBrush}" />
                         </Style>
                     </WrapPanel.Resources>
-                    <TextBlock Text="Faixa de IPs" />
+                    <TextBlock Text="{l:T Scan.FaixaDeIPs}" />
                     <TextBox Width="300" Margin="0,0,14,0" FontFamily="{StaticResource MonoFont}" Text="{Binding RangeText, UpdateSourceTrigger=PropertyChanged}"
-                             ToolTip="Ex.: 192.168.1.0/24 · 192.168.1.10-50 · 10.0.0.1-10.0.0.20 · 10.0.0.5, 10.0.0.9" />
+                             ToolTip="{l:T Scan.Ex19216810}" />
                     <TextBlock Text="Timeout (ms)" />
-                    <TextBox Width="60" Margin="0,0,14,0" Text="{Binding TimeoutMs, UpdateSourceTrigger=PropertyChanged}" ToolTip="Tempo de espera por porta. Redes lentas/VPN: 800+" />
-                    <TextBlock Text="Paralelo" />
-                    <TextBox Width="50" Margin="0,0,14,0" Text="{Binding Parallelism, UpdateSourceTrigger=PropertyChanged}" ToolTip="Hosts verificados ao mesmo tempo. Redes OT sensíveis: use 8 a 16." />
+                    <TextBox Width="60" Margin="0,0,14,0" Text="{Binding TimeoutMs, UpdateSourceTrigger=PropertyChanged}" ToolTip="{l:T Scan.TempoDeEsperaPorPorta}" />
+                    <TextBlock Text="{l:T Scan.Paralelo}" />
+                    <TextBox Width="50" Margin="0,0,14,0" Text="{Binding Parallelism, UpdateSourceTrigger=PropertyChanged}" ToolTip="{l:T Scan.HostsVerificadosAoMesmoTempo}" />
                     <Button Style="{StaticResource PrimaryButton}" Command="{Binding StartCommand}">
-                        <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Glyph}" Text="&#xE768;" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" FontSize="12" Margin="0,0,6,0" /><TextBlock Text="Iniciar varredura" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" Margin="0" /></StackPanel>
+                        <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Glyph}" Text="&#xE768;" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" FontSize="12" Margin="0,0,6,0" /><TextBlock Text="{l:T Scan.IniciarVarredura}" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" Margin="0" /></StackPanel>
                     </Button>
-                    <Button Content="Parar" Command="{Binding StopCommand}" />
+                    <Button Content="{l:T Scan.Parar}" Command="{Binding StopCommand}" />
                 </WrapPanel>
 
                 <!-- Portas a verificar -->
                 <DockPanel Margin="0,12,0,6">
                     <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
-                        <Button Content="Industriais" Style="{StaticResource LinkButton}" Tag="{Binding IsIndustrialPreset}"
-                                Command="{Binding SelectIndustrialCommand}" ToolTip="Só os protocolos de automação" />
+                        <Button Content="{l:T Scan.Industriais}" Style="{StaticResource LinkButton}" Tag="{Binding IsIndustrialPreset}"
+                                Command="{Binding SelectIndustrialCommand}" ToolTip="{l:T Scan.SoOsProtocolosDeAutomacao}" />
                         <TextBlock Text="|" Foreground="{DynamicResource BorderStrongBrush}" Margin="6,0" />
-                        <Button Content="Todas" Style="{StaticResource LinkButton}" Tag="{Binding IsAllPreset}" Command="{Binding SelectAllCommand}" />
+                        <Button Content="{l:T Scan.Todas}" Style="{StaticResource LinkButton}" Tag="{Binding IsAllPreset}" Command="{Binding SelectAllCommand}" />
                         <TextBlock Text="|" Foreground="{DynamicResource BorderStrongBrush}" Margin="6,0" />
-                        <Button Content="Nenhuma" Style="{StaticResource LinkButton}" Tag="{Binding IsNonePreset}" Command="{Binding SelectNoneCommand}" />
+                        <Button Content="{l:T Scan.Nenhuma}" Style="{StaticResource LinkButton}" Tag="{Binding IsNonePreset}" Command="{Binding SelectNoneCommand}" />
                     </StackPanel>
                     <TextBlock VerticalAlignment="Center">
-                        <Run Text="Portas a verificar" FontWeight="SemiBold" />
+                        <Run Text="{l:T Scan.PortasAVerificar}" FontWeight="SemiBold" />
                         <Run Text="·" Foreground="{DynamicResource SubtleBrush}" />
                         <Run Text="{Binding SelectedPortsText, Mode=OneWay}" Foreground="{DynamicResource MutedBrush}" />
                     </TextBlock>
@@ -108,7 +109,7 @@
 
                     <Border Grid.Column="0" Style="{StaticResource PortGroup}">
                         <StackPanel>
-                            <TextBlock Text="Protocolos industriais" Style="{StaticResource GroupTitle}" />
+                            <TextBlock Text="{l:T Scan.ProtocolosIndustriais}" Style="{StaticResource GroupTitle}" />
                             <ItemsControl ItemsSource="{Binding IndustrialPorts}" ItemTemplate="{StaticResource PortItemTemplate}">
                                 <ItemsControl.ItemsPanel>
                                     <ItemsPanelTemplate><UniformGrid Columns="3" /></ItemsPanelTemplate>
@@ -119,7 +120,7 @@
 
                     <Border Grid.Column="2" Style="{StaticResource PortGroup}">
                         <StackPanel>
-                            <TextBlock Text="TI e acesso remoto" Style="{StaticResource GroupTitle}" />
+                            <TextBlock Text="{l:T Scan.TIEAcessoRemoto}" Style="{StaticResource GroupTitle}" />
                             <ItemsControl ItemsSource="{Binding ItPorts}" ItemTemplate="{StaticResource PortItemTemplate}">
                                 <ItemsControl.ItemsPanel>
                                     <ItemsPanelTemplate><UniformGrid Columns="2" /></ItemsPanelTemplate>
@@ -132,19 +133,19 @@
                 <ProgressBar Height="6" Margin="0,10,0,4" Maximum="100" Value="{Binding Progress, Mode=OneWay}" Foreground="{DynamicResource AccentBrush}" />
                 <TextBlock Text="{Binding StatusText}" Style="{StaticResource Muted}" />
                 <TextBlock Style="{StaticResource Muted}" Margin="0,4,0,0" Foreground="{DynamicResource WarnBrush}"
-                           Text="⚠ Use somente em redes que você tem autorização para analisar. A varredura só abre conexões TCP e faz handshakes de identificação, mas equipamentos antigos podem ser sensíveis: em produção, prefira paralelismo baixo." />
+                           Text="{l:T Scan.UseSomenteEmRedesQue}" />
             </StackPanel>
         </Border>
 
         <!-- Rodapé -->
         <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0">
             <Button Command="{Binding ExportCommand}">
-                <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Glyph}" Text="&#xE896;" FontSize="12" /><TextBlock Text="Exportar CSV" /></StackPanel>
+                <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Glyph}" Text="&#xE896;" FontSize="12" /><TextBlock Text="{l:T Scan.ExportarCSV}" /></StackPanel>
             </Button>
-            <Button Style="{StaticResource PrimaryButton}" Command="{Binding CreateConnectionCommand}" ToolTip="Cria a conexão no projeto com o protocolo mais completo encontrado">
-                <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Glyph}" Text="&#xE710;" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" FontSize="12" Margin="0,0,6,0" /><TextBlock Text="Criar conexão" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" Margin="0" /></StackPanel>
+            <Button Style="{StaticResource PrimaryButton}" Command="{Binding CreateConnectionCommand}" ToolTip="{l:T Scan.CriaAConexaoNoProjeto}">
+                <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Glyph}" Text="&#xE710;" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" FontSize="12" Margin="0,0,6,0" /><TextBlock Text="{l:T Scan.CriarConexao}" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" Margin="0" /></StackPanel>
             </Button>
-            <Button Content="Fechar" Margin="0" Click="Close_Click" />
+            <Button Content="{l:T Scan.Fechar}" Margin="0" Click="Close_Click" />
         </StackPanel>
 
         <Grid>
@@ -158,7 +159,7 @@
             <Border Style="{StaticResource Card}" Padding="0">
                 <DataGrid ItemsSource="{Binding Results}" SelectedItem="{Binding SelectedResult}">
                     <DataGrid.Columns>
-                        <DataGridTemplateColumn Header="Risco" Width="80" SortMemberPath="WorstSeverity">
+                        <DataGridTemplateColumn Header="{l:T Scan.Risco}" Width="80" SortMemberPath="WorstSeverity">
                             <DataGridTemplateColumn.CellTemplate>
                                 <DataTemplate>
                                     <Border CornerRadius="8" Padding="7,1" HorizontalAlignment="Left">
@@ -179,10 +180,10 @@
                         <DataGridTextColumn Header="IP" Binding="{Binding Ip, Mode=OneWay}" Width="115" FontFamily="{StaticResource MonoFont}" FontWeight="SemiBold" />
                         <DataGridTextColumn Header="Hostname" Binding="{Binding Hostname, Mode=OneWay}" Width="130" ElementStyle="{StaticResource TrimCell}" />
                         <DataGridTextColumn Header="MAC" Binding="{Binding Mac, Mode=OneWay}" Width="130" FontFamily="{StaticResource MonoFont}" ElementStyle="{StaticResource TrimCell}" />
-                        <DataGridTextColumn Header="Protocolos" Binding="{Binding ProtocolsText, Mode=OneWay}" Width="190" ElementStyle="{StaticResource TrimCell}" />
-                        <DataGridTextColumn Header="Identificação" Binding="{Binding IdentityText, Mode=OneWay}" Width="*" MinWidth="160" ElementStyle="{StaticResource TrimCell}" />
-                        <DataGridTextColumn Header="Portas" Binding="{Binding PortsText, Mode=OneWay}" Width="120" FontFamily="{StaticResource MonoFont}" ElementStyle="{StaticResource TrimCell}" />
-                        <DataGridTextColumn Header="Achados" Binding="{Binding FindingsText, Mode=OneWay}" Width="150" />
+                        <DataGridTextColumn Header="{l:T Scan.Protocolos}" Binding="{Binding ProtocolsText, Mode=OneWay}" Width="190" ElementStyle="{StaticResource TrimCell}" />
+                        <DataGridTextColumn Header="{l:T Scan.Identificacao}" Binding="{Binding IdentityText, Mode=OneWay}" Width="*" MinWidth="160" ElementStyle="{StaticResource TrimCell}" />
+                        <DataGridTextColumn Header="{l:T Scan.Portas}" Binding="{Binding PortsText, Mode=OneWay}" Width="120" FontFamily="{StaticResource MonoFont}" ElementStyle="{StaticResource TrimCell}" />
+                        <DataGridTextColumn Header="{l:T Scan.Achados}" Binding="{Binding FindingsText, Mode=OneWay}" Width="150" />
                     </DataGrid.Columns>
                 </DataGrid>
             </Border>
@@ -193,7 +194,7 @@
             <Border Grid.Row="2" Style="{StaticResource Card}">
                 <DockPanel>
                     <TextBlock DockPanel.Dock="Top" Style="{StaticResource SectionTitle}">
-                        <Run Text="Achados ·" />
+                        <Run Text="{l:T Scan.Achados2}" />
                         <Run Text="{Binding SelectedResult.Ip, Mode=OneWay}" />
                     </TextBlock>
                     <TextBlock DockPanel.Dock="Top" TextWrapping="Wrap" Margin="0,2,0,8" Foreground="{DynamicResource MutedBrush}"

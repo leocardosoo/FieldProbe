@@ -17,6 +17,7 @@ public partial class App : Application
     protected override void OnStartup(StartupEventArgs e)
     {
         RegisterDrivers();
+        Services.ThemeManager.Initialize(this);
 
         DispatcherUnhandledException += OnUnhandledException;
         TaskScheduler.UnobservedTaskException += (_, args) => args.SetObserved();

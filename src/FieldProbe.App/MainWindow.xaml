@@ -5,8 +5,8 @@
         xmlns:controls="clr-namespace:FieldProbe.App.Controls"
         Title="{Binding Title}" Height="880" Width="1520" MinWidth="1000" MinHeight="620"
         WindowStartupLocation="CenterScreen" Icon="Assets/fieldprobe.ico"
-        FontFamily="Segoe UI" FontSize="12.5" Background="{StaticResource WindowBackground}"
-        Foreground="{StaticResource TextBrush}">
+        FontFamily="Segoe UI" FontSize="12.5" Background="{DynamicResource WindowBackground}"
+        Foreground="{DynamicResource TextBrush}">
 
     <Window.InputBindings>
         <KeyBinding Key="N" Modifiers="Control" Command="{Binding NewConnectionCommand}" />
@@ -17,12 +17,13 @@
         <KeyBinding Key="F2" Command="{Binding EditWatchCommand}" />
         <KeyBinding Key="F9" Command="{Binding ConnectCommand}" />
         <KeyBinding Key="F10" Command="{Binding DisconnectCommand}" />
+        <KeyBinding Key="T" Modifiers="Control+Shift" Command="{Binding ToggleThemeCommand}" />
     </Window.InputBindings>
 
     <DockPanel>
 
         <!-- ===================== Menu ===================== -->
-        <Menu DockPanel.Dock="Top" Background="{StaticResource SurfaceBrush}" Padding="4,2">
+        <Menu DockPanel.Dock="Top" Background="{DynamicResource SurfaceBrush}" Padding="4,2">
             <MenuItem Header="_Arquivo">
                 <MenuItem Header="_Novo projeto" Command="{Binding NewProjectCommand}" />
                 <MenuItem Header="_Abrir projeto..." Command="{Binding OpenProjectCommand}" InputGestureText="Ctrl+O" />
@@ -65,13 +66,17 @@
                 <MenuItem Header="_Detectar tipo (Modbus)..." Command="{Binding DetectTypeCommand}" />
                 <MenuItem Header="_Editar item selecionado..." Command="{Binding EditWatchCommand}" InputGestureText="F2" />
             </MenuItem>
+            <MenuItem Header="E_xibir">
+                <MenuItem Header="Tema _escuro" IsCheckable="True" IsChecked="{Binding IsDarkTheme, Mode=OneWay}"
+                          Command="{Binding ToggleThemeCommand}" InputGestureText="Ctrl+Shift+T" />
+            </MenuItem>
             <MenuItem Header="A_juda">
                 <MenuItem Header="_Sobre o FieldProbe" Command="{Binding AboutCommand}" />
             </MenuItem>
         </Menu>
 
         <!-- ===================== Barra de ferramentas ===================== -->
-        <Border DockPanel.Dock="Top" Background="{StaticResource SurfaceBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,1,0,1" Padding="6,4">
+        <Border DockPanel.Dock="Top" Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,1,0,1" Padding="6,4">
             <WrapPanel>
                 <Button Style="{StaticResource ToolButton}" Command="{Binding NewConnectionCommand}" ToolTip="Nova conexão (Ctrl+N)">
                     <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Glyph}" Text="&#xE710;" /><TextBlock Text="Nova conexão" /></StackPanel>
@@ -79,15 +84,15 @@
                 <Button Style="{StaticResource ToolButton}" Command="{Binding EditConnectionCommand}" ToolTip="Editar a conexão selecionada (desconectada)">
                     <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Glyph}" Text="&#xE70F;" /><TextBlock Text="Editar" /></StackPanel>
                 </Button>
-                <Rectangle Width="1" Fill="{StaticResource BorderBrush}" Margin="6,2" />
+                <Rectangle Width="1" Fill="{DynamicResource BorderBrush}" Margin="6,2" />
                 <Button Style="{StaticResource ToolButton}" Command="{Binding ConnectCommand}" ToolTip="Conectar (F9)">
-                    <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Glyph}" Text="&#xE768;" Foreground="{StaticResource GoodBrush}" /><TextBlock Text="Conectar" /></StackPanel>
+                    <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Glyph}" Text="&#xE768;" Foreground="{DynamicResource GoodBrush}" /><TextBlock Text="Conectar" /></StackPanel>
                 </Button>
                 <Button Style="{StaticResource ToolButton}" Command="{Binding ConnectAllCommand}" ToolTip="Conectar todas as conexões do projeto">
                     <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Glyph}" Text="&#xE895;" /><TextBlock Text="Conectar todas" /></StackPanel>
                 </Button>
                 <Button Style="{StaticResource ToolButton}" Command="{Binding DisconnectCommand}" ToolTip="Desconectar (F10)">
-                    <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Glyph}" Text="&#xE71A;" Foreground="{StaticResource BadBrush}" /><TextBlock Text="Desconectar" /></StackPanel>
+                    <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Glyph}" Text="&#xE71A;" Foreground="{DynamicResource BadBrush}" /><TextBlock Text="Desconectar" /></StackPanel>
                 </Button>
                 <Button Style="{StaticResource ToolButton}" Command="{Binding RefreshCommand}" ToolTip="Atualizar a árvore (F5)">
                     <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Glyph}" Text="&#xE72C;" /><TextBlock Text="Atualizar" /></StackPanel>
@@ -98,14 +103,14 @@
                 <Button Style="{StaticResource ToolButton}" Command="{Binding RemoveConnectionCommand}" ToolTip="Remover a conexão selecionada">
                     <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Glyph}" Text="&#xE74D;" /><TextBlock Text="Remover" /></StackPanel>
                 </Button>
-                <Rectangle Width="1" Fill="{StaticResource BorderBrush}" Margin="6,2" />
+                <Rectangle Width="1" Fill="{DynamicResource BorderBrush}" Margin="6,2" />
                 <Button Style="{StaticResource ToolButton}" Command="{Binding OpenProjectCommand}" ToolTip="Abrir projeto (Ctrl+O)">
                     <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Glyph}" Text="&#xE8E5;" /><TextBlock Text="Abrir" /></StackPanel>
                 </Button>
                 <Button Style="{StaticResource ToolButton}" Command="{Binding SaveProjectCommand}" ToolTip="Salvar projeto (Ctrl+S)">
                     <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Glyph}" Text="&#xE74E;" /><TextBlock Text="Salvar" /></StackPanel>
                 </Button>
-                <Rectangle Width="1" Fill="{StaticResource BorderBrush}" Margin="6,2" />
+                <Rectangle Width="1" Fill="{DynamicResource BorderBrush}" Margin="6,2" />
                 <Button Style="{StaticResource ToolButton}" Command="{Binding OpenScannerCommand}" ToolTip="Descobrir devices industriais numa faixa de IPs">
                     <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Glyph}" Text="&#xE721;" /><TextBlock Text="Scanner" /></StackPanel>
                 </Button>
@@ -115,17 +120,17 @@
                 <Button Style="{StaticResource ToolButton}" Command="{Binding OpenHmiCommand}" ToolTip="Montar uma tela de teste (IHM) com lâmpadas, botões, mostradores e setpoints ligados às variáveis">
                     <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Glyph}" Text="&#xE7F4;" /><TextBlock Text="IHM" /></StackPanel>
                 </Button>
-                <Rectangle Width="1" Fill="{StaticResource BorderBrush}" Margin="6,2" />
+                <Rectangle Width="1" Fill="{DynamicResource BorderBrush}" Margin="6,2" />
                 <Button Style="{StaticResource ToolButton}" Command="{Binding ToggleRecordingCommand}"
                         ToolTip="Grava continuamente cada leitura dos itens monitorados num CSV até você clicar em 'Parar gravação' (Ctrl+R)">
                     <StackPanel Orientation="Horizontal">
                         <TextBlock Text="&#xE7C8;">
                             <TextBlock.Style>
                                 <Style TargetType="TextBlock" BasedOn="{StaticResource Glyph}">
-                                    <Setter Property="Foreground" Value="{StaticResource MutedBrush}" />
+                                    <Setter Property="Foreground" Value="{DynamicResource MutedBrush}" />
                                     <Style.Triggers>
                                         <DataTrigger Binding="{Binding IsRecording}" Value="True">
-                                            <Setter Property="Foreground" Value="{StaticResource BadBrush}" />
+                                            <Setter Property="Foreground" Value="{DynamicResource BadBrush}" />
                                         </DataTrigger>
                                     </Style.Triggers>
                                 </Style>
@@ -134,6 +139,9 @@
                         <TextBlock Text="{Binding RecordButtonText}" />
                     </StackPanel>
                 </Button>
+                <Button Style="{StaticResource ToolButton}" Command="{Binding ToggleThemeCommand}" ToolTip="{Binding ThemeButtonText}">
+                    <TextBlock Style="{StaticResource Glyph}" Text="&#xE706;" Margin="0" />
+                </Button>
                 <Button Style="{StaticResource ToolButton}" Command="{Binding AboutCommand}" ToolTip="Sobre">
                     <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Glyph}" Text="&#xE946;" /><TextBlock Text="Sobre" /></StackPanel>
                 </Button>
@@ -141,11 +149,11 @@
         </Border>
 
         <!-- ===================== Barra de status ===================== -->
-        <Border DockPanel.Dock="Bottom" Background="{StaticResource SurfaceBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,1,0,0" Padding="10,4">
+        <Border DockPanel.Dock="Bottom" Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,1,0,0" Padding="10,4">
             <DockPanel>
-                <TextBlock DockPanel.Dock="Right" Text="{Binding Summary}" Foreground="{StaticResource MutedBrush}" />
-                <TextBlock DockPanel.Dock="Right" Text="{Binding RecordingText}" Foreground="{StaticResource BadBrush}" FontWeight="SemiBold" Margin="0,0,20,0" />
-                <TextBlock DockPanel.Dock="Right" Text="{Binding ActiveAlarmText}" Foreground="{StaticResource BadBrush}" FontWeight="Bold" Margin="0,0,20,0" />
+                <TextBlock DockPanel.Dock="Right" Text="{Binding Summary}" Foreground="{DynamicResource MutedBrush}" />
+                <TextBlock DockPanel.Dock="Right" Text="{Binding RecordingText}" Foreground="{DynamicResource BadBrush}" FontWeight="SemiBold" Margin="0,0,20,0" />
+                <TextBlock DockPanel.Dock="Right" Text="{Binding ActiveAlarmText}" Foreground="{DynamicResource BadBrush}" FontWeight="Bold" Margin="0,0,20,0" />
                 <TextBlock Text="{Binding StatusText}" TextTrimming="CharacterEllipsis" />
             </DockPanel>
         </Border>
@@ -206,20 +214,15 @@
                                     </Style>
                                 </TreeView.ItemContainerStyle>
                                 <TreeView.Resources>
-                                    <!-- Seleção suave (substitui o azul forte do Windows, que deixava o texto ilegível) -->
-                                    <SolidColorBrush x:Key="{x:Static SystemColors.HighlightBrushKey}" Color="#E8F1FB" />
-                                    <SolidColorBrush x:Key="{x:Static SystemColors.HighlightTextBrushKey}" Color="#1F2328" />
-                                    <SolidColorBrush x:Key="{x:Static SystemColors.InactiveSelectionHighlightBrushKey}" Color="#EEF1F5" />
-                                    <SolidColorBrush x:Key="{x:Static SystemColors.InactiveSelectionHighlightTextBrushKey}" Color="#1F2328" />
                                     <HierarchicalDataTemplate DataType="{x:Type vm:ConnectionViewModel}" ItemsSource="{Binding Nodes}">
                                         <Grid Margin="0,4,0,4" Width="270">
                                             <Grid.ToolTip>
                                                 <StackPanel MaxWidth="460">
                                                     <TextBlock Text="{Binding Name}" FontWeight="SemiBold" />
-                                                    <TextBlock Text="{Binding Protocol}" Foreground="#57606A" />
-                                                    <TextBlock Text="{Binding Endpoint}" FontFamily="Consolas" TextWrapping="Wrap" Margin="0,4,0,0" />
+                                                    <TextBlock Text="{Binding Protocol}" Foreground="{DynamicResource MutedBrush}" />
+                                                    <TextBlock Text="{Binding Endpoint}" FontFamily="{StaticResource MonoFont}" TextWrapping="Wrap" Margin="0,4,0,0" />
                                                     <TextBlock Text="{Binding ItemCountText}" />
-                                                    <TextBlock Text="{Binding Status}" TextWrapping="Wrap" Foreground="#57606A" Margin="0,4,0,0" />
+                                                    <TextBlock Text="{Binding Status}" TextWrapping="Wrap" Foreground="{DynamicResource MutedBrush}" Margin="0,4,0,0" />
                                                 </StackPanel>
                                             </Grid.ToolTip>
                                             <Grid.ColumnDefinitions>
@@ -261,12 +264,12 @@
                                             <Border Grid.Column="2" CornerRadius="9" Padding="7,1,8,1" VerticalAlignment="Center">
                                                 <Border.Style>
                                                     <Style TargetType="Border">
-                                                        <Setter Property="Background" Value="#EEF1F4" />
+                                                        <Setter Property="Background" Value="{DynamicResource NeutralSoftBrush}" />
                                                         <Style.Triggers>
-                                                            <DataTrigger Binding="{Binding StateKind}" Value="Connected"><Setter Property="Background" Value="#DAFBE1" /></DataTrigger>
-                                                            <DataTrigger Binding="{Binding StateKind}" Value="Connecting"><Setter Property="Background" Value="#DDF4FF" /></DataTrigger>
-                                                            <DataTrigger Binding="{Binding StateKind}" Value="Reconnecting"><Setter Property="Background" Value="#FFF8C5" /></DataTrigger>
-                                                            <DataTrigger Binding="{Binding StateKind}" Value="Failed"><Setter Property="Background" Value="#FFEBE9" /></DataTrigger>
+                                                            <DataTrigger Binding="{Binding StateKind}" Value="Connected"><Setter Property="Background" Value="{DynamicResource GoodSoftBrush}" /></DataTrigger>
+                                                            <DataTrigger Binding="{Binding StateKind}" Value="Connecting"><Setter Property="Background" Value="{DynamicResource InfoSoftBrush}" /></DataTrigger>
+                                                            <DataTrigger Binding="{Binding StateKind}" Value="Reconnecting"><Setter Property="Background" Value="{DynamicResource WarnSoftBrush}" /></DataTrigger>
+                                                            <DataTrigger Binding="{Binding StateKind}" Value="Failed"><Setter Property="Background" Value="{DynamicResource BadSoftBrush}" /></DataTrigger>
                                                         </Style.Triggers>
                                                     </Style>
                                                 </Border.Style>
@@ -274,12 +277,12 @@
                                                     <Ellipse Width="7" Height="7" Margin="0,0,5,0" VerticalAlignment="Center">
                                                         <Ellipse.Style>
                                                             <Style TargetType="Ellipse">
-                                                                <Setter Property="Fill" Value="#8C959F" />
+                                                                <Setter Property="Fill" Value="{DynamicResource NeutralBrush}" />
                                                                 <Style.Triggers>
-                                                                    <DataTrigger Binding="{Binding StateKind}" Value="Connected"><Setter Property="Fill" Value="#1A7F37" /></DataTrigger>
-                                                                    <DataTrigger Binding="{Binding StateKind}" Value="Connecting"><Setter Property="Fill" Value="#0969DA" /></DataTrigger>
-                                                                    <DataTrigger Binding="{Binding StateKind}" Value="Reconnecting"><Setter Property="Fill" Value="#BF8700" /></DataTrigger>
-                                                                    <DataTrigger Binding="{Binding StateKind}" Value="Failed"><Setter Property="Fill" Value="#CF222E" /></DataTrigger>
+                                                                    <DataTrigger Binding="{Binding StateKind}" Value="Connected"><Setter Property="Fill" Value="{DynamicResource GoodBrush}" /></DataTrigger>
+                                                                    <DataTrigger Binding="{Binding StateKind}" Value="Connecting"><Setter Property="Fill" Value="{DynamicResource InfoBrush}" /></DataTrigger>
+                                                                    <DataTrigger Binding="{Binding StateKind}" Value="Reconnecting"><Setter Property="Fill" Value="{DynamicResource WarnBrush}" /></DataTrigger>
+                                                                    <DataTrigger Binding="{Binding StateKind}" Value="Failed"><Setter Property="Fill" Value="{DynamicResource BadBrush}" /></DataTrigger>
                                                                 </Style.Triggers>
                                                             </Style>
                                                         </Ellipse.Style>
@@ -287,12 +290,12 @@
                                                     <TextBlock Text="{Binding StateText}" FontSize="11" FontWeight="SemiBold">
                                                         <TextBlock.Style>
                                                             <Style TargetType="TextBlock">
-                                                                <Setter Property="Foreground" Value="#57606A" />
+                                                                <Setter Property="Foreground" Value="{DynamicResource MutedBrush}" />
                                                                 <Style.Triggers>
-                                                                    <DataTrigger Binding="{Binding StateKind}" Value="Connected"><Setter Property="Foreground" Value="#1A7F37" /></DataTrigger>
-                                                                    <DataTrigger Binding="{Binding StateKind}" Value="Connecting"><Setter Property="Foreground" Value="#0969DA" /></DataTrigger>
-                                                                    <DataTrigger Binding="{Binding StateKind}" Value="Reconnecting"><Setter Property="Foreground" Value="#9A6700" /></DataTrigger>
-                                                                    <DataTrigger Binding="{Binding StateKind}" Value="Failed"><Setter Property="Foreground" Value="#CF222E" /></DataTrigger>
+                                                                    <DataTrigger Binding="{Binding StateKind}" Value="Connected"><Setter Property="Foreground" Value="{DynamicResource GoodBrush}" /></DataTrigger>
+                                                                    <DataTrigger Binding="{Binding StateKind}" Value="Connecting"><Setter Property="Foreground" Value="{DynamicResource InfoBrush}" /></DataTrigger>
+                                                                    <DataTrigger Binding="{Binding StateKind}" Value="Reconnecting"><Setter Property="Foreground" Value="{DynamicResource WarnBrush}" /></DataTrigger>
+                                                                    <DataTrigger Binding="{Binding StateKind}" Value="Failed"><Setter Property="Foreground" Value="{DynamicResource BadBrush}" /></DataTrigger>
                                                                 </Style.Triggers>
                                                             </Style>
                                                         </TextBlock.Style>
@@ -301,8 +304,8 @@
                                             </Border>
 
                                             <!-- Endpoint + nº de itens -->
-                                            <TextBlock Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" Text="{Binding Subtitle}" FontFamily="Consolas"
-                                                       FontSize="11" Foreground="#57606A" Margin="0,3,0,0" TextTrimming="CharacterEllipsis" />
+                                            <TextBlock Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" Text="{Binding Subtitle}" FontFamily="{StaticResource MonoFont}"
+                                                       FontSize="11" Foreground="{DynamicResource MutedBrush}" Margin="0,3,0,0" TextTrimming="CharacterEllipsis" />
 
                                             <!-- Detalhe só em falha/reconexão -->
                                             <TextBlock Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2" Text="{Binding Status}" FontSize="11"
@@ -310,9 +313,9 @@
                                                        Visibility="{Binding ShowDetail, Converter={StaticResource BoolToVis}}">
                                                 <TextBlock.Style>
                                                     <Style TargetType="TextBlock">
-                                                        <Setter Property="Foreground" Value="#9A6700" />
+                                                        <Setter Property="Foreground" Value="{DynamicResource WarnBrush}" />
                                                         <Style.Triggers>
-                                                            <DataTrigger Binding="{Binding StateKind}" Value="Failed"><Setter Property="Foreground" Value="#CF222E" /></DataTrigger>
+                                                            <DataTrigger Binding="{Binding StateKind}" Value="Failed"><Setter Property="Foreground" Value="{DynamicResource BadBrush}" /></DataTrigger>
                                                         </Style.Triggers>
                                                     </Style>
                                                 </TextBlock.Style>
@@ -321,10 +324,10 @@
                                     </HierarchicalDataTemplate>
                                     <HierarchicalDataTemplate DataType="{x:Type vm:TagNodeViewModel}" ItemsSource="{Binding Children}">
                                         <StackPanel Orientation="Horizontal" ToolTip="{Binding ToolTip}">
-                                            <TextBlock Text="{Binding Glyph}" FontFamily="Segoe MDL2 Assets" FontSize="12" Margin="0,0,6,0" VerticalAlignment="Center" Foreground="#0F6CBD" />
+                                            <TextBlock Text="{Binding Glyph}" FontFamily="Segoe MDL2 Assets" FontSize="12" Margin="0,0,6,0" VerticalAlignment="Center" Foreground="{DynamicResource MutedBrush}" />
                                             <TextBlock Text="{Binding Name}" VerticalAlignment="Center" />
                                             <TextBlock Text="{Binding Subtitle}" Visibility="{Binding HasSubtitle, Converter={StaticResource BoolToVis}}"
-                                                       FontFamily="Consolas" FontSize="10.5" Foreground="#8C959F" Margin="8,0,0,0" VerticalAlignment="Center" />
+                                                       FontFamily="{StaticResource MonoFont}" FontSize="10.5" Foreground="{DynamicResource SubtleBrush}" Margin="8,0,0,0" VerticalAlignment="Center" />
                                             <!-- "+": cria uma variável nesta pasta (DB de S7, área Modbus) -->
                                             <Button Visibility="{Binding CanAddVariable, Converter={StaticResource BoolToVis}}"
                                                     Click="AddVariableButton_Click" ToolTip="Adicionar variável nesta pasta"
@@ -333,12 +336,12 @@
                                                     <ControlTemplate TargetType="Button">
                                                         <Border x:Name="Bg" Background="Transparent" CornerRadius="4">
                                                             <TextBlock x:Name="Plus" Text="&#xE710;" FontFamily="Segoe MDL2 Assets" FontSize="10"
-                                                                       Foreground="#8C959F" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                                                       Foreground="{DynamicResource SubtleBrush}" HorizontalAlignment="Center" VerticalAlignment="Center" />
                                                         </Border>
                                                         <ControlTemplate.Triggers>
                                                             <Trigger Property="IsMouseOver" Value="True">
-                                                                <Setter TargetName="Bg" Property="Background" Value="#DDF4FF" />
-                                                                <Setter TargetName="Plus" Property="Foreground" Value="#0F6CBD" />
+                                                                <Setter TargetName="Bg" Property="Background" Value="{DynamicResource HoverBrush}" />
+                                                                <Setter TargetName="Plus" Property="Foreground" Value="{DynamicResource AccentBrush}" />
                                                             </Trigger>
                                                         </ControlTemplate.Triggers>
                                                     </ControlTemplate>
@@ -361,7 +364,7 @@
                                         </Style.Triggers>
                                     </Style>
                                 </StackPanel.Style>
-                                <TextBlock Text="&#xE968;" FontFamily="Segoe MDL2 Assets" FontSize="34" Foreground="#B0B7C0" HorizontalAlignment="Center" />
+                                <TextBlock Text="&#xE968;" FontFamily="Segoe MDL2 Assets" FontSize="34" Foreground="{DynamicResource SubtleBrush}" HorizontalAlignment="Center" />
                                 <TextBlock Text="Nenhuma conexão no projeto" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,8,0,4" />
                                 <TextBlock Text="Crie uma conexão para começar a testar Modbus, OPC UA, MQTT, Siemens S7, EtherNet/IP, Mitsubishi ou Omron." Style="{StaticResource Muted}" TextAlignment="Center" MaxWidth="230" />
                                 <Button Content="Nova conexão" Style="{StaticResource PrimaryButton}" Command="{Binding NewConnectionCommand}" Margin="0,12,0,0" HorizontalAlignment="Center" />
@@ -389,11 +392,11 @@
                                     <Style TargetType="TextBlock">
                                         <Setter Property="VerticalAlignment" Value="Center" />
                                         <Setter Property="Margin" Value="0,0,5,0" />
-                                        <Setter Property="Foreground" Value="{StaticResource MutedBrush}" />
+                                        <Setter Property="Foreground" Value="{DynamicResource MutedBrush}" />
                                     </Style>
                                 </WrapPanel.Resources>
                                 <TextBlock Text="Endereço" />
-                                <TextBox Width="260" Margin="0,0,12,0" Text="{Binding ManualAddress, UpdateSourceTrigger=PropertyChanged}" FontFamily="Consolas">
+                                <TextBox Width="260" Margin="0,0,12,0" Text="{Binding ManualAddress, UpdateSourceTrigger=PropertyChanged}" FontFamily="{StaticResource MonoFont}">
                                     <TextBox.InputBindings>
                                         <KeyBinding Key="Enter" Command="{Binding AddManualWatchCommand}" />
                                     </TextBox.InputBindings>
@@ -407,12 +410,12 @@
                                 <TextBlock Text="Ciclo (ms)" ToolTip="Intervalo de polling ou de amostragem (OPC UA)" />
                                 <TextBox Width="60" Margin="0,0,12,0" Text="{Binding PollIntervalMs, UpdateSourceTrigger=PropertyChanged}" />
                                 <Button Style="{StaticResource PrimaryButton}" Command="{Binding AddManualWatchCommand}">
-                                    <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Glyph}" Text="&#xE710;" Foreground="White" FontSize="12" Margin="0,0,6,0" /><TextBlock Text="Monitorar" Foreground="White" Margin="0" /></StackPanel>
+                                    <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Glyph}" Text="&#xE710;" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" FontSize="12" Margin="0,0,6,0" /><TextBlock Text="Monitorar" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" Margin="0" /></StackPanel>
                                 </Button>
                                 <Button Command="{Binding DetectTypeCommand}" Visibility="{Binding CanDetectType, Converter={StaticResource BoolToVis}}"
                                         ToolTip="Lê o registrador e mostra todas as interpretações (UInt16, Int16, Float32 em todas as ordens...). Só para registradores HR/IR: Coils e Discrete Inputs são bits"
                                         ToolTipService.ShowOnDisabled="True">
-                                    <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Glyph}" Text="&#xE721;" FontSize="12" Margin="0,0,6,0" /><TextBlock Text="Detectar tipo" Foreground="{StaticResource TextBrush}" Margin="0" /></StackPanel>
+                                    <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Glyph}" Text="&#xE721;" FontSize="12" Margin="0,0,6,0" /><TextBlock Text="Detectar tipo" Foreground="{DynamicResource TextBrush}" Margin="0" /></StackPanel>
                                 </Button>
                             </WrapPanel>
                             <TextBlock Text="{Binding AddressHelp}" Style="{StaticResource Muted}" Margin="0,6,0,0" />
@@ -446,14 +449,14 @@
                                     <Style TargetType="DataGridRow">
                                         <Style.Triggers>
                                             <DataTrigger Binding="{Binding Quality}" Value="Bad">
-                                                <Setter Property="Background" Value="{StaticResource BadRowBrush}" />
+                                                <Setter Property="Background" Value="{DynamicResource BadRowBrush}" />
                                             </DataTrigger>
                                             <DataTrigger Binding="{Binding Quality}" Value="Uncertain">
-                                                <Setter Property="Foreground" Value="{StaticResource MutedBrush}" />
+                                                <Setter Property="Foreground" Value="{DynamicResource MutedBrush}" />
                                             </DataTrigger>
                                             <DataTrigger Binding="{Binding IsInAlarm}" Value="True">
-                                                <Setter Property="Background" Value="#FFEBE9" />
-                                                <Setter Property="Foreground" Value="#A40E26" />
+                                                <Setter Property="Background" Value="{DynamicResource BadSoftBrush}" />
+                                                <Setter Property="Foreground" Value="{DynamicResource BadBrush}" />
                                             </DataTrigger>
                                         </Style.Triggers>
                                     </Style>
@@ -467,7 +470,7 @@
                                             <DataTemplate>
                                                 <StackPanel VerticalAlignment="Center" ToolTip="{Binding LabelToolTip}">
                                                     <TextBlock Text="{Binding Label}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
-                                                    <TextBlock Text="{Binding AddressText}" FontFamily="Consolas" FontSize="10.5" Foreground="#8C959F"
+                                                    <TextBlock Text="{Binding AddressText}" FontFamily="{StaticResource MonoFont}" FontSize="10.5" Foreground="{DynamicResource SubtleBrush}"
                                                                TextTrimming="CharacterEllipsis"
                                                                Visibility="{Binding ShowAddressUnderName, Converter={StaticResource BoolToVis}}" />
                                                 </StackPanel>
@@ -495,8 +498,8 @@
                                                             </Style.Triggers>
                                                         </Style>
                                                     </StackPanel.Style>
-                                                    <TextBlock Text="{Binding ValueNumberText}" FontFamily="Consolas" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
-                                                    <TextBlock Text="{Binding Unit}" Foreground="#8C959F" Margin="4,0,0,0" />
+                                                    <TextBlock Text="{Binding ValueNumberText}" FontFamily="{StaticResource MonoFont}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                                                    <TextBlock Text="{Binding Unit}" Foreground="{DynamicResource MutedBrush}" Margin="4,0,0,0" />
                                                 </StackPanel>
                                             </DataTemplate>
                                         </DataGridTemplateColumn.CellTemplate>
@@ -509,10 +512,10 @@
                                                 <Border CornerRadius="9" Padding="7,1,9,1" HorizontalAlignment="Left" VerticalAlignment="Center">
                                                     <Border.Style>
                                                         <Style TargetType="Border">
-                                                            <Setter Property="Background" Value="#FFF8C5" />
+                                                            <Setter Property="Background" Value="{DynamicResource WarnSoftBrush}" />
                                                             <Style.Triggers>
-                                                                <DataTrigger Binding="{Binding Quality}" Value="Good"><Setter Property="Background" Value="#DAFBE1" /></DataTrigger>
-                                                                <DataTrigger Binding="{Binding Quality}" Value="Bad"><Setter Property="Background" Value="#FFEBE9" /></DataTrigger>
+                                                                <DataTrigger Binding="{Binding Quality}" Value="Good"><Setter Property="Background" Value="{DynamicResource GoodSoftBrush}" /></DataTrigger>
+                                                                <DataTrigger Binding="{Binding Quality}" Value="Bad"><Setter Property="Background" Value="{DynamicResource BadSoftBrush}" /></DataTrigger>
                                                             </Style.Triggers>
                                                         </Style>
                                                     </Border.Style>
@@ -520,10 +523,10 @@
                                                         <Ellipse Width="6" Height="6" Margin="0,0,5,0" VerticalAlignment="Center">
                                                             <Ellipse.Style>
                                                                 <Style TargetType="Ellipse">
-                                                                    <Setter Property="Fill" Value="{StaticResource WarnBrush}" />
+                                                                    <Setter Property="Fill" Value="{DynamicResource WarnBrush}" />
                                                                     <Style.Triggers>
-                                                                        <DataTrigger Binding="{Binding Quality}" Value="Good"><Setter Property="Fill" Value="{StaticResource GoodBrush}" /></DataTrigger>
-                                                                        <DataTrigger Binding="{Binding Quality}" Value="Bad"><Setter Property="Fill" Value="{StaticResource BadBrush}" /></DataTrigger>
+                                                                        <DataTrigger Binding="{Binding Quality}" Value="Good"><Setter Property="Fill" Value="{DynamicResource GoodBrush}" /></DataTrigger>
+                                                                        <DataTrigger Binding="{Binding Quality}" Value="Bad"><Setter Property="Fill" Value="{DynamicResource BadBrush}" /></DataTrigger>
                                                                     </Style.Triggers>
                                                                 </Style>
                                                             </Ellipse.Style>
@@ -531,10 +534,10 @@
                                                         <TextBlock Text="{Binding Quality}" FontSize="11.5" FontWeight="SemiBold">
                                                             <TextBlock.Style>
                                                                 <Style TargetType="TextBlock">
-                                                                    <Setter Property="Foreground" Value="{StaticResource WarnBrush}" />
+                                                                    <Setter Property="Foreground" Value="{DynamicResource WarnBrush}" />
                                                                     <Style.Triggers>
-                                                                        <DataTrigger Binding="{Binding Quality}" Value="Good"><Setter Property="Foreground" Value="{StaticResource GoodBrush}" /></DataTrigger>
-                                                                        <DataTrigger Binding="{Binding Quality}" Value="Bad"><Setter Property="Foreground" Value="{StaticResource BadBrush}" /></DataTrigger>
+                                                                        <DataTrigger Binding="{Binding Quality}" Value="Good"><Setter Property="Foreground" Value="{DynamicResource GoodBrush}" /></DataTrigger>
+                                                                        <DataTrigger Binding="{Binding Quality}" Value="Bad"><Setter Property="Foreground" Value="{DynamicResource BadBrush}" /></DataTrigger>
                                                                     </Style.Triggers>
                                                                 </Style>
                                                             </TextBlock.Style>
@@ -551,10 +554,10 @@
                                                 <TextBlock Text="{Binding AlarmText}" FontWeight="SemiBold" VerticalAlignment="Center" ToolTip="{Binding AlarmLimitsText}">
                                                     <TextBlock.Style>
                                                         <Style TargetType="TextBlock">
-                                                            <Setter Property="Foreground" Value="#1A7F37" />
+                                                            <Setter Property="Foreground" Value="{DynamicResource GoodBrush}" />
                                                             <Style.Triggers>
                                                                 <DataTrigger Binding="{Binding IsInAlarm}" Value="True">
-                                                                    <Setter Property="Foreground" Value="#CF222E" />
+                                                                    <Setter Property="Foreground" Value="{DynamicResource BadBrush}" />
                                                                 </DataTrigger>
                                                             </Style.Triggers>
                                                         </Style>
@@ -564,10 +567,10 @@
                                         </DataGridTemplateColumn.CellTemplate>
                                     </DataGridTemplateColumn>
 
-                                    <DataGridTextColumn Header="Timestamp" MinWidth="100" Binding="{Binding Timestamp, Mode=OneWay, StringFormat=HH:mm:ss.fff}" FontFamily="Consolas" Foreground="#57606A" />
+                                    <DataGridTextColumn Header="Timestamp" MinWidth="100" Binding="{Binding Timestamp, Mode=OneWay, StringFormat=HH:mm:ss.fff}" FontFamily="{StaticResource MonoFont}" Foreground="{DynamicResource MutedBrush}" />
 
                                     <!-- Colunas técnicas: escondidas por padrão (botão direito no cabeçalho para mostrar) -->
-                                    <DataGridTextColumn Header="Endereço" MinWidth="170" Binding="{Binding AddressText, Mode=OneWay}" FontFamily="Consolas">
+                                    <DataGridTextColumn Header="Endereço" MinWidth="170" Binding="{Binding AddressText, Mode=OneWay}" FontFamily="{StaticResource MonoFont}">
                                         <DataGridTextColumn.ElementStyle>
                                             <Style TargetType="TextBlock">
                                                 <Setter Property="TextTrimming" Value="CharacterEllipsis" />
@@ -611,7 +614,7 @@
                                 <DockPanel Margin="6,4,6,6">
                                     <DockPanel DockPanel.Dock="Top" Margin="0,0,0,6">
                                         <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
-                                            <TextBlock Text="Janela" VerticalAlignment="Center" Margin="0,0,6,0" Foreground="{StaticResource MutedBrush}" />
+                                            <TextBlock Text="Janela" VerticalAlignment="Center" Margin="0,0,6,0" Foreground="{DynamicResource MutedBrush}" />
                                             <ComboBox Width="80" ItemsSource="{Binding TrendWindows}" DisplayMemberPath="Label" SelectedValuePath="Seconds"
                                                       SelectedValue="{Binding TrendWindowSeconds}" Margin="0,0,12,0" />
                                             
@@ -623,7 +626,7 @@
                                             <Run Text="{Binding SelectedWatchItem.ConnectionName, Mode=OneWay}" FontWeight="SemiBold" />
                                             <Run Text="{Binding SelectedWatchItem.Label, Mode=OneWay}" />
                                             <Run Text="=" />
-                                            <Run Text="{Binding SelectedWatchItem.ValueText, Mode=OneWay}" FontWeight="SemiBold" Foreground="#0F6CBD" />
+                                            <Run Text="{Binding SelectedWatchItem.ValueText, Mode=OneWay}" FontWeight="SemiBold" Foreground="{DynamicResource StrongTextBrush}" />
                                         </TextBlock>
                                     </DockPanel>
                                     <controls:TrendChart x:Name="TrendChartControl" Items="{Binding TrendItems}" WindowSeconds="{Binding TrendWindowSeconds}"
@@ -636,10 +639,10 @@
                                         <TextBlock Text="&#xE7BA;" FontSize="12">
                                             <TextBlock.Style>
                                                 <Style TargetType="TextBlock" BasedOn="{StaticResource Glyph}">
-                                                    <Setter Property="Foreground" Value="{StaticResource BadBrush}" />
+                                                    <Setter Property="Foreground" Value="{DynamicResource BadBrush}" />
                                                     <Style.Triggers>
                                                         <DataTrigger Binding="{Binding UnacknowledgedCount}" Value="0">
-                                                            <Setter Property="Foreground" Value="{StaticResource AccentBrush}" />
+                                                            <Setter Property="Foreground" Value="{DynamicResource AccentBrush}" />
                                                         </DataTrigger>
                                                     </Style.Triggers>
                                                 </Style>
@@ -661,16 +664,16 @@
                                         <TextBlock Style="{StaticResource Muted}" VerticalAlignment="Center"
                                                    Text="Configure limites alto/baixo e falha de comunicação no item (duplo clique ou F2). Eventos novos ficam em vermelho até serem reconhecidos." />
                                     </DockPanel>
-                                    <DataGrid ItemsSource="{Binding Alarms}" BorderThickness="1" BorderBrush="{StaticResource BorderBrush}">
+                                    <DataGrid ItemsSource="{Binding Alarms}" BorderThickness="1" BorderBrush="{DynamicResource BorderBrush}">
                                         <DataGrid.RowStyle>
                                             <Style TargetType="DataGridRow">
                                                 <Style.Triggers>
                                                     <DataTrigger Binding="{Binding Acknowledged}" Value="False">
-                                                        <Setter Property="Foreground" Value="#CF222E" />
+                                                        <Setter Property="Foreground" Value="{DynamicResource BadBrush}" />
                                                         <Setter Property="FontWeight" Value="SemiBold" />
                                                     </DataTrigger>
                                                     <DataTrigger Binding="{Binding IsReturnToNormal}" Value="True">
-                                                        <Setter Property="Foreground" Value="#1A7F37" />
+                                                        <Setter Property="Foreground" Value="{DynamicResource GoodBrush}" />
                                                     </DataTrigger>
                                                 </Style.Triggers>
                                             </Style>
@@ -679,9 +682,9 @@
                                             <DataGridTextColumn Header="Hora" Binding="{Binding Time, Mode=OneWay}" Width="110" />
                                             <DataGridTextColumn Header="Conexão" Binding="{Binding Connection, Mode=OneWay}" Width="120" />
                                             <DataGridTextColumn Header="Item" Binding="{Binding Item, Mode=OneWay}" Width="160" />
-                                            <DataGridTextColumn Header="Endereço" Binding="{Binding Address, Mode=OneWay}" Width="160" FontFamily="Consolas" />
+                                            <DataGridTextColumn Header="Endereço" Binding="{Binding Address, Mode=OneWay}" Width="160" FontFamily="{StaticResource MonoFont}" />
                                             <DataGridTextColumn Header="Evento" Binding="{Binding Description, Mode=OneWay}" Width="220" />
-                                            <DataGridTextColumn Header="Valor" Binding="{Binding Value, Mode=OneWay}" Width="*" FontFamily="Consolas" />
+                                            <DataGridTextColumn Header="Valor" Binding="{Binding Value, Mode=OneWay}" Width="*" FontFamily="{StaticResource MonoFont}" />
                                         </DataGrid.Columns>
                                     </DataGrid>
                                 </DockPanel>
@@ -694,7 +697,7 @@
                                     <TextBlock Style="{StaticResource Muted}" Margin="0,0,0,8">
                                         <Run Text="Item selecionado:" />
                                         <Run Text="{Binding SelectedWatchItem.ConnectionName, Mode=OneWay}" FontWeight="SemiBold" />
-                                        <Run Text="{Binding SelectedWatchItem.AddressText, Mode=OneWay}" FontFamily="Consolas" />
+                                        <Run Text="{Binding SelectedWatchItem.AddressText, Mode=OneWay}" FontFamily="{StaticResource MonoFont}" />
                                         <Run Text="· tipo" />
                                         <Run Text="{Binding SelectedWatchItem.DataType, Mode=OneWay}" />
                                         <Run Text="· valor atual" />
@@ -702,7 +705,7 @@
                                     </TextBlock>
                                     <StackPanel Orientation="Horizontal">
                                         <TextBlock Text="Novo valor" VerticalAlignment="Center" Margin="0,0,8,0" />
-                                        <TextBox Width="240" Margin="0,0,8,0" FontFamily="Consolas" Text="{Binding WriteValue, UpdateSourceTrigger=PropertyChanged}">
+                                        <TextBox Width="240" Margin="0,0,8,0" FontFamily="{StaticResource MonoFont}" Text="{Binding WriteValue, UpdateSourceTrigger=PropertyChanged}">
                                             <TextBox.InputBindings>
                                                 <KeyBinding Key="Enter" Modifiers="Control" Command="{Binding WriteCommand}" />
                                             </TextBox.InputBindings>
@@ -736,7 +739,7 @@
                             </Button>
                         </StackPanel>
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                            <TextBlock Text="&#xE71C;" FontFamily="Segoe MDL2 Assets" VerticalAlignment="Center" Foreground="{StaticResource MutedBrush}" Margin="0,0,6,0" />
+                            <TextBlock Text="&#xE71C;" FontFamily="Segoe MDL2 Assets" VerticalAlignment="Center" Foreground="{DynamicResource MutedBrush}" Margin="0,0,6,0" />
                             <TextBox Width="220" Text="{Binding Logs.Filter, UpdateSourceTrigger=PropertyChanged, Delay=250}" ToolTip="Filtrar por texto, origem, tipo ou bytes" />
                             <CheckBox Content="Capturar tráfego (TX/RX)" IsChecked="{Binding Logs.CaptureTraffic}" Margin="14,0,0,0" VerticalAlignment="Center" />
                             <CheckBox Content="Só erros e avisos" IsChecked="{Binding Logs.OnlyErrors}" Margin="14,0,0,0" VerticalAlignment="Center" />
@@ -744,18 +747,18 @@
                         </StackPanel>
                     </DockPanel>
 
-                    <ListView x:Name="LogList" ItemsSource="{Binding Logs.View}" FontFamily="Consolas" FontSize="12" BorderThickness="0,1,0,0"
-                              BorderBrush="{StaticResource BorderBrush}" MouseDoubleClick="LogList_MouseDoubleClick"
+                    <ListView x:Name="LogList" ItemsSource="{Binding Logs.View}" FontFamily="{StaticResource MonoFont}" FontSize="12" BorderThickness="0,1,0,0"
+                              BorderBrush="{DynamicResource BorderBrush}" MouseDoubleClick="LogList_MouseDoubleClick"
                               VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling">
                         <ListView.ItemContainerStyle>
-                            <Style TargetType="ListViewItem">
+                            <Style TargetType="ListViewItem" BasedOn="{StaticResource {x:Type ListViewItem}}">
                                 <Setter Property="Padding" Value="0" />
                                 <Style.Triggers>
-                                    <DataTrigger Binding="{Binding Kind}" Value="TX"><Setter Property="Foreground" Value="#0F6CBD" /></DataTrigger>
-                                    <DataTrigger Binding="{Binding Kind}" Value="RX"><Setter Property="Foreground" Value="#1A7F37" /></DataTrigger>
-                                    <DataTrigger Binding="{Binding Kind}" Value="TRACE"><Setter Property="Foreground" Value="#6E40C9" /></DataTrigger>
-                                    <DataTrigger Binding="{Binding Kind}" Value="ERRO"><Setter Property="Foreground" Value="#CF222E" /></DataTrigger>
-                                    <DataTrigger Binding="{Binding Kind}" Value="AVISO"><Setter Property="Foreground" Value="#9A6700" /></DataTrigger>
+                                    <DataTrigger Binding="{Binding Kind}" Value="TX"><Setter Property="Foreground" Value="{DynamicResource LogTxBrush}" /></DataTrigger>
+                                    <DataTrigger Binding="{Binding Kind}" Value="RX"><Setter Property="Foreground" Value="{DynamicResource LogRxBrush}" /></DataTrigger>
+                                    <DataTrigger Binding="{Binding Kind}" Value="TRACE"><Setter Property="Foreground" Value="{DynamicResource LogTraceBrush}" /></DataTrigger>
+                                    <DataTrigger Binding="{Binding Kind}" Value="ERRO"><Setter Property="Foreground" Value="{DynamicResource BadBrush}" /></DataTrigger>
+                                    <DataTrigger Binding="{Binding Kind}" Value="AVISO"><Setter Property="Foreground" Value="{DynamicResource WarnBrush}" /></DataTrigger>
                                     <DataTrigger Binding="{Binding Kind}" Value="WRITE"><Setter Property="FontWeight" Value="Bold" /></DataTrigger>
                                     <DataTrigger Binding="{Binding CanDecode}" Value="True">
                                         <Setter Property="ToolTip" Value="Duplo clique para decodificar o pacote byte a byte" />

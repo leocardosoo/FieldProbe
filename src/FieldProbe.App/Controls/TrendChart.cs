@@ -33,12 +33,15 @@ public sealed class TrendChart : FrameworkElement
         nameof(IsPaused), typeof(bool), typeof(TrendChart),
         new FrameworkPropertyMetadata(false, FrameworkPropertyMetadataOptions.AffectsRender, OnPausedChanged));
 
-    private static readonly Brush BackgroundBrush = Freeze(new SolidColorBrush(Colors.White));
-    private static readonly Brush TextBrush = Freeze(new SolidColorBrush(Color.FromRgb(0x65, 0x6D, 0x76)));
-    private static readonly Brush StrongTextBrush = Freeze(new SolidColorBrush(Color.FromRgb(0x1F, 0x23, 0x28)));
-    private static readonly Pen GridPen = Freeze(new Pen(Freeze(new SolidColorBrush(Color.FromRgb(0xEE, 0xF0, 0xF3))), 1));
-    private static readonly Pen AxisPen = Freeze(new Pen(Freeze(new SolidColorBrush(Color.FromRgb(0xDD, 0xE1, 0xE6))), 1));
-    private static readonly Pen AlarmPen = Freeze(new Pen(Freeze(new SolidColorBrush(Color.FromRgb(0xCF, 0x22, 0x2E))), 1) { DashStyle = DashStyles.Dash });
+    // Cores do tema ativo (Themes/Palette.*.xaml), relidas a cada desenho: a troca de tema vale na hora.
+    private Brush BackgroundBrush => Resource("ChartBackgroundBrush", Brushes.White);
+    private Brush TextBrush => Resource("MutedBrush", Brushes.DimGray);
+    private Brush StrongTextBrush => Resource("StrongTextBrush", Brushes.Black);
+    private Pen GridPen => Freeze(new Pen(Resource("ChartGridBrush", Brushes.WhiteSmoke), 1));
+    private Pen AxisPen => Freeze(new Pen(Resource("ChartAxisBrush", Brushes.LightGray), 1));
+    private Pen AlarmPen => Freeze(new Pen(Resource("BadBrush", Brushes.Red), 1) { DashStyle = DashStyles.Dash });
+
+    private Brush Resource(string key, Brush fallback) => TryFindResource(key) as Brush ?? fallback;
     private static readonly Typeface Font = new("Segoe UI");
     private static readonly Typeface BoldFont = new(new FontFamily("Segoe UI"), FontStyles.Normal, FontWeights.SemiBold, FontStretches.Normal);
 
@@ -53,8 +56,17 @@ public sealed class TrendChart : FrameworkElement
         {
             if (!IsPaused && IsVisible) InvalidateVisual();
         };
-        Loaded += (_, _) => _timer.Start();
-        Unloaded += (_, _) => _timer.Stop();
+        EventHandler themeChanged = (_, _) => InvalidateVisual();
+        Loaded += (_, _) =>
+        {
+            _timer.Start();
+            Services.ThemeManager.ThemeChanged += themeChanged;
+        };
+        Unloaded += (_, _) =>
+        {
+            _timer.Stop();
+            Services.ThemeManager.ThemeChanged -= themeChanged;
+        };
         ClipToBounds = true;
     }
 

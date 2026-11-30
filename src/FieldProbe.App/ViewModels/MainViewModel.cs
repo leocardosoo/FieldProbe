@@ -81,6 +81,12 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         SaveProjectCommand = new RelayCommand(() => SaveProject(false));
         SaveProjectAsCommand = new RelayCommand(() => SaveProject(true));
         AboutCommand = new RelayCommand(DialogService.ShowAbout);
+        ToggleThemeCommand = new RelayCommand(() =>
+        {
+            ThemeManager.Toggle();
+            OnPropertyChanged(nameof(IsDarkTheme));
+            OnPropertyChanged(nameof(ThemeButtonText));
+        });
 
         EditWatchCommand = new RelayCommand(EditWatch, () => SelectedWatchItem is not null);
         DetectTypeCommand = new RelayCommand(DetectType, () => SelectedConnection is { IsOpen: true, Driver: IRegisterInspector } && IsRegisterAddress(ManualAddress));
@@ -267,6 +273,11 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     public ICommand SaveProjectCommand { get; }
     public ICommand SaveProjectAsCommand { get; }
     public ICommand AboutCommand { get; }
+    public ICommand ToggleThemeCommand { get; }
+
+    public bool IsDarkTheme => ThemeManager.Current == AppTheme.Dark;
+
+    public string ThemeButtonText => IsDarkTheme ? "Mudar para o tema claro (Ctrl+Shift+T)" : "Mudar para o tema escuro (Ctrl+Shift+T)";
     public ICommand EditWatchCommand { get; }
     public ICommand DetectTypeCommand { get; }
     public ICommand OpenScannerCommand { get; }

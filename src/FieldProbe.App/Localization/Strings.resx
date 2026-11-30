@@ -2336,4 +2336,181 @@ valor: {1} {2}</value>
   <data name="About.NoticesMissing" xml:space="preserve">
     <value>Arquivo THIRD-PARTY-NOTICES.md não encontrado na pasta do programa.</value>
   </data>
+  <data name="Audit.Lang" xml:space="preserve">
+    <value>pt-BR</value>
+  </data>
+  <data name="Audit.DateFmt" xml:space="preserve">
+    <value>dd/MM/yyyy HH:mm</value>
+  </data>
+  <data name="Audit.DateTimeFmt" xml:space="preserve">
+    <value>dd/MM/yyyy HH:mm:ss</value>
+  </data>
+  <data name="Audit.Rating.Good" xml:space="preserve">
+    <value>Bom</value>
+  </data>
+  <data name="Audit.Rating.Attention" xml:space="preserve">
+    <value>Requer atenção</value>
+  </data>
+  <data name="Audit.HtmlTitle" xml:space="preserve">
+    <value>Relatório de auditoria OT · </value>
+  </data>
+  <data name="Audit.H1" xml:space="preserve">
+    <value>Relatório de auditoria de segurança OT</value>
+  </data>
+  <data name="Audit.Project" xml:space="preserve">
+    <value>Projeto: </value>
+  </data>
+  <data name="Audit.GeneratedOn" xml:space="preserve">
+    <value> · Gerado em </value>
+  </data>
+  <data name="Audit.Analyst" xml:space="preserve">
+    <value> · Analista: </value>
+  </data>
+  <data name="Audit.Station" xml:space="preserve">
+    <value> · Estação: </value>
+  </data>
+  <data name="Audit.ScoreLabel" xml:space="preserve">
+    <value>nota de exposição (0–100)</value>
+  </data>
+  <data name="Audit.S1" xml:space="preserve">
+    <value>1. Resumo</value>
+  </data>
+  <data name="Audit.Card.Assets" xml:space="preserve">
+    <value>ativos encontrados na varredura</value>
+  </data>
+  <data name="Audit.Card.Connections" xml:space="preserve">
+    <value>conexões analisadas</value>
+  </data>
+  <data name="Audit.Card.Critical" xml:space="preserve">
+    <value>achados críticos</value>
+  </data>
+  <data name="Audit.Card.Warnings" xml:space="preserve">
+    <value>pontos de atenção</value>
+  </data>
+  <data name="Audit.S2" xml:space="preserve">
+    <value>2. Principais recomendações</value>
+  </data>
+  <data name="Audit.NoRecs" xml:space="preserve">
+    <value>Nenhuma recomendação gerada pela varredura. Veja também o diagnóstico das conexões.</value>
+  </data>
+  <data name="Audit.Assets" xml:space="preserve">
+    <value>Ativos: </value>
+  </data>
+  <data name="Audit.S3" xml:space="preserve">
+    <value>3. Inventário de ativos</value>
+  </data>
+  <data name="Audit.NoScan" xml:space="preserve">
+    <value>Nenhuma varredura de rede incluída neste relatório.</value>
+  </data>
+  <data name="Audit.ScanAt" xml:space="preserve">
+    <value>Varredura realizada em </value>
+  </data>
+  <data name="Audit.Th.Risk" xml:space="preserve">
+    <value>Risco</value>
+  </data>
+  <data name="Audit.Th.Protocols" xml:space="preserve">
+    <value>Protocolos</value>
+  </data>
+  <data name="Audit.Th.Identity" xml:space="preserve">
+    <value>Identificação</value>
+  </data>
+  <data name="Audit.Th.Ports" xml:space="preserve">
+    <value>Portas</value>
+  </data>
+  <data name="Audit.S4" xml:space="preserve">
+    <value>4. Achados da varredura</value>
+  </data>
+  <data name="Audit.NoFindings" xml:space="preserve">
+    <value>Sem achados.</value>
+  </data>
+  <data name="Audit.Th.Severity" xml:space="preserve">
+    <value>Severidade</value>
+  </data>
+  <data name="Audit.Th.Asset" xml:space="preserve">
+    <value>Ativo</value>
+  </data>
+  <data name="Audit.Th.Category" xml:space="preserve">
+    <value>Categoria</value>
+  </data>
+  <data name="Audit.Th.Finding" xml:space="preserve">
+    <value>Achado</value>
+  </data>
+  <data name="Audit.Th.Recommendation" xml:space="preserve">
+    <value>Recomendação</value>
+  </data>
+  <data name="Audit.S5" xml:space="preserve">
+    <value>5. Diagnóstico das conexões do projeto</value>
+  </data>
+  <data name="Audit.NoConnections" xml:space="preserve">
+    <value>Nenhuma conexão no projeto.</value>
+  </data>
+  <data name="Audit.Th.Result" xml:space="preserve">
+    <value>Resultado</value>
+  </data>
+  <data name="Audit.Th.Detail" xml:space="preserve">
+    <value>Detalhe</value>
+  </data>
+  <data name="Audit.S6" xml:space="preserve">
+    <value>6. Boas práticas gerais</value>
+  </data>
+  <data name="Audit.S7" xml:space="preserve">
+    <value>7. Metodologia e limitações</value>
+  </data>
+  <data name="Audit.Method" xml:space="preserve">
+    <value>A varredura abre conexões TCP nas portas selecionadas e executa apenas handshakes de identificação (Modbus FC 43, EtherNet/IP ListIdentity, COTP do S7, HEL/ACK do OPC UA, CONNECT anônimo do MQTT, handshake FINS/TCP com modelo e modo da CPU Omron e modelo da CPU Mitsubishi pelo MC Protocol). Nenhuma variável de processo foi escrita e nenhuma vulnerabilidade foi explorada. O diagnóstico das conexões usa sessões autorizadas configuradas no projeto. Este relatório é um levantamento técnico e não substitui uma avaliação de risco completa (ex.: IEC 62443-3-2), testes de intrusão ou a análise das políticas e procedimentos da planta.</value>
+  </data>
+  <data name="Audit.Footer" xml:space="preserve">
+    <value>Gerado pelo FieldProbe </value>
+  </data>
+  <data name="Audit.FooterPdf" xml:space="preserve">
+    <value> · Para salvar em PDF: Ctrl+P → Salvar como PDF.</value>
+  </data>
+  <data name="Audit.Practice1" xml:space="preserve">
+    <value>Manter o inventário de ativos OT atualizado (IP, modelo, firmware, responsável) e revisá-lo periodicamente.</value>
+  </data>
+  <data name="Audit.Practice2" xml:space="preserve">
+    <value>Segmentar a rede em zonas e conduítes (conceito da IEC 62443-3-2/3-3), separando a rede OT da rede corporativa por firewall.</value>
+  </data>
+  <data name="Audit.Practice3" xml:space="preserve">
+    <value>Liberar protocolos industriais sem autenticação (Modbus, S7, EtherNet/IP, FINS) somente entre os ativos que realmente precisam se comunicar.</value>
+  </data>
+  <data name="Audit.Practice4" xml:space="preserve">
+    <value>Centralizar o acesso remoto em jump server ou VPN com autenticação multifator, sem acessos diretos a CLPs e IHMs.</value>
+  </data>
+  <data name="Audit.Practice5" xml:space="preserve">
+    <value>Trocar senhas padrão de fábrica e desabilitar serviços não usados (Telnet, FTP, HTTP, VNC sem senha).</value>
+  </data>
+  <data name="Audit.Practice6" xml:space="preserve">
+    <value>Manter backups versionados dos programas de CLP, IHM e configurações de rede, e testar a restauração.</value>
+  </data>
+  <data name="Audit.Practice7" xml:space="preserve">
+    <value>Planejar atualizações de firmware e patches com janela de manutenção, conforme avisos dos fabricantes.</value>
+  </data>
+  <data name="Audit.Practice8" xml:space="preserve">
+    <value>Monitorar a rede OT de forma passiva para detectar ativos novos e comunicações fora do padrão.</value>
+  </data>
+  <data name="Audit.Summary.None" xml:space="preserve">
+    <value>Não foram encontrados achados críticos ou pontos de atenção no escopo analisado.</value>
+  </data>
+  <data name="Audit.Summary.Counts" xml:space="preserve">
+    <value>Foram identificados {0} achado(s) crítico(s) e {1} ponto(s) de atenção.</value>
+  </data>
+  <data name="Audit.Summary.Protocols" xml:space="preserve">
+    <value> Protocolos observados na rede: {0}.</value>
+  </data>
+  <data name="Audit.Summary.Prioritize" xml:space="preserve">
+    <value> Priorize os itens críticos da seção 2.</value>
+  </data>
+  <data name="Audit.ConnDisconnected" xml:space="preserve">
+    <value>Conexão desconectada no momento da auditoria: conecte-a para incluir o diagnóstico.</value>
+  </data>
+  <data name="Audit.NoDiagnostics" xml:space="preserve">
+    <value>Protocolo sem diagnóstico disponível.</value>
+  </data>
+  <data name="Audit.DiagFailed" xml:space="preserve">
+    <value>Diagnóstico falhou: {0}</value>
+  </data>
+  <data name="Audit.UnnamedProject" xml:space="preserve">
+    <value>Projeto sem nome</value>
+  </data>
 </root>

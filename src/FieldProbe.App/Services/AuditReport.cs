@@ -1,3 +1,4 @@
+using FieldProbe.App.Localization;
 using System.Net;
 using System.Text;
 using FieldProbe.Core;
@@ -24,27 +25,27 @@ public static class AuditReport
         var warning = scanFindings.Count(x => x.Finding.Severity == DiagnosticSeverity.Warning)
                       + diagItems.Count(x => x.Item.Severity == DiagnosticSeverity.Warning);
         var score = Math.Max(0, 100 - critical * 20 - warning * 5);
-        var (rating, ratingClass) = score >= 80 ? ("Bom", "ok") : score >= 50 ? ("Requer atenção", "warn") : ("Crítico", "crit");
+        var (rating, ratingClass) = score >= 80 ? (Loc.T("Audit.Rating.Good"), "ok") : score >= 50 ? (Loc.T("Audit.Rating.Attention"), "warn") : (Loc.T("Sev.Critical"), "crit");
 
         var sb = new StringBuilder();
-        sb.Append("<!DOCTYPE html><html lang=\"pt-BR\"><head><meta charset=\"utf-8\">");
-        sb.Append("<title>Relatório de auditoria OT · ").Append(E(projectName)).Append("</title>");
+        sb.Append("<!DOCTYPE html><html lang=\"").Append(Loc.T("Audit.Lang")).Append("\"><head><meta charset=\"utf-8\">");
+        sb.Append("<title>").Append(E(Loc.T("Audit.HtmlTitle"))).Append(E(projectName)).Append("</title>");
         sb.Append("<style>").Append(Css).Append("</style></head><body>");
 
         // Cabeçalho
-        sb.Append("<header><div><div class=\"brand\">FieldProbe</div><h1>Relatório de auditoria de segurança OT</h1>");
-        sb.Append("<div class=\"meta\">Projeto: <b>").Append(E(projectName)).Append("</b> · Gerado em ")
-          .Append(now.ToString("dd/MM/yyyy HH:mm")).Append(" · Analista: ").Append(E(Environment.UserName))
-          .Append(" · Estação: ").Append(E(Environment.MachineName)).Append("</div></div>");
+        sb.Append("<header><div><div class=\"brand\">FieldProbe</div><h1>").Append(E(Loc.T("Audit.H1"))).Append("</h1>");
+        sb.Append("<div class=\"meta\">").Append(E(Loc.T("Audit.Project"))).Append("<b>").Append(E(projectName)).Append("</b>").Append(E(Loc.T("Audit.GeneratedOn")))
+          .Append(now.ToString(Loc.T("Audit.DateFmt"))).Append(E(Loc.T("Audit.Analyst"))).Append(E(Environment.UserName))
+          .Append(E(Loc.T("Audit.Station"))).Append(E(Environment.MachineName)).Append("</div></div>");
         sb.Append("<div class=\"score ").Append(ratingClass).Append("\"><div class=\"num\">").Append(score)
-          .Append("</div><div>").Append(rating).Append("</div><small>nota de exposição (0–100)</small></div></header>");
+          .Append("</div><div>").Append(rating).Append("</div><small>").Append(E(Loc.T("Audit.ScoreLabel"))).Append("</small></div></header>");
 
         // Resumo
-        sb.Append("<section><h2>1. Resumo</h2><div class=\"cards\">");
-        Card(sb, scan.Count.ToString(), "ativos encontrados na varredura");
-        Card(sb, connections.Count.ToString(), "conexões analisadas");
-        Card(sb, critical.ToString(), "achados críticos", critical > 0 ? "crit" : "");
-        Card(sb, warning.ToString(), "pontos de atenção", warning > 0 ? "warn" : "");
+        sb.Append("<section><h2>").Append(E(Loc.T("Audit.S1"))).Append("</h2><div class=\"cards\">");
+        Card(sb, scan.Count.ToString(), Loc.T("Audit.Card.Assets"));
+        Card(sb, connections.Count.ToString(), Loc.T("Audit.Card.Connections"));
+        Card(sb, critical.ToString(), Loc.T("Audit.Card.Critical"), critical > 0 ? "crit" : "");
+        Card(sb, warning.ToString(), Loc.T("Audit.Card.Warnings"), warning > 0 ? "warn" : "");
         sb.Append("</div>");
         sb.Append("<p>").Append(Summary(scan, critical, warning)).Append("</p></section>");
 
@@ -56,10 +57,10 @@ public static class AuditReport
             .OrderByDescending(x => x.Severity).ThenByDescending(x => x.Assets.Count)
             .ToList();
 
-        sb.Append("<section><h2>2. Principais recomendações</h2>");
+        sb.Append("<section><h2>").Append(E(Loc.T("Audit.S2"))).Append("</h2>");
         if (recommendations.Count == 0)
         {
-            sb.Append("<p class=\"muted\">Nenhuma recomendação gerada pela varredura. Veja também o diagnóstico das conexões.</p>");
+            sb.Append("<p class=\"muted\">").Append(E(Loc.T("Audit.NoRecs"))).Append("</p>");
         }
         else
         {
@@ -67,22 +68,22 @@ public static class AuditReport
             foreach (var (recommendation, severity, assets) in recommendations)
             {
                 sb.Append("<li><span class=\"tag ").Append(Class(severity)).Append("\">").Append(Label(severity)).Append("</span> ")
-                  .Append(E(recommendation)).Append("<div class=\"muted\">Ativos: ").Append(E(string.Join(", ", assets))).Append("</div></li>");
+                  .Append(E(recommendation)).Append("<div class=\"muted\">").Append(E(Loc.T("Audit.Assets"))).Append(E(string.Join(", ", assets))).Append("</div></li>");
             }
             sb.Append("</ol>");
         }
         sb.Append("</section>");
 
         // Inventário
-        sb.Append("<section><h2>3. Inventário de ativos</h2>");
+        sb.Append("<section><h2>").Append(E(Loc.T("Audit.S3"))).Append("</h2>");
         if (scan.Count == 0)
         {
-            sb.Append("<p class=\"muted\">Nenhuma varredura de rede incluída neste relatório.</p>");
+            sb.Append("<p class=\"muted\">").Append(E(Loc.T("Audit.NoScan"))).Append("</p>");
         }
         else
         {
-            sb.Append("<p class=\"muted\">Varredura realizada em ").Append(scanTime?.ToString("dd/MM/yyyy HH:mm") ?? "-").Append(".</p>");
-            sb.Append("<table><thead><tr><th>Risco</th><th>IP</th><th>Hostname</th><th>MAC</th><th>Protocolos</th><th>Identificação</th><th>Portas</th></tr></thead><tbody>");
+            sb.Append("<p class=\"muted\">").Append(E(Loc.T("Audit.ScanAt"))).Append(scanTime?.ToString(Loc.T("Audit.DateFmt")) ?? "-").Append(".</p>");
+            sb.Append("<table><thead><tr>").Append(Th("Audit.Th.Risk")).Append("<th>IP</th><th>Hostname</th><th>MAC</th>").Append(Th("Audit.Th.Protocols")).Append(Th("Audit.Th.Identity")).Append(Th("Audit.Th.Ports")).Append("</tr></thead><tbody>");
             foreach (var r in scan.OrderByDescending(r => r.WorstSeverity).ThenBy(r => r.Ip, StringComparer.Ordinal))
             {
                 sb.Append("<tr><td><span class=\"tag ").Append(Class(r.WorstSeverity)).Append("\">").Append(r.SeverityText).Append("</span></td>")
@@ -98,16 +99,16 @@ public static class AuditReport
         sb.Append("</section>");
 
         // Achados da varredura
-        sb.Append("<section><h2>4. Achados da varredura</h2>");
+        sb.Append("<section><h2>").Append(E(Loc.T("Audit.S4"))).Append("</h2>");
         var relevant = scanFindings.Where(x => x.Finding.Severity != DiagnosticSeverity.Ok)
             .OrderByDescending(x => x.Finding.Severity).ThenBy(x => x.Asset.Ip, StringComparer.Ordinal).ToList();
         if (relevant.Count == 0)
         {
-            sb.Append("<p class=\"muted\">Sem achados.</p>");
+            sb.Append("<p class=\"muted\">").Append(E(Loc.T("Audit.NoFindings"))).Append("</p>");
         }
         else
         {
-            sb.Append("<table><thead><tr><th>Severidade</th><th>Ativo</th><th>Categoria</th><th>Achado</th><th>Recomendação</th></tr></thead><tbody>");
+            sb.Append("<table><thead><tr>").Append(Th("Audit.Th.Severity")).Append(Th("Audit.Th.Asset")).Append(Th("Audit.Th.Category")).Append(Th("Audit.Th.Finding")).Append(Th("Audit.Th.Recommendation")).Append("</tr></thead><tbody>");
             foreach (var (asset, finding) in relevant)
             {
                 sb.Append("<tr><td><span class=\"tag ").Append(Class(finding.Severity)).Append("\">").Append(Label(finding.Severity)).Append("</span></td>")
@@ -121,10 +122,10 @@ public static class AuditReport
         sb.Append("</section>");
 
         // Diagnóstico das conexões
-        sb.Append("<section><h2>5. Diagnóstico das conexões do projeto</h2>");
+        sb.Append("<section><h2>").Append(E(Loc.T("Audit.S5"))).Append("</h2>");
         if (connections.Count == 0)
         {
-            sb.Append("<p class=\"muted\">Nenhuma conexão no projeto.</p>");
+            sb.Append("<p class=\"muted\">").Append(E(Loc.T("Audit.NoConnections"))).Append("</p>");
         }
         foreach (var c in connections)
         {
@@ -132,7 +133,7 @@ public static class AuditReport
             if (c.Note is not null) sb.Append("<p class=\"muted\">").Append(E(c.Note)).Append("</p>");
             if (c.Items.Count == 0) continue;
 
-            sb.Append("<table><thead><tr><th>Resultado</th><th>Categoria</th><th>Detalhe</th></tr></thead><tbody>");
+            sb.Append("<table><thead><tr>").Append(Th("Audit.Th.Result")).Append(Th("Audit.Th.Category")).Append(Th("Audit.Th.Detail")).Append("</tr></thead><tbody>");
             foreach (var item in c.Items)
             {
                 sb.Append("<tr><td><span class=\"tag ").Append(Class(item.Severity)).Append("\">").Append(Label(item.Severity)).Append("</span></td>")
@@ -144,47 +145,36 @@ public static class AuditReport
         sb.Append("</section>");
 
         // Boas práticas
-        sb.Append("<section><h2>6. Boas práticas gerais</h2><ul>");
+        sb.Append("<section><h2>").Append(E(Loc.T("Audit.S6"))).Append("</h2><ul>");
         foreach (var practice in GoodPractices) sb.Append("<li>").Append(E(practice)).Append("</li>");
         sb.Append("</ul></section>");
 
         // Metodologia
-        sb.Append("<section><h2>7. Metodologia e limitações</h2><p class=\"muted\">");
-        sb.Append("A varredura abre conexões TCP nas portas selecionadas e executa apenas handshakes de identificação ");
-        sb.Append("(Modbus FC 43, EtherNet/IP ListIdentity, COTP do S7, HEL/ACK do OPC UA, CONNECT anônimo do MQTT, handshake FINS/TCP com modelo e modo da CPU Omron e modelo da CPU Mitsubishi pelo MC Protocol). ");
-        sb.Append("Nenhuma variável de processo foi escrita e nenhuma vulnerabilidade foi explorada. O diagnóstico das conexões usa ");
-        sb.Append("sessões autorizadas configuradas no projeto. Este relatório é um levantamento técnico e não substitui uma avaliação ");
-        sb.Append("de risco completa (ex.: IEC 62443-3-2), testes de intrusão ou a análise das políticas e procedimentos da planta.");
+        sb.Append("<section><h2>").Append(E(Loc.T("Audit.S7"))).Append("</h2><p class=\"muted\">");
+        sb.Append(E(Loc.T("Audit.Method")));
         sb.Append("</p></section>");
 
-        sb.Append("<footer>Gerado pelo FieldProbe ").Append(E(AppInfo.Version)).Append(" · ").Append(now.ToString("dd/MM/yyyy HH:mm:ss"))
-          .Append(" · Para salvar em PDF: Ctrl+P → Salvar como PDF.</footer>");
+        sb.Append("<footer>").Append(E(Loc.T("Audit.Footer"))).Append(E(AppInfo.Version)).Append(" · ").Append(now.ToString(Loc.T("Audit.DateTimeFmt")))
+          .Append(E(Loc.T("Audit.FooterPdf"))).Append("</footer>");
         sb.Append("</body></html>");
         return sb.ToString();
     }
 
-    private static readonly string[] GoodPractices =
-    {
-        "Manter o inventário de ativos OT atualizado (IP, modelo, firmware, responsável) e revisá-lo periodicamente.",
-        "Segmentar a rede em zonas e conduítes (conceito da IEC 62443-3-2/3-3), separando a rede OT da rede corporativa por firewall.",
-        "Liberar protocolos industriais sem autenticação (Modbus, S7, EtherNet/IP, FINS) somente entre os ativos que realmente precisam se comunicar.",
-        "Centralizar o acesso remoto em jump server ou VPN com autenticação multifator, sem acessos diretos a CLPs e IHMs.",
-        "Trocar senhas padrão de fábrica e desabilitar serviços não usados (Telnet, FTP, HTTP, VNC sem senha).",
-        "Manter backups versionados dos programas de CLP, IHM e configurações de rede, e testar a restauração.",
-        "Planejar atualizações de firmware e patches com janela de manutenção, conforme avisos dos fabricantes.",
-        "Monitorar a rede OT de forma passiva para detectar ativos novos e comunicações fora do padrão."
-    };
+    private static IEnumerable<string> GoodPractices => Enumerable.Range(1, 8).Select(i => Loc.T($"Audit.Practice{i}"));
+
+    private static string Th(string key) => "<th>" + E(Loc.T(key)) + "</th>";
+
 
     private static string Summary(IReadOnlyList<ScanResult> scan, int critical, int warning)
     {
         if (critical == 0 && warning == 0)
-            return "Não foram encontrados achados críticos ou pontos de atenção no escopo analisado.";
+            return E(Loc.T("Audit.Summary.None"));
 
         var protocols = scan.SelectMany(r => r.Protocols).Distinct().Take(8).ToList();
-        var text = $"Foram identificados {critical} achado(s) crítico(s) e {warning} ponto(s) de atenção.";
+        var text = Loc.F("Audit.Summary.Counts", critical, warning);
         if (protocols.Count > 0)
-            text += $" Protocolos observados na rede: {string.Join(", ", protocols)}.";
-        text += " Priorize os itens críticos da seção 2.";
+            text += Loc.F("Audit.Summary.Protocols", string.Join(", ", protocols));
+        text += Loc.T("Audit.Summary.Prioritize");
         return E(text);
     }
 
@@ -204,8 +194,8 @@ public static class AuditReport
 
     private static string Label(DiagnosticSeverity severity) => severity switch
     {
-        DiagnosticSeverity.Critical => "Crítico",
-        DiagnosticSeverity.Warning => "Atenção",
+        DiagnosticSeverity.Critical => Loc.T("Sev.Critical"),
+        DiagnosticSeverity.Warning => Loc.T("Sev.Warning"),
         DiagnosticSeverity.Ok => "OK",
         _ => "Info"
     };

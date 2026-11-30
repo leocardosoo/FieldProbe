@@ -2336,4 +2336,181 @@ value: {1} {2}</value>
   <data name="About.NoticesMissing" xml:space="preserve">
     <value>THIRD-PARTY-NOTICES.md file not found in the program folder.</value>
   </data>
+  <data name="Audit.Lang" xml:space="preserve">
+    <value>en</value>
+  </data>
+  <data name="Audit.DateFmt" xml:space="preserve">
+    <value>yyyy-MM-dd HH:mm</value>
+  </data>
+  <data name="Audit.DateTimeFmt" xml:space="preserve">
+    <value>yyyy-MM-dd HH:mm:ss</value>
+  </data>
+  <data name="Audit.Rating.Good" xml:space="preserve">
+    <value>Good</value>
+  </data>
+  <data name="Audit.Rating.Attention" xml:space="preserve">
+    <value>Needs attention</value>
+  </data>
+  <data name="Audit.HtmlTitle" xml:space="preserve">
+    <value>OT audit report · </value>
+  </data>
+  <data name="Audit.H1" xml:space="preserve">
+    <value>OT security audit report</value>
+  </data>
+  <data name="Audit.Project" xml:space="preserve">
+    <value>Project: </value>
+  </data>
+  <data name="Audit.GeneratedOn" xml:space="preserve">
+    <value> · Generated on </value>
+  </data>
+  <data name="Audit.Analyst" xml:space="preserve">
+    <value> · Analyst: </value>
+  </data>
+  <data name="Audit.Station" xml:space="preserve">
+    <value> · Workstation: </value>
+  </data>
+  <data name="Audit.ScoreLabel" xml:space="preserve">
+    <value>exposure score (0–100)</value>
+  </data>
+  <data name="Audit.S1" xml:space="preserve">
+    <value>1. Summary</value>
+  </data>
+  <data name="Audit.Card.Assets" xml:space="preserve">
+    <value>assets found in the scan</value>
+  </data>
+  <data name="Audit.Card.Connections" xml:space="preserve">
+    <value>connections analyzed</value>
+  </data>
+  <data name="Audit.Card.Critical" xml:space="preserve">
+    <value>critical findings</value>
+  </data>
+  <data name="Audit.Card.Warnings" xml:space="preserve">
+    <value>warnings</value>
+  </data>
+  <data name="Audit.S2" xml:space="preserve">
+    <value>2. Key recommendations</value>
+  </data>
+  <data name="Audit.NoRecs" xml:space="preserve">
+    <value>No recommendations from the scan. See also the connection diagnostics.</value>
+  </data>
+  <data name="Audit.Assets" xml:space="preserve">
+    <value>Assets: </value>
+  </data>
+  <data name="Audit.S3" xml:space="preserve">
+    <value>3. Asset inventory</value>
+  </data>
+  <data name="Audit.NoScan" xml:space="preserve">
+    <value>No network scan included in this report.</value>
+  </data>
+  <data name="Audit.ScanAt" xml:space="preserve">
+    <value>Scan performed on </value>
+  </data>
+  <data name="Audit.Th.Risk" xml:space="preserve">
+    <value>Risk</value>
+  </data>
+  <data name="Audit.Th.Protocols" xml:space="preserve">
+    <value>Protocols</value>
+  </data>
+  <data name="Audit.Th.Identity" xml:space="preserve">
+    <value>Identification</value>
+  </data>
+  <data name="Audit.Th.Ports" xml:space="preserve">
+    <value>Ports</value>
+  </data>
+  <data name="Audit.S4" xml:space="preserve">
+    <value>4. Scan findings</value>
+  </data>
+  <data name="Audit.NoFindings" xml:space="preserve">
+    <value>No findings.</value>
+  </data>
+  <data name="Audit.Th.Severity" xml:space="preserve">
+    <value>Severity</value>
+  </data>
+  <data name="Audit.Th.Asset" xml:space="preserve">
+    <value>Asset</value>
+  </data>
+  <data name="Audit.Th.Category" xml:space="preserve">
+    <value>Category</value>
+  </data>
+  <data name="Audit.Th.Finding" xml:space="preserve">
+    <value>Finding</value>
+  </data>
+  <data name="Audit.Th.Recommendation" xml:space="preserve">
+    <value>Recommendation</value>
+  </data>
+  <data name="Audit.S5" xml:space="preserve">
+    <value>5. Project connection diagnostics</value>
+  </data>
+  <data name="Audit.NoConnections" xml:space="preserve">
+    <value>No connections in the project.</value>
+  </data>
+  <data name="Audit.Th.Result" xml:space="preserve">
+    <value>Result</value>
+  </data>
+  <data name="Audit.Th.Detail" xml:space="preserve">
+    <value>Detail</value>
+  </data>
+  <data name="Audit.S6" xml:space="preserve">
+    <value>6. General good practices</value>
+  </data>
+  <data name="Audit.S7" xml:space="preserve">
+    <value>7. Methodology and limitations</value>
+  </data>
+  <data name="Audit.Method" xml:space="preserve">
+    <value>The scan opens TCP connections on the selected ports and only performs identification handshakes (Modbus FC 43, EtherNet/IP ListIdentity, S7 COTP, OPC UA HEL/ACK, anonymous MQTT CONNECT, FINS/TCP handshake with Omron CPU model and mode, and Mitsubishi CPU model via MC Protocol). No process variable was written and no vulnerability was exploited. Connection diagnostics use authorized sessions configured in the project. This report is a technical survey and does not replace a full risk assessment (e.g. IEC 62443-3-2), penetration testing or a review of the plant's policies and procedures.</value>
+  </data>
+  <data name="Audit.Footer" xml:space="preserve">
+    <value>Generated by FieldProbe </value>
+  </data>
+  <data name="Audit.FooterPdf" xml:space="preserve">
+    <value> · To save as PDF: Ctrl+P → Save as PDF.</value>
+  </data>
+  <data name="Audit.Practice1" xml:space="preserve">
+    <value>Keep the OT asset inventory up to date (IP, model, firmware, owner) and review it periodically.</value>
+  </data>
+  <data name="Audit.Practice2" xml:space="preserve">
+    <value>Segment the network into zones and conduits (IEC 62443-3-2/3-3 concept), separating the OT network from the corporate network with a firewall.</value>
+  </data>
+  <data name="Audit.Practice3" xml:space="preserve">
+    <value>Allow unauthenticated industrial protocols (Modbus, S7, EtherNet/IP, FINS) only between the assets that really need to communicate.</value>
+  </data>
+  <data name="Audit.Practice4" xml:space="preserve">
+    <value>Centralize remote access through a jump server or VPN with multi-factor authentication, with no direct access to PLCs and HMIs.</value>
+  </data>
+  <data name="Audit.Practice5" xml:space="preserve">
+    <value>Change factory default passwords and disable unused services (Telnet, FTP, HTTP, VNC without a password).</value>
+  </data>
+  <data name="Audit.Practice6" xml:space="preserve">
+    <value>Keep versioned backups of PLC and HMI programs and network configurations, and test restoring them.</value>
+  </data>
+  <data name="Audit.Practice7" xml:space="preserve">
+    <value>Plan firmware updates and patches with a maintenance window, following vendor advisories.</value>
+  </data>
+  <data name="Audit.Practice8" xml:space="preserve">
+    <value>Monitor the OT network passively to detect new assets and unusual communications.</value>
+  </data>
+  <data name="Audit.Summary.None" xml:space="preserve">
+    <value>No critical findings or warnings were found in the analyzed scope.</value>
+  </data>
+  <data name="Audit.Summary.Counts" xml:space="preserve">
+    <value>{0} critical finding(s) and {1} warning(s) were identified.</value>
+  </data>
+  <data name="Audit.Summary.Protocols" xml:space="preserve">
+    <value> Protocols observed on the network: {0}.</value>
+  </data>
+  <data name="Audit.Summary.Prioritize" xml:space="preserve">
+    <value> Prioritize the critical items in section 2.</value>
+  </data>
+  <data name="Audit.ConnDisconnected" xml:space="preserve">
+    <value>Connection was disconnected at audit time: connect it to include the diagnostics.</value>
+  </data>
+  <data name="Audit.NoDiagnostics" xml:space="preserve">
+    <value>Protocol has no diagnostics available.</value>
+  </data>
+  <data name="Audit.DiagFailed" xml:space="preserve">
+    <value>Diagnostics failed: {0}</value>
+  </data>
+  <data name="Audit.UnnamedProject" xml:space="preserve">
+    <value>Unnamed project</value>
+  </data>
 </root>

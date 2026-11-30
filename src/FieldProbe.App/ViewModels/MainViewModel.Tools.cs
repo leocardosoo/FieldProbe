@@ -61,12 +61,12 @@ public sealed partial class MainViewModel
             if (!connection.IsOpen)
             {
                 audits.Add(new(connection.Name, connection.Protocol, connection.Endpoint, Array.Empty<DiagnosticItem>(),
-                    "Conexão desconectada no momento da auditoria: conecte-a para incluir o diagnóstico."));
+                    Loc.T("Audit.ConnDisconnected")));
                 continue;
             }
             if (connection.Driver is not IDiagnosticsProvider provider)
             {
-                audits.Add(new(connection.Name, connection.Protocol, connection.Endpoint, Array.Empty<DiagnosticItem>(), "Protocolo sem diagnóstico disponível."));
+                audits.Add(new(connection.Name, connection.Protocol, connection.Endpoint, Array.Empty<DiagnosticItem>(), Loc.T("Audit.NoDiagnostics")));
                 continue;
             }
             try
@@ -75,7 +75,7 @@ public sealed partial class MainViewModel
             }
             catch (Exception ex)
             {
-                audits.Add(new(connection.Name, connection.Protocol, connection.Endpoint, Array.Empty<DiagnosticItem>(), $"Diagnóstico falhou: {ex.Message}"));
+                audits.Add(new(connection.Name, connection.Protocol, connection.Endpoint, Array.Empty<DiagnosticItem>(), Loc.F("Audit.DiagFailed", ex.Message)));
             }
         }
 
@@ -86,7 +86,7 @@ public sealed partial class MainViewModel
             return;
         }
 
-        var projectName = ProjectPath is null ? "Projeto sem nome" : Path.GetFileNameWithoutExtension(ProjectPath);
+        var projectName = ProjectPath is null ? Loc.T("Audit.UnnamedProject") : Path.GetFileNameWithoutExtension(ProjectPath);
         File.WriteAllText(path, AuditReport.Build(projectName, ScanResults.ToList(), _lastScanTime, audits), new UTF8Encoding(false));
         AddLog("FieldProbe", "INFO", Loc.F("Audit.Generated", path));
         StatusText = Loc.T("Audit.GeneratedStatus");

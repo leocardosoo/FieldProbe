@@ -971,4 +971,130 @@ Confirme que a escrita é segura para o processo/máquina.</value>
   <data name="ItemDlg.LowAboveHigh" xml:space="preserve">
     <value>O limite baixo precisa ser menor que o limite alto.</value>
   </data>
+  <data name="VarDlg.AdicionarVariavel" xml:space="preserve">
+    <value>Adicionar variável</value>
+  </data>
+  <data name="VarDlg.Nome" xml:space="preserve">
+    <value>Nome</value>
+  </data>
+  <data name="VarDlg.ComoAVariavelApareceNa" xml:space="preserve">
+    <value>Como a variável aparece na árvore e na lista (ex.: Velocidade_Linha)</value>
+  </data>
+  <data name="VarDlg.Endereco" xml:space="preserve">
+    <value>Endereço</value>
+  </data>
+  <data name="VarDlg.Tipo" xml:space="preserve">
+    <value>Tipo</value>
+  </data>
+  <data name="VarDlg.TamanhoCaracteres" xml:space="preserve">
+    <value>Tamanho (caracteres)</value>
+  </data>
+  <data name="VarDlg.OrdemDosBytes" xml:space="preserve">
+    <value>Ordem dos bytes</value>
+  </data>
+  <data name="VarDlg.SoParaValoresDe32" xml:space="preserve">
+    <value>Só para valores de 32/64 bits no Modbus. ABCD = padrão; CDAB = word swap (comum em inversores e medidores)</value>
+  </data>
+  <data name="VarDlg.TestarLeitura" xml:space="preserve">
+    <value>Testar leitura</value>
+  </data>
+  <data name="VarDlg.Cancelar" xml:space="preserve">
+    <value>Cancelar</value>
+  </data>
+  <data name="VarDlg.Adicionar" xml:space="preserve">
+    <value>Adicionar</value>
+  </data>
+  <data name="VarDlg.TitleEdit" xml:space="preserve">
+    <value>Editar variável</value>
+  </data>
+  <data name="VarDlg.Save" xml:space="preserve">
+    <value>Salvar</value>
+  </data>
+  <data name="VarDlg.Help.Modbus" xml:space="preserve">
+    <value>Use o endereço e o tipo do manual do equipamento (ex.: HR:100, Float32). Valores de 32 bits ocupam 2 registradores.</value>
+  </data>
+  <data name="VarDlg.Help.Melsec" xml:space="preserve">
+    <value>Use o endereço e o tipo do projeto do GX Works. Ex.: D100 = Int16, D200 = Float32 (usa D200 e D201), M10 = Bool, D100.5 = bit 5 do D100.</value>
+  </data>
+  <data name="VarDlg.Help.MelsecIqF" xml:space="preserve">
+    <value> No iQ-F, X e Y são octais (X0 a X7, X10...).</value>
+  </data>
+  <data name="VarDlg.Help.Fins" xml:space="preserve">
+    <value>Use o endereço e o tipo do projeto do CX-Programmer. Ex.: D100 = INT, D200 = REAL/Float32 (usa D200 e D201), D100.05 = bit 5 do D100, 0.00 = entrada, 100.00 = saída.</value>
+  </data>
+  <data name="VarDlg.Help.S7" xml:space="preserve">
+    <value>Use o endereço e o tipo do projeto do TIA Portal (coluna Offset do DB). Ex.: DB1.DBD4 = Real, DB1.DBW2 = Int, DB1.DBX0.0 = Bool.</value>
+  </data>
+  <data name="VarDlg.DbLimits" xml:space="preserve">
+    <value>{0} tem {1} bytes (offset 0 a {2}): último bit {0}.DBX{2}.7</value>
+  </data>
+  <data name="VarDlg.DbLastInt" xml:space="preserve">
+    <value> · último Int {0}.DBW{1}</value>
+  </data>
+  <data name="VarDlg.DbLastReal" xml:space="preserve">
+    <value> · último Real/DInt {0}.DBD{1}</value>
+  </data>
+  <data name="VarDlg.NameRequired" xml:space="preserve">
+    <value>Informe um nome para a variável.</value>
+  </data>
+  <data name="VarDlg.Invalid.Modbus" xml:space="preserve">
+    <value>Endereço Modbus inválido. Ex.: HR:100, IR:5, CO:0, DI:3 (ou 40101, 30006...).</value>
+  </data>
+  <data name="VarDlg.Invalid.Melsec" xml:space="preserve">
+    <value>Endereço Mitsubishi inválido. Ex.: D100, M10, X1F, Y20, W1A, R0, TN0, CN0, SM400, SD203, D100.5</value>
+  </data>
+  <data name="VarDlg.Invalid.MelsecIqF" xml:space="preserve">
+    <value> (no iQ-F, X e Y são octais: só dígitos de 0 a 7).</value>
+  </data>
+  <data name="VarDlg.Invalid.Fins" xml:space="preserve">
+    <value>Endereço Omron inválido. Ex.: D100, D100.05, 0.00, 100.00, CIO100, W10.03, H5, A100, T0, C0, E0_100.</value>
+  </data>
+  <data name="VarDlg.Invalid.S7" xml:space="preserve">
+    <value>Endereço S7 inválido. Ex.: DB12.DBD4, DB1.DBX0.0, MW10, M0.1, I0.0, QW2.</value>
+  </data>
+  <data name="VarDlg.NameInUse" xml:space="preserve">
+    <value>Já existe uma variável '{0}' em {1}.</value>
+  </data>
+  <data name="VarDlg.Invalid.MelsecShort" xml:space="preserve">
+    <value>Endereço Mitsubishi inválido: '{0}'. Ex.: D100, M10, X1F, D100.5.</value>
+  </data>
+  <data name="VarDlg.WrongFolder" xml:space="preserve">
+    <value>{0} é da pasta {1}, não da {2}. Adicione na pasta certa ou clique na conexão para usar endereço livre.</value>
+  </data>
+  <data name="VarDlg.StringWordsMelsec" xml:space="preserve">
+    <value>String só faz sentido em registradores de palavra (D, W, R...).</value>
+  </data>
+  <data name="VarDlg.Invalid.FinsShort" xml:space="preserve">
+    <value>Endereço Omron inválido: '{0}'. Ex.: D100, D100.05, 0.00, W10.03.</value>
+  </data>
+  <data name="VarDlg.StringWordsFins" xml:space="preserve">
+    <value>String só faz sentido em palavras (D100, W10...), não em bits.</value>
+  </data>
+  <data name="VarDlg.MustBeInDb" xml:space="preserve">
+    <value>O endereço precisa ser do {0} (ex.: {0}.DBD0).</value>
+  </data>
+  <data name="VarDlg.StringLength" xml:space="preserve">
+    <value>Tamanho da String: de 1 a 254 caracteres.</value>
+  </data>
+  <data name="VarDlg.StringPerWord" xml:space="preserve">
+    <value> Cada palavra guarda 2 caracteres.</value>
+  </data>
+  <data name="VarDlg.PastDbEnd1" xml:space="preserve">
+    <value>{0} tem {1} bytes (offset 0 a {2}). </value>
+  </data>
+  <data name="VarDlg.PastDbEnd2" xml:space="preserve">
+    <value>{0} ({1}) ocupa os bytes {2} a {3}: passa do fim do DB.</value>
+  </data>
+  <data name="VarDlg.PastDbEnd3" xml:space="preserve">
+    <value> O último Real/DInt possível é {0}.DBD{1}.</value>
+  </data>
+  <data name="VarDlg.ConnectToTest" xml:space="preserve">
+    <value>Conecte para testar a leitura.</value>
+  </data>
+  <data name="VarDlg.Reading" xml:space="preserve">
+    <value>Lendo...</value>
+  </data>
+  <data name="Common.Null" xml:space="preserve">
+    <value>(nulo)</value>
+  </data>
 </root>

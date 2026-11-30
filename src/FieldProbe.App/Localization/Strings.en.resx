@@ -971,4 +971,130 @@ Confirm that writing is safe for the process/machine.</value>
   <data name="ItemDlg.LowAboveHigh" xml:space="preserve">
     <value>The low limit must be lower than the high limit.</value>
   </data>
+  <data name="VarDlg.AdicionarVariavel" xml:space="preserve">
+    <value>Add variable</value>
+  </data>
+  <data name="VarDlg.Nome" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="VarDlg.ComoAVariavelApareceNa" xml:space="preserve">
+    <value>How the variable appears in the tree and in the list (e.g. Line_Speed)</value>
+  </data>
+  <data name="VarDlg.Endereco" xml:space="preserve">
+    <value>Address</value>
+  </data>
+  <data name="VarDlg.Tipo" xml:space="preserve">
+    <value>Type</value>
+  </data>
+  <data name="VarDlg.TamanhoCaracteres" xml:space="preserve">
+    <value>Length (characters)</value>
+  </data>
+  <data name="VarDlg.OrdemDosBytes" xml:space="preserve">
+    <value>Byte order</value>
+  </data>
+  <data name="VarDlg.SoParaValoresDe32" xml:space="preserve">
+    <value>Only for 32/64-bit values in Modbus. ABCD = default; CDAB = word swap (common in drives and meters)</value>
+  </data>
+  <data name="VarDlg.TestarLeitura" xml:space="preserve">
+    <value>Test read</value>
+  </data>
+  <data name="VarDlg.Cancelar" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="VarDlg.Adicionar" xml:space="preserve">
+    <value>Add</value>
+  </data>
+  <data name="VarDlg.TitleEdit" xml:space="preserve">
+    <value>Edit variable</value>
+  </data>
+  <data name="VarDlg.Save" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="VarDlg.Help.Modbus" xml:space="preserve">
+    <value>Use the address and type from the device manual (e.g. HR:100, Float32). 32-bit values take 2 registers.</value>
+  </data>
+  <data name="VarDlg.Help.Melsec" xml:space="preserve">
+    <value>Use the address and type from the GX Works project. E.g. D100 = Int16, D200 = Float32 (uses D200 and D201), M10 = Bool, D100.5 = bit 5 of D100.</value>
+  </data>
+  <data name="VarDlg.Help.MelsecIqF" xml:space="preserve">
+    <value> On iQ-F, X and Y are octal (X0 to X7, X10...).</value>
+  </data>
+  <data name="VarDlg.Help.Fins" xml:space="preserve">
+    <value>Use the address and type from the CX-Programmer project. E.g. D100 = INT, D200 = REAL/Float32 (uses D200 and D201), D100.05 = bit 5 of D100, 0.00 = input, 100.00 = output.</value>
+  </data>
+  <data name="VarDlg.Help.S7" xml:space="preserve">
+    <value>Use the address and type from the TIA Portal project (Offset column of the DB). E.g. DB1.DBD4 = Real, DB1.DBW2 = Int, DB1.DBX0.0 = Bool.</value>
+  </data>
+  <data name="VarDlg.DbLimits" xml:space="preserve">
+    <value>{0} has {1} bytes (offset 0 to {2}): last bit {0}.DBX{2}.7</value>
+  </data>
+  <data name="VarDlg.DbLastInt" xml:space="preserve">
+    <value> · last Int {0}.DBW{1}</value>
+  </data>
+  <data name="VarDlg.DbLastReal" xml:space="preserve">
+    <value> · last Real/DInt {0}.DBD{1}</value>
+  </data>
+  <data name="VarDlg.NameRequired" xml:space="preserve">
+    <value>Enter a name for the variable.</value>
+  </data>
+  <data name="VarDlg.Invalid.Modbus" xml:space="preserve">
+    <value>Invalid Modbus address. E.g. HR:100, IR:5, CO:0, DI:3 (or 40101, 30006...).</value>
+  </data>
+  <data name="VarDlg.Invalid.Melsec" xml:space="preserve">
+    <value>Invalid Mitsubishi address. E.g. D100, M10, X1F, Y20, W1A, R0, TN0, CN0, SM400, SD203, D100.5</value>
+  </data>
+  <data name="VarDlg.Invalid.MelsecIqF" xml:space="preserve">
+    <value> (on iQ-F, X and Y are octal: digits 0 to 7 only).</value>
+  </data>
+  <data name="VarDlg.Invalid.Fins" xml:space="preserve">
+    <value>Invalid Omron address. E.g. D100, D100.05, 0.00, 100.00, CIO100, W10.03, H5, A100, T0, C0, E0_100.</value>
+  </data>
+  <data name="VarDlg.Invalid.S7" xml:space="preserve">
+    <value>Invalid S7 address. E.g. DB12.DBD4, DB1.DBX0.0, MW10, M0.1, I0.0, QW2.</value>
+  </data>
+  <data name="VarDlg.NameInUse" xml:space="preserve">
+    <value>A variable '{0}' already exists in {1}.</value>
+  </data>
+  <data name="VarDlg.Invalid.MelsecShort" xml:space="preserve">
+    <value>Invalid Mitsubishi address: '{0}'. E.g. D100, M10, X1F, D100.5.</value>
+  </data>
+  <data name="VarDlg.WrongFolder" xml:space="preserve">
+    <value>{0} belongs to folder {1}, not {2}. Add it to the right folder or click the connection to use a free address.</value>
+  </data>
+  <data name="VarDlg.StringWordsMelsec" xml:space="preserve">
+    <value>String only makes sense in word registers (D, W, R...).</value>
+  </data>
+  <data name="VarDlg.Invalid.FinsShort" xml:space="preserve">
+    <value>Invalid Omron address: '{0}'. E.g. D100, D100.05, 0.00, W10.03.</value>
+  </data>
+  <data name="VarDlg.StringWordsFins" xml:space="preserve">
+    <value>String only makes sense in words (D100, W10...), not in bits.</value>
+  </data>
+  <data name="VarDlg.MustBeInDb" xml:space="preserve">
+    <value>The address must be in {0} (e.g. {0}.DBD0).</value>
+  </data>
+  <data name="VarDlg.StringLength" xml:space="preserve">
+    <value>String length: 1 to 254 characters.</value>
+  </data>
+  <data name="VarDlg.StringPerWord" xml:space="preserve">
+    <value> Each word holds 2 characters.</value>
+  </data>
+  <data name="VarDlg.PastDbEnd1" xml:space="preserve">
+    <value>{0} has {1} bytes (offset 0 to {2}). </value>
+  </data>
+  <data name="VarDlg.PastDbEnd2" xml:space="preserve">
+    <value>{0} ({1}) takes bytes {2} to {3}: past the end of the DB.</value>
+  </data>
+  <data name="VarDlg.PastDbEnd3" xml:space="preserve">
+    <value> The last possible Real/DInt is {0}.DBD{1}.</value>
+  </data>
+  <data name="VarDlg.ConnectToTest" xml:space="preserve">
+    <value>Connect to test the read.</value>
+  </data>
+  <data name="VarDlg.Reading" xml:space="preserve">
+    <value>Reading...</value>
+  </data>
+  <data name="Common.Null" xml:space="preserve">
+    <value>(null)</value>
+  </data>
 </root>

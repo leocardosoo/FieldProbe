@@ -1,7 +1,8 @@
 <Window x:Class="FieldProbe.App.Views.AddressScanWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Procurar endereços" Width="780" Height="560" MinWidth="620" MinHeight="420"
+        xmlns:l="clr-namespace:FieldProbe.App.Localization"
+        Title="{l:T AddrScan.ProcurarEnderecos}" Width="780" Height="560" MinWidth="620" MinHeight="420"
         WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
         FontFamily="Segoe UI" FontSize="12.5" Background="{DynamicResource WindowBackground}"
         Foreground="{DynamicResource TextBrush}">
@@ -9,10 +10,10 @@
         <Grid DockPanel.Dock="Bottom" Margin="0,12,0,0">
             <TextBlock x:Name="SelectionText" Style="{StaticResource Muted}" VerticalAlignment="Center" />
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                <Button Content="Fechar" IsCancel="True" MinWidth="90" />
-                <Button x:Name="ApplyButton" Content="Usar na árvore" Style="{StaticResource PrimaryButton}" Margin="0"
+                <Button Content="{l:T AddrScan.Fechar}" IsCancel="True" MinWidth="90" />
+                <Button x:Name="ApplyButton" Content="{l:T AddrScan.UsarNaArvore}" Style="{StaticResource PrimaryButton}" Margin="0"
                         IsEnabled="False" Click="Apply_Click"
-                        ToolTip="A árvore da conexão passa a mostrar só os endereços marcados" />
+                        ToolTip="{l:T AddrScan.AArvoreDaConexaoPassa}" />
             </StackPanel>
         </Grid>
 
@@ -26,9 +27,9 @@
                     <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
-                <TextBlock Text="Faixa:" VerticalAlignment="Center" Margin="0,0,8,0" />
+                <TextBlock Text="{l:T AddrScan.Faixa}" VerticalAlignment="Center" Margin="0,0,8,0" />
                 <TextBox x:Name="RangeBox" Grid.Column="1" FontFamily="{StaticResource MonoFont}" Padding="4,3" VerticalContentAlignment="Center" />
-                <Button x:Name="StartButton" Grid.Column="2" Content="Procurar" Style="{StaticResource PrimaryButton}"
+                <Button x:Name="StartButton" Grid.Column="2" Content="{l:T AddrScan.Procurar}" Style="{StaticResource PrimaryButton}"
                         MinWidth="100" Margin="8,0,0,0" IsDefault="True" Click="Start_Click" />
             </Grid>
 
@@ -49,7 +50,7 @@
                     </Style>
                 </DataGrid.RowStyle>
                 <DataGrid.Columns>
-                    <DataGridTemplateColumn Header="Usar" Width="50">
+                    <DataGridTemplateColumn Header="{l:T AddrScan.Usar}" Width="50">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <CheckBox IsChecked="{Binding IsSelected, UpdateSourceTrigger=PropertyChanged}"
@@ -57,10 +58,10 @@
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                     </DataGridTemplateColumn>
-                    <DataGridTextColumn Header="Endereço" Binding="{Binding Block.Title, Mode=OneWay}" Width="160"
+                    <DataGridTextColumn Header="{l:T AddrScan.Endereco}" Binding="{Binding Block.Title, Mode=OneWay}" Width="160"
                                         FontFamily="{StaticResource MonoFont}" FontWeight="SemiBold" />
-                    <DataGridTextColumn Header="Situação" Binding="{Binding StateText, Mode=OneWay}" Width="110" />
-                    <DataGridTextColumn Header="Detalhe" Binding="{Binding Block.Detail, Mode=OneWay}" Width="*" />
+                    <DataGridTextColumn Header="{l:T AddrScan.Situacao}" Binding="{Binding StateText, Mode=OneWay}" Width="110" />
+                    <DataGridTextColumn Header="{l:T AddrScan.Detalhe}" Binding="{Binding Block.Detail, Mode=OneWay}" Width="*" />
                 </DataGrid.Columns>
             </DataGrid>
         </Border>

@@ -2261,4 +2261,58 @@ valor: {1} {2}</value>
   <data name="TypeDet.SelectRow" xml:space="preserve">
     <value>Selecione uma linha.</value>
   </data>
+  <data name="AddrScan.ProcurarEnderecos" xml:space="preserve">
+    <value>Procurar endereços</value>
+  </data>
+  <data name="AddrScan.Fechar" xml:space="preserve">
+    <value>Fechar</value>
+  </data>
+  <data name="AddrScan.UsarNaArvore" xml:space="preserve">
+    <value>Usar na árvore</value>
+  </data>
+  <data name="AddrScan.AArvoreDaConexaoPassa" xml:space="preserve">
+    <value>A árvore da conexão passa a mostrar só os endereços marcados</value>
+  </data>
+  <data name="AddrScan.Faixa" xml:space="preserve">
+    <value>Faixa:</value>
+  </data>
+  <data name="AddrScan.Procurar" xml:space="preserve">
+    <value>Procurar</value>
+  </data>
+  <data name="AddrScan.Usar" xml:space="preserve">
+    <value>Usar</value>
+  </data>
+  <data name="AddrScan.Endereco" xml:space="preserve">
+    <value>Endereço</value>
+  </data>
+  <data name="AddrScan.Situacao" xml:space="preserve">
+    <value>Situação</value>
+  </data>
+  <data name="AddrScan.Detalhe" xml:space="preserve">
+    <value>Detalhe</value>
+  </data>
+  <data name="AddrScan.Searching" xml:space="preserve">
+    <value>Procurando... (pode parar a qualquer momento)</value>
+  </data>
+  <data name="AddrScan.Stop" xml:space="preserve">
+    <value>Parar</value>
+  </data>
+  <data name="AddrScan.NothingFound" xml:space="preserve">
+    <value>Nada encontrado nessa faixa ({0:0.0} s). Tente uma faixa maior ou confira rack/slot/unit ID.</value>
+  </data>
+  <data name="AddrScan.Done" xml:space="preserve">
+    <value>Concluído em {0:0.0} s · {1} legível(is), {2} sem acesso.</value>
+  </data>
+  <data name="AddrScan.Interrupted" xml:space="preserve">
+    <value>Busca interrompida · {0} resultado(s) até aqui.</value>
+  </data>
+  <data name="AddrScan.Selection" xml:space="preserve">
+    <value>{0} de {1} marcado(s) para a árvore</value>
+  </data>
+  <data name="AddrScan.Readable" xml:space="preserve">
+    <value>✔ legível</value>
+  </data>
+  <data name="AddrScan.NoAccess" xml:space="preserve">
+    <value>sem acesso</value>
+  </data>
 </root>

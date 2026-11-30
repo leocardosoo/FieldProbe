@@ -1,3 +1,4 @@
+using FieldProbe.App.Localization;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
@@ -40,8 +41,8 @@ public partial class AddressScanWindow : Window
         _rows.Clear();
         UpdateSelection();
         Progress.Value = 0;
-        StatusText.Text = "Procurando... (pode parar a qualquer momento)";
-        StartButton.Content = "Parar";
+        StatusText.Text = Loc.T("AddrScan.Searching");
+        StartButton.Content = Loc.T("AddrScan.Stop");
         RangeBox.IsEnabled = false;
         _cts = new CancellationTokenSource();
         var started = DateTime.Now;
@@ -62,22 +63,22 @@ public partial class AddressScanWindow : Window
             var seconds = (DateTime.Now - started).TotalSeconds;
             var ok = _rows.Count(r => r.Block.Accessible);
             StatusText.Text = _rows.Count == 0
-                ? $"Nada encontrado nessa faixa ({seconds:0.0} s). Tente uma faixa maior ou confira rack/slot/unit ID."
-                : $"Concluído em {seconds:0.0} s · {ok} legível(is), {_rows.Count - ok} sem acesso.";
+                ? Loc.F("AddrScan.NothingFound", seconds)
+                : Loc.F("AddrScan.Done", seconds, ok, _rows.Count - ok);
         }
         catch (OperationCanceledException)
         {
-            StatusText.Text = $"Busca interrompida · {_rows.Count} resultado(s) até aqui.";
+            StatusText.Text = Loc.F("AddrScan.Interrupted", _rows.Count);
         }
         catch (Exception ex)
         {
-            StatusText.Text = $"Erro: {ex.Message}";
+            StatusText.Text = Loc.F("Status.Error", ex.Message);
         }
         finally
         {
             _cts.Dispose();
             _cts = null;
-            StartButton.Content = "Procurar";
+            StartButton.Content = Loc.T("AddrScan.Procurar");
             RangeBox.IsEnabled = true;
             UpdateSelection();
         }
@@ -88,7 +89,7 @@ public partial class AddressScanWindow : Window
     private void UpdateSelection()
     {
         var count = _rows.Count(r => r.IsSelected);
-        SelectionText.Text = _rows.Count == 0 ? string.Empty : $"{count} de {_rows.Count} marcado(s) para a árvore";
+        SelectionText.Text = _rows.Count == 0 ? string.Empty : Loc.F("AddrScan.Selection", count, _rows.Count);
         ApplyButton.IsEnabled = count > 0 && _cts is null;
     }
 
@@ -111,7 +112,7 @@ public partial class AddressScanWindow : Window
 
         public AddressBlock Block { get; }
 
-        public string StateText => Block.Accessible ? "✔ legível" : "sem acesso";
+        public string StateText => Block.Accessible ? Loc.T("AddrScan.Readable") : Loc.T("AddrScan.NoAccess");
 
         public bool IsSelected
         {

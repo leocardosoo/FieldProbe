@@ -1,3 +1,4 @@
+using FieldProbe.App.Localization;
 using System.IO;
 using System.Windows;
 using FieldProbe.App.Services;
@@ -9,13 +10,13 @@ public partial class AboutWindow : Window
     public AboutWindow()
     {
         InitializeComponent();
-        VersionText.Text = $"Versão {AppInfo.Version}";
+        VersionText.Text = Loc.F("About.Version", AppInfo.Version);
         CopyrightText.Text = AppInfo.Copyright;
 
         var notices = Path.Combine(AppContext.BaseDirectory, "THIRD-PARTY-NOTICES.md");
         NoticesText.Text = File.Exists(notices)
             ? File.ReadAllText(notices)
-            : "Arquivo THIRD-PARTY-NOTICES.md não encontrado na pasta do programa.";
+            : Loc.T("About.NoticesMissing");
     }
 
     private void Close_Click(object sender, RoutedEventArgs e) => Close();

@@ -2315,4 +2315,25 @@ value: {1} {2}</value>
   <data name="AddrScan.NoAccess" xml:space="preserve">
     <value>no access</value>
   </data>
+  <data name="About.SobreOFieldProbe" xml:space="preserve">
+    <value>About FieldProbe</value>
+  </data>
+  <data name="About.Fechar" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="About.TesteDeComunicacaoComDevices" xml:space="preserve">
+    <value>Communication testing for industrial devices</value>
+  </data>
+  <data name="About.ProtocolosModbusTCPModbusRTU" xml:space="preserve">
+    <value>Protocols: Modbus TCP, Modbus RTU (serial and over TCP), OPC UA, MQTT 3.1.1, Siemens S7, EtherNet/IP, Mitsubishi MC Protocol (SLMP) and Omron FINS. Trademarks mentioned belong to their respective owners; FieldProbe is not certified by or affiliated with the OPC Foundation, ODVA, Siemens, Rockwell Automation, Mitsubishi Electric or OMRON.</value>
+  </data>
+  <data name="About.ComponentesDeTerceiros" xml:space="preserve">
+    <value>Third-party components</value>
+  </data>
+  <data name="About.Version" xml:space="preserve">
+    <value>Version {0}</value>
+  </data>
+  <data name="About.NoticesMissing" xml:space="preserve">
+    <value>THIRD-PARTY-NOTICES.md file not found in the program folder.</value>
+  </data>
 </root>

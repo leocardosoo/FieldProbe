@@ -69,8 +69,8 @@ public abstract class DriverBase : IProtocolDriver
         if (_deviceFault == fault) return;
         var previous = _deviceFault;
         _deviceFault = fault;
-        if (fault is not null) OnStatus($"Equipamento em falha: {fault}");
-        else if (previous is not null) OnStatus("Equipamento voltou a rodar normalmente");
+        if (fault is not null) OnStatus(R.F("Core.EquipamentoEmFalha", fault));
+        else if (previous is not null) OnStatus(R.T("Core.EquipamentoVoltouARodarNormalmente"));
     }
 
     private void MaybeCheckHealth()
@@ -117,10 +117,10 @@ public abstract class DriverBase : IProtocolDriver
         try
         {
             await SafeCloseAsync().ConfigureAwait(false);
-            OnStatus($"Conectando em {Endpoint(settings)}...");
+            OnStatus(R.F("Core.ConectandoEm", Endpoint(settings)));
             await OpenAsync(settings, ct).ConfigureAwait(false);
             ConnectionGeneration++;
-            OnStatus($"Conectado em {Endpoint(settings)}");
+            OnStatus(R.F("Core.ConectadoEm", Endpoint(settings)));
         }
         catch
         {
@@ -147,25 +147,25 @@ public abstract class DriverBase : IProtocolDriver
         {
             _connectLock.Release();
         }
-        OnStatus("Desconectado");
+        OnStatus(R.T("Core.Desconectado"));
     }
 
     /// <summary>Garante conexão ativa, reconectando (com intervalo mínimo) se a sessão caiu.</summary>
     protected async Task EnsureConnectedAsync(CancellationToken ct)
     {
         if (IsConnected) return;
-        if (!SessionRequested || Settings is null) throw new InvalidOperationException("Não conectado.");
-        if (!AutoReconnect) throw new InvalidOperationException("Conexão perdida (reconexão automática desligada).");
+        if (!SessionRequested || Settings is null) throw new InvalidOperationException(R.T("Core.NaoConectado"));
+        if (!AutoReconnect) throw new InvalidOperationException(R.T("Core.ConexaoPerdidaReconexaoAutomaticaDesligada"));
 
         await _connectLock.WaitAsync(ct).ConfigureAwait(false);
         try
         {
             if (IsConnected) return;
             if (DateTime.Now - _lastReconnectAttempt < ReconnectInterval)
-                throw new InvalidOperationException("Conexão perdida. Aguardando nova tentativa de reconexão...");
+                throw new InvalidOperationException(R.T("Core.ConexaoPerdidaAguardandoNovaTentativa"));
 
             _lastReconnectAttempt = DateTime.Now;
-            OnStatus($"Conexão perdida. Reconectando em {Endpoint(Settings)}...");
+            OnStatus(R.F("Core.ConexaoPerdidaReconectandoEm", Endpoint(Settings)));
             await SafeCloseAsync().ConfigureAwait(false);
             try
             {
@@ -173,11 +173,11 @@ public abstract class DriverBase : IProtocolDriver
             }
             catch (Exception ex)
             {
-                OnStatus($"Falha na reconexão: {ex.Message}");
+                OnStatus(R.F("Core.FalhaNaReconexao", ex.Message));
                 throw;
             }
             ConnectionGeneration++;
-            OnStatus($"Reconectado em {Endpoint(Settings)}");
+            OnStatus(R.F("Core.ReconectadoEm", Endpoint(Settings)));
         }
         finally
         {
@@ -230,7 +230,7 @@ public abstract class DriverBase : IProtocolDriver
     {
         await EnsureConnectedAsync(ct).ConfigureAwait(false);
         await WriteCoreAsync(address, value, ct).ConfigureAwait(false);
-        OnTrace($"Escrita OK: {address.Address} <= {value}");
+        OnTrace(R.F("Core.EscritaOK", address.Address, value));
     }
 
     public virtual IDisposable Subscribe(TagAddress address, int intervalMs, Action<TagValue> onValue) =>

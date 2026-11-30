@@ -26,9 +26,9 @@ public static class TypeDetector
         if (registers.Length == 0) return list;
 
         var r0 = registers[0];
-        list.Add(new(DataType.UInt16, ByteOrder.ABCD, r0.ToString(c), true, "1 registrador, sem sinal (contadores, estados, valores inteiros)"));
-        list.Add(new(DataType.Int16, ByteOrder.ABCD, ((short)r0).ToString(c), (short)r0 < 0, "1 registrador, com sinal (quando o valor pode ser negativo)"));
-        list.Add(new(DataType.UInt16, ByteOrder.BADC, ((ushort)((r0 << 8) | (r0 >> 8))).ToString(c), false, "1 registrador com bytes trocados (raro)"));
+        list.Add(new(DataType.UInt16, ByteOrder.ABCD, r0.ToString(c), true, R.T("Core.1RegistradorSemSinalContadores")));
+        list.Add(new(DataType.Int16, ByteOrder.ABCD, ((short)r0).ToString(c), (short)r0 < 0, R.T("Core.1RegistradorComSinalQuando")));
+        list.Add(new(DataType.UInt16, ByteOrder.BADC, ((ushort)((r0 << 8) | (r0 >> 8))).ToString(c), false, R.T("Core.1RegistradorComBytesTrocados")));
 
         if (registers.Length >= 2)
         {
@@ -36,12 +36,12 @@ public static class TypeDetector
             foreach (var order in Orders)
             {
                 var f = (float)ValueCodec.FromRegisters(two, DataType.Float32, order);
-                list.Add(new(DataType.Float32, order, FormatReal(f, c), IsPlausibleReal(f), "2 registradores, ponto flutuante · " + OrderNote(order)));
+                list.Add(new(DataType.Float32, order, FormatReal(f, c), IsPlausibleReal(f), R.T("Core.2RegistradoresPontoFlutuante") + OrderNote(order)));
             }
             foreach (var order in Orders)
             {
                 var i = (int)ValueCodec.FromRegisters(two, DataType.Int32, order);
-                list.Add(new(DataType.Int32, order, i.ToString(c), Math.Abs((long)i) < 10_000_000 && (i < 0 || i > ushort.MaxValue), "2 registradores, inteiro 32 bits · " + OrderNote(order)));
+                list.Add(new(DataType.Int32, order, i.ToString(c), Math.Abs((long)i) < 10_000_000 && (i < 0 || i > ushort.MaxValue), R.T("Core.2RegistradoresInteiro32Bits") + OrderNote(order)));
             }
         }
 
@@ -51,21 +51,21 @@ public static class TypeDetector
             foreach (var order in Orders)
             {
                 var d = (double)ValueCodec.FromRegisters(four, DataType.Float64, order);
-                list.Add(new(DataType.Float64, order, FormatReal(d, c), IsPlausibleReal(d) && d != 0, "4 registradores, ponto flutuante 64 bits · " + OrderNote(order)));
+                list.Add(new(DataType.Float64, order, FormatReal(d, c), IsPlausibleReal(d) && d != 0, R.T("Core.4RegistradoresPontoFlutuante64") + OrderNote(order)));
             }
         }
 
         var text = AsciiText(registers);
         if (text is not null)
-            list.Add(new(DataType.String, ByteOrder.ABCD, $"\"{text}\"", true, $"texto ASCII ({registers.Length} registradores)", registers.Length));
+            list.Add(new(DataType.String, ByteOrder.ABCD, $"\"{text}\"", true, R.F("Core.TextoASCIIRegistradores", registers.Length), registers.Length));
 
         return list;
     }
 
     private static string OrderNote(ByteOrder order) => order switch
     {
-        ByteOrder.ABCD => "big-endian (padrão Modbus)",
-        ByteOrder.CDAB => "word swap (muito comum em CLPs e medidores)",
+        ByteOrder.ABCD => R.T("Core.BigEndianPadraoModbus"),
+        ByteOrder.CDAB => R.T("Core.WordSwapMuitoComumEm"),
         ByteOrder.BADC => "byte swap",
         _ => "little-endian"
     };

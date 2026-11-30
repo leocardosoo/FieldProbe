@@ -102,7 +102,7 @@ public sealed class FrameCursor
     private void Ensure(int count, string name)
     {
         if (count < 0 || Remaining < count)
-            throw new TruncatedFrameException($"O pacote termina antes do campo '{name}' (precisava de {count} byte(s), restam {Math.Max(0, Remaining)}).");
+            throw new TruncatedFrameException(R.F("Core.OPacoteTerminaAntesDo", name, count, Math.Max(0, Remaining)));
     }
 
     /// <summary>Registra um campo na posição atual e avança.</summary>
@@ -116,7 +116,7 @@ public sealed class FrameCursor
     /// <summary>Registra um campo numa posição qualquer, sem mover o cursor.</summary>
     public void AddAt(int offset, int length, string name, string value, string note = "", int level = 0)
     {
-        if (_layer is null) Layer("Pacote");
+        if (_layer is null) Layer(R.T("Core.Pacote"));
         _layer!.Fields.Add(new DecodedField(offset, length, name, value, note, level));
     }
 
@@ -243,17 +243,17 @@ public static class FrameDecoding
             decode(cursor);
             if (cursor.Remaining > 0 && cursor.Position > 0)
             {
-                cursor.Layer("Bytes não interpretados");
-                cursor.Rest("Restante", "o decodificador não reconheceu esta parte");
+                cursor.Layer(R.T("Core.BytesNaoInterpretados"));
+                cursor.Rest(R.T("Core.Restante"), R.T("Core.ODecodificadorNaoReconheceuEsta"));
             }
         }
         catch (TruncatedFrameException ex)
         {
-            frame.Warnings.Add("Pacote incompleto: " + ex.Message);
+            frame.Warnings.Add(R.T("Core.PacoteIncompleto") + ex.Message);
         }
         catch (Exception ex) when (ex is ArgumentException or IndexOutOfRangeException or InvalidOperationException)
         {
-            frame.Warnings.Add("Não foi possível decodificar o restante do pacote: " + ex.Message);
+            frame.Warnings.Add(R.T("Core.NaoFoiPossivelDecodificarO") + ex.Message);
         }
         return frame;
     }

@@ -30,20 +30,20 @@ public static class AddressRangeParser
             var end = dash < 0 ? start : ParseNumber(part[(dash + 1)..]);
             if (end < start) (start, end) = (end, start);
             if (start < min || end > max)
-                throw new FormatException($"Faixa '{raw}' fora do permitido ({min} a {max}).");
+                throw new FormatException(R.F("Core.FaixaForaDoPermitidoA", raw, min, max));
 
             total += end - start + 1;
             if (total > maxTotal)
-                throw new FormatException($"Faixa grande demais: no máximo {maxTotal} endereços por busca.");
+                throw new FormatException(R.F("Core.FaixaGrandeDemaisNoMaximo", maxTotal));
             ranges.Add(new Range(prefix, start, end));
         }
 
-        if (ranges.Count == 0) throw new FormatException("Informe uma faixa, ex.: 1-1000.");
+        if (ranges.Count == 0) throw new FormatException(R.T("Core.InformeUmaFaixaEx1"));
         return ranges;
     }
 
     private static int ParseNumber(string text) =>
         int.TryParse(text.Trim(), NumberStyles.Integer, CultureInfo.InvariantCulture, out var value)
             ? value
-            : throw new FormatException($"Número inválido na faixa: '{text.Trim()}'.");
+            : throw new FormatException(R.F("Core.NumeroInvalidoNaFaixa", text.Trim()));
 }

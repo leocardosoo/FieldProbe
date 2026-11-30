@@ -56,5 +56,5 @@ public sealed class DriverStatistics
 public sealed record StatisticsSnapshot(long Requests, long Errors, double MinMs, double AvgMs, double MaxMs, double ErrorRatePercent)
 {
     public override string ToString() =>
-        $"Requisições: {Requests} | Erros: {Errors} ({ErrorRatePercent:F1}%) | Latência mín/méd/máx: {MinMs:F1} / {AvgMs:F1} / {MaxMs:F1} ms";
+        R.F("Core.RequisicoesErrosLatenciaMinMed", Requests, Errors, ErrorRatePercent, MinMs, AvgMs, MaxMs);
 }

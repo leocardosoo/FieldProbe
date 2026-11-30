@@ -7,4 +7,112 @@
   <data name="Core.ProtocolNotAvailable" xml:space="preserve">
     <value>Protocolo '{0}' não está disponível nesta versão.</value>
   </data>
+  <data name="Core.FaixaForaDoPermitidoA" xml:space="preserve">
+    <value>Faixa '{0}' fora do permitido ({1} a {2}).</value>
+  </data>
+  <data name="Core.FaixaGrandeDemaisNoMaximo" xml:space="preserve">
+    <value>Faixa grande demais: no máximo {0} endereços por busca.</value>
+  </data>
+  <data name="Core.InformeUmaFaixaEx1" xml:space="preserve">
+    <value>Informe uma faixa, ex.: 1-1000.</value>
+  </data>
+  <data name="Core.NumeroInvalidoNaFaixa" xml:space="preserve">
+    <value>Número inválido na faixa: '{0}'.</value>
+  </data>
+  <data name="Core.1RegistradorSemSinalContadores" xml:space="preserve">
+    <value>1 registrador, sem sinal (contadores, estados, valores inteiros)</value>
+  </data>
+  <data name="Core.1RegistradorComSinalQuando" xml:space="preserve">
+    <value>1 registrador, com sinal (quando o valor pode ser negativo)</value>
+  </data>
+  <data name="Core.1RegistradorComBytesTrocados" xml:space="preserve">
+    <value>1 registrador com bytes trocados (raro)</value>
+  </data>
+  <data name="Core.2RegistradoresPontoFlutuante" xml:space="preserve">
+    <value>2 registradores, ponto flutuante · </value>
+  </data>
+  <data name="Core.2RegistradoresInteiro32Bits" xml:space="preserve">
+    <value>2 registradores, inteiro 32 bits · </value>
+  </data>
+  <data name="Core.4RegistradoresPontoFlutuante64" xml:space="preserve">
+    <value>4 registradores, ponto flutuante 64 bits · </value>
+  </data>
+  <data name="Core.TextoASCIIRegistradores" xml:space="preserve">
+    <value>texto ASCII ({0} registradores)</value>
+  </data>
+  <data name="Core.BigEndianPadraoModbus" xml:space="preserve">
+    <value>big-endian (padrão Modbus)</value>
+  </data>
+  <data name="Core.WordSwapMuitoComumEm" xml:space="preserve">
+    <value>word swap (muito comum em CLPs e medidores)</value>
+  </data>
+  <data name="Core.TipoNaoSuportado" xml:space="preserve">
+    <value>Tipo {0} não suportado.</value>
+  </data>
+  <data name="Core.EquipamentoEmFalha" xml:space="preserve">
+    <value>Equipamento em falha: {0}</value>
+  </data>
+  <data name="Core.EquipamentoVoltouARodarNormalmente" xml:space="preserve">
+    <value>Equipamento voltou a rodar normalmente</value>
+  </data>
+  <data name="Core.ConectandoEm" xml:space="preserve">
+    <value>Conectando em {0}...</value>
+  </data>
+  <data name="Core.ConectadoEm" xml:space="preserve">
+    <value>Conectado em {0}</value>
+  </data>
+  <data name="Core.Desconectado" xml:space="preserve">
+    <value>Desconectado</value>
+  </data>
+  <data name="Core.NaoConectado" xml:space="preserve">
+    <value>Não conectado.</value>
+  </data>
+  <data name="Core.ConexaoPerdidaReconexaoAutomaticaDesligada" xml:space="preserve">
+    <value>Conexão perdida (reconexão automática desligada).</value>
+  </data>
+  <data name="Core.ConexaoPerdidaAguardandoNovaTentativa" xml:space="preserve">
+    <value>Conexão perdida. Aguardando nova tentativa de reconexão...</value>
+  </data>
+  <data name="Core.ConexaoPerdidaReconectandoEm" xml:space="preserve">
+    <value>Conexão perdida. Reconectando em {0}...</value>
+  </data>
+  <data name="Core.FalhaNaReconexao" xml:space="preserve">
+    <value>Falha na reconexão: {0}</value>
+  </data>
+  <data name="Core.ReconectadoEm" xml:space="preserve">
+    <value>Reconectado em {0}</value>
+  </data>
+  <data name="Core.EscritaOK" xml:space="preserve">
+    <value>Escrita OK: {0} &lt;= {1}</value>
+  </data>
+  <data name="Core.Outros" xml:space="preserve">
+    <value>Outros</value>
+  </data>
+  <data name="Core.EnderecoIP" xml:space="preserve">
+    <value>Endereço IP</value>
+  </data>
+  <data name="Core.RequisicoesErrosLatenciaMinMed" xml:space="preserve">
+    <value>Requisições: {0} | Erros: {1} ({2:F1}%) | Latência mín/méd/máx: {3:F1} / {4:F1} / {5:F1} ms</value>
+  </data>
+  <data name="Core.OPacoteTerminaAntesDo" xml:space="preserve">
+    <value>O pacote termina antes do campo '{0}' (precisava de {1} byte(s), restam {2}).</value>
+  </data>
+  <data name="Core.Pacote" xml:space="preserve">
+    <value>Pacote</value>
+  </data>
+  <data name="Core.BytesNaoInterpretados" xml:space="preserve">
+    <value>Bytes não interpretados</value>
+  </data>
+  <data name="Core.Restante" xml:space="preserve">
+    <value>Restante</value>
+  </data>
+  <data name="Core.ODecodificadorNaoReconheceuEsta" xml:space="preserve">
+    <value>o decodificador não reconheceu esta parte</value>
+  </data>
+  <data name="Core.PacoteIncompleto" xml:space="preserve">
+    <value>Pacote incompleto: </value>
+  </data>
+  <data name="Core.NaoFoiPossivelDecodificarO" xml:space="preserve">
+    <value>Não foi possível decodificar o restante do pacote: </value>
+  </data>
 </root>

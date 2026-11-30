@@ -23,9 +23,9 @@ public sealed class DriverInfo
 {
     public required string Protocol { get; init; }
     public required Func<IProtocolDriver> Factory { get; init; }
-    public string Category { get; init; } = "Outros";
+    public string Category { get; init; } = R.T("Core.Outros");
     public string Description { get; init; } = string.Empty;
-    public string HostLabel { get; init; } = "Endereço IP";
+    public string HostLabel { get; init; } = R.T("Core.EnderecoIP");
     public string DefaultHost { get; init; } = "127.0.0.1";
     public bool UsesPort { get; init; } = true;
     public int DefaultPort { get; init; }

@@ -37,7 +37,7 @@ public static class ValueCodec
         DataType.Float32 => BinaryPrimitives.ReadSingleBigEndian(bytes),
         DataType.Float64 => BinaryPrimitives.ReadDoubleBigEndian(bytes),
         DataType.String => Encoding.ASCII.GetString(bytes).TrimEnd('\0', ' '),
-        _ => throw new NotSupportedException($"Tipo {type} não suportado.")
+        _ => throw new NotSupportedException(R.F("Core.TipoNaoSuportado", type))
     };
 
     public static byte[] EncodeBigEndian(object value, DataType type, int length = 1)
@@ -86,7 +86,7 @@ public static class ValueCodec
                 Encoding.ASCII.GetBytes(text, 0, Math.Min(text.Length, bytes.Length), bytes, 0);
                 break;
             default:
-                throw new NotSupportedException($"Tipo {type} não suportado.");
+                throw new NotSupportedException(R.F("Core.TipoNaoSuportado", type));
         }
         return bytes;
     }
@@ -173,8 +173,8 @@ public static class ValueCodec
         var text = Convert.ToString(value, Inv)?.Trim().ToLowerInvariant();
         return text switch
         {
-            "1" or "true" or "on" or "sim" or "verdadeiro" => true,
-            "0" or "false" or "off" or "nao" or "não" or "falso" => false,
+            "1" or "true" or "on" or "sim" or "verdadeiro" or "yes" => true,
+            "0" or "false" or "off" or "nao" or "não" or "falso" or "no" => false,
             _ => Convert.ToDouble(Normalize(value), Inv) != 0
         };
     }

@@ -1,7 +1,8 @@
 <Window x:Class="FieldProbe.App.Views.PacketDecoderWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Decodificar pacote" Width="1000" Height="720" MinWidth="760" MinHeight="480"
+        xmlns:l="clr-namespace:FieldProbe.App.Localization"
+        Title="{l:T Packet.DecodificarPacote}" Width="1000" Height="720" MinWidth="760" MinHeight="480"
         WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
         FontFamily="Segoe UI" FontSize="12.5" Background="{DynamicResource WindowBackground}"
         Foreground="{DynamicResource TextBrush}">
@@ -13,11 +14,11 @@
         <!-- Rodapé -->
         <Grid DockPanel.Dock="Bottom" Margin="0,12,0,0">
             <TextBlock Style="{StaticResource Muted}" VerticalAlignment="Center"
-                       Text="Clique num campo para ver os bytes dele · clique num byte para achar o campo" />
+                       Text="{l:T Packet.CliqueNumCampoParaVer}" />
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                <Button Content="Copiar bytes (hex)" Click="CopyHex_Click" />
-                <Button Content="Copiar explicação" Click="CopyReport_Click" />
-                <Button Content="Fechar" IsCancel="True" Style="{StaticResource PrimaryButton}" MinWidth="90" Margin="0" />
+                <Button Content="{l:T Packet.CopiarBytesHex}" Click="CopyHex_Click" />
+                <Button Content="{l:T Packet.CopiarExplicacao}" Click="CopyReport_Click" />
+                <Button Content="{l:T Packet.Fechar}" IsCancel="True" Style="{StaticResource PrimaryButton}" MinWidth="90" Margin="0" />
             </StackPanel>
         </Grid>
 
@@ -63,9 +64,9 @@
                     <DataGrid.Columns>
                         <DataGridTextColumn Header="Offset" Binding="{Binding OffsetText}" Width="56" FontFamily="{StaticResource MonoFont}" />
                         <DataGridTextColumn Header="Bytes" Binding="{Binding BytesText}" Width="180" FontFamily="{StaticResource MonoFont}" />
-                        <DataGridTextColumn Header="Campo" Binding="{Binding NameText}" Width="250" />
-                        <DataGridTextColumn Header="Valor" Binding="{Binding Value}" Width="250" FontFamily="{StaticResource MonoFont}" />
-                        <DataGridTextColumn Header="O que significa" Binding="{Binding Note}" Width="*">
+                        <DataGridTextColumn Header="{l:T Packet.Campo}" Binding="{Binding NameText}" Width="250" />
+                        <DataGridTextColumn Header="{l:T Packet.Valor}" Binding="{Binding Value}" Width="250" FontFamily="{StaticResource MonoFont}" />
+                        <DataGridTextColumn Header="{l:T Packet.OQueSignifica}" Binding="{Binding Note}" Width="*">
                             <DataGridTextColumn.ElementStyle>
                                 <Style TargetType="TextBlock">
                                     <Setter Property="Foreground" Value="{DynamicResource MutedBrush}" />

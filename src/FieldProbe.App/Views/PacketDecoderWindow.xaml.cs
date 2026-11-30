@@ -1,3 +1,4 @@
+using FieldProbe.App.Localization;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using System.Windows;
@@ -23,9 +24,9 @@ public partial class PacketDecoderWindow : Window
         _data = entry.Data ?? Array.Empty<byte>();
         _frame = frame;
 
-        var direction = entry.Kind == "TX" ? "TX · enviado pelo FieldProbe" : "RX · recebido do equipamento";
-        Title = $"Decodificar pacote · {frame.Protocol}";
-        HeaderText.Text = $"{frame.Protocol} · {(entry.Kind == "TX" ? "pedido" : "resposta")}";
+        var direction = entry.Kind == "TX" ? Loc.T("Packet.TxSent") : Loc.T("Packet.RxReceived");
+        Title = Loc.F("Packet.Title", frame.Protocol);
+        HeaderText.Text = $"{frame.Protocol} · {Loc.T(entry.Kind == "TX" ? "Packet.Request" : "Packet.Response")}";
         InfoText.Text = $"{entry.Time} · {entry.Source} · {direction} · {_data.Length} bytes";
         SummaryText.Text = frame.Summary.Length > 0 ? frame.Summary : entry.Message;
         WarningsList.ItemsSource = frame.Warnings;

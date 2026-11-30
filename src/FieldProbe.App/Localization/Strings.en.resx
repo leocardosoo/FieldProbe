@@ -2177,4 +2177,43 @@ value: {1} {2}</value>
   <data name="Diag.GeneratedAt" xml:space="preserve">
     <value>Generated on {0:yyyy-MM-dd HH:mm:ss} by FieldProbe</value>
   </data>
+  <data name="Packet.DecodificarPacote" xml:space="preserve">
+    <value>Decode packet</value>
+  </data>
+  <data name="Packet.CliqueNumCampoParaVer" xml:space="preserve">
+    <value>Click a field to see its bytes · click a byte to find its field</value>
+  </data>
+  <data name="Packet.CopiarBytesHex" xml:space="preserve">
+    <value>Copy bytes (hex)</value>
+  </data>
+  <data name="Packet.CopiarExplicacao" xml:space="preserve">
+    <value>Copy explanation</value>
+  </data>
+  <data name="Packet.Fechar" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="Packet.Campo" xml:space="preserve">
+    <value>Field</value>
+  </data>
+  <data name="Packet.Valor" xml:space="preserve">
+    <value>Value</value>
+  </data>
+  <data name="Packet.OQueSignifica" xml:space="preserve">
+    <value>What it means</value>
+  </data>
+  <data name="Packet.TxSent" xml:space="preserve">
+    <value>TX · sent by FieldProbe</value>
+  </data>
+  <data name="Packet.RxReceived" xml:space="preserve">
+    <value>RX · received from the device</value>
+  </data>
+  <data name="Packet.Title" xml:space="preserve">
+    <value>Decode packet · {0}</value>
+  </data>
+  <data name="Packet.Request" xml:space="preserve">
+    <value>request</value>
+  </data>
+  <data name="Packet.Response" xml:space="preserve">
+    <value>response</value>
+  </data>
 </root>

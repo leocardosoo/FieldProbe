@@ -56,12 +56,12 @@ public sealed class EtherNetIpDriver : DriverBase, IDiagnosticsProvider, IFrameD
         }
         catch (Exception ex) when (ex is TimeoutException or System.Net.Sockets.SocketException or IOException)
         {
-            throw new IOException(R.F("Eip.ODeviceNaoRespondeuAo", settings.Host, ex.Message), ex);
+            throw new IOException(R.F("Eip.ODeviceNaoRespondeuAo", settings.Host, ErrorText.Of(ex)), ex);
         }
         catch (Exception ex)
         {
             // Alguns devices não respondem ListIdentity por TCP: seguimos e deixamos a leitura de tags validar.
-            OnTrace(R.F("Eip.ListIdentityIndisponivelSeguindoSemIdentificacao", ex.Message));
+            OnTrace(R.F("Eip.ListIdentityIndisponivelSeguindoSemIdentificacao", ErrorText.Of(ex)));
         }
         _connected = true;
     }
@@ -272,7 +272,7 @@ public sealed class EtherNetIpDriver : DriverBase, IDiagnosticsProvider, IFrameD
         }
         catch (Exception ex) when (ex is not OperationCanceledException)
         {
-            var reason = ex.GetBaseException().Message;
+            var reason = ErrorText.OfBase(ex);
             return new[]
             {
                 new TagNode(reason.Contains("Unsupported", StringComparison.OrdinalIgnoreCase)
@@ -393,7 +393,7 @@ public sealed class EtherNetIpDriver : DriverBase, IDiagnosticsProvider, IFrameD
         }
         catch (Exception ex)
         {
-            items.Add(new(R.T("Eip.Identificacao"), R.F("Eip.ListIdentityFalhou", ex.Message), DiagnosticSeverity.Warning));
+            items.Add(new(R.T("Eip.Identificacao"), R.F("Eip.ListIdentityFalhou", ErrorText.Of(ex)), DiagnosticSeverity.Warning));
         }
 
         items.Add(new(R.T("Eip.Configuracao"), R.F("Eip.TipoDeCLPPathGateway", CurrentPlcType, s.GetOption("Path", "1,0"), Gateway)));
@@ -406,7 +406,7 @@ public sealed class EtherNetIpDriver : DriverBase, IDiagnosticsProvider, IFrameD
         }
         catch (Exception ex) when (ex is not OperationCanceledException || !ct.IsCancellationRequested)
         {
-            items.Add(new(R.T("Eip.SessaoCIP"), R.F("Eip.RegisterSessionFalhou", ex.Message), DiagnosticSeverity.Warning));
+            items.Add(new(R.T("Eip.SessaoCIP"), R.F("Eip.RegisterSessionFalhou", ErrorText.Of(ex)), DiagnosticSeverity.Warning));
         }
         items.Add(new(R.T("Eip.Seguranca"), R.T("Eip.EtherNetIPClassicoNaoAutentica"), DiagnosticSeverity.Warning));
         items.Add(new(R.T("Eip.Estatisticas"), Statistics.Snapshot().ToString()));
@@ -433,7 +433,7 @@ public sealed class EtherNetIpDriver : DriverBase, IDiagnosticsProvider, IFrameD
             _lastProbe[tagName] = DateTime.UtcNow;
         }
 
-        OnTrace($"libplctag: {ex.GetBaseException().Message} ('{tagName}')");
+        OnTrace($"libplctag: {ErrorText.OfBase(ex)} ('{tagName}')");
         try
         {
             var path = CurrentPlcType == PlcType.Micro800 ? string.Empty : s.GetOption("Path", "1,0");
@@ -458,7 +458,7 @@ public sealed class EtherNetIpDriver : DriverBase, IDiagnosticsProvider, IFrameD
     /// <summary>Lança a falha explicada e, se for permanente, guarda para não recriar o tag a cada ciclo.</summary>
     private async Task<Exception> FailAsync(Exception ex, string tagName, CancellationToken ct)
     {
-        if (ex is TagFailedException) return new InvalidOperationException(ex.Message);
+        if (ex is TagFailedException) return new InvalidOperationException(ErrorText.Of(ex));
 
         var (message, permanent) = await ExplainAsync(ex, tagName, ct).ConfigureAwait(false);
         if (permanent)
@@ -491,7 +491,7 @@ public sealed class EtherNetIpDriver : DriverBase, IDiagnosticsProvider, IFrameD
 
     private string Explain(Exception ex, string tagName)
     {
-        var message = ex.GetBaseException().Message;
+        var message = ErrorText.OfBase(ex);
         if (message.Contains("ErrorNotFound", StringComparison.OrdinalIgnoreCase) || message.Contains("NotFound", StringComparison.OrdinalIgnoreCase))
             return R.F("Eip.TagNaoEncontradoTagsDe", tagName, message);
         if (message.Contains("Timeout", StringComparison.OrdinalIgnoreCase))

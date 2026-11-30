@@ -182,7 +182,7 @@ public sealed class OmronDriver : DriverBase, IDiagnosticsProvider, IFrameDecode
         }
         catch (Exception ex) when (ex is not OperationCanceledException)
         {
-            items.Add(new DiagnosticItem("CPU", R.F("Fins.ModeloIndisponivel", ex.Message)));
+            items.Add(new DiagnosticItem("CPU", R.F("Fins.ModeloIndisponivel", ErrorText.Of(ex))));
         }
 
         try

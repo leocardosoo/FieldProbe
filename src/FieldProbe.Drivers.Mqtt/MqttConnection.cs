@@ -84,7 +84,7 @@ internal sealed class MqttConnection : IDisposable
             catch (AuthenticationException ex)
             {
                 Dispose();
-                throw new IOException(R.F("Mqtt.FalhaNoTLSParaCertificados", ex.Message), ex);
+                throw new IOException(R.F("Mqtt.FalhaNoTLSParaCertificados", ErrorText.Of(ex)), ex);
             }
             stream = ssl;
             Frame?.Invoke(FrameDirection.Info, Array.Empty<byte>(), R.F("Mqtt2.TLSEstabelecido", ssl.SslProtocol, ssl.CipherAlgorithm));
@@ -229,8 +229,8 @@ internal sealed class MqttConnection : IDisposable
         }
         catch (Exception ex) when (ex is IOException or SocketException or ObjectDisposedException)
         {
-            Lost(R.F("Mqtt.FalhaAoEnviar", ex.Message));
-            throw new IOException(R.F("Mqtt.ConexaoComOBrokerPerdida", ex.Message), ex);
+            Lost(R.F("Mqtt.FalhaAoEnviar", ErrorText.Of(ex)));
+            throw new IOException(R.F("Mqtt.ConexaoComOBrokerPerdida", ErrorText.Of(ex)), ex);
         }
         finally
         {
@@ -279,7 +279,7 @@ internal sealed class MqttConnection : IDisposable
         }
         catch (Exception ex)
         {
-            var reason = ex is EndOfStreamException ? R.T("Mqtt.OBrokerFechouAConexao") : ex.Message;
+            var reason = ex is EndOfStreamException ? R.T("Mqtt.OBrokerFechouAConexao") : ErrorText.Of(ex);
             _connAck?.TrySetException(new IOException(reason, ex));
             Lost(reason);
         }

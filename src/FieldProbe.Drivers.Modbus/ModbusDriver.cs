@@ -387,7 +387,7 @@ public sealed class ModbusDriver : DriverBase, IDiagnosticsProvider, IRegisterIn
         }
         catch (Exception ex)
         {
-            items.Add(new(R.T("Modbus.Identificacao"), R.F("Modbus.Falhou", ex.Message), DiagnosticSeverity.Warning));
+            items.Add(new(R.T("Modbus.Identificacao"), R.F("Modbus.Falhou", ErrorText.Of(ex)), DiagnosticSeverity.Warning));
         }
 
         if (_mode == ModbusMode.Tcp)

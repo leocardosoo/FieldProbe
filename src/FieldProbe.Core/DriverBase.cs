@@ -173,7 +173,7 @@ public abstract class DriverBase : IProtocolDriver
             }
             catch (Exception ex)
             {
-                OnStatus(R.F("Core.FalhaNaReconexao", ex.Message));
+                OnStatus(R.F("Core.FalhaNaReconexao", ErrorText.Of(ex)));
                 throw;
             }
             ConnectionGeneration++;
@@ -222,7 +222,7 @@ public abstract class DriverBase : IProtocolDriver
         {
             sw.Stop();
             Statistics.RecordError();
-            return new TagValue(address, null, Quality.Bad, DateTime.Now, sw.Elapsed, ex.Message);
+            return new TagValue(address, null, Quality.Bad, DateTime.Now, sw.Elapsed, ErrorText.Of(ex));
         }
     }
 

@@ -108,7 +108,7 @@ public sealed class ModbusTcpTransport : IModbusTransport
             catch (Exception ex) when (ex is IOException or SocketException or ObjectDisposedException)
             {
                 Close();
-                throw new IOException(R.F("Modbus.ConexaoPerdida", ex.Message), ex);
+                throw new IOException(R.F("Modbus.ConexaoPerdida", ErrorText.Of(ex)), ex);
             }
         }
         finally
@@ -252,7 +252,7 @@ public abstract class ModbusRtuTransport : IModbusTransport
         catch (Exception ex) when (ex is IOException or SocketException or ObjectDisposedException or UnauthorizedAccessException)
         {
             Close();
-            throw new IOException(R.F("Modbus.ConexaoPerdida", ex.Message), ex);
+            throw new IOException(R.F("Modbus.ConexaoPerdida", ErrorText.Of(ex)), ex);
         }
         finally
         {

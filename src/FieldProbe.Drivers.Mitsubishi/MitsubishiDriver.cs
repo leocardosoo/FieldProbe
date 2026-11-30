@@ -275,7 +275,7 @@ public sealed class MitsubishiDriver : DriverBase, IDiagnosticsProvider, IFrameD
         }
         catch (Exception ex) when (ex is not OperationCanceledException)
         {
-            items.Add(new("CPU", R.F("Mc.ModeloIndisponivel", ex.Message)));
+            items.Add(new("CPU", R.F("Mc.ModeloIndisponivel", ErrorText.Of(ex))));
         }
 
         try

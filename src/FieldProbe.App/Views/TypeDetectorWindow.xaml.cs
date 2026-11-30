@@ -54,7 +54,7 @@ public partial class TypeDetectorWindow : Window
         }
         catch (Exception ex)
         {
-            StatusText.Text = Loc.F("TypeDet.ReadFailed", ex.Message);
+            StatusText.Text = Loc.F("TypeDet.ReadFailed", ErrorText.Of(ex));
         }
     }
 

@@ -75,7 +75,7 @@ public sealed partial class MainViewModel
             }
             catch (Exception ex)
             {
-                audits.Add(new(connection.Name, connection.Protocol, connection.Endpoint, Array.Empty<DiagnosticItem>(), Loc.F("Audit.DiagFailed", ex.Message)));
+                audits.Add(new(connection.Name, connection.Protocol, connection.Endpoint, Array.Empty<DiagnosticItem>(), Loc.F("Audit.DiagFailed", ErrorText.Of(ex))));
             }
         }
 
@@ -97,7 +97,7 @@ public sealed partial class MainViewModel
         }
         catch (Exception ex)
         {
-            AddLog("FieldProbe", "AVISO", Loc.F("Audit.BrowserFailed", ex.Message));
+            AddLog("FieldProbe", "AVISO", Loc.F("Audit.BrowserFailed", ErrorText.Of(ex)));
         }
     }
 }

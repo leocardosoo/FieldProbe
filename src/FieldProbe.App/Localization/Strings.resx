@@ -2513,4 +2513,13 @@ valor: {1} {2}</value>
   <data name="Audit.UnnamedProject" xml:space="preserve">
     <value>Projeto sem nome</value>
   </data>
+  <data name="Log.Kind.Error" xml:space="preserve">
+    <value>ERRO</value>
+  </data>
+  <data name="Log.Kind.Warning" xml:space="preserve">
+    <value>AVISO</value>
+  </data>
+  <data name="Log.Kind.Alarm" xml:space="preserve">
+    <value>ALARME</value>
+  </data>
 </root>

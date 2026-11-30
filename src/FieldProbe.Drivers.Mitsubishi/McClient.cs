@@ -226,7 +226,7 @@ public sealed class McClient : IDisposable
             catch (Exception ex) when (ex is IOException or SocketException or ObjectDisposedException)
             {
                 Close();
-                throw new IOException(R.F("Mc.ConexaoPerdida", ex.Message), ex);
+                throw new IOException(R.F("Mc.ConexaoPerdida", ErrorText.Of(ex)), ex);
             }
         }
         finally

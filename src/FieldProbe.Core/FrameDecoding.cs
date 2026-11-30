@@ -249,11 +249,11 @@ public static class FrameDecoding
         }
         catch (TruncatedFrameException ex)
         {
-            frame.Warnings.Add(R.T("Core.PacoteIncompleto") + ex.Message);
+            frame.Warnings.Add(R.T("Core.PacoteIncompleto") + ErrorText.Of(ex));
         }
         catch (Exception ex) when (ex is ArgumentException or IndexOutOfRangeException or InvalidOperationException)
         {
-            frame.Warnings.Add(R.T("Core.NaoFoiPossivelDecodificarO") + ex.Message);
+            frame.Warnings.Add(R.T("Core.NaoFoiPossivelDecodificarO") + ErrorText.Of(ex));
         }
         return frame;
     }

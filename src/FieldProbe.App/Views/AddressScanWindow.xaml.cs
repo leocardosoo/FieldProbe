@@ -72,7 +72,7 @@ public partial class AddressScanWindow : Window
         }
         catch (Exception ex)
         {
-            StatusText.Text = Loc.F("Status.Error", ex.Message);
+            StatusText.Text = Loc.F("Status.Error", ErrorText.Of(ex));
         }
         finally
         {

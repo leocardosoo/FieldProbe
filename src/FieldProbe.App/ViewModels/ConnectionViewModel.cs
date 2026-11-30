@@ -211,14 +211,14 @@ public sealed class ConnectionViewModel : ObservableObject
             catch (Exception ex)
             {
                 Nodes.Clear();
-                Nodes.Add(TagNodeViewModel.Message(this, Loc.F("Conn.BrowseUnavailable", ex.Message)));
+                Nodes.Add(TagNodeViewModel.Message(this, Loc.F("Conn.BrowseUnavailable", ErrorText.Of(ex))));
             }
             Opened?.Invoke(this, EventArgs.Empty);
         }
         catch (Exception ex)
         {
             _lastAttemptFailed = true;
-            Status = Loc.F("Conn.FailedStatus", ex.Message);
+            Status = Loc.F("Conn.FailedStatus", ErrorText.Of(ex));
             throw;
         }
         finally

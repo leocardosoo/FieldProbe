@@ -355,7 +355,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         }
         catch (Exception ex)
         {
-            AddLog(connection.Name, "AVISO", Loc.F("Conn.BrowseUnavailable", ex.Message));
+            AddLog(connection.Name, "AVISO", Loc.F("Conn.BrowseUnavailable", ErrorText.Of(ex)));
         }
     }
 
@@ -365,8 +365,8 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
 
     private void HandleError(Exception ex)
     {
-        AddLog("FieldProbe", "ERRO", ex.Message);
-        StatusText = Loc.F("Status.Error", ex.Message);
+        AddLog("FieldProbe", "ERRO", ErrorText.Of(ex));
+        StatusText = Loc.F("Status.Error", ErrorText.Of(ex));
     }
 
     public void Dispose()

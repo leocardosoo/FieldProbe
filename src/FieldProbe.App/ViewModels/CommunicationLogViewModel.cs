@@ -117,6 +117,7 @@ public sealed class CommunicationLogViewModel : ObservableObject
         return entry.Message.Contains(Filter, StringComparison.OrdinalIgnoreCase)
                || entry.Source.Contains(Filter, StringComparison.OrdinalIgnoreCase)
                || entry.Kind.Contains(Filter, StringComparison.OrdinalIgnoreCase)
+               || entry.KindText.Contains(Filter, StringComparison.OrdinalIgnoreCase)
                || entry.Hex.Contains(Filter, StringComparison.OrdinalIgnoreCase);
     }
 
@@ -130,7 +131,7 @@ public sealed class CommunicationLogViewModel : ObservableObject
         {
             sb.Append(entry.Timestamp.ToString("yyyy-MM-dd HH:mm:ss.fff")).Append(';')
               .Append(CsvRecorder.Escape(entry.Source)).Append(';')
-              .Append(entry.Kind).Append(';')
+              .Append(entry.KindText).Append(';')
               .Append(CsvRecorder.Escape(entry.Message)).Append(';')
               .Append(entry.Hex).Append('\n');
         }

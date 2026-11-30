@@ -86,7 +86,7 @@ public sealed partial class MainViewModel
         }
         catch (FormatException ex)
         {
-            DialogService.Error(Loc.F("Detect.NotRegister", ex.Message), Loc.T("Main.DetectarTipo"));
+            DialogService.Error(Loc.F("Detect.NotRegister", ErrorText.Of(ex)), Loc.T("Main.DetectarTipo"));
             return;
         }
         if (address.IsBit)
@@ -142,8 +142,8 @@ public sealed partial class MainViewModel
         }
         catch (Exception ex)
         {
-            AddLog(item.ConnectionName, "ERRO", Loc.F("Write.FailedLog", item.AddressText, ex.Message));
-            StatusText = Loc.F("Write.Failed", ex.Message);
+            AddLog(item.ConnectionName, "ERRO", Loc.F("Write.FailedLog", item.AddressText, ErrorText.Of(ex)));
+            StatusText = Loc.F("Write.Failed", ErrorText.Of(ex));
         }
     }
 

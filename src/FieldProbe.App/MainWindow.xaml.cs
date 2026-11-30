@@ -1,3 +1,4 @@
+using FieldProbe.Core;
 using FieldProbe.App.Localization;
 using System.ComponentModel;
 using System.IO;
@@ -146,7 +147,7 @@ public partial class MainWindow : Window
         }
         catch (Exception ex)
         {
-            _viewModel.AddLog("FieldProbe", "ERRO", Loc.F("Common.CouldNotOpen", path, ex.Message));
+            _viewModel.AddLog("FieldProbe", "ERRO", Loc.F("Common.CouldNotOpen", path, ErrorText.Of(ex)));
         }
     }
 
@@ -191,7 +192,7 @@ public partial class MainWindow : Window
     private void CopyLogLine_Click(object sender, RoutedEventArgs e)
     {
         if (LogList.SelectedItem is LogEntry entry)
-            Clipboard.SetText($"{entry.Time}\t{entry.Source}\t{entry.Kind}\t{entry.Text}");
+            Clipboard.SetText($"{entry.Time}\t{entry.Source}\t{entry.KindText}\t{entry.Text}");
     }
 
     private void OpenDecoder(LogEntry entry)

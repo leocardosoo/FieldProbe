@@ -324,7 +324,7 @@ public sealed class FinsClient : IDisposable
             catch (Exception ex) when (ex is IOException or SocketException or ObjectDisposedException && !_udp)
             {
                 Close();
-                throw new IOException(R.F("Fins.ConexaoPerdida", ex.Message), ex);
+                throw new IOException(R.F("Fins.ConexaoPerdida", ErrorText.Of(ex)), ex);
             }
         }
         finally

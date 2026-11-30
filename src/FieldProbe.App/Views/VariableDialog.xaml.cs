@@ -258,7 +258,7 @@ public partial class VariableDialog : Window
         catch (Exception ex)
         {
             TestText.Foreground = (System.Windows.Media.Brush)FindResource("BadBrush");
-            TestText.Text = $"✖ {ex.Message}";
+            TestText.Text = $"✖ {FieldProbe.Core.ErrorText.Of(ex)}";
         }
         finally
         {

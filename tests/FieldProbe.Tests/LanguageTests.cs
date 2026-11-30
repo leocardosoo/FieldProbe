@@ -37,6 +37,27 @@ public class LanguageTests : IDisposable
     }
 
     [Fact]
+    public void Erro_de_rede_do_Windows_sai_no_idioma_do_app_mantendo_o_contexto()
+    {
+        // A mensagem da SocketException vem do Windows, no idioma do sistema (não do app)
+        var socket = new System.Net.Sockets.SocketException((int)System.Net.Sockets.SocketError.ConnectionRefused);
+        var wrapped = new IOException($"Connection lost: {socket.Message}", socket);
+
+        Text.SetCulture(new CultureInfo("en"));
+        var en = ErrorText.Of(wrapped);
+        Assert.StartsWith("Connection lost: ", en);                  // contexto do driver mantido
+        Assert.Contains("connection refused", en);                   // trecho do Windows traduzido
+        Assert.DoesNotContain(socket.Message, en);
+        Assert.Equal(ErrorText.Describe(System.Net.Sockets.SocketError.ConnectionRefused), ErrorText.OfBase(wrapped));
+
+        Text.SetCulture(new CultureInfo("pt-BR"));
+        Assert.Contains("conexão recusada", ErrorText.Of(wrapped));
+
+        // Erro que não é de rede: mensagem original
+        Assert.Equal("outro erro", ErrorText.Of(new InvalidOperationException("outro erro")));
+    }
+
+    [Fact]
     public void Registro_de_protocolos_e_recriado_na_troca_de_idioma()
     {
         DriverRegistry.Register(ModbusDrivers.All);

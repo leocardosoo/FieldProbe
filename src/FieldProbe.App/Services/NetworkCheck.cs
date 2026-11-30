@@ -1,3 +1,4 @@
+using FieldProbe.Core;
 using FieldProbe.App.Localization;
 using System.Diagnostics;
 using System.Net.NetworkInformation;
@@ -20,7 +21,7 @@ public static class NetworkCheck
         }
         catch (Exception ex)
         {
-            return Loc.F("Net.PingFailed", host, ex.GetBaseException().Message);
+            return Loc.F("Net.PingFailed", host, ErrorText.OfBase(ex));
         }
     }
 
@@ -44,7 +45,7 @@ public static class NetworkCheck
         }
         catch (Exception ex)
         {
-            return (false, Loc.F("Net.PortError", host, port, ex.GetBaseException().Message));
+            return (false, Loc.F("Net.PortError", host, port, ErrorText.OfBase(ex)));
         }
     }
 

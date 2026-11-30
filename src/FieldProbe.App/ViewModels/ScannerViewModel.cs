@@ -57,7 +57,7 @@ public sealed class ScannerViewModel : ObservableObject
                 if (e.PropertyName == nameof(PortOption.IsSelected)) RaisePortSelection();
             };
 
-        StartCommand = new AsyncRelayCommand(ScanAsync, ex => StatusText = Loc.F("Status.Error", ex.Message), () => !IsRunning);
+        StartCommand = new AsyncRelayCommand(ScanAsync, ex => StatusText = Loc.F("Status.Error", ErrorText.Of(ex)), () => !IsRunning);
         StopCommand = new RelayCommand(() => _cts?.Cancel(), () => IsRunning);
         CreateConnectionCommand = new RelayCommand(CreateConnection, () => SelectedResult?.SuggestedProtocol is not null);
         ExportCommand = new RelayCommand(Export, () => Results.Count > 0 && !IsRunning);
@@ -134,7 +134,7 @@ public sealed class ScannerViewModel : ObservableObject
         }
         catch (Exception ex) when (ex is FormatException or OverflowException)
         {
-            StatusText = Loc.F("Scan.InvalidRange", ex.Message);
+            StatusText = Loc.F("Scan.InvalidRange", ErrorText.Of(ex));
             return;
         }
 

@@ -411,7 +411,7 @@ public sealed class S7Driver : DriverBase, IDiagnosticsProvider, IAddressScanner
         }
         catch (Exception ex) when (ex is not OperationCanceledException || !ct.IsCancellationRequested)
         {
-            items.Add(new("CPU", R.F("S7.NaoFoiPossivelAbrirA", ex.Message), DiagnosticSeverity.Warning));
+            items.Add(new("CPU", R.F("S7.NaoFoiPossivelAbrirA", ErrorText.Of(ex)), DiagnosticSeverity.Warning));
             return;
         }
 
@@ -424,7 +424,7 @@ public sealed class S7Driver : DriverBase, IDiagnosticsProvider, IAddressScanner
             }
             catch (Exception ex) when (ex is not OperationCanceledException)
             {
-                items.Add(new("CPU", R.F("S7.IdentificacaoIndisponivel", ex.Message)));
+                items.Add(new("CPU", R.F("S7.IdentificacaoIndisponivel", ErrorText.Of(ex))));
             }
 
             try
@@ -442,7 +442,7 @@ public sealed class S7Driver : DriverBase, IDiagnosticsProvider, IAddressScanner
             }
             catch (Exception ex) when (ex is not OperationCanceledException)
             {
-                items.Add(new(R.T("S7.EstadoDaCPU"), R.F("S7.NaoFoiPossivelLerO", ex.Message)));
+                items.Add(new(R.T("S7.EstadoDaCPU"), R.F("S7.NaoFoiPossivelLerO", ErrorText.Of(ex))));
             }
 
             try
@@ -456,14 +456,14 @@ public sealed class S7Driver : DriverBase, IDiagnosticsProvider, IAddressScanner
             catch (Exception ex) when (ex is not OperationCanceledException)
             {
                 items.Add(new(R.T("S7.BufferDeDiagnostico"),
-                    R.F("S7.NaoDisponivelPorEsteCaminho", ex.Message)));
+                    R.F("S7.NaoDisponivelPorEsteCaminho", ErrorText.Of(ex))));
             }
         }
     }
 
     private static string Explain(Exception ex)
     {
-        var message = ex.GetBaseException().Message;
+        var message = ErrorText.OfBase(ex);
         if (message.Contains("does not exist", StringComparison.OrdinalIgnoreCase))
             return R.F("S7.ODBOuAreaNao", message);
         if (message.Contains("out of range", StringComparison.OrdinalIgnoreCase))

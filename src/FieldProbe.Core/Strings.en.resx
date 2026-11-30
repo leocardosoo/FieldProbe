@@ -118,4 +118,43 @@
   <data name="Core.Warning" xml:space="preserve">
     <value>WARNING: {0}</value>
   </data>
+  <data name="Core.Net.ConnectionRefused" xml:space="preserve">
+    <value>connection refused: the device answered, but no service is listening on that port</value>
+  </data>
+  <data name="Core.Net.TimedOut" xml:space="preserve">
+    <value>timed out: the device did not respond (check IP, route and firewall)</value>
+  </data>
+  <data name="Core.Net.HostUnreachable" xml:space="preserve">
+    <value>host unreachable (check the IP and route)</value>
+  </data>
+  <data name="Core.Net.NetworkUnreachable" xml:space="preserve">
+    <value>network unreachable (check the cable, network adapter and route)</value>
+  </data>
+  <data name="Core.Net.HostNotFound" xml:space="preserve">
+    <value>host name not found (check the name or use the IP)</value>
+  </data>
+  <data name="Core.Net.ConnectionReset" xml:space="preserve">
+    <value>connection reset by the device</value>
+  </data>
+  <data name="Core.Net.ConnectionAborted" xml:space="preserve">
+    <value>connection aborted by this computer</value>
+  </data>
+  <data name="Core.Net.NetworkDown" xml:space="preserve">
+    <value>network is down</value>
+  </data>
+  <data name="Core.Net.AddressInUse" xml:space="preserve">
+    <value>local port already in use</value>
+  </data>
+  <data name="Core.Net.AddressNotAvailable" xml:space="preserve">
+    <value>IP address is not valid on this computer</value>
+  </data>
+  <data name="Core.Net.AccessDenied" xml:space="preserve">
+    <value>access denied by Windows (firewall or permission)</value>
+  </data>
+  <data name="Core.Net.NotConnected" xml:space="preserve">
+    <value>the connection was already closed</value>
+  </data>
+  <data name="Core.Net.Other" xml:space="preserve">
+    <value>network error {0} ({1})</value>
+  </data>
 </root>

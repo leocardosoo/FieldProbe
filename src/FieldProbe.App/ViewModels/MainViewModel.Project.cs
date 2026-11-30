@@ -41,7 +41,7 @@ public sealed partial class MainViewModel
             }
             catch (NotSupportedException ex)
             {
-                AddLog("FieldProbe", "AVISO", ex.Message);
+                AddLog("FieldProbe", "AVISO", ErrorText.Of(ex));
             }
         }
 

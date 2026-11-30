@@ -73,7 +73,7 @@ public sealed class ConnectionEditorViewModel : ObservableObject
         _timeoutMs = existing?.TimeoutMs ?? 3000;
         BuildOptions(existing?.Options);
 
-        TestCommand = new AsyncRelayCommand(TestAsync, ex => TestResult = ex.Message, () => !IsSerial && Host.Trim().Length > 0);
+        TestCommand = new AsyncRelayCommand(TestAsync, ex => TestResult = ErrorText.Of(ex), () => !IsSerial && Host.Trim().Length > 0);
     }
 
     public string Title => _original is null ? Loc.T("ConnDlg.TitleNew") : Loc.F("ConnDlg.TitleEdit", _original.Name);

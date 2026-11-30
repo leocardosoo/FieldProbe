@@ -118,4 +118,43 @@
   <data name="Core.Warning" xml:space="preserve">
     <value>AVISO: {0}</value>
   </data>
+  <data name="Core.Net.ConnectionRefused" xml:space="preserve">
+    <value>conexão recusada: o equipamento respondeu, mas nenhum serviço escuta nessa porta</value>
+  </data>
+  <data name="Core.Net.TimedOut" xml:space="preserve">
+    <value>tempo esgotado: o equipamento não respondeu (confira IP, rota e firewall)</value>
+  </data>
+  <data name="Core.Net.HostUnreachable" xml:space="preserve">
+    <value>host inalcançável (confira o IP e a rota)</value>
+  </data>
+  <data name="Core.Net.NetworkUnreachable" xml:space="preserve">
+    <value>rede inalcançável (confira o cabo, a placa de rede e a rota)</value>
+  </data>
+  <data name="Core.Net.HostNotFound" xml:space="preserve">
+    <value>nome de host não encontrado (confira o nome ou use o IP)</value>
+  </data>
+  <data name="Core.Net.ConnectionReset" xml:space="preserve">
+    <value>conexão reiniciada pelo equipamento</value>
+  </data>
+  <data name="Core.Net.ConnectionAborted" xml:space="preserve">
+    <value>conexão interrompida por este computador</value>
+  </data>
+  <data name="Core.Net.NetworkDown" xml:space="preserve">
+    <value>rede fora do ar</value>
+  </data>
+  <data name="Core.Net.AddressInUse" xml:space="preserve">
+    <value>porta local já está em uso</value>
+  </data>
+  <data name="Core.Net.AddressNotAvailable" xml:space="preserve">
+    <value>endereço IP não é válido neste computador</value>
+  </data>
+  <data name="Core.Net.AccessDenied" xml:space="preserve">
+    <value>acesso negado pelo Windows (firewall ou permissão)</value>
+  </data>
+  <data name="Core.Net.NotConnected" xml:space="preserve">
+    <value>a conexão já estava fechada</value>
+  </data>
+  <data name="Core.Net.Other" xml:space="preserve">
+    <value>erro de rede {0} ({1})</value>
+  </data>
 </root>

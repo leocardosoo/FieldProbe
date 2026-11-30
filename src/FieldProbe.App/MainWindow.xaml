@@ -784,7 +784,7 @@
                             <GridView>
                                 <GridViewColumn Header="{l:T Main.Hora}" Width="95" DisplayMemberBinding="{Binding Time}" />
                                 <GridViewColumn Header="{l:T Main.Origem}" Width="120" DisplayMemberBinding="{Binding Source}" />
-                                <GridViewColumn Header="{l:T Main.Tipo}" Width="60" DisplayMemberBinding="{Binding Kind}" />
+                                <GridViewColumn Header="{l:T Main.Tipo}" Width="60" DisplayMemberBinding="{Binding KindText}" />
                                 <GridViewColumn Header="{l:T Main.Mensagem}" Width="2000" DisplayMemberBinding="{Binding Text}" />
                             </GridView>
                         </ListView.View>

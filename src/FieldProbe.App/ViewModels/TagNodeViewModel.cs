@@ -85,7 +85,7 @@ public sealed class TagNodeViewModel : ObservableObject
         catch (Exception ex)
         {
             Children.Clear();
-            Children.Add(Placeholder(Connection, Loc.F("Tree.BrowseError", ex.Message)));
+            Children.Add(Placeholder(Connection, Loc.F("Tree.BrowseError", ErrorText.Of(ex))));
             _loaded = false; // permite tentar de novo ao reexpandir
         }
     }

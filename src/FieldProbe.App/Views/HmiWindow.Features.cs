@@ -1,3 +1,4 @@
+using FieldProbe.Core;
 using FieldProbe.App.Localization;
 using System.Globalization;
 using System.IO;
@@ -221,7 +222,7 @@ public partial class HmiWindow
         }
         catch (Exception ex) when (ex is IOException or NotSupportedException or UnauthorizedAccessException or FormatException)
         {
-            StatusText.Text = Loc.F("Hmi.ImageOpenFailed", ex.Message);
+            StatusText.Text = Loc.F("Hmi.ImageOpenFailed", ErrorText.Of(ex));
         }
     }
 

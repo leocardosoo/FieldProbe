@@ -260,7 +260,7 @@ public sealed class OpcUaDriver : DriverBase, IDiagnosticsProvider
         }
         catch (Exception ex)
         {
-            items.Add(new(R.T("OpcUa.Server"), R.F("OpcUa.NaoFoiPossivelLerServerStatus", ex.Message), DiagnosticSeverity.Warning));
+            items.Add(new(R.T("OpcUa.Server"), R.F("OpcUa.NaoFoiPossivelLerServerStatus", ErrorText.Of(ex)), DiagnosticSeverity.Warning));
         }
 
         items.Add(new("Namespaces", string.Join(" | ", channel.NamespaceUris.Select((uri, i) => $"ns={i}: {uri}"))));
@@ -286,7 +286,7 @@ public sealed class OpcUaDriver : DriverBase, IDiagnosticsProvider
 
     private static string ExplainOpenError(Exception ex)
     {
-        var message = ex.GetBaseException().Message;
+        var message = ErrorText.OfBase(ex);
         if (message.Contains("same certificate", StringComparison.OrdinalIgnoreCase))
             return R.T("OpcUa.OServidorDevolveuUmCertificado") +
                    R.T("OpcUa.ComumEmServidoresPythonAsyncua") +
@@ -355,7 +355,7 @@ internal sealed class OpcUaMonitoredItem : IDisposable, IObserver<PublishRespons
             }
             catch (Exception ex)
             {
-                Emit(new TagValue(_address, null, Quality.Bad, DateTime.Now, TimeSpan.Zero, ex.Message));
+                Emit(new TagValue(_address, null, Quality.Bad, DateTime.Now, TimeSpan.Zero, ErrorText.Of(ex)));
             }
 
             try
@@ -473,7 +473,7 @@ internal sealed class OpcUaMonitoredItem : IDisposable, IObserver<PublishRespons
                     catch (Exception ex)
                     {
                         bad = true;
-                        error = R.F("OpcUa.ConversaoParaFalhou", _address.DataType, ex.Message);
+                        error = R.F("OpcUa.ConversaoParaFalhou", _address.DataType, ErrorText.Of(ex));
                     }
                 }
 

@@ -99,7 +99,7 @@ public sealed partial class MainViewModel
             }
             catch (Exception ex)
             {
-                AddLog(connection.Name, "ERRO", Loc.F("Conn.ConnectFailed", ex.Message));
+                AddLog(connection.Name, "ERRO", Loc.F("Conn.ConnectFailed", ErrorText.Of(ex)));
             }
         }
         OnPropertyChanged(nameof(Summary));

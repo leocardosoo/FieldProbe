@@ -173,7 +173,7 @@ public sealed class MqttDriver : DriverBase, IDiagnosticsProvider, IFrameDecoder
         }
         catch (Exception ex)
         {
-            value = new TagValue(subscriber.Address, null, Quality.Bad, message.Timestamp, TimeSpan.Zero, ex.Message);
+            value = new TagValue(subscriber.Address, null, Quality.Bad, message.Timestamp, TimeSpan.Zero, ErrorText.Of(ex));
         }
 
         try
@@ -303,7 +303,7 @@ public sealed class MqttDriver : DriverBase, IDiagnosticsProvider, IFrameDecoder
                 }
                 catch (Exception ex)
                 {
-                    subscriber.Callback(new TagValue(address, null, Quality.Bad, DateTime.Now, TimeSpan.Zero, ex.Message));
+                    subscriber.Callback(new TagValue(address, null, Quality.Bad, DateTime.Now, TimeSpan.Zero, ErrorText.Of(ex)));
                 }
             });
         }

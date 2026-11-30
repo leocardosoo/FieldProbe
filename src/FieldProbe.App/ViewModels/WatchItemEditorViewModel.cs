@@ -88,7 +88,7 @@ public sealed class WatchItemEditorViewModel : ObservableObject
         }
         catch (FormatException ex)
         {
-            Error = ex.Message;
+            Error = ErrorText.Of(ex);
             return;
         }
         Error = string.Empty;

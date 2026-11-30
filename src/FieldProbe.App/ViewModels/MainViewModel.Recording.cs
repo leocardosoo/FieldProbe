@@ -1,3 +1,4 @@
+using FieldProbe.Core;
 using FieldProbe.App.Localization;
 using System.Diagnostics;
 using System.IO;
@@ -83,7 +84,7 @@ public sealed partial class MainViewModel
         }
         catch (Exception ex)
         {
-            AddLog("FieldProbe", "AVISO", Loc.F("Common.CouldNotOpen", path, ex.Message));
+            AddLog("FieldProbe", "AVISO", Loc.F("Common.CouldNotOpen", path, ErrorText.Of(ex)));
         }
     }
 }

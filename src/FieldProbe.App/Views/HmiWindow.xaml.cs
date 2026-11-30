@@ -294,7 +294,7 @@ public partial class HmiWindow : Window
         }
         catch (Exception ex) when (ex is IOException or NotSupportedException or UnauthorizedAccessException or FormatException)
         {
-            MessageBox.Show(this, Loc.F("Hmi.ImageOpenFailed", ex.Message), Loc.T("Hmi.BackgroundImage"), MessageBoxButton.OK, MessageBoxImage.Warning);
+            MessageBox.Show(this, Loc.F("Hmi.ImageOpenFailed", ErrorText.Of(ex)), Loc.T("Hmi.BackgroundImage"), MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
 
@@ -350,7 +350,7 @@ public partial class HmiWindow : Window
         }
         catch (Exception ex) when (ex is FormatException or NotSupportedException or IOException)
         {
-            StatusText.Text = Loc.F("Hmi.BackgroundCorrupt", ex.Message);
+            StatusText.Text = Loc.F("Hmi.BackgroundCorrupt", ErrorText.Of(ex));
         }
     }
 
@@ -588,7 +588,7 @@ public partial class HmiWindow : Window
             }
             catch (Exception ex)
             {
-                vm.ResetLive(ex.Message);
+                vm.ResetLive(ErrorText.Of(ex));
             }
         }
         UpdateStatus();
@@ -686,8 +686,8 @@ public partial class HmiWindow : Window
         }
         catch (Exception ex)
         {
-            _main.AddLog(connection.Name, "ERRO", Loc.F("Hmi.WriteFailedLog", vm.Address, ex.Message));
-            StatusText.Text = Loc.F("Write.FailedLog", vm.Address, ex.Message);
+            _main.AddLog(connection.Name, "ERRO", Loc.F("Hmi.WriteFailedLog", vm.Address, ErrorText.Of(ex)));
+            StatusText.Text = Loc.F("Write.FailedLog", vm.Address, ErrorText.Of(ex));
             return false;
         }
     }

@@ -4,4 +4,680 @@
   <resheader name="version"><value>2.0</value></resheader>
   <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Fins.MemoriaDeDadosDM" xml:space="preserve">
+    <value>Memória de dados (DM)</value>
+  </data>
+  <data name="Fins.EntradasSaidasERelesDe" xml:space="preserve">
+    <value>Entradas, saídas e relés de trabalho (CIO)</value>
+  </data>
+  <data name="Fins.AreaDeTrabalhoW" xml:space="preserve">
+    <value>Área de trabalho (W)</value>
+  </data>
+  <data name="Fins.AreaRetentivaH" xml:space="preserve">
+    <value>Área retentiva (H)</value>
+  </data>
+  <data name="Fins.AreaAuxiliarDoSistemaA" xml:space="preserve">
+    <value>Área auxiliar do sistema (A)</value>
+  </data>
+  <data name="Fins.ValorAtualDoTemporizadorPV" xml:space="preserve">
+    <value>Valor atual do temporizador (PV)</value>
+  </data>
+  <data name="Fins.ValorAtualDoContadorPV" xml:space="preserve">
+    <value>Valor atual do contador (PV)</value>
+  </data>
+  <data name="Fins.MemoriaEstendidaBanco" xml:space="preserve">
+    <value>Memória estendida, banco {0:X}</value>
+  </data>
+  <data name="Fins.EnderecoVazio" xml:space="preserve">
+    <value>Endereço vazio.</value>
+  </data>
+  <data name="Fins.EnderecoOmronInvalidoExemplosD100" xml:space="preserve">
+    <value>Endereço Omron inválido: '{0}'. Exemplos: D100, D100.05, CIO100 (ou 100), 0.05, W10.03, H5, A100, T0, C0, E0_100.</value>
+  </data>
+  <data name="Fins.AreaDesconhecida" xml:space="preserve">
+    <value>Área '{0}' desconhecida.</value>
+  </data>
+  <data name="Fins.EstaForaDaFaixaDa" xml:space="preserve">
+    <value>{0}{1} está fora da faixa da área ({2}: 0 a {3}).</value>
+  </data>
+  <data name="Fins.TemporizadoresEContadoresSaoLidos" xml:space="preserve">
+    <value>Temporizadores e contadores ({0}) são lidos como valor atual: não use '.bit'.</value>
+  </data>
+  <data name="Fins.BitInvalidoEmDe00" xml:space="preserve">
+    <value>Bit inválido em '{0}': de 00 a 15 (ex.: D100.05).</value>
+  </data>
+  <data name="Fins.Modo0x" xml:space="preserve">
+    <value>modo 0x{0:X2}</value>
+  </data>
+  <data name="Fins.FINSTCPPedidoDeNo" xml:space="preserve">
+    <value>FINS/TCP · pedido de nó (cliente {0})</value>
+  </data>
+  <data name="Fins.FINSTCPNosAtribuidosPC" xml:space="preserve">
+    <value>FINS/TCP · nós atribuídos: PC = {0}, CLP = {1}</value>
+  </data>
+  <data name="Fins.OCLPRecusouAConexao" xml:space="preserve">
+    <value>O CLP recusou a conexão FINS/TCP: {0}.</value>
+  </data>
+  <data name="Fins.RespostaInesperadaNoHandshakeFINS" xml:space="preserve">
+    <value>Resposta inesperada no handshake FINS/TCP.</value>
+  </data>
+  <data name="Fins.TimeoutAoConectarEmConfira" xml:space="preserve">
+    <value>Timeout ao conectar em {0}:{1}. Confira IP, porta (padrão 9600) e se o FINS/TCP está habilitado na porta Ethernet do CLP.</value>
+  </data>
+  <data name="Fins.ConexaoRecusadaEmOEquipamento" xml:space="preserve">
+    <value>Conexão recusada em {0}:{1}: o equipamento respondeu, mas não aceita FINS/TCP nesta porta. Alguns CP1L-E/CP1H só falam FINS/UDP: troque o transporte para UDP.</value>
+  </data>
+  <data name="Fins.De1APalavrasPor" xml:space="preserve">
+    <value>De 1 a {0} palavras por leitura.</value>
+  </data>
+  <data name="Fins.LeituraPalavraS" xml:space="preserve">
+    <value>Leitura {0}{1}, {2} palavra(s)</value>
+  </data>
+  <data name="Fins.RespostaCurtaEsperavaBytesVieram" xml:space="preserve">
+    <value>Resposta curta: esperava {0} bytes, vieram {1}.</value>
+  </data>
+  <data name="Fins.Leitura" xml:space="preserve">
+    <value>Leitura {0}.{1:00}</value>
+  </data>
+  <data name="Fins.RespostaSemDados" xml:space="preserve">
+    <value>Resposta sem dados.</value>
+  </data>
+  <data name="Fins.EscritaPalavraS" xml:space="preserve">
+    <value>Escrita {0}, {1} palavra(s)</value>
+  </data>
+  <data name="Fins.Escrita" xml:space="preserve">
+    <value>Escrita {0}.{1:00} ← {2}</value>
+  </data>
+  <data name="Fins.LeituraDoModeloDaCPU" xml:space="preserve">
+    <value>Leitura do modelo da CPU</value>
+  </data>
+  <data name="Fins.RespostaDoModeloDaCPU" xml:space="preserve">
+    <value>Resposta do modelo da CPU incompleta.</value>
+  </data>
+  <data name="Fins.LeituraDoEstadoDaCPU" xml:space="preserve">
+    <value>Leitura do estado da CPU</value>
+  </data>
+  <data name="Fins.RespostaDoEstadoDaCPU" xml:space="preserve">
+    <value>Resposta do estado da CPU incompleta.</value>
+  </data>
+  <data name="Fins.RespostaNaoEFINSTCP" xml:space="preserve">
+    <value>Resposta não é FINS/TCP (começa com {0:X2} {1:X2} {2:X2} {3:X2}).</value>
+  </data>
+  <data name="Fins.ComprimentoFINSTCPInvalido" xml:space="preserve">
+    <value>Comprimento FINS/TCP inválido: {0}.</value>
+  </data>
+  <data name="Fins.NaoConectado" xml:space="preserve">
+    <value>Não conectado.</value>
+  </data>
+  <data name="Fins.ErroFINSTCP" xml:space="preserve">
+    <value>Erro FINS/TCP: {0}.</value>
+  </data>
+  <data name="Fins.ComandoFINSTCPInesperadoNa" xml:space="preserve">
+    <value>Comando FINS/TCP inesperado na resposta: {0}.</value>
+  </data>
+  <data name="Fins.RespostaFINSCurtaDemais" xml:space="preserve">
+    <value>Resposta FINS curta demais.</value>
+  </data>
+  <data name="Fins.SIDDivergenteEnviadoRecebido" xml:space="preserve">
+    <value>SID divergente (enviado {0}, recebido {1}).</value>
+  </data>
+  <data name="Fins.ErroDeRepasseNaRede" xml:space="preserve">
+    <value> · erro de repasse na rede</value>
+  </data>
+  <data name="Fins.SemRespostaDoCLPEm" xml:space="preserve">
+    <value>Sem resposta do CLP em {0} ms. No FINS/UDP confira o nó do CLP ({1}) e o nó do PC ({2}): o CLP só responde se o nó de destino for o dele.</value>
+  </data>
+  <data name="Fins.SemRespostaDoCLPEm2" xml:space="preserve">
+    <value>Sem resposta do CLP em {0} ms.</value>
+  </data>
+  <data name="Fins.ConexaoPerdida" xml:space="preserve">
+    <value>Conexão perdida: {0}</value>
+  </data>
+  <data name="Fins.RespostaFINS" xml:space="preserve">
+    <value>Resposta FINS</value>
+  </data>
+  <data name="Fins.CPUComERROFATAL" xml:space="preserve">
+    <value> · CPU com ERRO FATAL</value>
+  </data>
+  <data name="Fins.CPUComErroNaoFatal" xml:space="preserve">
+    <value> · CPU com erro não fatal</value>
+  </data>
+  <data name="Fins.RespostaOKByteSDe" xml:space="preserve">
+    <value>Resposta OK · {0} byte(s) de dados{1}</value>
+  </data>
+  <data name="Fins.Automatico" xml:space="preserve">
+    <value>automático</value>
+  </data>
+  <data name="Fins.OCLPRecusouOPedido" xml:space="preserve">
+    <value>O CLP recusou o pedido ({0}): código 0x{1:X4} · {2}</value>
+  </data>
+  <data name="Fins.SemErro" xml:space="preserve">
+    <value>sem erro</value>
+  </data>
+  <data name="Fins.ServicoCancelado" xml:space="preserve">
+    <value>serviço cancelado</value>
+  </data>
+  <data name="Fins.ONoLocalNaoEsta" xml:space="preserve">
+    <value>o nó local não está na rede (confira o número de rede/nó)</value>
+  </data>
+  <data name="Fins.NumeroDeNoRepetidoOu" xml:space="preserve">
+    <value>número de nó repetido ou inválido na rede</value>
+  </data>
+  <data name="Fins.ONoDeDestinoNao" xml:space="preserve">
+    <value>o nó de destino não está na rede ou não respondeu (confira o nó do CLP)</value>
+  </data>
+  <data name="Fins.ONoDeDestinoEsta" xml:space="preserve">
+    <value>o nó de destino está ocupado</value>
+  </data>
+  <data name="Fins.OCLPNaoRespondeuA" xml:space="preserve">
+    <value>o CLP não respondeu a tempo</value>
+  </data>
+  <data name="Fins.ErroNoModuloDeComunicacao" xml:space="preserve">
+    <value>erro no módulo de comunicação ou na CPU</value>
+  </data>
+  <data name="Fins.ComandoFINSNaoDefinido" xml:space="preserve">
+    <value>comando FINS não definido</value>
+  </data>
+  <data name="Fins.ComandoNaoSuportadoPorEste" xml:space="preserve">
+    <value>comando não suportado por este modelo/versão</value>
+  </data>
+  <data name="Fins.ErroDeRoteamentoEntreRedes" xml:space="preserve">
+    <value>erro de roteamento entre redes (tabela de roteamento)</value>
+  </data>
+  <data name="Fins.PedidoLongoDemais" xml:space="preserve">
+    <value>pedido longo demais</value>
+  </data>
+  <data name="Fins.PedidoCurtoDemais" xml:space="preserve">
+    <value>pedido curto demais</value>
+  </data>
+  <data name="Fins.QuantidadeDeElementosNaoConfere" xml:space="preserve">
+    <value>quantidade de elementos não confere com os dados</value>
+  </data>
+  <data name="Fins.FormatoDoComandoInvalido" xml:space="preserve">
+    <value>formato do comando inválido</value>
+  </data>
+  <data name="Fins.ErroNoCabecalhoDoPedido" xml:space="preserve">
+    <value>erro no cabeçalho do pedido</value>
+  </data>
+  <data name="Fins.AreaDeMemoriaInexistenteNeste" xml:space="preserve">
+    <value>área de memória inexistente neste CLP (código de área inválido)</value>
+  </data>
+  <data name="Fins.EnderecoForaDaFaixaDa" xml:space="preserve">
+    <value>endereço fora da faixa da área</value>
+  </data>
+  <data name="Fins.OPedidoPassaDoFim" xml:space="preserve">
+    <value>o pedido passa do fim da área</value>
+  </data>
+  <data name="Fins.RespostaLongaDemaisPecaMenos" xml:space="preserve">
+    <value>resposta longa demais: peça menos palavras por vez</value>
+  </data>
+  <data name="Fins.ParametroInvalido" xml:space="preserve">
+    <value>parâmetro inválido</value>
+  </data>
+  <data name="Fins.AreaProtegida" xml:space="preserve">
+    <value>área protegida</value>
+  </data>
+  <data name="Fins.AreaSomenteLeitura" xml:space="preserve">
+    <value>área somente leitura</value>
+  </data>
+  <data name="Fins.AreaProtegidaContraEscrita" xml:space="preserve">
+    <value>área protegida contra escrita</value>
+  </data>
+  <data name="Fins.NaoEPossivelExecutarNo" xml:space="preserve">
+    <value>não é possível executar no modo atual da CPU (ex.: escrita bloqueada em RUN)</value>
+  </data>
+  <data name="Fins.ACPUEstaEmModo" xml:space="preserve">
+    <value>a CPU está em modo de monitoração/servidor ocupado</value>
+  </data>
+  <data name="Fins.UnidadeDeMemoriaCartaoAusente" xml:space="preserve">
+    <value>unidade de memória (cartão) ausente ou com erro</value>
+  </data>
+  <data name="Fins.AreaDeMemoriaSemAcesso" xml:space="preserve">
+    <value>área de memória sem acesso (protegida ou já em uso)</value>
+  </data>
+  <data name="Fins.ConsulteATabelaDeCodigos" xml:space="preserve">
+    <value>consulte a tabela de códigos de término do manual de comandos FINS (W342)</value>
+  </data>
+  <data name="Fins.OCabecalhoNaoEFINS" xml:space="preserve">
+    <value>o cabeçalho não é FINS</value>
+  </data>
+  <data name="Fins.TamanhoDeDadosLongoDemais" xml:space="preserve">
+    <value>tamanho de dados longo demais</value>
+  </data>
+  <data name="Fins.ComandoFINSTCPNaoSuportado" xml:space="preserve">
+    <value>comando FINS/TCP não suportado</value>
+  </data>
+  <data name="Fins.TodasAsConexoesFINSTCP" xml:space="preserve">
+    <value>todas as conexões FINS/TCP do CLP estão em uso</value>
+  </data>
+  <data name="Fins.ONoEscolhidoJaEsta" xml:space="preserve">
+    <value>o nó escolhido já está conectado</value>
+  </data>
+  <data name="Fins.AcessoANoProtegidoDe" xml:space="preserve">
+    <value>acesso a nó protegido de um IP não autorizado (tabela de IPs da porta FINS)</value>
+  </data>
+  <data name="Fins.NoDoClienteForaDa" xml:space="preserve">
+    <value>nó do cliente fora da faixa</value>
+  </data>
+  <data name="Fins.OMesmoNoJaE" xml:space="preserve">
+    <value>o mesmo nó já é usado por outro cliente</value>
+  </data>
+  <data name="Fins.TodosOsNumerosDeNo" xml:space="preserve">
+    <value>todos os números de nó estão em uso</value>
+  </data>
+  <data name="Fins.ErroFINSTCP0x" xml:space="preserve">
+    <value>erro FINS/TCP 0x{0:X}</value>
+  </data>
+  <data name="Fins.FINSTCPCabecalho" xml:space="preserve">
+    <value>FINS/TCP · cabeçalho</value>
+  </data>
+  <data name="Fins.Identificador" xml:space="preserve">
+    <value>Identificador</value>
+  </data>
+  <data name="Fins.SempreFINS" xml:space="preserve">
+    <value>sempre "FINS"</value>
+  </data>
+  <data name="Fins.Comprimento" xml:space="preserve">
+    <value>Comprimento</value>
+  </data>
+  <data name="Fins.DoCampoComandoAteO" xml:space="preserve">
+    <value>do campo Comando até o fim</value>
+  </data>
+  <data name="Fins.Comando" xml:space="preserve">
+    <value>Comando</value>
+  </data>
+  <data name="Fins.0PedidoDeNoCliente" xml:space="preserve">
+    <value>0 = pedido de nó (cliente → CLP)</value>
+  </data>
+  <data name="Fins.1NosAtribuidosCLPCliente" xml:space="preserve">
+    <value>1 = nós atribuídos (CLP → cliente)</value>
+  </data>
+  <data name="Fins.2QuadroFINS" xml:space="preserve">
+    <value>2 = quadro FINS</value>
+  </data>
+  <data name="Fins.Erro" xml:space="preserve">
+    <value>Erro</value>
+  </data>
+  <data name="Fins.OCampoComprimentoDizBytes" xml:space="preserve">
+    <value>O campo Comprimento diz {0} bytes, mas o pacote tem {1} depois dele.</value>
+  </data>
+  <data name="Fins.ErroFINSTCP2" xml:space="preserve">
+    <value>Erro FINS/TCP: {0}</value>
+  </data>
+  <data name="Fins.FINSTCPPedidoDeNo2" xml:space="preserve">
+    <value>FINS/TCP · pedido de nó</value>
+  </data>
+  <data name="Fins.NoDoCliente" xml:space="preserve">
+    <value>Nó do cliente</value>
+  </data>
+  <data name="Fins.0OCLPEscolhe" xml:space="preserve">
+    <value>0 (o CLP escolhe)</value>
+  </data>
+  <data name="Fins.HandshakeClientePedeUmNumero" xml:space="preserve">
+    <value>Handshake · cliente pede um número de nó</value>
+  </data>
+  <data name="Fins.FINSTCPNosAtribuidos" xml:space="preserve">
+    <value>FINS/TCP · nós atribuídos</value>
+  </data>
+  <data name="Fins.NoDoClientePC" xml:space="preserve">
+    <value>Nó do cliente (PC)</value>
+  </data>
+  <data name="Fins.NoDoServidorCLP" xml:space="preserve">
+    <value>Nó do servidor (CLP)</value>
+  </data>
+  <data name="Fins.HandshakePCNoCLPNo" xml:space="preserve">
+    <value>Handshake · PC = nó {0}, CLP = nó {1}</value>
+  </data>
+  <data name="Fins.FINSTCPComando" xml:space="preserve">
+    <value>FINS/TCP · comando {0}</value>
+  </data>
+  <data name="Fins.LeituraDeMemoriaMemoryArea" xml:space="preserve">
+    <value>Leitura de memória (Memory Area Read)</value>
+  </data>
+  <data name="Fins.EscritaDeMemoriaMemoryArea" xml:space="preserve">
+    <value>Escrita de memória (Memory Area Write)</value>
+  </data>
+  <data name="Fins.PreenchimentoDeMemoriaMemoryArea" xml:space="preserve">
+    <value>Preenchimento de memória (Memory Area Fill)</value>
+  </data>
+  <data name="Fins.LeituraMultiplaMultipleMemoryArea" xml:space="preserve">
+    <value>Leitura múltipla (Multiple Memory Area Read)</value>
+  </data>
+  <data name="Fins.TransferenciaDeMemoria" xml:space="preserve">
+    <value>Transferência de memória</value>
+  </data>
+  <data name="Fins.RUNMudaOModoDa" xml:space="preserve">
+    <value>RUN (muda o modo da CPU)</value>
+  </data>
+  <data name="Fins.STOPMudaACPUPara" xml:space="preserve">
+    <value>STOP (muda a CPU para PROGRAM)</value>
+  </data>
+  <data name="Fins.LeituraDeDadosDaCPU" xml:space="preserve">
+    <value>Leitura de dados da CPU (modelo/versão)</value>
+  </data>
+  <data name="Fins.LeituraDoRelogio" xml:space="preserve">
+    <value>Leitura do relógio</value>
+  </data>
+  <data name="Fins.LimparErro" xml:space="preserve">
+    <value>Limpar erro</value>
+  </data>
+  <data name="Fins.FINSCabecalho" xml:space="preserve">
+    <value>FINS · cabeçalho</value>
+  </data>
+  <data name="Fins.0xResposta" xml:space="preserve">
+    <value>0x{0:X2} (resposta)</value>
+  </data>
+  <data name="Fins.0xComando" xml:space="preserve">
+    <value>0x{0:X2} (comando{1})</value>
+  </data>
+  <data name="Fins.Reservado0" xml:space="preserve">
+    <value>reservado (0)</value>
+  </data>
+  <data name="Fins.QuantasPontesEntreRedesO" xml:space="preserve">
+    <value>quantas pontes entre redes o pacote pode atravessar</value>
+  </data>
+  <data name="Fins.DNARedeDeDestino" xml:space="preserve">
+    <value>DNA · rede de destino</value>
+  </data>
+  <data name="Fins.0Local" xml:space="preserve">
+    <value>0 (local)</value>
+  </data>
+  <data name="Fins.DA1NoDeDestino" xml:space="preserve">
+    <value>DA1 · nó de destino</value>
+  </data>
+  <data name="Fins.DA2UnidadeDeDestino" xml:space="preserve">
+    <value>DA2 · unidade de destino</value>
+  </data>
+  <data name="Fins.SNARedeDeOrigem" xml:space="preserve">
+    <value>SNA · rede de origem</value>
+  </data>
+  <data name="Fins.SA1NoDeOrigem" xml:space="preserve">
+    <value>SA1 · nó de origem</value>
+  </data>
+  <data name="Fins.SA2UnidadeDeOrigem" xml:space="preserve">
+    <value>SA2 · unidade de origem</value>
+  </data>
+  <data name="Fins.NumeroDoPedidoAResposta" xml:space="preserve">
+    <value>número do pedido: a resposta volta com o mesmo</value>
+  </data>
+  <data name="Fins.FINSResposta" xml:space="preserve">
+    <value>FINS · resposta</value>
+  </data>
+  <data name="Fins.FINSComando" xml:space="preserve">
+    <value>FINS · comando</value>
+  </data>
+  <data name="Fins.CodigoPrincipalDoComando" xml:space="preserve">
+    <value>código principal do comando</value>
+  </data>
+  <data name="Fins.CodigoSecundario" xml:space="preserve">
+    <value>código secundário</value>
+  </data>
+  <data name="Fins.CodigoDeTermino" xml:space="preserve">
+    <value>Código de término</value>
+  </data>
+  <data name="Fins.OCLPRecusouOPedido2" xml:space="preserve">
+    <value>O CLP recusou o pedido: 0x{0:X4} · {1}</value>
+  </data>
+  <data name="Fins.ACPUEstaComErro" xml:space="preserve">
+    <value>A CPU está com erro fatal (sinalizado na resposta).</value>
+  </data>
+  <data name="Fins.ACPUEstaComErro2" xml:space="preserve">
+    <value>A CPU está com erro não fatal (sinalizado na resposta).</value>
+  </data>
+  <data name="Fins.RespostaERRO0x" xml:space="preserve">
+    <value>Resposta · {0} · ERRO 0x{1:X4}</value>
+  </data>
+  <data name="Fins.RespostaOKSID" xml:space="preserve">
+    <value>Resposta · {0} · OK (SID {1})</value>
+  </data>
+  <data name="Fins.FINSDados" xml:space="preserve">
+    <value>FINS · dados</value>
+  </data>
+  <data name="Fins.ModeloDaCPU" xml:space="preserve">
+    <value>Modelo da CPU</value>
+  </data>
+  <data name="Fins.Versao" xml:space="preserve">
+    <value>Versão</value>
+  </data>
+  <data name="Fins.OutrosDadosDaCPU" xml:space="preserve">
+    <value>Outros dados da CPU</value>
+  </data>
+  <data name="Fins.Estado" xml:space="preserve">
+    <value>Estado</value>
+  </data>
+  <data name="Fins.0x00Parada" xml:space="preserve">
+    <value>0x00 (parada)</value>
+  </data>
+  <data name="Fins.0x01Rodando" xml:space="preserve">
+    <value>0x01 (rodando)</value>
+  </data>
+  <data name="Fins.0x80CPUEmEspera" xml:space="preserve">
+    <value>0x80 (CPU em espera)</value>
+  </data>
+  <data name="Fins.Modo" xml:space="preserve">
+    <value>Modo</value>
+  </data>
+  <data name="Fins.ErrosFatais" xml:space="preserve">
+    <value>Erros fatais</value>
+  </data>
+  <data name="Fins.ErrosNaoFatais" xml:space="preserve">
+    <value>Erros não fatais</value>
+  </data>
+  <data name="Fins.MensagensFAL" xml:space="preserve">
+    <value>Mensagens / FAL</value>
+  </data>
+  <data name="Fins.MensagemDeErro" xml:space="preserve">
+    <value>Mensagem de erro</value>
+  </data>
+  <data name="Fins.Dados" xml:space="preserve">
+    <value>Dados</value>
+  </data>
+  <data name="Fins.LeituraDeBits1Byte" xml:space="preserve">
+    <value>leitura de bits: 1 byte por bit (00 = OFF, 01 = ON)</value>
+  </data>
+  <data name="Fins.PalavrasBigEndian" xml:space="preserve">
+    <value>palavras big-endian</value>
+  </data>
+  <data name="Fins.Palavra" xml:space="preserve">
+    <value>Palavra {0}</value>
+  </data>
+  <data name="Fins.BigEndian32BitsPalavra" xml:space="preserve">
+    <value>big-endian; 32 bits = palavra baixa primeiro</value>
+  </data>
+  <data name="Fins.ComandoSID" xml:space="preserve">
+    <value>Comando · {0} (SID {1})</value>
+  </data>
+  <data name="Fins.FINSAreaDeMemoria" xml:space="preserve">
+    <value>FINS · área de memória</value>
+  </data>
+  <data name="Fins.CodigoDaArea" xml:space="preserve">
+    <value>Código da área</value>
+  </data>
+  <data name="Fins.Endereco" xml:space="preserve">
+    <value>Endereço</value>
+  </data>
+  <data name="Fins.AcessoEmPalavras" xml:space="preserve">
+    <value>{0} (acesso em palavras)</value>
+  </data>
+  <data name="Fins.Quantidade" xml:space="preserve">
+    <value>Quantidade</value>
+  </data>
+  <data name="Fins.PalavraS" xml:space="preserve">
+    <value>{0} palavra(s)</value>
+  </data>
+  <data name="Fins.Area0x" xml:space="preserve">
+    <value>área 0x{0:X2}:{1}</value>
+  </data>
+  <data name="Fins.ComandoSID2" xml:space="preserve">
+    <value>Comando · {0} {1}, {2} {3} (SID {4})</value>
+  </data>
+  <data name="Fins.FINSDadosEscritos" xml:space="preserve">
+    <value>FINS · dados escritos</value>
+  </data>
+  <data name="Fins.SemResposta" xml:space="preserve">
+    <value>, sem resposta</value>
+  </data>
+  <data name="Fins.PedeResposta" xml:space="preserve">
+    <value>, pede resposta</value>
+  </data>
+  <data name="Fins.Palavras" xml:space="preserve">
+    <value>palavras</value>
+  </data>
+  <data name="Fins.Escrita2" xml:space="preserve">
+    <value>Escrita</value>
+  </data>
+  <data name="Fins.Leitura2" xml:space="preserve">
+    <value>Leitura</value>
+  </data>
+  <data name="Fins.PalavraS2" xml:space="preserve">
+    <value>palavra(s)</value>
+  </data>
+  <data name="Fins.NoCLPNoPC" xml:space="preserve">
+    <value>, nó CLP {0}, nó PC {1})</value>
+  </data>
+  <data name="Fins.OCLPNaoInformaOs" xml:space="preserve">
+    <value>
+O CLP não informa os nomes das variáveis: clique em + para adicionar com o endereço e o tipo do projeto do CX-Programmer.</value>
+  </data>
+  <data name="Fins.MemoriaDeDadosD" xml:space="preserve">
+    <value>Memória de dados (D)</value>
+  </data>
+  <data name="Fins.PalavrasDe16BitsD0" xml:space="preserve">
+    <value>Palavras de 16 bits (D0 a D32767). INT/UINT ocupam 1 palavra; DINT/REAL ocupam 2 (D100 = parte baixa, D101 = parte alta); LREAL ocupa 4. Bit de palavra: D100.05.</value>
+  </data>
+  <data name="Fins.EntradasESaidasCIO" xml:space="preserve">
+    <value>Entradas e saídas (CIO)</value>
+  </data>
+  <data name="Fins.AreaCIOEntradasSaidasE" xml:space="preserve">
+    <value>Área CIO: entradas, saídas e relés. Bit = palavra.bit (0.00 = 1ª entrada de uma CP1, 100.00 = 1ª saída). Palavra inteira: CIO100 ou 100.</value>
+  </data>
+  <data name="Fins.BitsEPalavrasInternosW0" xml:space="preserve">
+    <value>Bits e palavras internos (W0 a W511): W10.03 = bit 3 do W10.</value>
+  </data>
+  <data name="Fins.BitsEPalavrasQueMantem" xml:space="preserve">
+    <value>Bits e palavras que mantêm o valor ao desligar (H0 a H1535): H5.01 = bit 1 do H5.</value>
+  </data>
+  <data name="Fins.AreaAuxiliarA" xml:space="preserve">
+    <value>Área auxiliar (A)</value>
+  </data>
+  <data name="Fins.InformacoesDoSistemaA0A" xml:space="preserve">
+    <value>Informações do sistema (A0 a A1471). Muitas são somente leitura.</value>
+  </data>
+  <data name="Fins.TemporizadoresT" xml:space="preserve">
+    <value>Temporizadores (T)</value>
+  </data>
+  <data name="Fins.ValorAtualPVDoTemporizador" xml:space="preserve">
+    <value>Valor atual (PV) do temporizador T0 a T4095. Pode estar em BCD, conforme a configuração da CPU.</value>
+  </data>
+  <data name="Fins.ContadoresC" xml:space="preserve">
+    <value>Contadores (C)</value>
+  </data>
+  <data name="Fins.ValorAtualPVDoContador" xml:space="preserve">
+    <value>Valor atual (PV) do contador C0 a C4095. Pode estar em BCD, conforme a configuração da CPU.</value>
+  </data>
+  <data name="Fins.MemoriaEstendidaE" xml:space="preserve">
+    <value>Memória estendida (E)</value>
+  </data>
+  <data name="Fins.BancosE0AECEx" xml:space="preserve">
+    <value>Bancos E0_ a EC_ (ex.: E0_100 = palavra 100 do banco 0). Nem toda CPU tem EM.</value>
+  </data>
+  <data name="Fins.CPUComERROFATAL0x" xml:space="preserve">
+    <value>CPU com ERRO FATAL (0x{0:X4}){1}</value>
+  </data>
+  <data name="Fins.CPUEmPROGRAMOPrograma" xml:space="preserve">
+    <value>CPU em PROGRAM: o programa não está rodando (valores congelados)</value>
+  </data>
+  <data name="Fins.Conexao" xml:space="preserve">
+    <value>Conexão</value>
+  </data>
+  <data name="Fins.Sessao" xml:space="preserve">
+    <value>Sessão</value>
+  </data>
+  <data name="Fins.FINSUDPNoDoCLP" xml:space="preserve">
+    <value>FINS/UDP · nó do CLP {0}, nó deste PC {1}</value>
+  </data>
+  <data name="Fins.FINSTCPNosAtribuidosPelo" xml:space="preserve">
+    <value>FINS/TCP · nós atribuídos pelo CLP: PC = {0}, CLP = {1}</value>
+  </data>
+  <data name="Fins.ACPUNaoInformouO" xml:space="preserve">
+    <value>A CPU não informou o modelo ({0}).</value>
+  </data>
+  <data name="Fins.ModeloIndisponivel" xml:space="preserve">
+    <value>Modelo indisponível: {0}</value>
+  </data>
+  <data name="Fins.MONITORRodaOProgramaE" xml:space="preserve">
+    <value> (MONITOR: roda o programa e aceita alterações online)</value>
+  </data>
+  <data name="Fins.OProgramaNaoEstaRodando" xml:space="preserve">
+    <value> (o programa não está rodando)</value>
+  </data>
+  <data name="Fins.EstadoDaCPU" xml:space="preserve">
+    <value>Estado da CPU</value>
+  </data>
+  <data name="Fins.ModoDeOperacao" xml:space="preserve">
+    <value>Modo de operação: {0}{1}</value>
+  </data>
+  <data name="Fins.ErrosDaCPU" xml:space="preserve">
+    <value>Erros da CPU</value>
+  </data>
+  <data name="Fins.ERROFATALSinalizadores0x" xml:space="preserve">
+    <value>ERRO FATAL (sinalizadores 0x{0:X4}){1}</value>
+  </data>
+  <data name="Fins.ErroNaoFatalSinalizadores0x" xml:space="preserve">
+    <value>Erro não fatal (sinalizadores 0x{0:X4}){1}</value>
+  </data>
+  <data name="Fins.NenhumErroAtivo" xml:space="preserve">
+    <value>Nenhum erro ativo.</value>
+  </data>
+  <data name="Fins.NaoFoiPossivelLerO" xml:space="preserve">
+    <value>Não foi possível ler o estado: {0}</value>
+  </data>
+  <data name="Fins.Seguranca" xml:space="preserve">
+    <value>Segurança</value>
+  </data>
+  <data name="Fins.FINSNaoTemAutenticacaoNem" xml:space="preserve">
+    <value>FINS não tem autenticação nem criptografia: qualquer PC da rede que alcance a porta 9600 lê e escreve na CPU (e pode mudar o modo). </value>
+  </data>
+  <data name="Fins.RestrinjaPorFirewallVLANE" xml:space="preserve">
+    <value>Restrinja por firewall/VLAN e, no CX-Programmer, use a proteção por IP da porta FINS/TCP e a proteção de escrita da CPU.</value>
+  </data>
+  <data name="Fins.Estatisticas" xml:space="preserve">
+    <value>Estatísticas</value>
+  </data>
+  <data name="Fins.OmronFINSPorTCPOu" xml:space="preserve">
+    <value>Omron FINS por TCP ou UDP (porta 9600): CS1, CJ1/CJ2, CP1L-E/CP1H e NJ/NX.</value>
+  </data>
+  <data name="Fins.D100INTD200TipoFloat32" xml:space="preserve">
+    <value>D100 (INT), D200 + tipo Float32 (usa D200 e D201), D100.05 (bit), 0.00 / 100.00 (CIO), CIO100, W10.03, H5, A100, T0, C0, E0_100</value>
+  </data>
+  <data name="Fins.Transporte" xml:space="preserve">
+    <value>Transporte</value>
+  </data>
+  <data name="Fins.TCPEOPadraoEm" xml:space="preserve">
+    <value>TCP é o padrão em CJ2/CS1/NJ. Alguns CP1L-E/CP1H só aceitam UDP.</value>
+  </data>
+  <data name="Fins.NoDoCLP" xml:space="preserve">
+    <value>Nó do CLP</value>
+  </data>
+  <data name="Fins.SoNoUDP0Ultimo" xml:space="preserve">
+    <value>Só no UDP. 0 = último número do IP do CLP (padrão Omron). No TCP o CLP informa sozinho.</value>
+  </data>
+  <data name="Fins.NoDoPC" xml:space="preserve">
+    <value>Nó do PC</value>
+  </data>
+  <data name="Fins.0AutomaticoTCPOCLP" xml:space="preserve">
+    <value>0 = automático (TCP: o CLP atribui · UDP: último número do IP deste PC).</value>
+  </data>
+  <data name="Fins.NoDaRede" xml:space="preserve">
+    <value>Nº da rede</value>
+  </data>
+  <data name="Fins.0RedeLocalOutroValor" xml:space="preserve">
+    <value>0 = rede local. Outro valor só para acessar um CLP em outra rede pela tabela de roteamento.</value>
+  </data>
+  <data name="Fins.ReconexaoAutomatica" xml:space="preserve">
+    <value>Reconexão automática</value>
+  </data>
+  <data name="Fins.Versao2" xml:space="preserve">
+    <value> · versão {0}</value>
+  </data>
 </root>

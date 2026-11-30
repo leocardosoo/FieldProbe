@@ -14,7 +14,7 @@ public sealed record FinsStatus(byte Status, byte Mode, ushort FatalFlags, ushor
         0x00 => "PROGRAM",
         0x02 => "MONITOR",
         0x04 => "RUN",
-        _ => $"modo 0x{Mode:X2}"
+        _ => R.F("Fins.Modo0x", Mode)
     };
 
     public bool IsStopped => Mode == 0x00 || Status == 0x00;
@@ -105,14 +105,14 @@ public sealed class FinsClient : IDisposable
 
             // Handshake FINS/TCP: pede um nó (0 = o CLP escolhe) e recebe o nó do PC e do CLP
             var request = TcpPacket(0, BitConverterBE(PcNode));
-            Frame?.Invoke(FrameDirection.Tx, request, $"FINS/TCP · pedido de nó (cliente {(PcNode == 0 ? "automático" : PcNode.ToString())})");
+            Frame?.Invoke(FrameDirection.Tx, request, R.F("Fins.FINSTCPPedidoDeNo", (PcNode == 0 ? R.T("Fins.Automatico") : PcNode.ToString())));
             await _stream.WriteAsync(request, cts.Token).ConfigureAwait(false);
             var (command, error, body, raw) = await ReadTcpPacketAsync(_stream, cts.Token).ConfigureAwait(false);
             Frame?.Invoke(FrameDirection.Rx, raw, error == 0 && body.Length >= 8
-                ? $"FINS/TCP · nós atribuídos: PC = {body[3]}, CLP = {body[7]}"
+                ? R.F("Fins.FINSTCPNosAtribuidosPC", body[3], body[7])
                 : $"FINS/TCP · ERRO {FinsException.DescribeTcp(error)}");
-            if (error != 0) throw new IOException($"O CLP recusou a conexão FINS/TCP: {FinsException.DescribeTcp(error)}.");
-            if (command != 1 || body.Length < 8) throw new InvalidDataException("Resposta inesperada no handshake FINS/TCP.");
+            if (error != 0) throw new IOException(R.F("Fins.OCLPRecusouAConexao", FinsException.DescribeTcp(error)));
+            if (command != 1 || body.Length < 8) throw new InvalidDataException(R.T("Fins.RespostaInesperadaNoHandshakeFINS"));
             PcNode = body[3];
             PlcNode = body[7];
         }
@@ -120,13 +120,13 @@ public sealed class FinsClient : IDisposable
         {
             Close();
             tcp.Dispose();
-            throw new TimeoutException($"Timeout ao conectar em {_host}:{_port}. Confira IP, porta (padrão 9600) e se o FINS/TCP está habilitado na porta Ethernet do CLP.");
+            throw new TimeoutException(R.F("Fins.TimeoutAoConectarEmConfira", _host, _port));
         }
         catch (SocketException ex) when (ex.SocketErrorCode == SocketError.ConnectionRefused)
         {
             Close();
             tcp.Dispose();
-            throw new IOException($"Conexão recusada em {_host}:{_port}: o equipamento respondeu, mas não aceita FINS/TCP nesta porta. Alguns CP1L-E/CP1H só falam FINS/UDP: troque o transporte para UDP.", ex);
+            throw new IOException(R.F("Fins.ConexaoRecusadaEmOEquipamento", _host, _port), ex);
         }
         catch
         {
@@ -141,10 +141,10 @@ public sealed class FinsClient : IDisposable
     /// <summary>Lê palavras (cada uma big-endian, como o CLP devolve).</summary>
     public async Task<ushort[]> ReadWordsAsync(FinsArea area, int address, int count, CancellationToken ct)
     {
-        if (count is < 1 or > MaxWords) throw new ArgumentOutOfRangeException(nameof(count), $"De 1 a {MaxWords} palavras por leitura.");
+        if (count is < 1 or > MaxWords) throw new ArgumentOutOfRangeException(nameof(count), R.F("Fins.De1APalavrasPor", MaxWords));
         var data = await SendAsync(MrcMemory, SrcRead, MemoryParams(area.WordCode, address + area.AddressOffset, 0, count),
-            $"Leitura {area.Prefix}{address}, {count} palavra(s)", ct).ConfigureAwait(false);
-        if (data.Length < count * 2) throw new InvalidDataException($"Resposta curta: esperava {count * 2} bytes, vieram {data.Length}.");
+            R.F("Fins.LeituraPalavraS", area.Prefix, address, count), ct).ConfigureAwait(false);
+        if (data.Length < count * 2) throw new InvalidDataException(R.F("Fins.RespostaCurtaEsperavaBytesVieram", count * 2, data.Length));
         var words = new ushort[count];
         for (var i = 0; i < count; i++) words[i] = BinaryPrimitives.ReadUInt16BigEndian(data.AsSpan(i * 2));
         return words;
@@ -153,8 +153,8 @@ public sealed class FinsClient : IDisposable
     public async Task<bool> ReadBitAsync(FinsArea area, int address, int bit, CancellationToken ct)
     {
         var data = await SendAsync(MrcMemory, SrcRead, MemoryParams(area.BitCode, address + area.AddressOffset, bit, 1),
-            $"Leitura {Name(area, address)}.{bit:00}", ct).ConfigureAwait(false);
-        if (data.Length < 1) throw new InvalidDataException("Resposta sem dados.");
+            R.F("Fins.Leitura", Name(area, address), bit), ct).ConfigureAwait(false);
+        if (data.Length < 1) throw new InvalidDataException(R.T("Fins.RespostaSemDados"));
         return data[0] != 0;
     }
 
@@ -164,7 +164,7 @@ public sealed class FinsClient : IDisposable
         var body = new byte[parameters.Length + words.Length * 2];
         parameters.CopyTo(body, 0);
         for (var i = 0; i < words.Length; i++) BinaryPrimitives.WriteUInt16BigEndian(body.AsSpan(parameters.Length + i * 2), words[i]);
-        return SendAsync(MrcMemory, SrcWrite, body, $"Escrita {Name(area, address)}, {words.Length} palavra(s)", ct);
+        return SendAsync(MrcMemory, SrcWrite, body, R.F("Fins.EscritaPalavraS", Name(area, address), words.Length), ct);
     }
 
     public Task WriteBitAsync(FinsArea area, int address, int bit, bool value, CancellationToken ct)
@@ -173,14 +173,14 @@ public sealed class FinsClient : IDisposable
         var body = new byte[parameters.Length + 1];
         parameters.CopyTo(body, 0);
         body[^1] = value ? (byte)1 : (byte)0;
-        return SendAsync(MrcMemory, SrcWrite, body, $"Escrita {Name(area, address)}.{bit:00} ← {(value ? "ON" : "OFF")}", ct);
+        return SendAsync(MrcMemory, SrcWrite, body, R.F("Fins.Escrita", Name(area, address), bit, (value ? "ON" : "OFF")), ct);
     }
 
     /// <summary>Modelo e versão da CPU (comando 05 01 · Controller Data Read).</summary>
     public async Task<(string Model, string Version)> ReadModelAsync(CancellationToken ct)
     {
-        var data = await SendAsync(MrcController, 0x01, Array.Empty<byte>(), "Leitura do modelo da CPU", ct).ConfigureAwait(false);
-        if (data.Length < 20) throw new InvalidDataException("Resposta do modelo da CPU incompleta.");
+        var data = await SendAsync(MrcController, 0x01, Array.Empty<byte>(), R.T("Fins.LeituraDoModeloDaCPU"), ct).ConfigureAwait(false);
+        if (data.Length < 20) throw new InvalidDataException(R.T("Fins.RespostaDoModeloDaCPU"));
         var model = Encoding.ASCII.GetString(data, 0, 20).Trim('\0', ' ');
         var version = data.Length >= 40 ? Encoding.ASCII.GetString(data, 20, 20).Trim('\0', ' ') : string.Empty;
         return (model, version);
@@ -189,8 +189,8 @@ public sealed class FinsClient : IDisposable
     /// <summary>Estado de operação da CPU (comando 06 01 · Controller Status Read).</summary>
     public async Task<FinsStatus> ReadStatusAsync(CancellationToken ct)
     {
-        var data = await SendAsync(MrcStatus, 0x01, Array.Empty<byte>(), "Leitura do estado da CPU", ct).ConfigureAwait(false);
-        if (data.Length < 6) throw new InvalidDataException("Resposta do estado da CPU incompleta.");
+        var data = await SendAsync(MrcStatus, 0x01, Array.Empty<byte>(), R.T("Fins.LeituraDoEstadoDaCPU"), ct).ConfigureAwait(false);
+        if (data.Length < 6) throw new InvalidDataException(R.T("Fins.RespostaDoEstadoDaCPU"));
         var message = data.Length >= 26 ? Encoding.ASCII.GetString(data, 10, 16).Trim('\0', ' ') : string.Empty;
         return new FinsStatus(data[0], data[1], BinaryPrimitives.ReadUInt16BigEndian(data.AsSpan(2)),
             BinaryPrimitives.ReadUInt16BigEndian(data.AsSpan(4)), message);
@@ -254,9 +254,9 @@ public sealed class FinsClient : IDisposable
         var header = new byte[16];
         await stream.ReadExactlyAsync(header, ct).ConfigureAwait(false);
         if (!header.AsSpan(0, 4).SequenceEqual(Magic))
-            throw new InvalidDataException($"Resposta não é FINS/TCP (começa com {header[0]:X2} {header[1]:X2} {header[2]:X2} {header[3]:X2}).");
+            throw new InvalidDataException(R.F("Fins.RespostaNaoEFINSTCP", header[0], header[1], header[2], header[3]));
         var length = BinaryPrimitives.ReadUInt32BigEndian(header.AsSpan(4));
-        if (length < 8 || length > 4096) throw new InvalidDataException($"Comprimento FINS/TCP inválido: {length}.");
+        if (length < 8 || length > 4096) throw new InvalidDataException(R.F("Fins.ComprimentoFINSTCPInvalido", length));
         var body = new byte[length - 8];
         await stream.ReadExactlyAsync(body, ct).ConfigureAwait(false);
         var raw = new byte[header.Length + body.Length];
@@ -280,7 +280,7 @@ public sealed class FinsClient : IDisposable
                 byte[] response;
                 if (_udp)
                 {
-                    var udp = _udpClient ?? throw new IOException("Não conectado.");
+                    var udp = _udpClient ?? throw new IOException(R.T("Fins.NaoConectado"));
                     Frame?.Invoke(FrameDirection.Tx, frame, description);
                     await udp.SendAsync(frame, cts.Token).ConfigureAwait(false);
                     while (true)
@@ -292,29 +292,29 @@ public sealed class FinsClient : IDisposable
                 }
                 else
                 {
-                    var stream = _stream ?? throw new IOException("Não conectado.");
+                    var stream = _stream ?? throw new IOException(R.T("Fins.NaoConectado"));
                     var packet = TcpPacket(2, frame);
                     Frame?.Invoke(FrameDirection.Tx, packet, description);
                     await stream.WriteAsync(packet, cts.Token).ConfigureAwait(false);
                     var (command, error, body, raw) = await ReadTcpPacketAsync(stream, cts.Token).ConfigureAwait(false);
                     Frame?.Invoke(FrameDirection.Rx, raw, error != 0 ? $"FINS/TCP · ERRO {FinsException.DescribeTcp(error)}" : ResponseText(body, 0));
-                    if (error != 0) throw new IOException($"Erro FINS/TCP: {FinsException.DescribeTcp(error)}.");
-                    if (command != 2) throw new InvalidDataException($"Comando FINS/TCP inesperado na resposta: {command}.");
+                    if (error != 0) throw new IOException(R.F("Fins.ErroFINSTCP", FinsException.DescribeTcp(error)));
+                    if (command != 2) throw new InvalidDataException(R.F("Fins.ComandoFINSTCPInesperadoNa", command));
                     response = body;
                 }
 
-                if (response.Length < 14) throw new InvalidDataException("Resposta FINS curta demais.");
-                if (response[9] != sid) throw new InvalidDataException($"SID divergente (enviado {sid}, recebido {response[9]}).");
+                if (response.Length < 14) throw new InvalidDataException(R.T("Fins.RespostaFINSCurtaDemais"));
+                if (response[9] != sid) throw new InvalidDataException(R.F("Fins.SIDDivergenteEnviadoRecebido", sid, response[9]));
                 var (code, relay, _, _) = FinsException.Split(response[12], response[13]);
-                if (code != 0) throw new FinsException(code, description + (relay ? " · erro de repasse na rede" : string.Empty));
+                if (code != 0) throw new FinsException(code, description + (relay ? R.T("Fins.ErroDeRepasseNaRede") : string.Empty));
                 return response[14..];
             }
             catch (OperationCanceledException) when (!ct.IsCancellationRequested)
             {
                 if (!_udp) Close();
                 throw new TimeoutException(_udp
-                    ? $"Sem resposta do CLP em {_timeoutMs} ms. No FINS/UDP confira o nó do CLP ({PlcNode}) e o nó do PC ({PcNode}): o CLP só responde se o nó de destino for o dele."
-                    : $"Sem resposta do CLP em {_timeoutMs} ms.");
+                    ? R.F("Fins.SemRespostaDoCLPEm", _timeoutMs, PlcNode, PcNode)
+                    : R.F("Fins.SemRespostaDoCLPEm2", _timeoutMs));
             }
             catch (InvalidDataException)
             {
@@ -324,7 +324,7 @@ public sealed class FinsClient : IDisposable
             catch (Exception ex) when (ex is IOException or SocketException or ObjectDisposedException && !_udp)
             {
                 Close();
-                throw new IOException($"Conexão perdida: {ex.Message}", ex);
+                throw new IOException(R.F("Fins.ConexaoPerdida", ex.Message), ex);
             }
         }
         finally
@@ -336,11 +336,11 @@ public sealed class FinsClient : IDisposable
     /// <summary>Texto curto da resposta para o log (end code).</summary>
     private static string ResponseText(byte[] frame, int offset)
     {
-        if (frame.Length < offset + 14) return "Resposta FINS";
+        if (frame.Length < offset + 14) return R.T("Fins.RespostaFINS");
         var (code, _, nonFatal, fatal) = FinsException.Split(frame[offset + 12], frame[offset + 13]);
-        var flags = fatal ? " · CPU com ERRO FATAL" : nonFatal ? " · CPU com erro não fatal" : string.Empty;
+        var flags = fatal ? R.T("Fins.CPUComERROFATAL") : nonFatal ? R.T("Fins.CPUComErroNaoFatal") : string.Empty;
         return code == 0
-            ? $"Resposta OK · {frame.Length - offset - 14} byte(s) de dados{flags}"
+            ? R.F("Fins.RespostaOKByteSDe", frame.Length - offset - 14, flags)
             : $"ERRO 0x{code:X4} · {FinsException.Describe(code)}{flags}";
     }
 

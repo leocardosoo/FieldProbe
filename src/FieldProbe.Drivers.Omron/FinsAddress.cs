@@ -9,7 +9,11 @@ namespace FieldProbe.Drivers.Omron;
 /// <param name="BitCode">Código da área para acesso em bits (0 = não existe acesso por bit).</param>
 /// <param name="Folder">Pasta da árvore.</param>
 /// <param name="AddressOffset">Somado ao endereço (contadores ficam em 0x8000 na mesma área dos temporizadores).</param>
-public sealed record FinsArea(string Prefix, byte WordCode, byte BitCode, string Folder, string Description, int AddressOffset = 0, int MaxAddress = 65535);
+public sealed record FinsArea(string Prefix, byte WordCode, byte BitCode, string Folder, string DescriptionKey, int AddressOffset = 0, int MaxAddress = 65535)
+{
+    /// <summary>Descrição no idioma atual (resolvida na leitura: o mesmo objeto vale nos dois idiomas).</summary>
+    public string Description => DescriptionKey == "Fins.MemoriaEstendidaBanco" ? R.F(DescriptionKey, WordCode - 0xA0) : R.T(DescriptionKey);
+}
 
 /// <summary>
 /// Endereço Omron no formato do CX-Programmer: D100, D100.05, CIO100 (ou 100), 0.05, W10.03, H5, A100, T0, C0, E0_100.
@@ -17,17 +21,17 @@ public sealed record FinsArea(string Prefix, byte WordCode, byte BitCode, string
 /// </summary>
 public sealed record FinsAddress(FinsArea Area, int Word, int Bit)
 {
-    public static readonly FinsArea Dm = new("D", 0x82, 0x02, "D", "Memória de dados (DM)", MaxAddress: 32767);
-    public static readonly FinsArea Cio = new("CIO", 0xB0, 0x30, "CIO", "Entradas, saídas e relés de trabalho (CIO)", MaxAddress: 6143);
-    public static readonly FinsArea Work = new("W", 0xB1, 0x31, "W", "Área de trabalho (W)", MaxAddress: 511);
-    public static readonly FinsArea Holding = new("H", 0xB2, 0x32, "H", "Área retentiva (H)", MaxAddress: 1535);
-    public static readonly FinsArea Auxiliary = new("A", 0xB3, 0x33, "A", "Área auxiliar do sistema (A)", MaxAddress: 1471);
-    public static readonly FinsArea Timer = new("T", 0x89, 0x00, "T", "Valor atual do temporizador (PV)", MaxAddress: 4095);
-    public static readonly FinsArea Counter = new("C", 0x89, 0x00, "C", "Valor atual do contador (PV)", AddressOffset: 0x8000, MaxAddress: 4095);
+    public static readonly FinsArea Dm = new("D", 0x82, 0x02, "D", "Fins.MemoriaDeDadosDM", MaxAddress: 32767);
+    public static readonly FinsArea Cio = new("CIO", 0xB0, 0x30, "CIO", "Fins.EntradasSaidasERelesDe", MaxAddress: 6143);
+    public static readonly FinsArea Work = new("W", 0xB1, 0x31, "W", "Fins.AreaDeTrabalhoW", MaxAddress: 511);
+    public static readonly FinsArea Holding = new("H", 0xB2, 0x32, "H", "Fins.AreaRetentivaH", MaxAddress: 1535);
+    public static readonly FinsArea Auxiliary = new("A", 0xB3, 0x33, "A", "Fins.AreaAuxiliarDoSistemaA", MaxAddress: 1471);
+    public static readonly FinsArea Timer = new("T", 0x89, 0x00, "T", "Fins.ValorAtualDoTemporizadorPV", MaxAddress: 4095);
+    public static readonly FinsArea Counter = new("C", 0x89, 0x00, "C", "Fins.ValorAtualDoContadorPV", AddressOffset: 0x8000, MaxAddress: 4095);
 
     /// <summary>Banco da memória estendida (E0_ a EC_): palavra 0xA0 + banco, bit 0x20 + banco.</summary>
     public static FinsArea Em(int bank) =>
-        new($"E{bank:X}_", (byte)(0xA0 + bank), (byte)(0x20 + bank), "E", $"Memória estendida, banco {bank:X}", MaxAddress: 32767);
+        new($"E{bank:X}_", (byte)(0xA0 + bank), (byte)(0x20 + bank), "E", "Fins.MemoriaEstendidaBanco", MaxAddress: 32767);
 
     public static IEnumerable<FinsArea> KnownAreas() =>
         new[] { Dm, Cio, Work, Holding, Auxiliary, Timer, Counter }.Concat(Enumerable.Range(0, 13).Select(Em));
@@ -80,11 +84,11 @@ public sealed record FinsAddress(FinsArea Area, int Word, int Bit)
     public static FinsAddress Parse(string text)
     {
         var s = (text ?? string.Empty).Trim().ToUpperInvariant().Replace(" ", string.Empty);
-        if (s.Length == 0) throw new FormatException("Endereço vazio.");
+        if (s.Length == 0) throw new FormatException(R.T("Fins.EnderecoVazio"));
 
         var m = Pattern.Match(s);
         if (!m.Success)
-            throw new FormatException($"Endereço Omron inválido: '{text}'. Exemplos: D100, D100.05, CIO100 (ou 100), 0.05, W10.03, H5, A100, T0, C0, E0_100.");
+            throw new FormatException(R.F("Fins.EnderecoOmronInvalidoExemplosD100", text));
 
         var prefix = m.Groups["prefix"].Value;
         var bank = m.Groups["bank"].Success ? m.Groups["bank"].Value : m.Groups["bank2"].Success ? m.Groups["bank2"].Value : null;
@@ -99,20 +103,20 @@ public sealed record FinsAddress(FinsArea Area, int Word, int Bit)
                 "A" or "AR" => Auxiliary,
                 "T" or "TIM" => Timer,
                 "C" or "CNT" => Counter,
-                _ => throw new FormatException($"Área '{prefix}' desconhecida.")
+                _ => throw new FormatException(R.F("Fins.AreaDesconhecida", prefix))
             };
 
         var word = int.Parse(m.Groups["word"].Value, CultureInfo.InvariantCulture);
         if (word > area.MaxAddress)
-            throw new FormatException($"{area.Prefix}{word} está fora da faixa da área ({area.Description}: 0 a {area.MaxAddress}).");
+            throw new FormatException(R.F("Fins.EstaForaDaFaixaDa", area.Prefix, word, area.Description, area.MaxAddress));
 
         var bit = -1;
         if (m.Groups["bit"].Success)
         {
             if (area.BitCode == 0)
-                throw new FormatException($"Temporizadores e contadores ({area.Prefix}) são lidos como valor atual: não use '.bit'.");
+                throw new FormatException(R.F("Fins.TemporizadoresEContadoresSaoLidos", area.Prefix));
             bit = int.Parse(m.Groups["bit"].Value, CultureInfo.InvariantCulture);
-            if (bit > 15) throw new FormatException($"Bit inválido em '{text}': de 00 a 15 (ex.: D100.05).");
+            if (bit > 15) throw new FormatException(R.F("Fins.BitInvalidoEmDe00", text));
         }
 
         return new FinsAddress(area, word, bit);

@@ -56,12 +56,12 @@ public sealed class EtherNetIpDriver : DriverBase, IDiagnosticsProvider, IFrameD
         }
         catch (Exception ex) when (ex is TimeoutException or System.Net.Sockets.SocketException or IOException)
         {
-            throw new IOException($"O device não respondeu ao EtherNet/IP em {settings.Host}: {ex.Message}", ex);
+            throw new IOException(R.F("Eip.ODeviceNaoRespondeuAo", settings.Host, ex.Message), ex);
         }
         catch (Exception ex)
         {
             // Alguns devices não respondem ListIdentity por TCP: seguimos e deixamos a leitura de tags validar.
-            OnTrace($"ListIdentity indisponível ({ex.Message}); seguindo sem identificação.");
+            OnTrace(R.F("Eip.ListIdentityIndisponivelSeguindoSemIdentificacao", ex.Message));
         }
         _connected = true;
     }
@@ -122,7 +122,7 @@ public sealed class EtherNetIpDriver : DriverBase, IDiagnosticsProvider, IFrameD
                     _ => 2
                 };
 
-            OnTrace($"Criando tag '{name}' (gateway {Gateway}, path {tag.Path ?? "-"}, {CurrentPlcType})", FrameDirection.Tx);
+            OnTrace(R.F("Eip.CriandoTagGatewayPath", name, Gateway, tag.Path ?? "-", CurrentPlcType), FrameDirection.Tx);
             try
             {
                 await tag.InitializeAsync(ct).ConfigureAwait(false);
@@ -191,7 +191,7 @@ public sealed class EtherNetIpDriver : DriverBase, IDiagnosticsProvider, IFrameD
             case FpDataType.Float32: tag.SetFloat32(0, Convert.ToSingle(normalized, inv)); break;
             case FpDataType.Float64: tag.SetFloat64(0, Convert.ToDouble(normalized, inv)); break;
             case FpDataType.String: tag.SetString(0, Convert.ToString(value, inv) ?? string.Empty); break;
-            default: throw new NotSupportedException($"Escrita de {type} não suportada.");
+            default: throw new NotSupportedException(R.F("Eip.EscritaDeNaoSuportada", type));
         }
 
         try
@@ -238,7 +238,7 @@ public sealed class EtherNetIpDriver : DriverBase, IDiagnosticsProvider, IFrameD
         4 => Convert.ToString(value, CultureInfo.InvariantCulture)?.IndexOfAny(new[] { '.', ',' }) >= 0 ? FpDataType.Float32 : FpDataType.Int32,
         8 => FpDataType.Int64,
         88 => FpDataType.String,
-        _ => throw new NotSupportedException($"Não foi possível deduzir o tipo de um tag de {size} bytes. Escolha o tipo manualmente.")
+        _ => throw new NotSupportedException(R.F("Eip.NaoFoiPossivelDeduzirO", size))
     };
 
     private static byte[] ReadRaw(Tag tag, int count)
@@ -256,7 +256,7 @@ public sealed class EtherNetIpDriver : DriverBase, IDiagnosticsProvider, IFrameD
         {
             return new[]
             {
-                new TagNode($"Navegação disponível apenas para ControlLogix/CompactLogix. Digite o nome do tag (ex.: {(CurrentPlcType is PlcType.Slc500 or PlcType.MicroLogix or PlcType.Plc5 ? "N7:0, F8:1, B3:0/2" : "MeuTag")}).")
+                new TagNode(R.F("Eip.NavegacaoDisponivelApenasParaControlLogix", (CurrentPlcType is PlcType.Slc500 or PlcType.MicroLogix or PlcType.Plc5 ? "N7:0, F8:1, B3:0/2" : "MeuTag")))
             };
         }
 
@@ -276,14 +276,14 @@ public sealed class EtherNetIpDriver : DriverBase, IDiagnosticsProvider, IFrameD
             return new[]
             {
                 new TagNode(reason.Contains("Unsupported", StringComparison.OrdinalIgnoreCase)
-                    ? "Este controlador não permite listar os tags (serviço CIP não suportado). Digite o nome do tag no campo Endereço."
-                    : $"Não foi possível listar os tags: {reason}")
+                    ? R.T("Eip.EsteControladorNaoPermiteListar")
+                    : R.F("Eip.NaoFoiPossivelListarOs", reason))
             };
         }
 
         var buffer = ReadRaw(tag, tag.GetSize());
         var entries = ParseTagList(buffer);
-        OnTrace($"{listing}: {entries.Count} símbolos", FrameDirection.Rx);
+        OnTrace(R.F("Eip.Simbolos", listing, entries.Count), FrameDirection.Rx);
 
         var nodes = new List<TagNode>();
         foreach (var entry in entries)
@@ -292,7 +292,7 @@ public sealed class EtherNetIpDriver : DriverBase, IDiagnosticsProvider, IFrameD
 
             if (program is null && entry.Name.StartsWith("Program:", StringComparison.OrdinalIgnoreCase))
             {
-                nodes.Add(new TagNode(entry.Name) { Key = entry.Name, HasLazyChildren = true, Description = "Tags do programa" });
+                nodes.Add(new TagNode(entry.Name) { Key = entry.Name, HasLazyChildren = true, Description = R.T("Eip.TagsDoPrograma") });
                 continue;
             }
 
@@ -301,7 +301,7 @@ public sealed class EtherNetIpDriver : DriverBase, IDiagnosticsProvider, IFrameD
 
             if (entry.IsStruct)
             {
-                nodes.Add(new TagNode(label) { Key = fullName, Description = "UDT/estrutura: monitore os membros pelo nome (ex.: Tag.Membro)" });
+                nodes.Add(new TagNode(label) { Key = fullName, Description = R.T("Eip.UDTEstruturaMonitoreOsMembros") });
                 continue;
             }
 
@@ -378,38 +378,38 @@ public sealed class EtherNetIpDriver : DriverBase, IDiagnosticsProvider, IFrameD
     public async Task<IReadOnlyList<DiagnosticItem>> RunDiagnosticsAsync(CancellationToken ct = default)
     {
         var items = new List<DiagnosticItem>();
-        var s = Settings ?? throw new InvalidOperationException("Conecte primeiro.");
+        var s = Settings ?? throw new InvalidOperationException(R.T("Eip.ConectePrimeiro"));
 
         try
         {
             var id = await ListIdentity.QueryAsync(s.Host, s.Port > 0 ? s.Port : 44818, s.TimeoutMs,
                 (direction, data, description) => OnFrame(direction, data, description), ct).ConfigureAwait(false);
             _identity = id;
-            items.Add(new("Identificação", $"Produto: {id.ProductName}", DiagnosticSeverity.Ok));
-            items.Add(new("Identificação", $"Fabricante: {id.VendorName} · Tipo: {id.DeviceTypeName} · Código: {id.ProductCode}"));
-            items.Add(new("Identificação", $"Firmware: {id.RevisionMajor}.{id.RevisionMinor:D3} · Serial: {id.SerialNumber:X8}"));
-            items.Add(new("Estado", $"Equipamento {id.StateText} · {id.StatusText} (status 0x{id.Status:X4}, estado {id.State})",
+            items.Add(new(R.T("Eip.Identificacao"), $"Produto: {id.ProductName}", DiagnosticSeverity.Ok));
+            items.Add(new(R.T("Eip.Identificacao"), R.F("Eip.FabricanteTipoCodigo", id.VendorName, id.DeviceTypeName, id.ProductCode)));
+            items.Add(new(R.T("Eip.Identificacao"), $"Firmware: {id.RevisionMajor}.{id.RevisionMinor:D3} · Serial: {id.SerialNumber:X8}"));
+            items.Add(new(R.T("Eip.Estado"), R.F("Eip.EquipamentoStatus0xEstado", id.StateText, id.StatusText, id.Status, id.State),
                 id.StatusSeverity));
         }
         catch (Exception ex)
         {
-            items.Add(new("Identificação", $"ListIdentity falhou: {ex.Message}", DiagnosticSeverity.Warning));
+            items.Add(new(R.T("Eip.Identificacao"), R.F("Eip.ListIdentityFalhou", ex.Message), DiagnosticSeverity.Warning));
         }
 
-        items.Add(new("Configuração", $"Tipo de CLP: {CurrentPlcType} · Path: {s.GetOption("Path", "1,0")} · Gateway: {Gateway}"));
+        items.Add(new(R.T("Eip.Configuracao"), R.F("Eip.TipoDeCLPPathGateway", CurrentPlcType, s.GetOption("Path", "1,0"), Gateway)));
 
         try
         {
             var session = await CipClient.RegisterSessionAsync(s.Host, s.Port > 0 ? s.Port : 44818, s.TimeoutMs,
                 (direction, data, description) => OnFrame(direction, data, description), ct).ConfigureAwait(false);
-            items.Add(new("Sessão CIP", $"RegisterSession aceito (sessão 0x{session:X8}): mensagens explícitas liberadas.", DiagnosticSeverity.Ok));
+            items.Add(new(R.T("Eip.SessaoCIP"), R.F("Eip.RegisterSessionAceitoSessao0xMensagens", session), DiagnosticSeverity.Ok));
         }
         catch (Exception ex) when (ex is not OperationCanceledException || !ct.IsCancellationRequested)
         {
-            items.Add(new("Sessão CIP", $"RegisterSession falhou: {ex.Message}", DiagnosticSeverity.Warning));
+            items.Add(new(R.T("Eip.SessaoCIP"), R.F("Eip.RegisterSessionFalhou", ex.Message), DiagnosticSeverity.Warning));
         }
-        items.Add(new("Segurança", "EtherNet/IP clássico não autentica clientes. Restrinja o acesso à porta 44818 (firewall/VLAN) ou use CIP Security.", DiagnosticSeverity.Warning));
-        items.Add(new("Estatísticas", Statistics.Snapshot().ToString()));
+        items.Add(new(R.T("Eip.Seguranca"), R.T("Eip.EtherNetIPClassicoNaoAutentica"), DiagnosticSeverity.Warning));
+        items.Add(new(R.T("Eip.Estatisticas"), Statistics.Snapshot().ToString()));
         return items;
     }
 
@@ -442,7 +442,7 @@ public sealed class EtherNetIpDriver : DriverBase, IDiagnosticsProvider, IFrameD
                 (direction, data, description) => OnFrame(direction, data, description), ct).ConfigureAwait(false);
 
             if (result.Status.IsSuccess)
-                return ($"A leitura CIP direta de '{tagName}' funciona (tipo {CipErrors.TypeName(result.DataType ?? 0)}): confira o Tipo escolhido no item", false);
+                return (R.F("Eip.ALeituraCIPDiretaDe", tagName, CipErrors.TypeName(result.DataType ?? 0)), false);
 
             var message = CipErrors.Hint(result.Status, tagName);
             OnTrace(message, FrameDirection.Rx);
@@ -450,7 +450,7 @@ public sealed class EtherNetIpDriver : DriverBase, IDiagnosticsProvider, IFrameD
         }
         catch (Exception probeError) when (probeError is not OperationCanceledException || !ct.IsCancellationRequested)
         {
-            OnTrace($"Diagnóstico CIP indisponível: {probeError.Message}");
+            OnTrace(R.F("Eip.DiagnosticoCIPIndisponivel", probeError.Message));
             return (basic, false);
         }
     }
@@ -485,7 +485,7 @@ public sealed class EtherNetIpDriver : DriverBase, IDiagnosticsProvider, IFrameD
         var id = await ListIdentity.QueryAsync(s.Host, s.Port > 0 ? s.Port : 44818, s.TimeoutMs, null, ct).ConfigureAwait(false);
         _identity = id;
         return id.State is 4 or 5 || (id.Status & 0x0C00) != 0
-            ? $"Controlador em falha grave ({id.StateText}): o programa pode estar parado"
+            ? R.F("Eip.ControladorEmFalhaGraveO", id.StateText)
             : null;
     }
 
@@ -493,11 +493,11 @@ public sealed class EtherNetIpDriver : DriverBase, IDiagnosticsProvider, IFrameD
     {
         var message = ex.GetBaseException().Message;
         if (message.Contains("ErrorNotFound", StringComparison.OrdinalIgnoreCase) || message.Contains("NotFound", StringComparison.OrdinalIgnoreCase))
-            return $"Tag '{tagName}' não encontrado. Tags de programa usam 'Program:NomeDoPrograma.Tag'. ({message})";
+            return R.F("Eip.TagNaoEncontradoTagsDe", tagName, message);
         if (message.Contains("Timeout", StringComparison.OrdinalIgnoreCase))
-            return $"Timeout no tag '{tagName}'. Confira o Path (ControlLogix: 1,<slot da CPU>) e o tipo de CLP. ({message})";
+            return R.F("Eip.TimeoutNoTagConfiraO", tagName, message);
         if (message.Contains("BadConnection", StringComparison.OrdinalIgnoreCase) || message.Contains("BadGateway", StringComparison.OrdinalIgnoreCase))
-            return $"Falha de conexão com {Gateway}. ({message})";
+            return R.F("Eip.FalhaDeConexaoCom", Gateway, message);
         return message;
     }
 }
@@ -508,19 +508,19 @@ public static class EtherNetIpDrivers
     {
         Protocol = EtherNetIpDriver.Protocol,
         Category = "Rockwell / CIP",
-        Description = "EtherNet/IP (CIP) para ControlLogix, CompactLogix, Micro800, MicroLogix, SLC 500, PLC-5 e Omron NJ/NX.",
+        Description = R.T("Eip.EtherNetIPCIPParaControlLogix"),
         Factory = () => new EtherNetIpDriver(),
         DefaultPort = 44818,
-        AddressHelp = "Nome do tag: MeuTag, Program:MainProgram.Contador, Array[3], UDT.Membro · SLC/MicroLogix: N7:0, F8:1, B3:0/2",
+        AddressHelp = R.T("Eip.NomeDoTagMeuTagProgram"),
         AddressExample = "MeuTag",
         DefaultDataType = FpDataType.Auto,
         Options = new[]
         {
-            new DriverOption("PlcType", "Tipo de CLP", OptionKind.Choice, "ControlLogix",
+            new DriverOption("PlcType", R.T("Eip.TipoDeCLP"), OptionKind.Choice, "ControlLogix",
                 new[] { "ControlLogix", "Micro800", "MicroLogix", "SLC 500", "PLC-5", "Omron NJ/NX" },
-                "ControlLogix também vale para CompactLogix."),
-            new DriverOption("Path", "Path (rota CIP)", OptionKind.Text, "1,0", Help: "Backplane,slot da CPU. CompactLogix: 1,0. Micro800: deixe vazio."),
-            new DriverOption("AutoReconnect", "Reconexão automática", OptionKind.Bool, "true")
+                R.T("Eip.ControlLogixTambemValeParaCompactLogix")),
+            new DriverOption("Path", R.T("Eip.PathRotaCIP"), OptionKind.Text, "1,0", Help: R.T("Eip.BackplaneSlotDaCPUCompactLogix")),
+            new DriverOption("AutoReconnect", R.T("Eip.ReconexaoAutomatica"), OptionKind.Bool, "true")
         }
     };
 }

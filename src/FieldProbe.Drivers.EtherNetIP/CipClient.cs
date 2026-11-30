@@ -183,7 +183,7 @@ public static class CipClient
         var (_, payload) = await ExchangeAsync(stream, Encapsulate(CmdSendRRData, session, data), description, log, ct).ConfigureAwait(false);
 
         // payload: interface (4) + timeout (2) + nº de itens (2) + itens (tipo 2, tamanho 2, dados)
-        if (payload.Length < 8) throw new InvalidDataException("Resposta SendRRData muito curta.");
+        if (payload.Length < 8) throw new InvalidDataException(R.T("Eip.RespostaSendRRDataMuitoCurta"));
         var count = BinaryPrimitives.ReadUInt16LittleEndian(payload.AsSpan(6));
         var pos = 8;
         for (var i = 0; i < count && pos + 4 <= payload.Length; i++)
@@ -194,7 +194,7 @@ public static class CipClient
             if (type == 0x00B2 && pos + length <= payload.Length) return payload.AsSpan(pos, length).ToArray();
             pos += length;
         }
-        throw new InvalidDataException("Resposta SendRRData sem dados CIP.");
+        throw new InvalidDataException(R.T("Eip.RespostaSendRRDataSemDadosCIP"));
     }
 
     private static byte[] Encapsulate(ushort command, uint session, byte[] data)
@@ -220,7 +220,7 @@ public static class CipClient
         var status = BinaryPrimitives.ReadUInt32LittleEndian(header.AsSpan(8));
         var data = new byte[length];
         await stream.ReadExactlyAsync(data, ct).ConfigureAwait(false);
-        log?.Invoke(FrameDirection.Rx, header.Concat(data).ToArray(), $"Resposta ({length} bytes de dados, status de encapsulamento 0x{status:X4})");
+        log?.Invoke(FrameDirection.Rx, header.Concat(data).ToArray(), R.F("Eip.RespostaBytesDeDadosStatus", length, status));
 
         if (status != 0) throw new InvalidDataException(CipErrors.DescribeEncapsulation(status));
         return (header, data);
@@ -229,7 +229,7 @@ public static class CipClient
     /// <summary>Resposta CIP: serviço|0x80, reservado, General Status, tamanho do Extended (palavras), Extended, dados.</summary>
     public static CipReadResult ParseReply(byte[] reply)
     {
-        if (reply.Length < 4) throw new InvalidDataException("Resposta CIP muito curta.");
+        if (reply.Length < 4) throw new InvalidDataException(R.T("Eip.RespostaCIPMuitoCurta"));
         var general = reply[2];
         var extendedWords = reply[3];
         var extended = new List<ushort>();
@@ -258,71 +258,71 @@ public static class CipClient
 /// <summary>Tradução dos códigos de erro CIP (ODVA, Volume 1, Apêndice B) e dos códigos estendidos mais comuns.</summary>
 public static class CipErrors
 {
-    private static readonly Dictionary<byte, string> General = new()
+    private static Dictionary<byte, string> General => new()
     {
-        [0x00] = "sucesso",
-        [0x01] = "falha de conexão",
-        [0x02] = "recurso indisponível no controlador (memória ou conexões esgotadas)",
-        [0x03] = "valor de parâmetro inválido",
-        [0x04] = "erro no caminho/nome do tag: sintaxe inválida ou segmento não reconhecido",
-        [0x05] = "destino desconhecido: o tag (ou objeto) não existe no controlador",
-        [0x06] = "transferência parcial: o dado é maior que a resposta (leitura fragmentada)",
-        [0x07] = "conexão perdida",
-        [0x08] = "serviço não suportado por este equipamento",
-        [0x09] = "valor de atributo inválido",
-        [0x0A] = "erro na lista de atributos",
-        [0x0B] = "o objeto já está no modo/estado solicitado",
-        [0x0C] = "conflito de estado do objeto: o controlador está num modo que não permite a operação",
-        [0x0D] = "o objeto já existe",
-        [0x0E] = "atributo não pode ser alterado",
-        [0x0F] = "sem permissão: acesso negado (External Access do tag, proteção do controlador ou CIP Security)",
-        [0x10] = "conflito de estado do equipamento (ex.: chave em PROG, download em andamento)",
-        [0x11] = "resposta grande demais",
-        [0x13] = "dados insuficientes no pedido (tamanho ou tipo errado na escrita)",
-        [0x14] = "atributo não suportado",
-        [0x15] = "dados demais no pedido",
-        [0x1E] = "erro em um dos serviços de um pacote múltiplo",
-        [0x1F] = "erro específico do fabricante",
-        [0x20] = "parâmetro inválido",
-        [0x26] = "tamanho do caminho inválido (nome do tag mal formado)",
-        [0xFF] = "erro geral (veja o código estendido)"
+        [0x00] = R.T("Eip.Cip.E01"),
+        [0x01] = R.T("Eip.Cip.E02"),
+        [0x02] = R.T("Eip.Cip.E03"),
+        [0x03] = R.T("Eip.Cip.E04"),
+        [0x04] = R.T("Eip.Cip.E05"),
+        [0x05] = R.T("Eip.Cip.E06"),
+        [0x06] = R.T("Eip.Cip.E07"),
+        [0x07] = R.T("Eip.Cip.E08"),
+        [0x08] = R.T("Eip.Cip.E09"),
+        [0x09] = R.T("Eip.Cip.E10"),
+        [0x0A] = R.T("Eip.Cip.E11"),
+        [0x0B] = R.T("Eip.Cip.E12"),
+        [0x0C] = R.T("Eip.Cip.E13"),
+        [0x0D] = R.T("Eip.Cip.E14"),
+        [0x0E] = R.T("Eip.Cip.E15"),
+        [0x0F] = R.T("Eip.Cip.E16"),
+        [0x10] = R.T("Eip.Cip.E17"),
+        [0x11] = R.T("Eip.Cip.E18"),
+        [0x13] = R.T("Eip.Cip.E19"),
+        [0x14] = R.T("Eip.Cip.E20"),
+        [0x15] = R.T("Eip.Cip.E21"),
+        [0x1E] = R.T("Eip.Cip.E22"),
+        [0x1F] = R.T("Eip.Cip.E23"),
+        [0x20] = R.T("Eip.Cip.E24"),
+        [0x26] = R.T("Eip.Cip.E25"),
+        [0xFF] = R.T("Eip.Cip.E26")
     };
 
-    private static readonly Dictionary<ushort, string> ConnectionManager = new()
+    private static Dictionary<ushort, string> ConnectionManager => new()
     {
-        [0x0100] = "conexão já em uso (Forward Open duplicado)",
-        [0x0106] = "conflito de propriedade da conexão (outro cliente controla este recurso)",
-        [0x0107] = "conexão não encontrada no destino",
-        [0x0109] = "tamanho de conexão inválido",
-        [0x0111] = "RPI não suportado",
-        [0x0113] = "o controlador está sem conexões livres (limite atingido)",
-        [0x0114] = "código de fabricante ou de produto não confere",
-        [0x0115] = "tipo de equipamento não confere",
-        [0x0116] = "revisão não confere",
-        [0x0203] = "tempo de conexão esgotado",
-        [0x0204] = "o módulo indicado no Path não respondeu (slot errado ou CPU ausente)",
-        [0x0205] = "erro de parâmetro no Unconnected Send",
-        [0x0311] = "porta inválida no Path",
-        [0x0312] = "slot/endereço inválido no Path",
-        [0x0315] = "segmento inválido no Path (confira o Path, ex.: 1,0)"
+        [0x0100] = R.T("Eip.Cip.E27"),
+        [0x0106] = R.T("Eip.Cip.E28"),
+        [0x0107] = R.T("Eip.Cip.E29"),
+        [0x0109] = R.T("Eip.Cip.E30"),
+        [0x0111] = R.T("Eip.Cip.E31"),
+        [0x0113] = R.T("Eip.Cip.E32"),
+        [0x0114] = R.T("Eip.Cip.E33"),
+        [0x0115] = R.T("Eip.Cip.E34"),
+        [0x0116] = R.T("Eip.Cip.E35"),
+        [0x0203] = R.T("Eip.Cip.E36"),
+        [0x0204] = R.T("Eip.Cip.E37"),
+        [0x0205] = R.T("Eip.Cip.E38"),
+        [0x0311] = R.T("Eip.Cip.E39"),
+        [0x0312] = R.T("Eip.Cip.E40"),
+        [0x0315] = R.T("Eip.Cip.E41")
     };
 
-    private static readonly Dictionary<ushort, string> Logix = new()
+    private static Dictionary<ushort, string> Logix => new()
     {
-        [0x2101] = "a posição da chave/modo do controlador não permite a operação",
-        [0x2104] = "o deslocamento passa do fim do tag",
-        [0x2105] = "índice fora da faixa: acesso além do fim do tag/array",
-        [0x2107] = "o tipo de dado do pedido não confere com o tipo do tag"
+        [0x2101] = R.T("Eip.Cip.E42"),
+        [0x2104] = R.T("Eip.Cip.E43"),
+        [0x2105] = R.T("Eip.Cip.E44"),
+        [0x2107] = R.T("Eip.Cip.E45")
     };
 
     public static string Describe(byte general, ushort? extended)
     {
-        var text = General.TryGetValue(general, out var g) ? g : $"código 0x{general:X2} desconhecido";
+        var text = General.TryGetValue(general, out var g) ? g : R.F("Eip.Codigo0xDesconhecido", general);
         if (extended is not { } ext) return text;
 
         if (general == 0x01 && ConnectionManager.TryGetValue(ext, out var cm)) return $"{text}: {cm}";
         if (general == 0xFF && Logix.TryGetValue(ext, out var lx)) return lx;
-        return $"{text} (estendido 0x{ext:X4})";
+        return R.F("Eip.Estendido0x", text, ext);
     }
 
     /// <summary>Mensagem curta e prática para o usuário, com o código CIP no fim.</summary>
@@ -331,16 +331,16 @@ public static class CipErrors
         var ext = status.FirstExtended;
         var text = (status.General, ext) switch
         {
-            (0x05, _) => $"O tag '{tagName}' não existe no CLP. Confira o nome; tags de programa usam Program:NomeDoPrograma.Tag",
-            (0x04 or 0x26, _) => $"Nome de tag inválido: '{tagName}'. Confira a escrita do endereço",
-            (0xFF, 0x2105 or 0x2104) => $"Índice fora da faixa em '{tagName}': o array no CLP é menor",
-            (0xFF, 0x2107) => "O tipo de dado não confere com o tag do CLP: escolha o Tipo correto ou Auto",
-            (0xFF, 0x2101) => "A chave/modo do CLP não permite esta operação",
-            (0x0F, _) => $"Sem permissão para acessar '{tagName}' (External Access do tag ou proteção do CLP)",
-            (0x01, 0x0311 or 0x0312 or 0x0315) => $"Path inválido até a CPU: {ConnectionManager[ext!.Value]}",
-            (0x01, 0x0204) => "A CPU indicada no Path não respondeu: confira o slot (ex.: Path 1,0)",
-            (0x01, 0x0113) => "O CLP está sem conexões livres: feche outros clientes ou aguarde",
-            (0x08, _) => "O CLP não suporta este serviço",
+            (0x05, _) => R.F("Eip.OTagNaoExisteNo", tagName),
+            (0x04 or 0x26, _) => R.F("Eip.NomeDeTagInvalidoConfira", tagName),
+            (0xFF, 0x2105 or 0x2104) => R.F("Eip.IndiceForaDaFaixaEm", tagName),
+            (0xFF, 0x2107) => R.T("Eip.OTipoDeDadoNao"),
+            (0xFF, 0x2101) => R.T("Eip.AChaveModoDoCLP"),
+            (0x0F, _) => R.F("Eip.SemPermissaoParaAcessarExternal", tagName),
+            (0x01, 0x0311 or 0x0312 or 0x0315) => R.F("Eip.PathInvalidoAteACPU", ConnectionManager[ext!.Value]),
+            (0x01, 0x0204) => R.T("Eip.ACPUIndicadaNoPath"),
+            (0x01, 0x0113) => R.T("Eip.OCLPEstaSemConexoes"),
+            (0x08, _) => R.T("Eip.OCLPNaoSuportaEste"),
             _ => Capitalize(Describe(status.General, ext))
         };
         return $"{text} [CIP {status.Code}]";
@@ -359,13 +359,13 @@ public static class CipErrors
 
     public static string DescribeEncapsulation(uint status) => status switch
     {
-        0x0001 => "Encapsulamento EtherNet/IP: comando inválido ou não suportado.",
-        0x0002 => "Encapsulamento EtherNet/IP: o equipamento está sem memória para atender.",
-        0x0003 => "Encapsulamento EtherNet/IP: dados mal formados.",
-        0x0064 => "Encapsulamento EtherNet/IP: sessão inválida.",
-        0x0065 => "Encapsulamento EtherNet/IP: tamanho de mensagem inválido.",
-        0x0069 => "Encapsulamento EtherNet/IP: versão de protocolo não suportada.",
-        _ => $"Encapsulamento EtherNet/IP: status 0x{status:X4}."
+        0x0001 => R.T("Eip.EncapsulamentoEtherNetIPComandoInvalido"),
+        0x0002 => R.T("Eip.EncapsulamentoEtherNetIPOEquipamento"),
+        0x0003 => R.T("Eip.EncapsulamentoEtherNetIPDadosMal"),
+        0x0064 => R.T("Eip.EncapsulamentoEtherNetIPSessaoInvalida"),
+        0x0065 => R.T("Eip.EncapsulamentoEtherNetIPTamanhoDe"),
+        0x0069 => R.T("Eip.EncapsulamentoEtherNetIPVersaoDe"),
+        _ => R.F("Eip.EncapsulamentoEtherNetIPStatus0x", status)
     };
 
     /// <summary>Nome do tipo de dado CIP/Logix.</summary>
@@ -382,7 +382,7 @@ public static class CipErrors
         0x00CA => "REAL",
         0x00CB => "LREAL",
         0x00D3 => "DWORD",
-        0x02A0 => "estrutura (UDT/STRING)",
+        0x02A0 => R.T("Eip.EstruturaUDTSTRING"),
         _ => $"0x{type:X4}"
     };
 }

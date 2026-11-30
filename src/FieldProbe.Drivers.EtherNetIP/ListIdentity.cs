@@ -28,13 +28,13 @@ public sealed record EipIdentity(
     public string StateText => State switch
     {
         0 => "inexistente",
-        1 => "em autoteste",
-        2 => "em espera (standby)",
+        1 => R.T("Eip.EmAutoteste"),
+        2 => R.T("Eip.EmEsperaStandby"),
         3 => "operacional",
-        4 => "falha grave recuperável",
-        5 => "falha grave não recuperável",
-        255 => "padrão (não informado)",
-        _ => $"código {State}"
+        4 => R.T("Eip.FalhaGraveRecuperavel"),
+        5 => R.T("Eip.FalhaGraveNaoRecuperavel"),
+        255 => R.T("Eip.PadraoNaoInformado"),
+        _ => R.F("Eip.Codigo", State)
     };
 
     /// <summary>Palavra de Status do objeto Identity, bit a bit (ODVA, Volume 1, objeto Identity).</summary>
@@ -46,23 +46,23 @@ public sealed record EipIdentity(
             {
                 ((Status >> 4) & 0x0F) switch
                 {
-                    0x0 => "autoteste ou status indefinido",
-                    0x1 => "atualização de firmware em andamento",
-                    0x2 => "pelo menos uma conexão de I/O com falha",
-                    0x3 => "nenhuma conexão de I/O estabelecida",
-                    0x4 => "configuração não volátil corrompida",
-                    0x5 => "falha grave",
-                    0x6 => "pelo menos uma conexão de I/O em RUN",
-                    0x7 => "conexões de I/O estabelecidas, todas em IDLE",
-                    var x => $"status estendido 0x{x:X}"
+                    0x0 => R.T("Eip.AutotesteOuStatusIndefinido"),
+                    0x1 => R.T("Eip.AtualizacaoDeFirmwareEmAndamento"),
+                    0x2 => R.T("Eip.PeloMenosUmaConexaoDe"),
+                    0x3 => R.T("Eip.NenhumaConexaoDeIO"),
+                    0x4 => R.T("Eip.ConfiguracaoNaoVolatilCorrompida"),
+                    0x5 => R.T("Eip.FalhaGrave"),
+                    0x6 => R.T("Eip.PeloMenosUmaConexaoDe2"),
+                    0x7 => R.T("Eip.ConexoesDeIOEstabelecidas"),
+                    var x => R.F("Eip.StatusEstendido0x", x)
                 }
             };
-            if ((Status & 0x0001) != 0) parts.Add("com dono (owned)");
+            if ((Status & 0x0001) != 0) parts.Add(R.T("Eip.ComDonoOwned"));
             if ((Status & 0x0004) != 0) parts.Add("configurado");
-            if ((Status & 0x0100) != 0) parts.Add("FALHA LEVE recuperável");
-            if ((Status & 0x0200) != 0) parts.Add("FALHA LEVE não recuperável");
-            if ((Status & 0x0400) != 0) parts.Add("FALHA GRAVE recuperável");
-            if ((Status & 0x0800) != 0) parts.Add("FALHA GRAVE não recuperável");
+            if ((Status & 0x0100) != 0) parts.Add(R.T("Eip.FALHALEVERecuperavel"));
+            if ((Status & 0x0200) != 0) parts.Add(R.T("Eip.FALHALEVENaoRecuperavel"));
+            if ((Status & 0x0400) != 0) parts.Add(R.T("Eip.FALHAGRAVERecuperavel"));
+            if ((Status & 0x0800) != 0) parts.Add(R.T("Eip.FALHAGRAVENaoRecuperavel"));
             return string.Join(" · ", parts);
         }
     }
@@ -81,7 +81,7 @@ public sealed record EipIdentity(
         0x0E => "Programmable Logic Controller",
         0x18 => "Human-Machine Interface",
         0x2B => "Generic Device (keyable)",
-        _ => $"Tipo 0x{DeviceType:X2}"
+        _ => R.F("Eip.Tipo0x", DeviceType)
     };
 }
 
@@ -112,29 +112,29 @@ public static class ListIdentity
             var status = BinaryPrimitives.ReadUInt32LittleEndian(header.AsSpan(8));
             var data = new byte[length];
             await stream.ReadExactlyAsync(data, cts.Token).ConfigureAwait(false);
-            log?.Invoke(FrameDirection.Rx, header.Concat(data).ToArray(), $"ListIdentity resposta ({length} bytes, status {status})");
+            log?.Invoke(FrameDirection.Rx, header.Concat(data).ToArray(), R.F("Eip.ListIdentityRespostaBytesStatus", length, status));
 
-            if (status != 0) throw new InvalidDataException($"O device retornou status de encapsulamento {status}.");
+            if (status != 0) throw new InvalidDataException(R.F("Eip.ODeviceRetornouStatusDe", status));
             return Parse(data);
         }
         catch (OperationCanceledException) when (!ct.IsCancellationRequested)
         {
-            throw new TimeoutException($"Sem resposta de {host}:{port} em {timeoutMs} ms.");
+            throw new TimeoutException(R.F("Eip.SemRespostaDeEmMs", host, port, timeoutMs));
         }
     }
 
     /// <summary>Interpreta o item CIP Identity (tipo 0x0C) da resposta.</summary>
     public static EipIdentity Parse(ReadOnlySpan<byte> data)
     {
-        if (data.Length < 2) throw new InvalidDataException("Resposta ListIdentity vazia.");
+        if (data.Length < 2) throw new InvalidDataException(R.T("Eip.RespostaListIdentityVazia"));
         var itemCount = BinaryPrimitives.ReadUInt16LittleEndian(data);
-        if (itemCount == 0) throw new InvalidDataException("Resposta ListIdentity sem itens.");
+        if (itemCount == 0) throw new InvalidDataException(R.T("Eip.RespostaListIdentitySemItens"));
 
         var pos = 2;
         var itemType = BinaryPrimitives.ReadUInt16LittleEndian(data[pos..]);
         var itemLength = BinaryPrimitives.ReadUInt16LittleEndian(data[(pos + 2)..]);
         pos += 4;
-        if (itemType != 0x000C || data.Length < pos + itemLength) throw new InvalidDataException($"Item inesperado 0x{itemType:X4}.");
+        if (itemType != 0x000C || data.Length < pos + itemLength) throw new InvalidDataException(R.F("Eip.ItemInesperado0x", itemType));
 
         // Versão do protocolo (2) + sockaddr (16, big-endian) = 18 bytes antes da identidade.
         pos += 18;

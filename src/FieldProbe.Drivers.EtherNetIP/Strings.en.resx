@@ -4,4 +4,742 @@
   <resheader name="version"><value>2.0</value></resheader>
   <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Eip.RespostaSendRRDataMuitoCurta" xml:space="preserve">
+    <value>SendRRData response too short.</value>
+  </data>
+  <data name="Eip.RespostaSendRRDataSemDadosCIP" xml:space="preserve">
+    <value>SendRRData response without CIP data.</value>
+  </data>
+  <data name="Eip.RespostaBytesDeDadosStatus" xml:space="preserve">
+    <value>Response ({0} data bytes, encapsulation status 0x{1:X4})</value>
+  </data>
+  <data name="Eip.RespostaCIPMuitoCurta" xml:space="preserve">
+    <value>CIP response too short.</value>
+  </data>
+  <data name="Eip.Codigo0xDesconhecido" xml:space="preserve">
+    <value>unknown code 0x{0:X2}</value>
+  </data>
+  <data name="Eip.Estendido0x" xml:space="preserve">
+    <value>{0} (extended 0x{1:X4})</value>
+  </data>
+  <data name="Eip.OTagNaoExisteNo" xml:space="preserve">
+    <value>Tag '{0}' does not exist in the PLC. Check the name; program tags use Program:ProgramName.Tag</value>
+  </data>
+  <data name="Eip.NomeDeTagInvalidoConfira" xml:space="preserve">
+    <value>Invalid tag name: '{0}'. Check the address spelling</value>
+  </data>
+  <data name="Eip.IndiceForaDaFaixaEm" xml:space="preserve">
+    <value>Index out of range in '{0}': the array in the PLC is smaller</value>
+  </data>
+  <data name="Eip.OTipoDeDadoNao" xml:space="preserve">
+    <value>The data type does not match the PLC tag: choose the correct Type or Auto</value>
+  </data>
+  <data name="Eip.AChaveModoDoCLP" xml:space="preserve">
+    <value>The PLC key/mode does not allow this operation</value>
+  </data>
+  <data name="Eip.SemPermissaoParaAcessarExternal" xml:space="preserve">
+    <value>No permission to access '{0}' (tag External Access or PLC protection)</value>
+  </data>
+  <data name="Eip.PathInvalidoAteACPU" xml:space="preserve">
+    <value>Invalid Path to the CPU: {0}</value>
+  </data>
+  <data name="Eip.ACPUIndicadaNoPath" xml:space="preserve">
+    <value>The CPU in the Path did not respond: check the slot (e.g. Path 1,0)</value>
+  </data>
+  <data name="Eip.OCLPEstaSemConexoes" xml:space="preserve">
+    <value>The PLC has no free connections: close other clients or wait</value>
+  </data>
+  <data name="Eip.OCLPNaoSuportaEste" xml:space="preserve">
+    <value>The PLC does not support this service</value>
+  </data>
+  <data name="Eip.EncapsulamentoEtherNetIPComandoInvalido" xml:space="preserve">
+    <value>EtherNet/IP encapsulation: invalid or unsupported command.</value>
+  </data>
+  <data name="Eip.EncapsulamentoEtherNetIPOEquipamento" xml:space="preserve">
+    <value>EtherNet/IP encapsulation: the device is out of memory to handle it.</value>
+  </data>
+  <data name="Eip.EncapsulamentoEtherNetIPDadosMal" xml:space="preserve">
+    <value>EtherNet/IP encapsulation: malformed data.</value>
+  </data>
+  <data name="Eip.EncapsulamentoEtherNetIPSessaoInvalida" xml:space="preserve">
+    <value>EtherNet/IP encapsulation: invalid session.</value>
+  </data>
+  <data name="Eip.EncapsulamentoEtherNetIPTamanhoDe" xml:space="preserve">
+    <value>EtherNet/IP encapsulation: invalid message length.</value>
+  </data>
+  <data name="Eip.EncapsulamentoEtherNetIPVersaoDe" xml:space="preserve">
+    <value>EtherNet/IP encapsulation: protocol version not supported.</value>
+  </data>
+  <data name="Eip.EncapsulamentoEtherNetIPStatus0x" xml:space="preserve">
+    <value>EtherNet/IP encapsulation: status 0x{0:X4}.</value>
+  </data>
+  <data name="Eip.EstruturaUDTSTRING" xml:space="preserve">
+    <value>structure (UDT/STRING)</value>
+  </data>
+  <data name="Eip.EtherNetIPEncapsulamento24Bytes" xml:space="preserve">
+    <value>EtherNet/IP · encapsulation (24 bytes, little-endian)</value>
+  </data>
+  <data name="Eip.Comando" xml:space="preserve">
+    <value>Command</value>
+  </data>
+  <data name="Eip.TamanhoDosDados" xml:space="preserve">
+    <value>Data length</value>
+  </data>
+  <data name="Eip.BytesDepoisDesteCabecalhoDe" xml:space="preserve">
+    <value>bytes after this 24-byte header</value>
+  </data>
+  <data name="Eip.NumeroDaSessaoAbertaPelo" xml:space="preserve">
+    <value>session number opened by RegisterSession (0 before registering)</value>
+  </data>
+  <data name="Eip.0Sucesso" xml:space="preserve">
+    <value>0 (success)</value>
+  </data>
+  <data name="Eip.ValorLivreDoClienteVolta" xml:space="preserve">
+    <value>free client value; comes back unchanged in the response</value>
+  </data>
+  <data name="Eip.Opcoes" xml:space="preserve">
+    <value>Options</value>
+  </data>
+  <data name="Eip.OCabecalhoDizBytesDe" xml:space="preserve">
+    <value>The header says {0} data bytes, but the packet has {1}.</value>
+  </data>
+  <data name="Eip.VersaoDoProtocolo" xml:space="preserve">
+    <value>Protocol version</value>
+  </data>
+  <data name="Eip.RegisterSessionAbrindoSessao" xml:space="preserve">
+    <value>RegisterSession · opening session</value>
+  </data>
+  <data name="Eip.RegisterSessionSessaoAbertaHandle0x" xml:space="preserve">
+    <value>RegisterSession · session open (handle 0x{0:X8})</value>
+  </data>
+  <data name="Eip.UnRegisterSessionFechandoASessao" xml:space="preserve">
+    <value>UnRegisterSession · closing the session</value>
+  </data>
+  <data name="Eip.ListIdentityPerguntandoQuemEO" xml:space="preserve">
+    <value>ListIdentity · asking who the device is</value>
+  </data>
+  <data name="Eip.Servicos" xml:space="preserve">
+    <value>Services</value>
+  </data>
+  <data name="Eip.ListServicesPergunta" xml:space="preserve">
+    <value>ListServices · question</value>
+  </data>
+  <data name="Eip.ListServicesResposta" xml:space="preserve">
+    <value>ListServices · response</value>
+  </data>
+  <data name="Eip.Dados" xml:space="preserve">
+    <value>Data</value>
+  </data>
+  <data name="Eip.Comando0x" xml:space="preserve">
+    <value>Command 0x{0:X4}</value>
+  </data>
+  <data name="Eip.SendRRDataMensagemSemConexao" xml:space="preserve">
+    <value>SendRRData · unconnected message</value>
+  </data>
+  <data name="Eip.SendUnitDataMensagemConectada" xml:space="preserve">
+    <value>SendUnitData · connected message</value>
+  </data>
+  <data name="Eip.QuantidadeDeItensCPF" xml:space="preserve">
+    <value>Item count (CPF)</value>
+  </data>
+  <data name="Eip.ItemTipo" xml:space="preserve">
+    <value>Item {0} · type</value>
+  </data>
+  <data name="Eip.ItemTamanho" xml:space="preserve">
+    <value>Item {0} · length</value>
+  </data>
+  <data name="Eip.ConexaoCriadaPeloForwardOpen" xml:space="preserve">
+    <value>connection created by Forward Open</value>
+  </data>
+  <data name="Eip.Sequencia" xml:space="preserve">
+    <value>Sequence</value>
+  </data>
+  <data name="Eip.ContaAsMensagensDaConexao" xml:space="preserve">
+    <value>counts the connection's messages</value>
+  </data>
+  <data name="Eip.ItemDados" xml:space="preserve">
+    <value>Item {0} · data</value>
+  </data>
+  <data name="Eip.Pedido" xml:space="preserve">
+    <value> · request</value>
+  </data>
+  <data name="Eip.Resposta" xml:space="preserve">
+    <value> · response</value>
+  </data>
+  <data name="Eip.Servico" xml:space="preserve">
+    <value>Service</value>
+  </data>
+  <data name="Eip.Reservado" xml:space="preserve">
+    <value>Reserved</value>
+  </data>
+  <data name="Eip.StatusGeral" xml:space="preserve">
+    <value>General status</value>
+  </data>
+  <data name="Eip.TamanhoDoStatusEstendido" xml:space="preserve">
+    <value>Extended status size</value>
+  </data>
+  <data name="Eip.StatusEstendido" xml:space="preserve">
+    <value>Extended status</value>
+  </data>
+  <data name="Eip.OEquipamentoRespondeuComErro" xml:space="preserve">
+    <value>The device answered with a CIP error: {0}.</value>
+  </data>
+  <data name="Eip.TipoDeDado" xml:space="preserve">
+    <value>Data type</value>
+  </data>
+  <data name="Eip.HandleDaEstrutura" xml:space="preserve">
+    <value>Structure handle</value>
+  </data>
+  <data name="Eip.Valor" xml:space="preserve">
+    <value>Value</value>
+  </data>
+  <data name="Eip.DadosDaResposta" xml:space="preserve">
+    <value>Response data</value>
+  </data>
+  <data name="Eip.CIPResposta" xml:space="preserve">
+    <value>CIP {0} · response: {1}</value>
+  </data>
+  <data name="Eip.TamanhoDoCaminho" xml:space="preserve">
+    <value>Path size</value>
+  </data>
+  <data name="Eip.OCaminhoDizParaQual" xml:space="preserve">
+    <value>the path says which object/tag the request goes to</value>
+  </data>
+  <data name="Eip.Classe0x06" xml:space="preserve">
+    <value>class 0x06</value>
+  </data>
+  <data name="Eip.TickDeTempo" xml:space="preserve">
+    <value>Time tick</value>
+  </data>
+  <data name="Eip.TimeoutEmTicks" xml:space="preserve">
+    <value>Timeout in ticks</value>
+  </data>
+  <data name="Eip.TamanhoDaMensagemEmbutida" xml:space="preserve">
+    <value>Embedded message size</value>
+  </data>
+  <data name="Eip.CIPEmbutidoDestinoFinal" xml:space="preserve">
+    <value>Embedded CIP (final destination)</value>
+  </data>
+  <data name="Eip.Preenchimento" xml:space="preserve">
+    <value>Padding</value>
+  </data>
+  <data name="Eip.AlinhaEmWord" xml:space="preserve">
+    <value>word alignment</value>
+  </data>
+  <data name="Eip.UnconnectedSendRota" xml:space="preserve">
+    <value>Unconnected Send · route</value>
+  </data>
+  <data name="Eip.TamanhoDaRota" xml:space="preserve">
+    <value>Route size</value>
+  </data>
+  <data name="Eip.RotaPath" xml:space="preserve">
+    <value>Route (Path)</value>
+  </data>
+  <data name="Eip.QuantidadeDeElementos" xml:space="preserve">
+    <value>Element count</value>
+  </data>
+  <data name="Eip.DeslocamentoBytes" xml:space="preserve">
+    <value>Offset (bytes)</value>
+  </data>
+  <data name="Eip.LeituraFragmentadaAPartirDe" xml:space="preserve">
+    <value>fragmented read: starting at which byte</value>
+  </data>
+  <data name="Eip.DadosDoServico" xml:space="preserve">
+    <value>Service data</value>
+  </data>
+  <data name="Eip.SegmentoSimbolico" xml:space="preserve">
+    <value>Symbolic segment</value>
+  </data>
+  <data name="Eip.0x91Caracteres" xml:space="preserve">
+    <value>0x91, {0} characters</value>
+  </data>
+  <data name="Eip.NomeDoTagANSI" xml:space="preserve">
+    <value>tag name (ANSI)</value>
+  </data>
+  <data name="Eip.Nome" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="Eip.Instancia" xml:space="preserve">
+    <value>instance</value>
+  </data>
+  <data name="Eip.PontoDeConexao" xml:space="preserve">
+    <value>connection point</value>
+  </data>
+  <data name="Eip.Logico" xml:space="preserve">
+    <value>logical</value>
+  </data>
+  <data name="Eip.SegmentoLogico" xml:space="preserve">
+    <value>Logical segment · {0}</value>
+  </data>
+  <data name="Eip.SegmentoDePorta" xml:space="preserve">
+    <value>Port segment</value>
+  </data>
+  <data name="Eip.PortaEndereco" xml:space="preserve">
+    <value>port {0}, address {1}</value>
+  </data>
+  <data name="Eip.Porta1BackplaneOEndereco" xml:space="preserve">
+    <value>port 1 = backplane; the address is the slot</value>
+  </data>
+  <data name="Eip.PortaSlot" xml:space="preserve">
+    <value>port {0}/slot {1}</value>
+  </data>
+  <data name="Eip.Caminho" xml:space="preserve">
+    <value>Path</value>
+  </data>
+  <data name="Eip.ListIdentityResposta" xml:space="preserve">
+    <value>ListIdentity · response</value>
+  </data>
+  <data name="Eip.QuantidadeDeItens" xml:space="preserve">
+    <value>Item count</value>
+  </data>
+  <data name="Eip.TipoDoItem" xml:space="preserve">
+    <value>Item type</value>
+  </data>
+  <data name="Eip.0xIdentidadeCIP" xml:space="preserve">
+    <value>0x{0:X4} (CIP identity)</value>
+  </data>
+  <data name="Eip.TamanhoDoItem" xml:space="preserve">
+    <value>Item size</value>
+  </data>
+  <data name="Eip.VersaoDoEncapsulamento" xml:space="preserve">
+    <value>Encapsulation version</value>
+  </data>
+  <data name="Eip.EnderecoDeSocket" xml:space="preserve">
+    <value>Socket address</value>
+  </data>
+  <data name="Eip.FamiliaPortaTCPEIP" xml:space="preserve">
+    <value>family, TCP port and IP (big-endian)</value>
+  </data>
+  <data name="Eip.FabricanteVendorID" xml:space="preserve">
+    <value>Manufacturer (Vendor ID)</value>
+  </data>
+  <data name="Eip.TipoDeEquipamento" xml:space="preserve">
+    <value>Device type</value>
+  </data>
+  <data name="Eip.14ControladorCLP" xml:space="preserve">
+    <value>14 (controller/PLC)</value>
+  </data>
+  <data name="Eip.12AdaptadorDeComunicacao" xml:space="preserve">
+    <value>12 (communications adapter)</value>
+  </data>
+  <data name="Eip.2InversorCA" xml:space="preserve">
+    <value>2 (AC drive)</value>
+  </data>
+  <data name="Eip.43EquipamentoGenerico" xml:space="preserve">
+    <value>43 (generic device)</value>
+  </data>
+  <data name="Eip.CodigoDoProduto" xml:space="preserve">
+    <value>Product code</value>
+  </data>
+  <data name="Eip.RevisaoMaior" xml:space="preserve">
+    <value>Revision (major)</value>
+  </data>
+  <data name="Eip.RevisaoMenor" xml:space="preserve">
+    <value>Revision (minor)</value>
+  </data>
+  <data name="Eip.BitsDeFalhaEEstado" xml:space="preserve">
+    <value>module fault and status bits</value>
+  </data>
+  <data name="Eip.NumeroDeSerie" xml:space="preserve">
+    <value>Serial number</value>
+  </data>
+  <data name="Eip.TamanhoDoNome" xml:space="preserve">
+    <value>Name length</value>
+  </data>
+  <data name="Eip.NomeDoProduto" xml:space="preserve">
+    <value>Product name</value>
+  </data>
+  <data name="Eip.Estado" xml:space="preserve">
+    <value>State</value>
+  </data>
+  <data name="Eip.3Operando" xml:space="preserve">
+    <value>3 (operational)</value>
+  </data>
+  <data name="Eip.4FalhaRecuperavel" xml:space="preserve">
+    <value>4 (recoverable fault)</value>
+  </data>
+  <data name="Eip.5FalhaGrave" xml:space="preserve">
+    <value>5 (major fault)</value>
+  </data>
+  <data name="Eip.255PadraoNaoInformado" xml:space="preserve">
+    <value>255 (default/not reported)</value>
+  </data>
+  <data name="Eip.ListIdentityRevisaoFabricante" xml:space="preserve">
+    <value>ListIdentity · {0} · revision {1}.{2:D3} · vendor {3}</value>
+  </data>
+  <data name="Eip.1Verdadeiro" xml:space="preserve">
+    <value>1 (true)</value>
+  </data>
+  <data name="Eip.0Falso" xml:space="preserve">
+    <value>0 (false)</value>
+  </data>
+  <data name="Eip.PortaSlotOPathDa" xml:space="preserve">
+    <value>port {0}, slot {1} (the connection's Path '{2},{3}')</value>
+  </data>
+  <data name="Eip.Desconhecido" xml:space="preserve">
+    <value>unknown</value>
+  </data>
+  <data name="Eip.EnderecoNulo" xml:space="preserve">
+    <value>null address</value>
+  </data>
+  <data name="Eip.IdentidadeCIP" xml:space="preserve">
+    <value>CIP identity</value>
+  </data>
+  <data name="Eip.EnderecoConectado" xml:space="preserve">
+    <value>connected address</value>
+  </data>
+  <data name="Eip.DadosConectados" xml:space="preserve">
+    <value>connected data</value>
+  </data>
+  <data name="Eip.DadosSemConexao" xml:space="preserve">
+    <value>unconnected data</value>
+  </data>
+  <data name="Eip.GetInstanceAttributeListLista" xml:space="preserve">
+    <value>Get Instance Attribute List (tag list)</value>
+  </data>
+  <data name="Eip.Servico0x" xml:space="preserve">
+    <value>service 0x{0:X2}</value>
+  </data>
+  <data name="Eip.TemplateEstruturas" xml:space="preserve">
+    <value>Template (structures)</value>
+  </data>
+  <data name="Eip.Sucesso" xml:space="preserve">
+    <value>success</value>
+  </data>
+  <data name="Eip.ODeviceNaoRespondeuAo" xml:space="preserve">
+    <value>The device did not respond to EtherNet/IP at {0}: {1}</value>
+  </data>
+  <data name="Eip.ListIdentityIndisponivelSeguindoSemIdentificacao" xml:space="preserve">
+    <value>ListIdentity unavailable ({0}); continuing without identification.</value>
+  </data>
+  <data name="Eip.CriandoTagGatewayPath" xml:space="preserve">
+    <value>Creating tag '{0}' (gateway {1}, path {2}, {3})</value>
+  </data>
+  <data name="Eip.EscritaDeNaoSuportada" xml:space="preserve">
+    <value>Writing {0} is not supported.</value>
+  </data>
+  <data name="Eip.NaoFoiPossivelDeduzirO" xml:space="preserve">
+    <value>Could not infer the type of a {0}-byte tag. Choose the type manually.</value>
+  </data>
+  <data name="Eip.NavegacaoDisponivelApenasParaControlLogix" xml:space="preserve">
+    <value>Browsing is only available for ControlLogix/CompactLogix. Type the tag name (e.g. {0}).</value>
+  </data>
+  <data name="Eip.EsteControladorNaoPermiteListar" xml:space="preserve">
+    <value>This controller does not allow listing tags (CIP service not supported). Type the tag name in the Address field.</value>
+  </data>
+  <data name="Eip.NaoFoiPossivelListarOs" xml:space="preserve">
+    <value>Could not list the tags: {0}</value>
+  </data>
+  <data name="Eip.Simbolos" xml:space="preserve">
+    <value>{0}: {1} symbols</value>
+  </data>
+  <data name="Eip.TagsDoPrograma" xml:space="preserve">
+    <value>Program tags</value>
+  </data>
+  <data name="Eip.UDTEstruturaMonitoreOsMembros" xml:space="preserve">
+    <value>UDT/structure: monitor the members by name (e.g. Tag.Member)</value>
+  </data>
+  <data name="Eip.ConectePrimeiro" xml:space="preserve">
+    <value>Connect first.</value>
+  </data>
+  <data name="Eip.Identificacao" xml:space="preserve">
+    <value>Identification</value>
+  </data>
+  <data name="Eip.FabricanteTipoCodigo" xml:space="preserve">
+    <value>Manufacturer: {0} · Type: {1} · Code: {2}</value>
+  </data>
+  <data name="Eip.EquipamentoStatus0xEstado" xml:space="preserve">
+    <value>Device {0} · {1} (status 0x{2:X4}, state {3})</value>
+  </data>
+  <data name="Eip.ListIdentityFalhou" xml:space="preserve">
+    <value>ListIdentity failed: {0}</value>
+  </data>
+  <data name="Eip.Configuracao" xml:space="preserve">
+    <value>Configuration</value>
+  </data>
+  <data name="Eip.TipoDeCLPPathGateway" xml:space="preserve">
+    <value>PLC type: {0} · Path: {1} · Gateway: {2}</value>
+  </data>
+  <data name="Eip.SessaoCIP" xml:space="preserve">
+    <value>CIP session</value>
+  </data>
+  <data name="Eip.RegisterSessionAceitoSessao0xMensagens" xml:space="preserve">
+    <value>RegisterSession accepted (session 0x{0:X8}): explicit messaging available.</value>
+  </data>
+  <data name="Eip.RegisterSessionFalhou" xml:space="preserve">
+    <value>RegisterSession failed: {0}</value>
+  </data>
+  <data name="Eip.Seguranca" xml:space="preserve">
+    <value>Security</value>
+  </data>
+  <data name="Eip.EtherNetIPClassicoNaoAutentica" xml:space="preserve">
+    <value>Classic EtherNet/IP does not authenticate clients. Restrict access to port 44818 (firewall/VLAN) or use CIP Security.</value>
+  </data>
+  <data name="Eip.Estatisticas" xml:space="preserve">
+    <value>Statistics</value>
+  </data>
+  <data name="Eip.ALeituraCIPDiretaDe" xml:space="preserve">
+    <value>A direct CIP read of '{0}' works (type {1}): check the Type chosen on the item</value>
+  </data>
+  <data name="Eip.DiagnosticoCIPIndisponivel" xml:space="preserve">
+    <value>CIP diagnostics unavailable: {0}</value>
+  </data>
+  <data name="Eip.ControladorEmFalhaGraveO" xml:space="preserve">
+    <value>Controller in major fault ({0}): the program may be stopped</value>
+  </data>
+  <data name="Eip.TagNaoEncontradoTagsDe" xml:space="preserve">
+    <value>Tag '{0}' not found. Program tags use 'Program:ProgramName.Tag'. ({1})</value>
+  </data>
+  <data name="Eip.TimeoutNoTagConfiraO" xml:space="preserve">
+    <value>Timeout on tag '{0}'. Check the Path (ControlLogix: 1,&lt;CPU slot&gt;) and the PLC type. ({1})</value>
+  </data>
+  <data name="Eip.FalhaDeConexaoCom" xml:space="preserve">
+    <value>Connection failure with {0}. ({1})</value>
+  </data>
+  <data name="Eip.EtherNetIPCIPParaControlLogix" xml:space="preserve">
+    <value>EtherNet/IP (CIP) for ControlLogix, CompactLogix, Micro800, MicroLogix, SLC 500, PLC-5 and Omron NJ/NX.</value>
+  </data>
+  <data name="Eip.NomeDoTagMeuTagProgram" xml:space="preserve">
+    <value>Tag name: MyTag, Program:MainProgram.Counter, Array[3], UDT.Member · SLC/MicroLogix: N7:0, F8:1, B3:0/2</value>
+  </data>
+  <data name="Eip.TipoDeCLP" xml:space="preserve">
+    <value>PLC type</value>
+  </data>
+  <data name="Eip.ControlLogixTambemValeParaCompactLogix" xml:space="preserve">
+    <value>ControlLogix also covers CompactLogix.</value>
+  </data>
+  <data name="Eip.PathRotaCIP" xml:space="preserve">
+    <value>Path (CIP route)</value>
+  </data>
+  <data name="Eip.BackplaneSlotDaCPUCompactLogix" xml:space="preserve">
+    <value>Backplane,CPU slot. CompactLogix: 1,0. Micro800: leave empty.</value>
+  </data>
+  <data name="Eip.ReconexaoAutomatica" xml:space="preserve">
+    <value>Automatic reconnection</value>
+  </data>
+  <data name="Eip.EmAutoteste" xml:space="preserve">
+    <value>in self-test</value>
+  </data>
+  <data name="Eip.EmEsperaStandby" xml:space="preserve">
+    <value>standby</value>
+  </data>
+  <data name="Eip.FalhaGraveRecuperavel" xml:space="preserve">
+    <value>recoverable major fault</value>
+  </data>
+  <data name="Eip.FalhaGraveNaoRecuperavel" xml:space="preserve">
+    <value>unrecoverable major fault</value>
+  </data>
+  <data name="Eip.PadraoNaoInformado" xml:space="preserve">
+    <value>default (not reported)</value>
+  </data>
+  <data name="Eip.Codigo" xml:space="preserve">
+    <value>code {0}</value>
+  </data>
+  <data name="Eip.AutotesteOuStatusIndefinido" xml:space="preserve">
+    <value>self-test or undefined status</value>
+  </data>
+  <data name="Eip.AtualizacaoDeFirmwareEmAndamento" xml:space="preserve">
+    <value>firmware update in progress</value>
+  </data>
+  <data name="Eip.PeloMenosUmaConexaoDe" xml:space="preserve">
+    <value>at least one faulted I/O connection</value>
+  </data>
+  <data name="Eip.NenhumaConexaoDeIO" xml:space="preserve">
+    <value>no I/O connection established</value>
+  </data>
+  <data name="Eip.ConfiguracaoNaoVolatilCorrompida" xml:space="preserve">
+    <value>non-volatile configuration corrupted</value>
+  </data>
+  <data name="Eip.FalhaGrave" xml:space="preserve">
+    <value>major fault</value>
+  </data>
+  <data name="Eip.PeloMenosUmaConexaoDe2" xml:space="preserve">
+    <value>at least one I/O connection in RUN</value>
+  </data>
+  <data name="Eip.ConexoesDeIOEstabelecidas" xml:space="preserve">
+    <value>I/O connections established, all in IDLE</value>
+  </data>
+  <data name="Eip.StatusEstendido0x" xml:space="preserve">
+    <value>extended status 0x{0:X}</value>
+  </data>
+  <data name="Eip.ComDonoOwned" xml:space="preserve">
+    <value>owned</value>
+  </data>
+  <data name="Eip.FALHALEVERecuperavel" xml:space="preserve">
+    <value>recoverable MINOR FAULT</value>
+  </data>
+  <data name="Eip.FALHALEVENaoRecuperavel" xml:space="preserve">
+    <value>unrecoverable MINOR FAULT</value>
+  </data>
+  <data name="Eip.FALHAGRAVERecuperavel" xml:space="preserve">
+    <value>recoverable MAJOR FAULT</value>
+  </data>
+  <data name="Eip.FALHAGRAVENaoRecuperavel" xml:space="preserve">
+    <value>unrecoverable MAJOR FAULT</value>
+  </data>
+  <data name="Eip.Tipo0x" xml:space="preserve">
+    <value>Type 0x{0:X2}</value>
+  </data>
+  <data name="Eip.ListIdentityRespostaBytesStatus" xml:space="preserve">
+    <value>ListIdentity response ({0} bytes, status {1})</value>
+  </data>
+  <data name="Eip.ODeviceRetornouStatusDe" xml:space="preserve">
+    <value>The device returned encapsulation status {0}.</value>
+  </data>
+  <data name="Eip.SemRespostaDeEmMs" xml:space="preserve">
+    <value>No response from {0}:{1} in {2} ms.</value>
+  </data>
+  <data name="Eip.RespostaListIdentityVazia" xml:space="preserve">
+    <value>Empty ListIdentity response.</value>
+  </data>
+  <data name="Eip.RespostaListIdentitySemItens" xml:space="preserve">
+    <value>ListIdentity response without items.</value>
+  </data>
+  <data name="Eip.ItemInesperado0x" xml:space="preserve">
+    <value>Unexpected item 0x{0:X4}.</value>
+  </data>
+  <data name="Eip.Seg.Class" xml:space="preserve">
+    <value>class</value>
+  </data>
+  <data name="Eip.Seg.Element" xml:space="preserve">
+    <value>element</value>
+  </data>
+  <data name="Eip.Seg.Attribute" xml:space="preserve">
+    <value>attribute</value>
+  </data>
+  <data name="Eip.Cip.E01" xml:space="preserve">
+    <value>success</value>
+  </data>
+  <data name="Eip.Cip.E02" xml:space="preserve">
+    <value>connection failure</value>
+  </data>
+  <data name="Eip.Cip.E03" xml:space="preserve">
+    <value>resource unavailable in the controller (memory or connections exhausted)</value>
+  </data>
+  <data name="Eip.Cip.E04" xml:space="preserve">
+    <value>invalid parameter value</value>
+  </data>
+  <data name="Eip.Cip.E05" xml:space="preserve">
+    <value>path/tag name error: invalid syntax or unrecognized segment</value>
+  </data>
+  <data name="Eip.Cip.E06" xml:space="preserve">
+    <value>unknown destination: the tag (or object) does not exist in the controller</value>
+  </data>
+  <data name="Eip.Cip.E07" xml:space="preserve">
+    <value>partial transfer: the data is larger than the response (fragmented read)</value>
+  </data>
+  <data name="Eip.Cip.E08" xml:space="preserve">
+    <value>connection lost</value>
+  </data>
+  <data name="Eip.Cip.E09" xml:space="preserve">
+    <value>service not supported by this device</value>
+  </data>
+  <data name="Eip.Cip.E10" xml:space="preserve">
+    <value>invalid attribute value</value>
+  </data>
+  <data name="Eip.Cip.E11" xml:space="preserve">
+    <value>attribute list error</value>
+  </data>
+  <data name="Eip.Cip.E12" xml:space="preserve">
+    <value>the object is already in the requested mode/state</value>
+  </data>
+  <data name="Eip.Cip.E13" xml:space="preserve">
+    <value>object state conflict: the controller is in a mode that does not allow the operation</value>
+  </data>
+  <data name="Eip.Cip.E14" xml:space="preserve">
+    <value>the object already exists</value>
+  </data>
+  <data name="Eip.Cip.E15" xml:space="preserve">
+    <value>attribute cannot be changed</value>
+  </data>
+  <data name="Eip.Cip.E16" xml:space="preserve">
+    <value>no permission: access denied (tag External Access, controller protection or CIP Security)</value>
+  </data>
+  <data name="Eip.Cip.E17" xml:space="preserve">
+    <value>device state conflict (e.g. key in PROG, download in progress)</value>
+  </data>
+  <data name="Eip.Cip.E18" xml:space="preserve">
+    <value>response too large</value>
+  </data>
+  <data name="Eip.Cip.E19" xml:space="preserve">
+    <value>not enough data in the request (wrong size or type on write)</value>
+  </data>
+  <data name="Eip.Cip.E20" xml:space="preserve">
+    <value>attribute not supported</value>
+  </data>
+  <data name="Eip.Cip.E21" xml:space="preserve">
+    <value>too much data in the request</value>
+  </data>
+  <data name="Eip.Cip.E22" xml:space="preserve">
+    <value>error in one of the services of a multiple packet</value>
+  </data>
+  <data name="Eip.Cip.E23" xml:space="preserve">
+    <value>vendor-specific error</value>
+  </data>
+  <data name="Eip.Cip.E24" xml:space="preserve">
+    <value>invalid parameter</value>
+  </data>
+  <data name="Eip.Cip.E25" xml:space="preserve">
+    <value>invalid path size (malformed tag name)</value>
+  </data>
+  <data name="Eip.Cip.E26" xml:space="preserve">
+    <value>general error (see the extended code)</value>
+  </data>
+  <data name="Eip.Cip.E27" xml:space="preserve">
+    <value>connection already in use (duplicate Forward Open)</value>
+  </data>
+  <data name="Eip.Cip.E28" xml:space="preserve">
+    <value>connection ownership conflict (another client controls this resource)</value>
+  </data>
+  <data name="Eip.Cip.E29" xml:space="preserve">
+    <value>connection not found at the target</value>
+  </data>
+  <data name="Eip.Cip.E30" xml:space="preserve">
+    <value>invalid connection size</value>
+  </data>
+  <data name="Eip.Cip.E31" xml:space="preserve">
+    <value>RPI not supported</value>
+  </data>
+  <data name="Eip.Cip.E32" xml:space="preserve">
+    <value>the controller has no free connections (limit reached)</value>
+  </data>
+  <data name="Eip.Cip.E33" xml:space="preserve">
+    <value>vendor or product code mismatch</value>
+  </data>
+  <data name="Eip.Cip.E34" xml:space="preserve">
+    <value>device type mismatch</value>
+  </data>
+  <data name="Eip.Cip.E35" xml:space="preserve">
+    <value>revision mismatch</value>
+  </data>
+  <data name="Eip.Cip.E36" xml:space="preserve">
+    <value>connection timed out</value>
+  </data>
+  <data name="Eip.Cip.E37" xml:space="preserve">
+    <value>the module in the Path did not respond (wrong slot or missing CPU)</value>
+  </data>
+  <data name="Eip.Cip.E38" xml:space="preserve">
+    <value>Unconnected Send parameter error</value>
+  </data>
+  <data name="Eip.Cip.E39" xml:space="preserve">
+    <value>invalid port in the Path</value>
+  </data>
+  <data name="Eip.Cip.E40" xml:space="preserve">
+    <value>invalid slot/address in the Path</value>
+  </data>
+  <data name="Eip.Cip.E41" xml:space="preserve">
+    <value>invalid segment in the Path (check the Path, e.g. 1,0)</value>
+  </data>
+  <data name="Eip.Cip.E42" xml:space="preserve">
+    <value>the controller key/mode position does not allow the operation</value>
+  </data>
+  <data name="Eip.Cip.E43" xml:space="preserve">
+    <value>the offset goes past the end of the tag</value>
+  </data>
+  <data name="Eip.Cip.E44" xml:space="preserve">
+    <value>index out of range: access beyond the end of the tag/array</value>
+  </data>
+  <data name="Eip.Cip.E45" xml:space="preserve">
+    <value>the request data type does not match the tag type</value>
+  </data>
 </root>

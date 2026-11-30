@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="coverlet.collector" Version="6.0.0" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.8.0" />
+    <PackageReference Include="xunit" Version="2.5.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.5.3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\FieldProbe.Core\FieldProbe.Core.csproj" />
+    <ProjectReference Include="..\..\src\FieldProbe.Drivers.Modbus\FieldProbe.Drivers.Modbus.csproj" />
+    <ProjectReference Include="..\..\src\FieldProbe.Drivers.Siemens\FieldProbe.Drivers.Siemens.csproj" />
+    <ProjectReference Include="..\..\src\FieldProbe.Drivers.Mitsubishi\FieldProbe.Drivers.Mitsubishi.csproj" />
+    <ProjectReference Include="..\..\src\FieldProbe.Drivers.Omron\FieldProbe.Drivers.Omron.csproj" />
+  </ItemGroup>
+
+</Project>

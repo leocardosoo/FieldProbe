@@ -51,7 +51,7 @@ public sealed class OpcUaDriver : DriverBase, IDiagnosticsProvider
             : new AnonymousIdentity();
 
         var channel = new ClientSessionChannel(description, store, identity, url, PolicyUri(policyName));
-        OnTrace($"OpenSecureChannel + CreateSession → {url} · política {policyName} · login {(user.Length > 0 ? user : "anônimo")}", FrameDirection.Tx);
+        OnTrace(R.F("OpcUa.OpenSecureChannelCreateSessionPoliticaLogin", url, policyName, (user.Length > 0 ? user : R.T("OpcUa.Anonimo"))), FrameDirection.Tx);
 
         var timeout = TimeSpan.FromMilliseconds(Math.Max(5000, settings.TimeoutMs * 2));
         try
@@ -61,7 +61,7 @@ public sealed class OpcUaDriver : DriverBase, IDiagnosticsProvider
         catch (TimeoutException)
         {
             await AbortQuietly(channel).ConfigureAwait(false);
-            throw new TimeoutException($"O servidor não respondeu em {timeout.TotalSeconds:F0} s. Confira a URL, a porta e o firewall.");
+            throw new TimeoutException(R.F("OpcUa.OServidorNaoRespondeuEm", timeout.TotalSeconds));
         }
         catch (Exception ex)
         {
@@ -71,7 +71,7 @@ public sealed class OpcUaDriver : DriverBase, IDiagnosticsProvider
 
         _channel = channel;
         var endpoint = channel.RemoteEndpoint;
-        OnTrace($"Sessão aberta · {endpoint?.EndpointUrl} · {ShortPolicy(endpoint?.SecurityPolicyUri)} / {endpoint?.SecurityMode}", FrameDirection.Rx);
+        OnTrace(R.F("OpcUa.SessaoAberta", endpoint?.EndpointUrl, ShortPolicy(endpoint?.SecurityPolicyUri), endpoint?.SecurityMode), FrameDirection.Rx);
     }
 
     protected override async Task CloseAsync()
@@ -99,7 +99,7 @@ public sealed class OpcUaDriver : DriverBase, IDiagnosticsProvider
     public override async Task<IReadOnlyList<TagNode>> BrowseAsync(TagNode? parent = null, CancellationToken ct = default)
     {
         await EnsureConnectedAsync(ct).ConfigureAwait(false);
-        var channel = _channel ?? throw new InvalidOperationException("Não conectado.");
+        var channel = _channel ?? throw new InvalidOperationException(R.T("OpcUa.NaoConectado"));
         var nodeId = parent?.Key ?? ObjectIds.ObjectsFolder;
 
         var request = new BrowseRequest
@@ -122,7 +122,7 @@ public sealed class OpcUaDriver : DriverBase, IDiagnosticsProvider
         OnTrace($"Browse {nodeId}", FrameDirection.Tx);
         var response = await channel.BrowseAsync(request).ConfigureAwait(false);
         var references = response.Results?.FirstOrDefault()?.References ?? Array.Empty<ReferenceDescription>();
-        OnTrace($"Browse {nodeId}: {references.Length} referências", FrameDirection.Rx);
+        OnTrace(R.F("OpcUa.BrowseReferencias", nodeId, references.Length), FrameDirection.Rx);
 
         var nodes = new List<TagNode>();
         foreach (var reference in references)
@@ -151,14 +151,14 @@ public sealed class OpcUaDriver : DriverBase, IDiagnosticsProvider
     {
         var dataValue = await ReadDataValueAsync(address.Address).ConfigureAwait(false);
         if (StatusCode.IsBad(dataValue.StatusCode))
-            throw new InvalidOperationException($"O servidor retornou {dataValue.StatusCode} para {address.Address}.");
+            throw new InvalidOperationException(R.F("OpcUa.OServidorRetornouPara", dataValue.StatusCode, address.Address));
 
         return ConvertValue(dataValue.Value, address.DataType);
     }
 
     protected override async Task WriteCoreAsync(TagAddress address, object value, CancellationToken ct)
     {
-        var channel = _channel ?? throw new InvalidOperationException("Não conectado.");
+        var channel = _channel ?? throw new InvalidOperationException(R.T("OpcUa.NaoConectado"));
 
         object typed;
         if (address.DataType != FpDataType.Auto)
@@ -170,7 +170,7 @@ public sealed class OpcUaDriver : DriverBase, IDiagnosticsProvider
             // Descobre o tipo nativo lendo o valor atual: o servidor exige o tipo exato.
             var current = await ReadDataValueAsync(address.Address).ConfigureAwait(false);
             if (current.Value is Array)
-                throw new NotSupportedException("Escrita de arrays ainda não é suportada.");
+                throw new NotSupportedException(R.T("OpcUa.EscritaDeArraysAindaNao"));
             typed = current.Value is null ? value : ValueCodec.ConvertTo(value, current.Value.GetType());
         }
 
@@ -190,19 +190,19 @@ public sealed class OpcUaDriver : DriverBase, IDiagnosticsProvider
 
         var result = response.Results?.FirstOrDefault() ?? default;
         if (StatusCode.IsBad(result))
-            throw new InvalidOperationException($"O servidor recusou a escrita: {result}. Verifique se o nó permite escrita (AccessLevel) e o tipo de dado.");
+            throw new InvalidOperationException(R.F("OpcUa.OServidorRecusouAEscrita", result));
     }
 
     internal async Task<DataValue> ReadDataValueAsync(string nodeId)
     {
-        var channel = _channel ?? throw new InvalidOperationException("Não conectado.");
+        var channel = _channel ?? throw new InvalidOperationException(R.T("OpcUa.NaoConectado"));
         var response = await channel.ReadAsync(new ReadRequest
         {
             NodesToRead = new[] { new ReadValueId { NodeId = NodeId.Parse(nodeId), AttributeId = AttributeIds.Value } },
             TimestampsToReturn = TimestampsToReturn.Both
         }).ConfigureAwait(false);
 
-        return response.Results?.FirstOrDefault() ?? throw new InvalidDataException("Resposta de leitura vazia.");
+        return response.Results?.FirstOrDefault() ?? throw new InvalidDataException(R.T("OpcUa.RespostaDeLeituraVazia"));
     }
 
     internal static object? ConvertValue(object? value, FpDataType type) =>
@@ -230,17 +230,17 @@ public sealed class OpcUaDriver : DriverBase, IDiagnosticsProvider
             "Basic128Rsa15" or "Basic256" => DiagnosticSeverity.Warning,
             _ => DiagnosticSeverity.Ok
         };
-        items.Add(new("Segurança", $"Política: {policy} · Modo: {mode}", severity));
+        items.Add(new(R.T("OpcUa.Seguranca"), R.F("OpcUa.PoliticaModo", policy, mode), severity));
         if (policy == "None")
-            items.Add(new("Segurança", "Sessão sem criptografia nem assinatura. Em produção, exija Basic256Sha256 ou superior.", DiagnosticSeverity.Critical));
+            items.Add(new(R.T("OpcUa.Seguranca"), R.T("OpcUa.SessaoSemCriptografiaNemAssinatura"), DiagnosticSeverity.Critical));
         if (policy is "Basic128Rsa15" or "Basic256")
-            items.Add(new("Segurança", $"A política {policy} está obsoleta (deprecada pela OPC Foundation).", DiagnosticSeverity.Warning));
+            items.Add(new(R.T("OpcUa.Seguranca"), R.F("OpcUa.APoliticaEstaObsoletaDeprecada", policy), DiagnosticSeverity.Warning));
 
         var tokens = endpoint?.UserIdentityTokens?.Select(t => t.TokenType.ToString()).Distinct().ToList() ?? new List<string>();
-        items.Add(new("Autenticação", $"Tipos de login aceitos neste endpoint: {(tokens.Count == 0 ? "-" : string.Join(", ", tokens))}",
+        items.Add(new(R.T("OpcUa.Autenticacao"), R.F("OpcUa.TiposDeLoginAceitosNeste", (tokens.Count == 0 ? "-" : string.Join(", ", tokens))),
             tokens.Contains("Anonymous") ? DiagnosticSeverity.Warning : DiagnosticSeverity.Ok));
         if (tokens.Contains("Anonymous"))
-            items.Add(new("Autenticação", "Acesso anônimo permitido: qualquer cliente na rede pode ler (e talvez escrever).", DiagnosticSeverity.Warning));
+            items.Add(new(R.T("OpcUa.Autenticacao"), R.T("OpcUa.AcessoAnonimoPermitidoQualquerCliente"), DiagnosticSeverity.Warning));
 
         try
         {
@@ -248,23 +248,23 @@ public sealed class OpcUaDriver : DriverBase, IDiagnosticsProvider
             if (status.Value is ServerStatusDataType serverStatus)
             {
                 var build = serverStatus.BuildInfo;
-                items.Add(new("Servidor", $"Produto: {build?.ProductName} · Fabricante: {build?.ManufacturerName}"));
-                items.Add(new("Servidor", $"Versão: {build?.SoftwareVersion} (build {build?.BuildNumber})"));
-                items.Add(new("Servidor", $"Estado: {serverStatus.State} · Hora do servidor: {serverStatus.CurrentTime.ToLocalTime():dd/MM/yyyy HH:mm:ss}",
+                items.Add(new(R.T("OpcUa.Server"), R.F("OpcUa.ProductVendor", build?.ProductName, build?.ManufacturerName)));
+                items.Add(new(R.T("OpcUa.Server"), R.F("OpcUa.VersaoBuild", build?.SoftwareVersion, build?.BuildNumber)));
+                items.Add(new(R.T("OpcUa.Server"), R.F("OpcUa.StateTime", serverStatus.State, serverStatus.CurrentTime.ToLocalTime()),
                     serverStatus.State == ServerState.Running ? DiagnosticSeverity.Ok : DiagnosticSeverity.Warning));
 
                 var drift = (DateTime.UtcNow - serverStatus.CurrentTime.ToUniversalTime()).TotalSeconds;
                 if (Math.Abs(drift) > 5)
-                    items.Add(new("Servidor", $"Relógio do servidor difere {drift:F0} s deste PC. Diferenças grandes quebram a validação de certificados.", DiagnosticSeverity.Warning));
+                    items.Add(new(R.T("OpcUa.Server"), R.F("OpcUa.RelogioDoServidorDifereS", drift), DiagnosticSeverity.Warning));
             }
         }
         catch (Exception ex)
         {
-            items.Add(new("Servidor", $"Não foi possível ler ServerStatus: {ex.Message}", DiagnosticSeverity.Warning));
+            items.Add(new(R.T("OpcUa.Server"), R.F("OpcUa.NaoFoiPossivelLerServerStatus", ex.Message), DiagnosticSeverity.Warning));
         }
 
         items.Add(new("Namespaces", string.Join(" | ", channel.NamespaceUris.Select((uri, i) => $"ns={i}: {uri}"))));
-        items.Add(new("Estatísticas", Statistics.Snapshot().ToString()));
+        items.Add(new(R.T("OpcUa.Estatisticas"), Statistics.Snapshot().ToString()));
         return items;
     }
 
@@ -288,15 +288,15 @@ public sealed class OpcUaDriver : DriverBase, IDiagnosticsProvider
     {
         var message = ex.GetBaseException().Message;
         if (message.Contains("same certificate", StringComparison.OrdinalIgnoreCase))
-            return "O servidor devolveu um certificado diferente do anunciado no endpoint. Isso acontece em servidores sem certificado configurado " +
-                   "(comum em servidores Python asyncua/python-opcua e em alguns gateways). Configure um certificado de aplicação no servidor. " +
+            return R.T("OpcUa.OServidorDevolveuUmCertificado") +
+                   R.T("OpcUa.ComumEmServidoresPythonAsyncua") +
                    $"Detalhe: {message}";
         if (message.Contains("BadIdentityToken", StringComparison.OrdinalIgnoreCase) || message.Contains("BadUserAccessDenied", StringComparison.OrdinalIgnoreCase))
-            return $"Login recusado pelo servidor ({message}). Confira usuário/senha ou se o acesso anônimo está habilitado.";
+            return R.F("OpcUa.LoginRecusadoPeloServidorConfira", message);
         if (message.Contains("BadSecurityChecksFailed", StringComparison.OrdinalIgnoreCase) || message.Contains("BadCertificate", StringComparison.OrdinalIgnoreCase))
-            return $"Falha de segurança/certificado ({message}). O servidor provavelmente ainda não confia no certificado do FieldProbe: aceite-o na lista de certificados do servidor (pasta 'rejected' → 'trusted') e tente de novo.";
+            return R.F("OpcUa.FalhaDeSegurancaCertificadoO", message);
         if (message.Contains("BadSecurityPolicyRejected", StringComparison.OrdinalIgnoreCase) || message.Contains("No endpoint", StringComparison.OrdinalIgnoreCase))
-            return $"O servidor não oferece a política de segurança escolhida ({message}). Use 'Auto' ou rode o diagnóstico.";
+            return R.F("OpcUa.OServidorNaoOfereceA", message);
         return message;
     }
 
@@ -375,7 +375,7 @@ internal sealed class OpcUaMonitoredItem : IDisposable, IObserver<PublishRespons
     {
         await DeleteAsync().ConfigureAwait(false);
 
-        var channel = _driver.Channel ?? throw new InvalidOperationException("Não conectado.");
+        var channel = _driver.Channel ?? throw new InvalidOperationException(R.T("OpcUa.NaoConectado"));
         var generation = _driver.ConnectionGeneration;
 
         var subscription = await channel.CreateSubscriptionAsync(new CreateSubscriptionRequest
@@ -413,13 +413,13 @@ internal sealed class OpcUaMonitoredItem : IDisposable, IObserver<PublishRespons
 
         var status = created.Results?.FirstOrDefault()?.StatusCode ?? default;
         if (StatusCode.IsBad(status))
-            throw new InvalidOperationException($"O servidor recusou o monitoramento de {_address.Address}: {status}");
+            throw new InvalidOperationException(R.F("OpcUa.OServidorRecusouOMonitoramento", _address.Address, status));
 
         _generation = generation;
-        _driver.Trace($"Subscription {_subscriptionId} criada para {_address.Address} (amostragem {_intervalMs:F0} ms)");
+        _driver.Trace(R.F("OpcUa.SubscriptionCriadaParaAmostragemMs", _subscriptionId, _address.Address, _intervalMs));
 
         if (!_receivedAny)
-            Emit(new TagValue(_address, null, Quality.Uncertain, DateTime.Now, TimeSpan.Zero, "Aguardando a primeira notificação"));
+            Emit(new TagValue(_address, null, Quality.Uncertain, DateTime.Now, TimeSpan.Zero, R.T("OpcUa.AguardandoAPrimeiraNotificacao")));
     }
 
     private async Task DeleteAsync()
@@ -473,7 +473,7 @@ internal sealed class OpcUaMonitoredItem : IDisposable, IObserver<PublishRespons
                     catch (Exception ex)
                     {
                         bad = true;
-                        error = $"Conversão para {_address.DataType} falhou: {ex.Message}";
+                        error = R.F("OpcUa.ConversaoParaFalhou", _address.DataType, ex.Message);
                     }
                 }
 
@@ -511,22 +511,22 @@ public static class OpcUaDrivers
     {
         Protocol = OpcUaDriver.Protocol,
         Category = "OPC",
-        Description = "Cliente OPC UA (opc.tcp): navegação, leitura/escrita, subscriptions e diagnóstico de segurança.",
+        Description = R.T("OpcUa.ClienteOPCUAOpcTcp"),
         Factory = () => new OpcUaDriver(),
         HostLabel = "Endpoint URL",
         DefaultHost = "opc.tcp://127.0.0.1:4840",
         UsesPort = false,
-        AddressHelp = "NodeId: ns=2;s=Canal.Device.Tag, ns=3;i=1001 (ou navegue na árvore e dê duplo clique)",
+        AddressHelp = R.T("OpcUa.NodeIdNs2SCanal"),
         AddressExample = "ns=2;s=Temperatura",
         DefaultDataType = FpDataType.Auto,
         Options = new[]
         {
-            new DriverOption("SecurityPolicy", "Política de segurança", OptionKind.Choice, "Auto",
+            new DriverOption("SecurityPolicy", R.T("OpcUa.PoliticaDeSeguranca"), OptionKind.Choice, "Auto",
                 new[] { "Auto", "None", "Basic256Sha256", "Aes128_Sha256_RsaOaep", "Aes256_Sha256_RsaPss", "Basic256", "Basic128Rsa15" },
-                "Auto escolhe o endpoint mais seguro oferecido pelo servidor."),
-            new DriverOption("User", "Usuário", OptionKind.Text, string.Empty, Help: "Vazio = login anônimo."),
-            new DriverOption("Password", "Senha", OptionKind.Password, string.Empty),
-            new DriverOption("AutoReconnect", "Reconexão automática", OptionKind.Bool, "true")
+                R.T("OpcUa.AutoEscolheOEndpointMais")),
+            new DriverOption("User", R.T("OpcUa.Usuario"), OptionKind.Text, string.Empty, Help: R.T("OpcUa.VazioLoginAnonimo")),
+            new DriverOption("Password", R.T("OpcUa.Password"), OptionKind.Password, string.Empty),
+            new DriverOption("AutoReconnect", R.T("OpcUa.ReconexaoAutomatica"), OptionKind.Bool, "true")
         }
     };
 }

@@ -4,4 +4,127 @@
   <resheader name="version"><value>2.0</value></resheader>
   <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="OpcUa.OpenSecureChannelCreateSessionPoliticaLogin" xml:space="preserve">
+    <value>OpenSecureChannel + CreateSession → {0} · policy {1} · login {2}</value>
+  </data>
+  <data name="OpcUa.OServidorNaoRespondeuEm" xml:space="preserve">
+    <value>The server did not respond in {0:F0} s. Check the URL, port and firewall.</value>
+  </data>
+  <data name="OpcUa.SessaoAberta" xml:space="preserve">
+    <value>Session open · {0} · {1} / {2}</value>
+  </data>
+  <data name="OpcUa.NaoConectado" xml:space="preserve">
+    <value>Not connected.</value>
+  </data>
+  <data name="OpcUa.BrowseReferencias" xml:space="preserve">
+    <value>Browse {0}: {1} references</value>
+  </data>
+  <data name="OpcUa.OServidorRetornouPara" xml:space="preserve">
+    <value>The server returned {0} for {1}.</value>
+  </data>
+  <data name="OpcUa.EscritaDeArraysAindaNao" xml:space="preserve">
+    <value>Writing arrays is not supported yet.</value>
+  </data>
+  <data name="OpcUa.OServidorRecusouAEscrita" xml:space="preserve">
+    <value>The server refused the write: {0}. Check whether the node allows writing (AccessLevel) and the data type.</value>
+  </data>
+  <data name="OpcUa.RespostaDeLeituraVazia" xml:space="preserve">
+    <value>Empty read response.</value>
+  </data>
+  <data name="OpcUa.Seguranca" xml:space="preserve">
+    <value>Security</value>
+  </data>
+  <data name="OpcUa.PoliticaModo" xml:space="preserve">
+    <value>Policy: {0} · Mode: {1}</value>
+  </data>
+  <data name="OpcUa.SessaoSemCriptografiaNemAssinatura" xml:space="preserve">
+    <value>Session without encryption or signing. In production, require Basic256Sha256 or higher.</value>
+  </data>
+  <data name="OpcUa.APoliticaEstaObsoletaDeprecada" xml:space="preserve">
+    <value>Policy {0} is obsolete (deprecated by the OPC Foundation).</value>
+  </data>
+  <data name="OpcUa.Autenticacao" xml:space="preserve">
+    <value>Authentication</value>
+  </data>
+  <data name="OpcUa.TiposDeLoginAceitosNeste" xml:space="preserve">
+    <value>Login types accepted on this endpoint: {0}</value>
+  </data>
+  <data name="OpcUa.AcessoAnonimoPermitidoQualquerCliente" xml:space="preserve">
+    <value>Anonymous access allowed: any client on the network can read (and maybe write).</value>
+  </data>
+  <data name="OpcUa.VersaoBuild" xml:space="preserve">
+    <value>Version: {0} (build {1})</value>
+  </data>
+  <data name="OpcUa.RelogioDoServidorDifereS" xml:space="preserve">
+    <value>The server clock differs by {0:F0} s from this PC. Large differences break certificate validation.</value>
+  </data>
+  <data name="OpcUa.NaoFoiPossivelLerServerStatus" xml:space="preserve">
+    <value>Could not read ServerStatus: {0}</value>
+  </data>
+  <data name="OpcUa.Estatisticas" xml:space="preserve">
+    <value>Statistics</value>
+  </data>
+  <data name="OpcUa.OServidorDevolveuUmCertificado" xml:space="preserve">
+    <value>The server returned a certificate different from the one announced in the endpoint. This happens on servers without a configured certificate </value>
+  </data>
+  <data name="OpcUa.ComumEmServidoresPythonAsyncua" xml:space="preserve">
+    <value>(common on Python asyncua/python-opcua servers and some gateways). Configure an application certificate on the server. </value>
+  </data>
+  <data name="OpcUa.LoginRecusadoPeloServidorConfira" xml:space="preserve">
+    <value>Login refused by the server ({0}). Check username/password or whether anonymous access is enabled.</value>
+  </data>
+  <data name="OpcUa.FalhaDeSegurancaCertificadoO" xml:space="preserve">
+    <value>Security/certificate failure ({0}). The server probably does not trust FieldProbe's certificate yet: accept it in the server's certificate list ('rejected' folder → 'trusted') and try again.</value>
+  </data>
+  <data name="OpcUa.OServidorNaoOfereceA" xml:space="preserve">
+    <value>The server does not offer the selected security policy ({0}). Use 'Auto' or run the diagnostics.</value>
+  </data>
+  <data name="OpcUa.OServidorRecusouOMonitoramento" xml:space="preserve">
+    <value>The server refused monitoring of {0}: {1}</value>
+  </data>
+  <data name="OpcUa.SubscriptionCriadaParaAmostragemMs" xml:space="preserve">
+    <value>Subscription {0} created for {1} (sampling {2:F0} ms)</value>
+  </data>
+  <data name="OpcUa.AguardandoAPrimeiraNotificacao" xml:space="preserve">
+    <value>Waiting for the first notification</value>
+  </data>
+  <data name="OpcUa.ConversaoParaFalhou" xml:space="preserve">
+    <value>Conversion to {0} failed: {1}</value>
+  </data>
+  <data name="OpcUa.ClienteOPCUAOpcTcp" xml:space="preserve">
+    <value>OPC UA client (opc.tcp): browsing, read/write, subscriptions and security diagnostics.</value>
+  </data>
+  <data name="OpcUa.NodeIdNs2SCanal" xml:space="preserve">
+    <value>NodeId: ns=2;s=Channel.Device.Tag, ns=3;i=1001 (or browse the tree and double-click)</value>
+  </data>
+  <data name="OpcUa.PoliticaDeSeguranca" xml:space="preserve">
+    <value>Security policy</value>
+  </data>
+  <data name="OpcUa.AutoEscolheOEndpointMais" xml:space="preserve">
+    <value>Auto picks the most secure endpoint offered by the server.</value>
+  </data>
+  <data name="OpcUa.Usuario" xml:space="preserve">
+    <value>Username</value>
+  </data>
+  <data name="OpcUa.VazioLoginAnonimo" xml:space="preserve">
+    <value>Empty = anonymous login.</value>
+  </data>
+  <data name="OpcUa.ReconexaoAutomatica" xml:space="preserve">
+    <value>Automatic reconnection</value>
+  </data>
+  <data name="OpcUa.Anonimo" xml:space="preserve">
+    <value>anonymous</value>
+  </data>
+  <data name="OpcUa.ProductVendor" xml:space="preserve">
+    <value>Product: {0} · Manufacturer: {1}</value>
+  </data>
+  <data name="OpcUa.StateTime" xml:space="preserve">
+    <value>State: {0} · Server time: {1:yyyy-MM-dd HH:mm:ss}</value>
+  </data>
+  <data name="OpcUa.Password" xml:space="preserve">
+    <value>Password</value>
+  </data>
+  <data name="OpcUa.Server" xml:space="preserve">
+    <value>Server</value>
+  </data>
 </root>

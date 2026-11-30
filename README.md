@@ -1,5 +1,7 @@
 # FieldProbe
 
+**Português** · [English](README.en.md)
+
 **Teste de comunicação com devices industriais, numa ferramenta só.**
 Conecte, navegue, monitore, escreva e diagnostique CLPs, inversores, gateways, servidores OPC UA e brokers MQTT, com log do tráfego, tendência e gravação em CSV.
 
@@ -60,6 +62,8 @@ Também inclui:
 | Omron (FINS TCP e UDP) | `python tools/fins_sim.py` (sem dependências) | Omron FINS · 127.0.0.1:9600 · TCP ou UDP |
 | Projeto pronto | abra `samples/demo-simuladores.fpx` e clique em **Conectar todas** | os 7 simuladores, uma variável em cada (suba os simuladores que for usar) |
 | CLI rápida | `python tools/fieldprobe_cli.py modbus 127.0.0.1 r HR:0` | (terminal) |
+
+Os simuladores escrevem as mensagens em português quando o Windows está em português, e em inglês nos outros casos; para forçar, use `FIELDPROBE_LANG=pt` ou `FIELDPROBE_LANG=en`.
 
 Para Siemens S7 sem CLP, use o PLCSIM Advanced ou um S7-1200 de bancada. Para EtherNet/IP, use um CompactLogix ou o Studio 5000 Logix Emulate.
 
@@ -130,3 +134,5 @@ FieldProbe.sln
 .\build\publish.ps1 -Version 1.0.0          # gera artifacts\publish (não exige .NET na máquina do cliente)
 iscc build\installer.iss /DAppVersion=1.0.0 # gera artifacts\installer\FieldProbe-Setup-1.0.0.exe
 ```
+
+O instalador oferece português e inglês; o idioma escolhido nele vira o idioma inicial do app.

@@ -803,4 +803,76 @@ Confirme que a escrita é segura para o processo/máquina.</value>
   <data name="Trend.Detail" xml:space="preserve">
     <value> = {0}{1}   (mín {2} · máx {3})</value>
   </data>
+  <data name="ConnDlg.Sim" xml:space="preserve">
+    <value>Sim</value>
+  </data>
+  <data name="ConnDlg.Cancelar" xml:space="preserve">
+    <value>Cancelar</value>
+  </data>
+  <data name="ConnDlg.Salvar" xml:space="preserve">
+    <value>Salvar</value>
+  </data>
+  <data name="ConnDlg.Protocolo" xml:space="preserve">
+    <value>Protocolo</value>
+  </data>
+  <data name="ConnDlg.Conexao" xml:space="preserve">
+    <value>Conexão</value>
+  </data>
+  <data name="ConnDlg.Nome" xml:space="preserve">
+    <value>Nome</value>
+  </data>
+  <data name="ConnDlg.Porta" xml:space="preserve">
+    <value>Porta</value>
+  </data>
+  <data name="ConnDlg.TestarRedePingPorta" xml:space="preserve">
+    <value>Testar rede (ping + porta)</value>
+  </data>
+  <data name="ConnDlg.OpcoesDoProtocolo" xml:space="preserve">
+    <value>Opções do protocolo</value>
+  </data>
+  <data name="ConnDlg.TitleNew" xml:space="preserve">
+    <value>Nova conexão</value>
+  </data>
+  <data name="ConnDlg.TitleEdit" xml:space="preserve">
+    <value>Editar conexão · {0}</value>
+  </data>
+  <data name="ConnDlg.Addresses" xml:space="preserve">
+    <value>Endereços: {0}</value>
+  </data>
+  <data name="ConnDlg.Testing" xml:space="preserve">
+    <value>Testando...</value>
+  </data>
+  <data name="ConnDlg.NameRequired" xml:space="preserve">
+    <value>Informe um nome para a conexão.</value>
+  </data>
+  <data name="ConnDlg.NameInUse" xml:space="preserve">
+    <value>Já existe uma conexão chamada '{0}'.</value>
+  </data>
+  <data name="ConnDlg.HostRequired" xml:space="preserve">
+    <value>Informe: {0}.</value>
+  </data>
+  <data name="ConnDlg.InvalidPort" xml:space="preserve">
+    <value>Porta inválida (1 a 65535).</value>
+  </data>
+  <data name="Net.PingOk" xml:space="preserve">
+    <value>Ping {0}: OK ({1} ms)</value>
+  </data>
+  <data name="Net.PingStatus" xml:space="preserve">
+    <value>Ping {0}: {1} (o device pode bloquear ICMP; o teste de porta é mais confiável)</value>
+  </data>
+  <data name="Net.PingFailed" xml:space="preserve">
+    <value>Ping {0}: falhou ({1})</value>
+  </data>
+  <data name="Net.PortOpen" xml:space="preserve">
+    <value>Porta {0}:{1}: ABERTA ({2} ms)</value>
+  </data>
+  <data name="Net.PortTimeout" xml:space="preserve">
+    <value>Porta {0}:{1}: sem resposta em {2} ms (firewall, rota ou IP errado)</value>
+  </data>
+  <data name="Net.PortClosed" xml:space="preserve">
+    <value>Porta {0}:{1}: FECHADA (o host respondeu, mas nenhum serviço escuta nessa porta)</value>
+  </data>
+  <data name="Net.PortError" xml:space="preserve">
+    <value>Porta {0}:{1}: erro ({2})</value>
+  </data>
 </root>

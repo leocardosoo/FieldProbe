@@ -1,3 +1,4 @@
+using FieldProbe.App.Localization;
 using System.Collections.ObjectModel;
 using System.Windows.Input;
 using FieldProbe.App.Mvvm;
@@ -75,7 +76,7 @@ public sealed class ConnectionEditorViewModel : ObservableObject
         TestCommand = new AsyncRelayCommand(TestAsync, ex => TestResult = ex.Message, () => !IsSerial && Host.Trim().Length > 0);
     }
 
-    public string Title => _original is null ? "Nova conexão" : $"Editar conexão · {_original.Name}";
+    public string Title => _original is null ? Loc.T("ConnDlg.TitleNew") : Loc.F("ConnDlg.TitleEdit", _original.Name);
 
     public IReadOnlyList<DriverInfo> Drivers { get; }
 
@@ -104,7 +105,7 @@ public sealed class ConnectionEditorViewModel : ObservableObject
     }
 
     public string Description => SelectedDriver.Description;
-    public string AddressHelp => "Endereços: " + SelectedDriver.AddressHelp;
+    public string AddressHelp => Loc.F("ConnDlg.Addresses", SelectedDriver.AddressHelp);
     public string HostLabel => SelectedDriver.HostLabel;
     public bool UsesPort => SelectedDriver.UsesPort;
     public bool IsSerial => !SelectedDriver.UsesPort && SelectedDriver.HostLabel.Contains("COM", StringComparison.OrdinalIgnoreCase);
@@ -135,7 +136,7 @@ public sealed class ConnectionEditorViewModel : ObservableObject
 
     private async Task TestAsync()
     {
-        TestResult = "Testando...";
+        TestResult = Loc.T("ConnDlg.Testing");
         var (host, port) = NetworkCheck.ParseEndpoint(Host, UsesPort ? Port : SelectedDriver.DefaultPort);
         if (!UsesPort && port == SelectedDriver.DefaultPort && SelectedDriver.DefaultPort == 0) port = 4840;
 
@@ -150,22 +151,22 @@ public sealed class ConnectionEditorViewModel : ObservableObject
         var name = Name.Trim();
         if (name.Length == 0)
         {
-            Error = "Informe um nome para a conexão.";
+            Error = Loc.T("ConnDlg.NameRequired");
             return null;
         }
         if (_nameInUse(name) && !string.Equals(name, _original?.Name, StringComparison.OrdinalIgnoreCase))
         {
-            Error = $"Já existe uma conexão chamada '{name}'.";
+            Error = Loc.F("ConnDlg.NameInUse", name);
             return null;
         }
         if (Host.Trim().Length == 0)
         {
-            Error = $"Informe: {HostLabel}.";
+            Error = Loc.F("ConnDlg.HostRequired", HostLabel);
             return null;
         }
         if (UsesPort && (Port < 1 || Port > 65535))
         {
-            Error = "Porta inválida (1 a 65535).";
+            Error = Loc.T("ConnDlg.InvalidPort");
             return null;
         }
 

@@ -1,6 +1,7 @@
 <Window x:Class="FieldProbe.App.Views.ConnectionDialog"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="clr-namespace:FieldProbe.App.Localization"
         xmlns:vm="clr-namespace:FieldProbe.App.ViewModels"
         xmlns:mvvm="clr-namespace:FieldProbe.App.Mvvm"
         Title="{Binding Title}" Width="620" SizeToContent="Height" MaxHeight="900"
@@ -33,7 +34,7 @@
                              Visibility="{Binding IsPassword, Converter={StaticResource BoolToVis}}" />
                 <ComboBox Grid.Column="1" ItemsSource="{Binding Choices}" SelectedItem="{Binding Value}"
                           Visibility="{Binding IsChoice, Converter={StaticResource BoolToVis}}" />
-                <CheckBox Grid.Column="1" IsChecked="{Binding BoolValue}" VerticalAlignment="Center" Content="Sim"
+                <CheckBox Grid.Column="1" IsChecked="{Binding BoolValue}" VerticalAlignment="Center" Content="{l:T ConnDlg.Sim}"
                           Visibility="{Binding IsBool, Converter={StaticResource BoolToVis}}" />
 
                 <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding Help}" Margin="0,2,0,0">
@@ -54,8 +55,8 @@
     <DockPanel Margin="16">
         <!-- Botões -->
         <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,14,0,0">
-            <Button Content="Cancelar" IsCancel="True" MinWidth="90" />
-            <Button Content="Salvar" Style="{StaticResource PrimaryButton}" IsDefault="True" MinWidth="90" Margin="0" Click="Save_Click" />
+            <Button Content="{l:T ConnDlg.Cancelar}" IsCancel="True" MinWidth="90" />
+            <Button Content="{l:T ConnDlg.Salvar}" Style="{StaticResource PrimaryButton}" IsDefault="True" MinWidth="90" Margin="0" Click="Save_Click" />
         </StackPanel>
 
         <TextBlock DockPanel.Dock="Bottom" Text="{Binding Error}" Foreground="{DynamicResource BadBrush}" FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,10,0,0" />
@@ -64,7 +65,7 @@
             <!-- Protocolo -->
             <Border Style="{StaticResource Card}" Margin="0,0,0,10">
                 <StackPanel>
-                    <TextBlock Text="Protocolo" Style="{StaticResource SectionTitle}" />
+                    <TextBlock Text="{l:T ConnDlg.Protocolo}" Style="{StaticResource SectionTitle}" />
                     <ComboBox ItemsSource="{Binding Drivers}" SelectedItem="{Binding SelectedDriver}">
                         <ComboBox.ItemTemplate>
                             <DataTemplate>
@@ -95,16 +96,16 @@
                         <RowDefinition Height="Auto" />
                     </Grid.RowDefinitions>
 
-                    <TextBlock Grid.ColumnSpan="2" Text="Conexão" Style="{StaticResource SectionTitle}" />
+                    <TextBlock Grid.ColumnSpan="2" Text="{l:T ConnDlg.Conexao}" Style="{StaticResource SectionTitle}" />
 
-                    <TextBlock Grid.Row="1" Text="Nome" Style="{StaticResource Label}" />
+                    <TextBlock Grid.Row="1" Text="{l:T ConnDlg.Nome}" Style="{StaticResource Label}" />
                     <TextBox Grid.Row="1" Grid.Column="1" Margin="0,3" Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}" />
 
                     <TextBlock Grid.Row="2" Text="{Binding HostLabel}" Style="{StaticResource Label}" />
                     <ComboBox Grid.Row="2" Grid.Column="1" Margin="0,3" IsEditable="True" ItemsSource="{Binding HostSuggestions}"
                               Text="{Binding Host, UpdateSourceTrigger=PropertyChanged}" />
 
-                    <TextBlock Grid.Row="3" Text="Porta" Style="{StaticResource Label}" Visibility="{Binding UsesPort, Converter={StaticResource BoolToVis}}" />
+                    <TextBlock Grid.Row="3" Text="{l:T ConnDlg.Porta}" Style="{StaticResource Label}" Visibility="{Binding UsesPort, Converter={StaticResource BoolToVis}}" />
                     <TextBox Grid.Row="3" Grid.Column="1" Margin="0,3" Width="120" HorizontalAlignment="Left"
                              Text="{Binding Port, UpdateSourceTrigger=PropertyChanged}" Visibility="{Binding UsesPort, Converter={StaticResource BoolToVis}}" />
 
@@ -112,7 +113,7 @@
                     <TextBox Grid.Row="4" Grid.Column="1" Margin="0,3" Width="120" HorizontalAlignment="Left" Text="{Binding TimeoutMs, UpdateSourceTrigger=PropertyChanged}" />
 
                     <StackPanel Grid.Row="5" Grid.Column="1" Margin="0,8,0,0">
-                        <Button Content="Testar rede (ping + porta)" HorizontalAlignment="Left" Command="{Binding TestCommand}" />
+                        <Button Content="{l:T ConnDlg.TestarRedePingPorta}" HorizontalAlignment="Left" Command="{Binding TestCommand}" />
                         <TextBlock Text="{Binding TestResult}" Style="{StaticResource Muted}" FontFamily="{StaticResource MonoFont}" Margin="0,6,0,0" />
                     </StackPanel>
                 </Grid>
@@ -121,7 +122,7 @@
             <!-- Opções do protocolo -->
             <Border Style="{StaticResource Card}">
                 <StackPanel>
-                    <TextBlock Text="Opções do protocolo" Style="{StaticResource SectionTitle}" />
+                    <TextBlock Text="{l:T ConnDlg.OpcoesDoProtocolo}" Style="{StaticResource SectionTitle}" />
                     <ScrollViewer VerticalScrollBarVisibility="Auto" MaxHeight="360">
                         <ItemsControl ItemsSource="{Binding Options}" />
                     </ScrollViewer>

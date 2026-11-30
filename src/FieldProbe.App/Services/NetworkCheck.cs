@@ -1,3 +1,4 @@
+using FieldProbe.App.Localization;
 using System.Diagnostics;
 using System.Net.NetworkInformation;
 using System.Net.Sockets;
@@ -14,12 +15,12 @@ public static class NetworkCheck
             using var ping = new Ping();
             var reply = await ping.SendPingAsync(host, Math.Max(500, timeoutMs));
             return reply.Status == IPStatus.Success
-                ? $"Ping {host}: OK ({reply.RoundtripTime} ms)"
-                : $"Ping {host}: {reply.Status} (o device pode bloquear ICMP; o teste de porta é mais confiável)";
+                ? Loc.F("Net.PingOk", host, reply.RoundtripTime)
+                : Loc.F("Net.PingStatus", host, reply.Status);
         }
         catch (Exception ex)
         {
-            return $"Ping {host}: falhou ({ex.GetBaseException().Message})";
+            return Loc.F("Net.PingFailed", host, ex.GetBaseException().Message);
         }
     }
 
@@ -31,19 +32,19 @@ public static class NetworkCheck
         try
         {
             await tcp.ConnectAsync(host, port, cts.Token);
-            return (true, $"Porta {host}:{port}: ABERTA ({sw.ElapsedMilliseconds} ms)");
+            return (true, Loc.F("Net.PortOpen", host, port, sw.ElapsedMilliseconds));
         }
         catch (OperationCanceledException)
         {
-            return (false, $"Porta {host}:{port}: sem resposta em {timeoutMs} ms (firewall, rota ou IP errado)");
+            return (false, Loc.F("Net.PortTimeout", host, port, timeoutMs));
         }
         catch (SocketException ex) when (ex.SocketErrorCode == SocketError.ConnectionRefused)
         {
-            return (false, $"Porta {host}:{port}: FECHADA (o host respondeu, mas nenhum serviço escuta nessa porta)");
+            return (false, Loc.F("Net.PortClosed", host, port));
         }
         catch (Exception ex)
         {
-            return (false, $"Porta {host}:{port}: erro ({ex.GetBaseException().Message})");
+            return (false, Loc.F("Net.PortError", host, port, ex.GetBaseException().Message));
         }
     }
 

@@ -29,7 +29,7 @@
                 <MenuItem Header="_Salvar projeto" Command="{Binding SaveProjectCommand}" InputGestureText="Ctrl+S" />
                 <MenuItem Header="Salvar projeto _como..." Command="{Binding SaveProjectAsCommand}" />
                 <Separator />
-                <MenuItem Header="_Exportar log (CSV)..." Command="{Binding ExportLogCommand}" />
+                <MenuItem Header="_Exportar log (CSV)..." Command="{Binding Logs.ExportCommand}" />
                 <Separator />
                 <MenuItem Header="Sai_r" Click="Exit_Click" />
             </MenuItem>
@@ -728,23 +728,23 @@
                         <TextBlock Text="Log de comunicação" Style="{StaticResource SectionTitle}" Margin="0,0,16,0" VerticalAlignment="Center"
                                    ToolTip="Duplo clique numa linha TX/RX para decodificar o pacote byte a byte" />
                         <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
-                            <Button Style="{StaticResource ToolButton}" Command="{Binding ExportLogCommand}" ToolTip="Exportar o log em CSV">
+                            <Button Style="{StaticResource ToolButton}" Command="{Binding Logs.ExportCommand}" ToolTip="Exportar o log em CSV">
                                 <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Glyph}" Text="&#xE896;" FontSize="12" /><TextBlock Text="Exportar" /></StackPanel>
                             </Button>
-                            <Button Style="{StaticResource ToolButton}" Command="{Binding ClearLogCommand}">
+                            <Button Style="{StaticResource ToolButton}" Command="{Binding Logs.ClearCommand}">
                                 <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Glyph}" Text="&#xE894;" FontSize="12" /><TextBlock Text="Limpar" /></StackPanel>
                             </Button>
                         </StackPanel>
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                             <TextBlock Text="&#xE71C;" FontFamily="Segoe MDL2 Assets" VerticalAlignment="Center" Foreground="{StaticResource MutedBrush}" Margin="0,0,6,0" />
-                            <TextBox Width="220" Text="{Binding LogFilter, UpdateSourceTrigger=PropertyChanged, Delay=250}" ToolTip="Filtrar por texto, origem, tipo ou bytes" />
-                            <CheckBox Content="Capturar tráfego (TX/RX)" IsChecked="{Binding CaptureTraffic}" Margin="14,0,0,0" VerticalAlignment="Center" />
-                            <CheckBox Content="Só erros e avisos" IsChecked="{Binding OnlyErrors}" Margin="14,0,0,0" VerticalAlignment="Center" />
-                            <CheckBox Content="Rolagem automática" IsChecked="{Binding AutoScroll}" Margin="14,0,0,0" VerticalAlignment="Center" />
+                            <TextBox Width="220" Text="{Binding Logs.Filter, UpdateSourceTrigger=PropertyChanged, Delay=250}" ToolTip="Filtrar por texto, origem, tipo ou bytes" />
+                            <CheckBox Content="Capturar tráfego (TX/RX)" IsChecked="{Binding Logs.CaptureTraffic}" Margin="14,0,0,0" VerticalAlignment="Center" />
+                            <CheckBox Content="Só erros e avisos" IsChecked="{Binding Logs.OnlyErrors}" Margin="14,0,0,0" VerticalAlignment="Center" />
+                            <CheckBox Content="Rolagem automática" IsChecked="{Binding Logs.AutoScroll}" Margin="14,0,0,0" VerticalAlignment="Center" />
                         </StackPanel>
                     </DockPanel>
 
-                    <ListView x:Name="LogList" ItemsSource="{Binding LogView}" FontFamily="Consolas" FontSize="12" BorderThickness="0,1,0,0"
+                    <ListView x:Name="LogList" ItemsSource="{Binding Logs.View}" FontFamily="Consolas" FontSize="12" BorderThickness="0,1,0,0"
                               BorderBrush="{StaticResource BorderBrush}" MouseDoubleClick="LogList_MouseDoubleClick"
                               VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling">
                         <ListView.ItemContainerStyle>

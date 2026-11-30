@@ -19,9 +19,9 @@ public partial class MainWindow : Window
         InitializeComponent();
         DataContext = _viewModel;
 
-        _viewModel.LogFlushed += (_, _) =>
+        _viewModel.Logs.Flushed += (_, _) =>
         {
-            if (_viewModel.AutoScroll && LogList.Items.Count > 0)
+            if (_viewModel.Logs.AutoScroll && LogList.Items.Count > 0)
                 LogList.ScrollIntoView(LogList.Items[^1]);
         };
 

@@ -1,7 +1,8 @@
 <Window x:Class="FieldProbe.App.Views.FaceplateWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Detalhes" Width="380" SizeToContent="Height" ResizeMode="NoResize" ShowInTaskbar="False"
+        xmlns:l="clr-namespace:FieldProbe.App.Localization"
+        Title="{l:T Faceplate.Detalhes}" Width="380" SizeToContent="Height" ResizeMode="NoResize" ShowInTaskbar="False"
         WindowStartupLocation="CenterOwner" FontFamily="Segoe UI" FontSize="12.5" Background="{DynamicResource WindowBackground}"
         Foreground="{DynamicResource TextBrush}">
     <Window.Resources>
@@ -61,15 +62,15 @@
                     <RowDefinition Height="Auto" />
                     <RowDefinition Height="Auto" />
                 </Grid.RowDefinitions>
-                <TextBlock Text="Variável" Style="{StaticResource Key}" />
+                <TextBlock Text="{l:T Faceplate.Variavel}" Style="{StaticResource Key}" />
                 <TextBlock Grid.Column="1" Text="{Binding BindingText}" Style="{StaticResource Val}" FontFamily="{StaticResource MonoFont}" />
-                <TextBlock Grid.Row="1" Text="Tipo" Style="{StaticResource Key}" />
+                <TextBlock Grid.Row="1" Text="{l:T Faceplate.Tipo}" Style="{StaticResource Key}" />
                 <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding DataType}" Style="{StaticResource Val}" />
-                <TextBlock Grid.Row="2" Text="Erro" Style="{StaticResource Key}" />
+                <TextBlock Grid.Row="2" Text="{l:T Faceplate.Erro}" Style="{StaticResource Key}" />
                 <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding ErrorText}" Style="{StaticResource Val}" Foreground="{DynamicResource BadBrush}" />
             </Grid>
 
-            <Button Content="Fechar" IsCancel="True" HorizontalAlignment="Right" MinWidth="90" Margin="0,16,0,0" />
+            <Button Content="{l:T Faceplate.Fechar}" IsCancel="True" HorizontalAlignment="Right" MinWidth="90" Margin="0,16,0,0" />
         </StackPanel>
     </StackPanel>
 </Window>

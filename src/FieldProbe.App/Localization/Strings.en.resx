@@ -2147,4 +2147,19 @@ value: {1} {2}</value>
   <data name="Faceplate.Title" xml:space="preserve">
     <value>Details · {0}</value>
   </data>
+  <data name="Faceplate.Detalhes" xml:space="preserve">
+    <value>Details</value>
+  </data>
+  <data name="Faceplate.Variavel" xml:space="preserve">
+    <value>Variable</value>
+  </data>
+  <data name="Faceplate.Tipo" xml:space="preserve">
+    <value>Type</value>
+  </data>
+  <data name="Faceplate.Erro" xml:space="preserve">
+    <value>Error</value>
+  </data>
+  <data name="Faceplate.Fechar" xml:space="preserve">
+    <value>Close</value>
+  </data>
 </root>

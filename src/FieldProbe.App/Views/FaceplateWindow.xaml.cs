@@ -1,3 +1,4 @@
+using FieldProbe.App.Localization;
 using System.Windows;
 using FieldProbe.App.Hmi;
 
@@ -10,6 +11,6 @@ public partial class FaceplateWindow : Window
     {
         InitializeComponent();
         DataContext = element;
-        Title = $"Detalhes · {element.Label}";
+        Title = Loc.F("Faceplate.Title", element.Label);
     }
 }

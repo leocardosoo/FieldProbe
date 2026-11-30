@@ -4,4 +4,765 @@
   <resheader name="version"><value>2.0</value></resheader>
   <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="S7.EnderecoS7InvalidoExemplosDB1" xml:space="preserve">
+    <value>Invalid S7 address: '{0}'. Examples: DB1.DBW0, DB1.DBX0.0, MW10, M0.1, I0.0, QW2.</value>
+  </data>
+  <data name="S7.EnderecoDeBitPrecisaDo" xml:space="preserve">
+    <value>A bit address needs the bit number (0-7): '{0}'. E.g. DB1.DBX0.3</value>
+  </data>
+  <data name="S7.SomenteEnderecosDeBitX" xml:space="preserve">
+    <value>Only bit addresses (X) take '.bit': '{0}'.</value>
+  </data>
+  <data name="S7.OCLPNaoRespondeuConfira" xml:space="preserve">
+    <value>The PLC did not respond. Check IP, rack/slot and whether port 102 is open.</value>
+  </data>
+  <data name="S7.ConectadoPDUNegociadaBytes" xml:space="preserve">
+    <value>Connected · negotiated PDU: {0} bytes</value>
+  </data>
+  <data name="S7.CPUEmSTOPOPrograma" xml:space="preserve">
+    <value>CPU in STOP: the program is not running (values frozen)</value>
+  </data>
+  <data name="S7.CPUEmSTARTUPPartidaValores" xml:space="preserve">
+    <value>CPU in STARTUP: values not updated yet</value>
+  </data>
+  <data name="S7.CPUEmHOLDProgramaPausado" xml:space="preserve">
+    <value>CPU in HOLD: program paused</value>
+  </data>
+  <data name="S7.DBSemAcessoDBOtimizado" xml:space="preserve">
+    <value>DB{0} (no access: optimized or protected DB)</value>
+  </data>
+  <data name="S7.NoTIAPortalDesmarqueOptimized" xml:space="preserve">
+    <value>In TIA Portal, uncheck 'Optimized block access' in the DB properties</value>
+  </data>
+  <data name="S7.DBExisteNoCLPE" xml:space="preserve">
+    <value>DB{0} exists in the PLC and has {1} bytes.</value>
+  </data>
+  <data name="S7.DBConfiguradoNaConexaoUse" xml:space="preserve">
+    <value>DB{0} configured in the connection (use 'Find addresses...' to confirm it exists).</value>
+  </data>
+  <data name="S7.OCLPNaoInformaAs" xml:space="preserve">
+    <value>
+The PLC does not report the DB variables: click + to add them with the address and type from the TIA Portal project.</value>
+  </data>
+  <data name="S7.CliqueEmParaAdicionarVariaveis" xml:space="preserve">
+    <value>
+Click + to add variables.</value>
+  </data>
+  <data name="S7.MarcadoresM" xml:space="preserve">
+    <value>Markers (M)</value>
+  </data>
+  <data name="S7.MemoriaInternaDoProgramaM0" xml:space="preserve">
+    <value>Internal program memory (M0.0, MW10, MD20...).</value>
+  </data>
+  <data name="S7.EntradasI" xml:space="preserve">
+    <value>Inputs (I)</value>
+  </data>
+  <data name="S7.EntradasFisicasI00IW64" xml:space="preserve">
+    <value>Physical inputs (I0.0, IW64...). Writing to I does nothing: the PLC overwrites it every cycle.</value>
+  </data>
+  <data name="S7.SaidasQ" xml:space="preserve">
+    <value>Outputs (Q)</value>
+  </data>
+  <data name="S7.SaidasFisicasQ00QW64" xml:space="preserve">
+    <value>Physical outputs (Q0.0, QW64...). If the program also writes the output, the PLC overwrites it every cycle.</value>
+  </data>
+  <data name="S7.ProcurarDBs" xml:space="preserve">
+    <value>Find DBs</value>
+  </data>
+  <data name="S7.ProcuraQuaisDBsExistemNo" xml:space="preserve">
+    <value>Finds which DBs exist in the PLC and the size of each one. Range of DB numbers, e.g. 1-1000 or 1-200, 500-600. </value>
+  </data>
+  <data name="S7.AsLeiturasSaoDe1" xml:space="preserve">
+    <value>Reads are 1 byte each, in batches (up to 18 DBs per request): nothing is written and the PLC barely notices. </value>
+  </data>
+  <data name="S7.OTipoDeCadaPosicao" xml:space="preserve">
+    <value>The type of each position still comes from the TIA Portal project.</value>
+  </data>
+  <data name="S7.ConectePrimeiro" xml:space="preserve">
+    <value>Connect first.</value>
+  </data>
+  <data name="S7.ProcurandoDBsNumeros" xml:space="preserve">
+    <value>Searching DBs: {0} numbers ({1})</value>
+  </data>
+  <data name="S7.OCLPRecusouALeitura" xml:space="preserve">
+    <value>The PLC refused reading every DB: PUT/GET access seems disabled. In TIA Portal: CPU properties → Protection → 'Permit access with PUT/GET'.</value>
+  </data>
+  <data name="S7.ExisteMasRecusaLeituraDB" xml:space="preserve">
+    <value>exists, but refuses reading: optimized or protected DB</value>
+  </data>
+  <data name="S7.ExisteMasNaoPermiteLeitura" xml:space="preserve">
+    <value>exists, but does not allow reading by offset (empty or optimized)</value>
+  </data>
+  <data name="S7.BuscaConcluidaDBSLegiveis" xml:space="preserve">
+    <value>Search finished: {0} readable DB(s), {1} not accessible</value>
+  </data>
+  <data name="S7.NaoConectado" xml:space="preserve">
+    <value>Not connected.</value>
+  </data>
+  <data name="S7.Conexao" xml:space="preserve">
+    <value>Connection</value>
+  </data>
+  <data name="S7.Sessao" xml:space="preserve">
+    <value>Session</value>
+  </data>
+  <data name="S7.ConectadoTamanhoDePDUNegociado" xml:space="preserve">
+    <value>Connected · negotiated PDU size: {0} bytes</value>
+  </data>
+  <data name="S7.AcessoADados" xml:space="preserve">
+    <value>Data access</value>
+  </data>
+  <data name="S7.LeituraDoDBOKAcesso" xml:space="preserve">
+    <value>Reading DB{0} OK: PUT/GET access enabled.</value>
+  </data>
+  <data name="S7.Seguranca" xml:space="preserve">
+    <value>Security</value>
+  </data>
+  <data name="S7.OCLPAceitaLeituraEscrita" xml:space="preserve">
+    <value>The PLC accepts remote read/write without a password (PUT/GET). Protect the machine network.</value>
+  </data>
+  <data name="S7.LeituraDoDBFalhou" xml:space="preserve">
+    <value>Reading DB{0} failed: {1}</value>
+  </data>
+  <data name="S7.Estatisticas" xml:space="preserve">
+    <value>Statistics</value>
+  </data>
+  <data name="S7.NaoFoiPossivelAbrirA" xml:space="preserve">
+    <value>Could not open the diagnostics connection: {0}</value>
+  </data>
+  <data name="S7.IdentificacaoIndisponivel" xml:space="preserve">
+    <value>Identification unavailable: {0}</value>
+  </data>
+  <data name="S7.OProgramaNaoEstaRodando" xml:space="preserve">
+    <value> · the program is not running: see the diagnostic buffer below</value>
+  </data>
+  <data name="S7.EstadoDaCPU" xml:space="preserve">
+    <value>CPU state</value>
+  </data>
+  <data name="S7.ModoDeOperacao" xml:space="preserve">
+    <value>Operating mode: {0}{1}</value>
+  </data>
+  <data name="S7.NaoFoiPossivelLerO" xml:space="preserve">
+    <value>Could not read the operating mode: {0}</value>
+  </data>
+  <data name="S7.BufferDeDiagnostico" xml:space="preserve">
+    <value>Diagnostic buffer</value>
+  </data>
+  <data name="S7.NenhumEventoRetornadoPelaCPU" xml:space="preserve">
+    <value>No events returned by the CPU.</value>
+  </data>
+  <data name="S7.NaoDisponivelPorEsteCaminho" xml:space="preserve">
+    <value>Not available this way ({0}). On S7-1200/1500 the full buffer is in TIA Portal or the CPU web server.</value>
+  </data>
+  <data name="S7.ODBOuAreaNao" xml:space="preserve">
+    <value>The DB (or area) does not exist in the PLC: check the DB number in the TIA Portal project. ({0})</value>
+  </data>
+  <data name="S7.EnderecoAlemDoTamanhoDo" xml:space="preserve">
+    <value>Address beyond the DB/area size: the DB is smaller than this offset; check the offset in TIA Portal. ({0})</value>
+  </data>
+  <data name="S7.AcessoNegadoPeloCLPNo" xml:space="preserve">
+    <value>Access denied by the PLC: in TIA Portal enable 'Permit access with PUT/GET' and uncheck 'Optimized block access' on the DB. ({0})</value>
+  </data>
+  <data name="S7.ConfiraIPRackSlotS7" xml:space="preserve">
+    <value>{0}. Check IP, rack/slot (S7-300: 0/2 · S7-1200/1500: 0/1) and whether port 102 is open.</value>
+  </data>
+  <data name="S7.SiemensS7ISOOnTCP" xml:space="preserve">
+    <value>Siemens S7 (ISO-on-TCP) for S7-200/300/400/1200/1500.</value>
+  </data>
+  <data name="S7.DB1DBW0INTDB1DBD4" xml:space="preserve">
+    <value>DB1.DBW0 (INT), DB1.DBD4 (REAL), DB1.DBX0.0 (BOOL), MW10, M0.1, I0.0, QW2 · S7 String: DBB address + String type + Len. = maximum length</value>
+  </data>
+  <data name="S7.S7120015001S7" xml:space="preserve">
+    <value>S7-1200/1500: 1 · S7-300: 2 · S7-400: depends on the hardware.</value>
+  </data>
+  <data name="S7.DBsNaArvore" xml:space="preserve">
+    <value>DBs in the tree</value>
+  </data>
+  <data name="S7.OpcionalPreenchidoPeloProcurarEnderecos" xml:space="preserve">
+    <value>Optional. Filled in by 'Find addresses...' or when adding a variable. E.g. 1, 10, 100</value>
+  </data>
+  <data name="S7.ReconexaoAutomatica" xml:space="preserve">
+    <value>Automatic reconnection</value>
+  </data>
+  <data name="S7.Versao" xml:space="preserve">
+    <value>Version</value>
+  </data>
+  <data name="S7.DeveriaSer3" xml:space="preserve">
+    <value>{0} (should be 3)</value>
+  </data>
+  <data name="S7.Reservado" xml:space="preserve">
+    <value>Reserved</value>
+  </data>
+  <data name="S7.Sempre0" xml:space="preserve">
+    <value>always 0</value>
+  </data>
+  <data name="S7.ComprimentoTotal" xml:space="preserve">
+    <value>Total length</value>
+  </data>
+  <data name="S7.OPacoteInteiroIncluindoEste" xml:space="preserve">
+    <value>the whole packet, including this header</value>
+  </data>
+  <data name="S7.OTPKTDizBytesMas" xml:space="preserve">
+    <value>TPKT says {0} bytes, but the packet has {1}.</value>
+  </data>
+  <data name="S7.ComprimentoDoCOTP" xml:space="preserve">
+    <value>COTP length</value>
+  </data>
+  <data name="S7.BytesDoCOTPDepoisDeste" xml:space="preserve">
+    <value>COTP bytes after this field</value>
+  </data>
+  <data name="S7.TipoDePDU" xml:space="preserve">
+    <value>PDU type</value>
+  </data>
+  <data name="S7.0xE0CRPedidoDeConexao" xml:space="preserve">
+    <value>0xE0 (CR · connection request)</value>
+  </data>
+  <data name="S7.0xD0CCConexaoAceita" xml:space="preserve">
+    <value>0xD0 (CC · connection confirmed)</value>
+  </data>
+  <data name="S7.0xF0DTDados" xml:space="preserve">
+    <value>0xF0 (DT · data)</value>
+  </data>
+  <data name="S7.0x80DRDesconexao" xml:space="preserve">
+    <value>0x80 (DR · disconnect)</value>
+  </data>
+  <data name="S7.0x70ERErro" xml:space="preserve">
+    <value>0x70 (ER · error)</value>
+  </data>
+  <data name="S7.ReferenciaDeDestino" xml:space="preserve">
+    <value>Destination reference</value>
+  </data>
+  <data name="S7.ReferenciaDeOrigem" xml:space="preserve">
+    <value>Source reference</value>
+  </data>
+  <data name="S7.Classe" xml:space="preserve">
+    <value>Class</value>
+  </data>
+  <data name="S7.TamanhoDoTPDU" xml:space="preserve">
+    <value>TPDU size</value>
+  </data>
+  <data name="S7.TSAPDeOrigem" xml:space="preserve">
+    <value>Source TSAP</value>
+  </data>
+  <data name="S7.TSAPDeDestino" xml:space="preserve">
+    <value>Destination TSAP</value>
+  </data>
+  <data name="S7.Parametro0x" xml:space="preserve">
+    <value>Parameter 0x{0:X2}</value>
+  </data>
+  <data name="S7.Codigo" xml:space="preserve">
+    <value> · code</value>
+  </data>
+  <data name="S7.Tamanho" xml:space="preserve">
+    <value> · length</value>
+  </data>
+  <data name="S7.TipoRackSlot" xml:space="preserve">
+    <value>type {0} · rack {1} / slot {2}</value>
+  </data>
+  <data name="S7.COTPConnectionRequestPedindoConexao" xml:space="preserve">
+    <value>COTP Connection Request · asking the CPU for a connection (rack/slot in the destination TSAP)</value>
+  </data>
+  <data name="S7.COTPConnectionConfirmACPU" xml:space="preserve">
+    <value>COTP Connection Confirm · the CPU accepted the connection</value>
+  </data>
+  <data name="S7.DadosDoCOTP" xml:space="preserve">
+    <value>COTP data</value>
+  </data>
+  <data name="S7.Desconexao" xml:space="preserve">
+    <value>disconnect</value>
+  </data>
+  <data name="S7.NumeroDoTPDUEOT" xml:space="preserve">
+    <value>TPDU number / EOT</value>
+  </data>
+  <data name="S7.0xUltimoFragmento" xml:space="preserve">
+    <value>0x{0:X2} (last fragment)</value>
+  </data>
+  <data name="S7.0xHaMaisFragmentos" xml:space="preserve">
+    <value>0x{0:X2} (more fragments follow)</value>
+  </data>
+  <data name="S7.COTPDTSemDados" xml:space="preserve">
+    <value>COTP DT without data</value>
+  </data>
+  <data name="S7.S7commCabecalho" xml:space="preserve">
+    <value>S7comm · header</value>
+  </data>
+  <data name="S7.0xNaoES7commClassico" xml:space="preserve">
+    <value>0x{0:X2} (not classic S7comm)</value>
+  </data>
+  <data name="S7.TipoDeMensagemROSCTR" xml:space="preserve">
+    <value>Message type (ROSCTR)</value>
+  </data>
+  <data name="S7.1JobPedido" xml:space="preserve">
+    <value>1 (Job · request)</value>
+  </data>
+  <data name="S7.3AckDataRespostaCom" xml:space="preserve">
+    <value>3 (Ack_Data · response with data)</value>
+  </data>
+  <data name="S7.7UserdataFuncoesDeSistema" xml:space="preserve">
+    <value>7 (Userdata · system/diagnostic functions)</value>
+  </data>
+  <data name="S7.ReferenciaDoPDU" xml:space="preserve">
+    <value>PDU reference</value>
+  </data>
+  <data name="S7.ARespostaVoltaComO" xml:space="preserve">
+    <value>the response comes back with the same number</value>
+  </data>
+  <data name="S7.TamanhoDosParametros" xml:space="preserve">
+    <value>Parameter length</value>
+  </data>
+  <data name="S7.TamanhoDosDados" xml:space="preserve">
+    <value>Data length</value>
+  </data>
+  <data name="S7.ClasseDeErro" xml:space="preserve">
+    <value>Error class</value>
+  </data>
+  <data name="S7.0SemErro" xml:space="preserve">
+    <value>0 (no error)</value>
+  </data>
+  <data name="S7.CodigoDeErro" xml:space="preserve">
+    <value>Error code</value>
+  </data>
+  <data name="S7.ACPURespondeuComErro" xml:space="preserve">
+    <value>The CPU answered with an error: {0}.</value>
+  </data>
+  <data name="S7.S7commSemParametros" xml:space="preserve">
+    <value>S7comm · no parameters</value>
+  </data>
+  <data name="S7.S7commParametros" xml:space="preserve">
+    <value>S7comm · parameters</value>
+  </data>
+  <data name="S7.Funcao" xml:space="preserve">
+    <value>Function</value>
+  </data>
+  <data name="S7.0x04ReadVarLerVariaveis" xml:space="preserve">
+    <value>0x04 (Read Var · read variables)</value>
+  </data>
+  <data name="S7.0x05WriteVarEscreverVariaveis" xml:space="preserve">
+    <value>0x05 (Write Var · write variables)</value>
+  </data>
+  <data name="S7.0x28PLCControlExRUN" xml:space="preserve">
+    <value>0x28 (PLC control · e.g. RUN)</value>
+  </data>
+  <data name="S7.MaxPedidosParalelosChamador" xml:space="preserve">
+    <value>Max. parallel requests (calling)</value>
+  </data>
+  <data name="S7.MaxPedidosParalelosChamado" xml:space="preserve">
+    <value>Max. parallel requests (called)</value>
+  </data>
+  <data name="S7.TamanhoDoPDU" xml:space="preserve">
+    <value>PDU size</value>
+  </data>
+  <data name="S7.MaiorPacoteS7QueOs" xml:space="preserve">
+    <value>largest S7 packet both sides accept (S7-1200: 240 or 480)</value>
+  </data>
+  <data name="S7.S7SetupCommunicationPedindoPDU" xml:space="preserve">
+    <value>S7 Setup Communication · requesting a {0}-byte PDU</value>
+  </data>
+  <data name="S7.S7SetupCommunicationCPUAceitou" xml:space="preserve">
+    <value>S7 Setup Communication · CPU accepted a {0}-byte PDU</value>
+  </data>
+  <data name="S7.QuantidadeDeItens" xml:space="preserve">
+    <value>Item count</value>
+  </data>
+  <data name="S7.S7commDados" xml:space="preserve">
+    <value>S7comm · data</value>
+  </data>
+  <data name="S7.ItemResultado" xml:space="preserve">
+    <value>Item {0} · result</value>
+  </data>
+  <data name="S7.ItemByte" xml:space="preserve">
+    <value>item {0} (byte {1}): {2}</value>
+  </data>
+  <data name="S7.ItemTipoDeTransporte" xml:space="preserve">
+    <value>Item {0} · transport type</value>
+  </data>
+  <data name="S7.ItemTamanho" xml:space="preserve">
+    <value>Item {0} · length</value>
+  </data>
+  <data name="S7.ItemValor" xml:space="preserve">
+    <value>Item {0} · value</value>
+  </data>
+  <data name="S7.Preenchimento" xml:space="preserve">
+    <value>Padding</value>
+  </data>
+  <data name="S7.AlinhaOProximoItemEm" xml:space="preserve">
+    <value>aligns the next item on an even byte</value>
+  </data>
+  <data name="S7.ErroNo" xml:space="preserve">
+    <value>Error in {0}</value>
+  </data>
+  <data name="S7.EMaisItemNsCom" xml:space="preserve">
+    <value>… and {0} more item(s) with errors (see the 'result' fields in the S7comm · data section).</value>
+  </data>
+  <data name="S7.S7RespostaComItemNs" xml:space="preserve">
+    <value>S7 {0} · response with {1} item(s){2}</value>
+  </data>
+  <data name="S7.S7ItemNs" xml:space="preserve">
+    <value>S7 {0} · {1} item(s): {2}{3}</value>
+  </data>
+  <data name="S7.S7ConfirmacaoDeItemNs" xml:space="preserve">
+    <value>S7 {0} · acknowledgment of {1} item(s)</value>
+  </data>
+  <data name="S7.Parametros" xml:space="preserve">
+    <value>Parameters</value>
+  </data>
+  <data name="S7.S7commFuncao0x" xml:space="preserve">
+    <value>S7comm · function 0x{0:X2}</value>
+  </data>
+  <data name="S7.Especificacao" xml:space="preserve">
+    <value>{0} · specification</value>
+  </data>
+  <data name="S7.0x12Variavel" xml:space="preserve">
+    <value>0x12 (variable)</value>
+  </data>
+  <data name="S7.TamanhoDoItem" xml:space="preserve">
+    <value>{0} · item length</value>
+  </data>
+  <data name="S7.Sintaxe" xml:space="preserve">
+    <value>{0} · syntax</value>
+  </data>
+  <data name="S7.0x10S7ANYAreaEndereco" xml:space="preserve">
+    <value>0x10 (S7ANY: area + address)</value>
+  </data>
+  <data name="S7.Endereco" xml:space="preserve">
+    <value>{0} · address</value>
+  </data>
+  <data name="S7.Tipo" xml:space="preserve">
+    <value>{0} · type</value>
+  </data>
+  <data name="S7.Quantidade" xml:space="preserve">
+    <value>{0} · quantity</value>
+  </data>
+  <data name="S7.NumeroDoDB" xml:space="preserve">
+    <value>{0} · DB number</value>
+  </data>
+  <data name="S7.0NaoEDB" xml:space="preserve">
+    <value>0 (not a DB)</value>
+  </data>
+  <data name="S7.Area" xml:space="preserve">
+    <value>{0} · area</value>
+  </data>
+  <data name="S7.BitByte" xml:space="preserve">
+    <value>bit {0} = byte {1}.{2}</value>
+  </data>
+  <data name="S7.Area0x" xml:space="preserve">
+    <value>area 0x{0:X2}</value>
+  </data>
+  <data name="S7.S7commParametrosUserdata" xml:space="preserve">
+    <value>S7comm · parameters (Userdata)</value>
+  </data>
+  <data name="S7.CabecalhoDeParametros" xml:space="preserve">
+    <value>Parameter header</value>
+  </data>
+  <data name="S7.000112ParametrosDe" xml:space="preserve">
+    <value>00 01 12 = Userdata parameters</value>
+  </data>
+  <data name="S7.Tamanho2" xml:space="preserve">
+    <value>Length</value>
+  </data>
+  <data name="S7.Metodo" xml:space="preserve">
+    <value>Method</value>
+  </data>
+  <data name="S7.0x11Pedido" xml:space="preserve">
+    <value>0x11 (request)</value>
+  </data>
+  <data name="S7.0x12Resposta" xml:space="preserve">
+    <value>0x12 (response)</value>
+  </data>
+  <data name="S7.TipoGrupoDeFuncao" xml:space="preserve">
+    <value>Type / function group</value>
+  </data>
+  <data name="S7.Pedido" xml:space="preserve">
+    <value>request</value>
+  </data>
+  <data name="S7.Resposta" xml:space="preserve">
+    <value>response</value>
+  </data>
+  <data name="S7.ModoDeProgramacao" xml:space="preserve">
+    <value>programming mode</value>
+  </data>
+  <data name="S7.DadosCiclicos" xml:space="preserve">
+    <value>cyclic data</value>
+  </data>
+  <data name="S7.CPUSZLEDiagnostico" xml:space="preserve">
+    <value>CPU (SZL and diagnostics)</value>
+  </data>
+  <data name="S7.Seguranca2" xml:space="preserve">
+    <value>security</value>
+  </data>
+  <data name="S7.Relogio" xml:space="preserve">
+    <value>clock</value>
+  </data>
+  <data name="S7.Subfuncao" xml:space="preserve">
+    <value>Subfunction</value>
+  </data>
+  <data name="S7.0x01ReadSZLLerLista" xml:space="preserve">
+    <value>0x01 (Read SZL · read system status list)</value>
+  </data>
+  <data name="S7.Sequencia" xml:space="preserve">
+    <value>Sequence</value>
+  </data>
+  <data name="S7.RestanteDosParametros" xml:space="preserve">
+    <value>Remaining parameters</value>
+  </data>
+  <data name="S7.S7UserdataSemDados" xml:space="preserve">
+    <value>S7 Userdata · no data</value>
+  </data>
+  <data name="S7.S7commDadosUserdata" xml:space="preserve">
+    <value>S7comm · data (Userdata)</value>
+  </data>
+  <data name="S7.Resultado" xml:space="preserve">
+    <value>Result</value>
+  </data>
+  <data name="S7.TipoDeTransporte" xml:space="preserve">
+    <value>Transport type</value>
+  </data>
+  <data name="S7.Dados" xml:space="preserve">
+    <value>Data</value>
+  </data>
+  <data name="S7.S7UserdataGrupoSubfuncao0x" xml:space="preserve">
+    <value>S7 Userdata · group {0}, subfunction 0x{1:X2}</value>
+  </data>
+  <data name="S7.IDDaSZL" xml:space="preserve">
+    <value>SZL ID</value>
+  </data>
+  <data name="S7.Indice" xml:space="preserve">
+    <value>Index</value>
+  </data>
+  <data name="S7.S7ReadSZLPedidoDa" xml:space="preserve">
+    <value>S7 Read SZL · request for SZL 0x{0:X4} ({1}), index 0x{2:X4}</value>
+  </data>
+  <data name="S7.TamanhoDeCadaRegistro" xml:space="preserve">
+    <value>Size of each record</value>
+  </data>
+  <data name="S7.QuantidadeDeRegistros" xml:space="preserve">
+    <value>Record count</value>
+  </data>
+  <data name="S7.Registro" xml:space="preserve">
+    <value>Record {0}</value>
+  </data>
+  <data name="S7.S7ReadSZLRespostaDa" xml:space="preserve">
+    <value>S7 Read SZL · response for SZL 0x{0:X4} ({1}), {2} record(s)</value>
+  </data>
+  <data name="S7.IdentificacaoDoModuloCodigoDe" xml:space="preserve">
+    <value>module identification: order number and firmware</value>
+  </data>
+  <data name="S7.IdentificacaoNomeNumeroDeSerie" xml:space="preserve">
+    <value>identification: name, serial number</value>
+  </data>
+  <data name="S7.ModoDeOperacaoDaCPU" xml:space="preserve">
+    <value>CPU operating mode (RUN/STOP)</value>
+  </data>
+  <data name="S7.EstadoDeComunicacaoProtecao" xml:space="preserve">
+    <value>communication/protection status</value>
+  </data>
+  <data name="S7.LEDsDaCPU" xml:space="preserve">
+    <value>CPU LEDs</value>
+  </data>
+  <data name="S7.BufferDeDiagnostico2" xml:space="preserve">
+    <value>diagnostic buffer</value>
+  </data>
+  <data name="S7.ListaDeEstadoDoSistema" xml:space="preserve">
+    <value>system status list</value>
+  </data>
+  <data name="S7.0x00ReservadoPedido" xml:space="preserve">
+    <value>0x00 (reserved/request)</value>
+  </data>
+  <data name="S7.0x01ErroDeHardware" xml:space="preserve">
+    <value>0x01 (hardware error)</value>
+  </data>
+  <data name="S7.0x03AcessoNegadoDBOtimizado" xml:space="preserve">
+    <value>0x03 (access denied: optimized DB or PUT/GET disabled)</value>
+  </data>
+  <data name="S7.0x05EnderecoAlemDoTamanho" xml:space="preserve">
+    <value>0x05 (address beyond the DB/area size)</value>
+  </data>
+  <data name="S7.0x06TipoDeDadoNao" xml:space="preserve">
+    <value>0x06 (data type not supported)</value>
+  </data>
+  <data name="S7.0x07TipoDeDadoInconsistente" xml:space="preserve">
+    <value>0x07 (inconsistent data type)</value>
+  </data>
+  <data name="S7.0x0AObjetoNaoExisteDB" xml:space="preserve">
+    <value>0x0A (object does not exist: DB not present)</value>
+  </data>
+  <data name="S7.0x00Nenhum" xml:space="preserve">
+    <value>0x00 (none)</value>
+  </data>
+  <data name="S7.0x03BITTamanhoEmBits" xml:space="preserve">
+    <value>0x03 (BIT, length in bits)</value>
+  </data>
+  <data name="S7.0x04BYTEWORDDWORDTamanho" xml:space="preserve">
+    <value>0x04 (BYTE/WORD/DWORD, length in bits)</value>
+  </data>
+  <data name="S7.0x05INTEGERTamanhoEmBits" xml:space="preserve">
+    <value>0x05 (INTEGER, length in bits)</value>
+  </data>
+  <data name="S7.0x09OCTETSTRINGTamanhoEm" xml:space="preserve">
+    <value>0x09 (OCTET STRING, length in bytes)</value>
+  </data>
+  <data name="S7.ErroNaAplicacao" xml:space="preserve">
+    <value>application error</value>
+  </data>
+  <data name="S7.ErroNoObjeto" xml:space="preserve">
+    <value>object error</value>
+  </data>
+  <data name="S7.SemRecursos" xml:space="preserve">
+    <value>no resources</value>
+  </data>
+  <data name="S7.ErroDeServico" xml:space="preserve">
+    <value>service error</value>
+  </data>
+  <data name="S7.ErroDeFornecimento" xml:space="preserve">
+    <value>supply error</value>
+  </data>
+  <data name="S7.ErroDeAcesso" xml:space="preserve">
+    <value>access error</value>
+  </data>
+  <data name="S7.Classe0x" xml:space="preserve">
+    <value>class 0x{0:X2}</value>
+  </data>
+  <data name="S7.S7Basico" xml:space="preserve">
+    <value>basic S7</value>
+  </data>
+  <data name="S7.ComErro" xml:space="preserve">
+    <value>, {0} with errors</value>
+  </data>
+  <data name="S7.Nome" xml:space="preserve">
+    <value>name '{0}'</value>
+  </data>
+  <data name="S7.ACPUNaoForneceuA" xml:space="preserve">
+    <value>The CPU did not provide SZL 0x{0:X4} (code 0x{1:X2}{2}).</value>
+  </data>
+  <data name="S7.ACPURecusouAConexao" xml:space="preserve">
+    <value>The CPU refused the connection on rack {0} / slot {1}.</value>
+  </data>
+  <data name="S7.RespostaInesperadaAoSetupCommunication" xml:space="preserve">
+    <value>Unexpected response to Setup Communication.</value>
+  </data>
+  <data name="S7.STARTUPPartida" xml:space="preserve">
+    <value>STARTUP</value>
+  </data>
+  <data name="S7.Desconhecido" xml:space="preserve">
+    <value>unknown</value>
+  </data>
+  <data name="S7.ReadVarTesteDeDB" xml:space="preserve">
+    <value>Read Var · test of {0} DB(s)</value>
+  </data>
+  <data name="S7.RespostaS7InesperadaAoRead" xml:space="preserve">
+    <value>Unexpected S7 response to Read Var.</value>
+  </data>
+  <data name="S7.OCLPRecusouALeitura2" xml:space="preserve">
+    <value>The PLC refused the read (S7 error class 0x{0:X2}, code 0x{1:X2}): PUT/GET access may be disabled.</value>
+  </data>
+  <data name="S7.RespostaReadVarIncompleta" xml:space="preserve">
+    <value>Incomplete Read Var response.</value>
+  </data>
+  <data name="S7.ReadSZL0xIndice0x" xml:space="preserve">
+    <value>Read SZL 0x{0:X4} index 0x{1:X4}</value>
+  </data>
+  <data name="S7.RespostaS7Inesperada" xml:space="preserve">
+    <value>Unexpected S7 response.</value>
+  </data>
+  <data name="S7.RespostaDeSZLSemDados" xml:space="preserve">
+    <value>SZL response without data.</value>
+  </data>
+  <data name="S7.ConexaoDeDiagnosticoNaoAberta" xml:space="preserve">
+    <value>Diagnostics connection not open.</value>
+  </data>
+  <data name="S7.TPKTInvalido" xml:space="preserve">
+    <value>Invalid TPKT.</value>
+  </data>
+  <data name="S7.RespostaBytes" xml:space="preserve">
+    <value>Response ({0} bytes)</value>
+  </data>
+  <data name="S7.InicioDeBlocoDeOrganizacao" xml:space="preserve">
+    <value>Organization block (OB) start</value>
+  </data>
+  <data name="S7.ErroSincronoProgramacaoOuAcesso" xml:space="preserve">
+    <value>Synchronous error (programming or access)</value>
+  </data>
+  <data name="S7.ErroDiagnosticoDeModuloEntrando" xml:space="preserve">
+    <value>Module error/diagnostic (incoming)</value>
+  </data>
+  <data name="S7.ErroDiagnosticoDeModuloSaindo" xml:space="preserve">
+    <value>Module error/diagnostic (outgoing)</value>
+  </data>
+  <data name="S7.MudancaDeModoDaCPU" xml:space="preserve">
+    <value>CPU mode change / STOP</value>
+  </data>
+  <data name="S7.MensagemDeModoDeOperacao" xml:space="preserve">
+    <value>Operating mode message</value>
+  </data>
+  <data name="S7.EventoDeComunicacao" xml:space="preserve">
+    <value>Communication event</value>
+  </data>
+  <data name="S7.EventoDeSistemaHF" xml:space="preserve">
+    <value>H/F system event</value>
+  </data>
+  <data name="S7.DiagnosticoDeModulo" xml:space="preserve">
+    <value>Module diagnostic</value>
+  </data>
+  <data name="S7.EventoDefinidoPeloUsuario" xml:space="preserve">
+    <value>User-defined event</value>
+  </data>
+  <data name="S7.Evento" xml:space="preserve">
+    <value>Event</value>
+  </data>
+  <data name="S7.ID0xVejaOTexto" xml:space="preserve">
+    <value>{0} · ID 0x{1:X4} (see the full text in the TIA Portal diagnostic buffer)</value>
+  </data>
+  <data name="S7.DdMMYyyyHHMm" xml:space="preserve">
+    <value>yyyy-MM-dd HH:mm:ss</value>
+  </data>
+  <data name="S7.SemData" xml:space="preserve">
+    <value>no date</value>
+  </data>
+  <data name="S7.ListaNaoDisponivelNestaCPU" xml:space="preserve">
+    <value>: list not available on this CPU</value>
+  </data>
+  <data name="S7.Area.Q" xml:space="preserve">
+    <value>Q (outputs)</value>
+  </data>
+  <data name="S7.Ev.StopToStartup" xml:space="preserve">
+    <value>Mode change: STOP → STARTUP</value>
+  </data>
+  <data name="S7.Ev.StartupToRun" xml:space="preserve">
+    <value>Mode change: STARTUP → RUN</value>
+  </data>
+  <data name="S7.Ev.StopSwitch" xml:space="preserve">
+    <value>STOP by the CPU mode switch/button</value>
+  </data>
+  <data name="S7.Ev.StopPg" xml:space="preserve">
+    <value>STOP by PG command (TIA Portal/STEP 7) or by the STOP instruction</value>
+  </data>
+  <data name="S7.Ev.MemResetPg" xml:space="preserve">
+    <value>Memory reset started by the PG</value>
+  </data>
+  <data name="S7.Ev.MemResetAuto" xml:space="preserve">
+    <value>Automatic memory reset (retentive data lost at power-up)</value>
+  </data>
+  <data name="S7.Ev.StopProgError" xml:space="preserve">
+    <value>STOP due to programming error (error OB missing or not handled)</value>
+  </data>
+  <data name="S7.Ev.StopIoError" xml:space="preserve">
+    <value>STOP due to I/O access error (error OB missing or not handled)</value>
+  </data>
+  <data name="S7.Ev.StopCycle" xml:space="preserve">
+    <value>STOP due to cycle time error (watchdog)</value>
+  </data>
+  <data name="S7.Ev.Bcd" xml:space="preserve">
+    <value>Programming error: invalid BCD conversion</value>
+  </data>
+  <data name="S7.Ev.AreaRead" xml:space="preserve">
+    <value>Programming error: area out of range on read</value>
+  </data>
+  <data name="S7.Ev.AreaWrite" xml:space="preserve">
+    <value>Programming error: area out of range on write</value>
+  </data>
+  <data name="S7.Ev.IoRead" xml:space="preserve">
+    <value>I/O access error on read (module missing or faulty)</value>
+  </data>
+  <data name="S7.Ev.IoWrite" xml:space="preserve">
+    <value>I/O access error on write (module missing or faulty)</value>
+  </data>
 </root>

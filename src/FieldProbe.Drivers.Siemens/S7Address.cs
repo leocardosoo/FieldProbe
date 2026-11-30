@@ -53,17 +53,17 @@ public sealed record S7Address(S7Area Area, int Db, int ByteOffset, int Bit, cha
             return Build(kind, 0, Int(area.Groups[3].Value), area.Groups[4], size, text);
         }
 
-        throw new FormatException($"Endereço S7 inválido: '{text}'. Exemplos: DB1.DBW0, DB1.DBX0.0, MW10, M0.1, I0.0, QW2.");
+        throw new FormatException(R.F("S7.EnderecoS7InvalidoExemplosDB1", text));
     }
 
     private static S7Address Build(S7Area area, int db, int offset, Group bitGroup, char size, string original)
     {
         if (size == 'X')
         {
-            if (!bitGroup.Success) throw new FormatException($"Endereço de bit precisa do número do bit (0-7): '{original}'. Ex.: DB1.DBX0.3");
+            if (!bitGroup.Success) throw new FormatException(R.F("S7.EnderecoDeBitPrecisaDo", original));
             return new S7Address(area, db, offset, Int(bitGroup.Value), 'X');
         }
-        if (bitGroup.Success) throw new FormatException($"Somente endereços de bit (X) levam '.bit': '{original}'.");
+        if (bitGroup.Success) throw new FormatException(R.F("S7.SomenteEnderecosDeBitX", original));
         return new S7Address(area, db, offset, 0, size);
     }
 

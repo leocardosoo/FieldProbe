@@ -54,7 +54,7 @@ public sealed class S7Driver : DriverBase, IDiagnosticsProvider, IAddressScanner
         catch (OperationCanceledException) when (!ct.IsCancellationRequested)
         {
             plc.Close();
-            throw new TimeoutException("O CLP não respondeu. Confira IP, rack/slot e se a porta 102 está liberada.");
+            throw new TimeoutException(R.T("S7.OCLPNaoRespondeuConfira"));
         }
         catch (Exception ex)
         {
@@ -63,7 +63,7 @@ public sealed class S7Driver : DriverBase, IDiagnosticsProvider, IAddressScanner
         }
 
         _plc = plc;
-        OnTrace($"Conectado · PDU negociada: {plc.MaxPDUSize} bytes", FrameDirection.Rx);
+        OnTrace(R.F("S7.ConectadoPDUNegociadaBytes", plc.MaxPDUSize), FrameDirection.Rx);
     }
 
     protected override async Task CloseAsync()
@@ -90,9 +90,9 @@ public sealed class S7Driver : DriverBase, IDiagnosticsProvider, IAddressScanner
 
             return await _health.ReadCpuModeAsync(ct).ConfigureAwait(false) switch
             {
-                S7CpuMode.Stop => "CPU em STOP: o programa não está rodando (valores congelados)",
-                S7CpuMode.Startup => "CPU em STARTUP (partida): valores ainda não atualizados",
-                S7CpuMode.Hold => "CPU em HOLD: programa pausado",
+                S7CpuMode.Stop => R.T("S7.CPUEmSTOPOPrograma"),
+                S7CpuMode.Startup => R.T("S7.CPUEmSTARTUPPartidaValores"),
+                S7CpuMode.Hold => R.T("S7.CPUEmHOLDProgramaPausado"),
                 _ => null
             };
         }
@@ -123,7 +123,7 @@ public sealed class S7Driver : DriverBase, IDiagnosticsProvider, IAddressScanner
             .Distinct()
             .ToList();
 
-        // Resultado de "Procurar DBs": tamanho de cada DB e DBs que existem mas recusam leitura
+        // Resultado de R.T("S7.ProcurarDBs"): tamanho de cada DB e DBs que existem mas recusam leitura
         var sizes = ParseSizes(Settings?.GetOption("DbSizes", string.Empty) ?? string.Empty);
         var locked = (Settings?.GetOption("DbLocked", string.Empty) ?? string.Empty)
             .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
@@ -136,10 +136,10 @@ public sealed class S7Driver : DriverBase, IDiagnosticsProvider, IAddressScanner
         {
             if (locked.Contains(db))
             {
-                roots.Add(new TagNode($"DB{db} (sem acesso: DB otimizado ou protegido)")
+                roots.Add(new TagNode(R.F("S7.DBSemAcessoDBOtimizado", db))
                 {
                     Key = $"DB{db}",
-                    Description = "No TIA Portal, desmarque 'Optimized block access' nas propriedades do DB"
+                    Description = R.T("S7.NoTIAPortalDesmarqueOptimized")
                 });
                 continue;
             }
@@ -151,9 +151,9 @@ public sealed class S7Driver : DriverBase, IDiagnosticsProvider, IAddressScanner
                 CustomFolder = $"DB{db}",
                 AddressHint = $"DB{db}.DBD0",
                 Description = (sizes.ContainsKey(db)
-                        ? $"DB{db} existe no CLP e tem {size} bytes."
-                        : $"DB{db} configurado na conexão (use 'Procurar endereços...' para confirmar se existe).") +
-                    "\nO CLP não informa as variáveis do DB: clique em + para adicionar com o endereço e o tipo do projeto do TIA Portal."
+                        ? R.F("S7.DBExisteNoCLPE", db, size)
+                        : R.F("S7.DBConfiguradoNaConexaoUse", db)) +
+                    R.T("S7.OCLPNaoInformaAs")
             };
             CustomTags.AddTo(folder, custom);
             roots.Add(folder);
@@ -161,14 +161,14 @@ public sealed class S7Driver : DriverBase, IDiagnosticsProvider, IAddressScanner
 
         TagNode Area(string name, string key, string hint, string description)
         {
-            var area = new TagNode(name) { CustomFolder = key, AddressHint = hint, Description = description + "\nClique em + para adicionar variáveis." };
+            var area = new TagNode(name) { CustomFolder = key, AddressHint = hint, Description = description + R.T("S7.CliqueEmParaAdicionarVariaveis") };
             CustomTags.AddTo(area, custom);
             return area;
         }
 
-        roots.Add(Area("Marcadores (M)", "M", "M0.0", "Memória interna do programa (M0.0, MW10, MD20...)."));
-        roots.Add(Area("Entradas (I)", "I", "I0.0", "Entradas físicas (I0.0, IW64...). Escrever em I não adianta: o CLP sobrescreve a cada ciclo."));
-        roots.Add(Area("Saídas (Q)", "Q", "Q0.0", "Saídas físicas (Q0.0, QW64...). Se o programa também escreve na saída, o CLP sobrescreve a cada ciclo."));
+        roots.Add(Area(R.T("S7.MarcadoresM"), "M", "M0.0", R.T("S7.MemoriaInternaDoProgramaM0")));
+        roots.Add(Area(R.T("S7.EntradasI"), "I", "I0.0", R.T("S7.EntradasFisicasI00IW64")));
+        roots.Add(Area(R.T("S7.SaidasQ"), "Q", "Q0.0", R.T("S7.SaidasFisicasQ00QW64")));
 
         return Task.FromResult<IReadOnlyList<TagNode>>(roots);
     }
@@ -212,24 +212,24 @@ public sealed class S7Driver : DriverBase, IDiagnosticsProvider, IAddressScanner
 
     // ===================== Procurar DBs =====================
 
-    public string AddressScanTitle => "Procurar DBs";
+    public string AddressScanTitle => R.T("S7.ProcurarDBs");
 
     public string AddressScanHelp =>
-        "Procura quais DBs existem no CLP e o tamanho de cada um. Faixa de números de DB, ex.: 1-1000 ou 1-200, 500-600. " +
-        "As leituras são de 1 byte, em lote (até 18 DBs por pedido): nada é escrito e o CLP quase não sente. " +
-        "O tipo de cada posição continua vindo do projeto do TIA Portal.";
+        R.T("S7.ProcuraQuaisDBsExistemNo") +
+        R.T("S7.AsLeiturasSaoDe1") +
+        R.T("S7.OTipoDeCadaPosicao");
 
     public string DefaultScanRange => "1-1000";
 
     public async Task ScanAddressesAsync(string range, IProgress<double>? progress, Action<AddressBlock> onFound, CancellationToken ct)
     {
-        var s = Settings ?? throw new InvalidOperationException("Conecte primeiro.");
+        var s = Settings ?? throw new InvalidOperationException(R.T("S7.ConectePrimeiro"));
         var numbers = AddressRangeParser.Parse(range, 1, 65535, 10000)
             .SelectMany(r => Enumerable.Range(r.Start, r.Count))
             .Distinct()
             .ToList();
 
-        OnTrace($"Procurando DBs: {numbers.Count} números ({range})", FrameDirection.Tx);
+        OnTrace(R.F("S7.ProcurandoDBsNumeros", numbers.Count, range), FrameDirection.Tx);
         await using var system = await S7SystemClient.ConnectAsync(s.Host, s.Port > 0 ? s.Port : 102,
             s.GetIntOption("Rack", 0), s.GetIntOption("Slot", 1), s.TimeoutMs, ct,
             (direction, data, description) => OnFrame(direction, data, description)).ConfigureAwait(false);
@@ -256,12 +256,12 @@ public sealed class S7Driver : DriverBase, IDiagnosticsProvider, IAddressScanner
 
         if (readable.Count == 0 && empty.Count == 0 && denied.Count == numbers.Count && numbers.Count >= 5)
             throw new InvalidOperationException(
-                "O CLP recusou a leitura de todos os DBs: o acesso PUT/GET parece desabilitado. No TIA Portal: Propriedades da CPU → Proteção → 'Permit access with PUT/GET'.");
+                R.T("S7.OCLPRecusouALeitura"));
 
         foreach (var db in denied)
-            onFound(new AddressBlock("DB", db, 0, $"DB{db}", "existe, mas recusa leitura: DB otimizado ou protegido", false));
+            onFound(new AddressBlock("DB", db, 0, $"DB{db}", R.T("S7.ExisteMasRecusaLeituraDB"), false));
         foreach (var db in empty)
-            onFound(new AddressBlock("DB", db, 0, $"DB{db}", "existe, mas não permite leitura por offset (vazio ou otimizado)", false));
+            onFound(new AddressBlock("DB", db, 0, $"DB{db}", R.T("S7.ExisteMasNaoPermiteLeitura"), false));
 
         // 2ª etapa: tamanho de cada DB legível (busca binária, todos os DBs juntos em cada rodada)
         var low = readable.ToDictionary(db => db, _ => 0);        // último offset que leu
@@ -290,7 +290,7 @@ public sealed class S7Driver : DriverBase, IDiagnosticsProvider, IAddressScanner
             onFound(new AddressBlock("DB", db, low[db] + 1, $"DB{db}", $"{low[db] + 1} bytes", true));
 
         progress?.Report(1.0);
-        OnTrace($"Busca concluída: {readable.Count} DB(s) legíveis, {denied.Count + empty.Count} sem acesso", FrameDirection.Rx);
+        OnTrace(R.F("S7.BuscaConcluidaDBSLegiveis", readable.Count, denied.Count + empty.Count), FrameDirection.Rx);
     }
 
     public void ApplyScanResults(ConnectionSettings settings, IReadOnlyList<AddressBlock> selected)
@@ -303,7 +303,7 @@ public sealed class S7Driver : DriverBase, IDiagnosticsProvider, IAddressScanner
 
     protected override async Task<object?> ReadCoreAsync(TagAddress address, CancellationToken ct)
     {
-        var plc = _plc ?? throw new InvalidOperationException("Não conectado.");
+        var plc = _plc ?? throw new InvalidOperationException(R.T("S7.NaoConectado"));
         var s7 = S7Address.Parse(address.Address);
         var type = address.DataType == FpDataType.Auto ? s7.DefaultType : address.DataType;
 
@@ -335,7 +335,7 @@ public sealed class S7Driver : DriverBase, IDiagnosticsProvider, IAddressScanner
 
     protected override async Task WriteCoreAsync(TagAddress address, object value, CancellationToken ct)
     {
-        var plc = _plc ?? throw new InvalidOperationException("Não conectado.");
+        var plc = _plc ?? throw new InvalidOperationException(R.T("S7.NaoConectado"));
         var s7 = S7Address.Parse(address.Address);
         var type = address.DataType == FpDataType.Auto ? s7.DefaultType : address.DataType;
 
@@ -375,27 +375,27 @@ public sealed class S7Driver : DriverBase, IDiagnosticsProvider, IAddressScanner
     {
         var items = new List<DiagnosticItem>();
         var s = Settings;
-        if (s is not null) items.Add(new("Conexão", Endpoint(s)));
+        if (s is not null) items.Add(new(R.T("S7.Conexao"), Endpoint(s)));
 
         await EnsureConnectedAsync(ct).ConfigureAwait(false);
-        items.Add(new("Sessão", $"Conectado · tamanho de PDU negociado: {_plc!.MaxPDUSize} bytes", DiagnosticSeverity.Ok));
+        items.Add(new(R.T("S7.Sessao"), R.F("S7.ConectadoTamanhoDePDUNegociado", _plc!.MaxPDUSize), DiagnosticSeverity.Ok));
 
         var firstDb = (s?.GetOption("DbList", string.Empty) ?? string.Empty).Split(',')[0].Trim();
         if (!int.TryParse(firstDb, out _)) firstDb = "1";
         try
         {
             await _plc.ReadBytesAsync(S7Area.DataBlock, int.Parse(firstDb), 0, 1, ct).ConfigureAwait(false);
-            items.Add(new("Acesso a dados", $"Leitura do DB{firstDb} OK: acesso PUT/GET liberado.", DiagnosticSeverity.Ok));
-            items.Add(new("Segurança", "O CLP aceita leitura/escrita remota sem senha (PUT/GET). Proteja a rede da máquina.", DiagnosticSeverity.Warning));
+            items.Add(new(R.T("S7.AcessoADados"), R.F("S7.LeituraDoDBOKAcesso", firstDb), DiagnosticSeverity.Ok));
+            items.Add(new(R.T("S7.Seguranca"), R.T("S7.OCLPAceitaLeituraEscrita"), DiagnosticSeverity.Warning));
         }
         catch (Exception ex)
         {
-            items.Add(new("Acesso a dados", $"Leitura do DB{firstDb} falhou: {Explain(ex)}", DiagnosticSeverity.Warning));
+            items.Add(new(R.T("S7.AcessoADados"), R.F("S7.LeituraDoDBFalhou", firstDb, Explain(ex)), DiagnosticSeverity.Warning));
         }
 
         if (s is not null) await AddCpuDiagnosticsAsync(s, items, ct).ConfigureAwait(false);
 
-        items.Add(new("Estatísticas", Statistics.Snapshot().ToString()));
+        items.Add(new(R.T("S7.Estatisticas"), Statistics.Snapshot().ToString()));
         return items;
     }
 
@@ -411,7 +411,7 @@ public sealed class S7Driver : DriverBase, IDiagnosticsProvider, IAddressScanner
         }
         catch (Exception ex) when (ex is not OperationCanceledException || !ct.IsCancellationRequested)
         {
-            items.Add(new("CPU", $"Não foi possível abrir a conexão de diagnóstico: {ex.Message}", DiagnosticSeverity.Warning));
+            items.Add(new("CPU", R.F("S7.NaoFoiPossivelAbrirA", ex.Message), DiagnosticSeverity.Warning));
             return;
         }
 
@@ -424,7 +424,7 @@ public sealed class S7Driver : DriverBase, IDiagnosticsProvider, IAddressScanner
             }
             catch (Exception ex) when (ex is not OperationCanceledException)
             {
-                items.Add(new("CPU", $"Identificação indisponível: {ex.Message}"));
+                items.Add(new("CPU", R.F("S7.IdentificacaoIndisponivel", ex.Message)));
             }
 
             try
@@ -437,26 +437,26 @@ public sealed class S7Driver : DriverBase, IDiagnosticsProvider, IAddressScanner
                     S7CpuMode.Unknown => DiagnosticSeverity.Info,
                     _ => DiagnosticSeverity.Warning
                 };
-                var hint = mode == S7CpuMode.Stop ? " · o programa não está rodando: veja o buffer de diagnóstico abaixo" : string.Empty;
-                items.Add(new("Estado da CPU", $"Modo de operação: {S7SystemClient.DescribeMode(mode)}{hint}", severity));
+                var hint = mode == S7CpuMode.Stop ? R.T("S7.OProgramaNaoEstaRodando") : string.Empty;
+                items.Add(new(R.T("S7.EstadoDaCPU"), R.F("S7.ModoDeOperacao", S7SystemClient.DescribeMode(mode), hint), severity));
             }
             catch (Exception ex) when (ex is not OperationCanceledException)
             {
-                items.Add(new("Estado da CPU", $"Não foi possível ler o modo de operação: {ex.Message}"));
+                items.Add(new(R.T("S7.EstadoDaCPU"), R.F("S7.NaoFoiPossivelLerO", ex.Message)));
             }
 
             try
             {
                 var events = await system.ReadDiagnosticBufferAsync(10, ct).ConfigureAwait(false);
                 if (events.Count == 0)
-                    items.Add(new("Buffer de diagnóstico", "Nenhum evento retornado pela CPU."));
+                    items.Add(new(R.T("S7.BufferDeDiagnostico"), R.T("S7.NenhumEventoRetornadoPelaCPU")));
                 foreach (var e in events)
-                    items.Add(new("Buffer de diagnóstico", $"{S7SystemClient.FormatTime(e.Timestamp)} · {e.Description}", e.Severity));
+                    items.Add(new(R.T("S7.BufferDeDiagnostico"), $"{S7SystemClient.FormatTime(e.Timestamp)} · {e.Description}", e.Severity));
             }
             catch (Exception ex) when (ex is not OperationCanceledException)
             {
-                items.Add(new("Buffer de diagnóstico",
-                    $"Não disponível por este caminho ({ex.Message}). Em S7-1200/1500 o buffer completo fica no TIA Portal ou no web server da CPU."));
+                items.Add(new(R.T("S7.BufferDeDiagnostico"),
+                    R.F("S7.NaoDisponivelPorEsteCaminho", ex.Message)));
             }
         }
     }
@@ -465,13 +465,13 @@ public sealed class S7Driver : DriverBase, IDiagnosticsProvider, IAddressScanner
     {
         var message = ex.GetBaseException().Message;
         if (message.Contains("does not exist", StringComparison.OrdinalIgnoreCase))
-            return $"O DB (ou área) não existe no CLP: confira o número do DB no projeto do TIA Portal. ({message})";
+            return R.F("S7.ODBOuAreaNao", message);
         if (message.Contains("out of range", StringComparison.OrdinalIgnoreCase))
-            return $"Endereço além do tamanho do DB/área: o DB é menor que esse offset; confira o offset no TIA Portal. ({message})";
+            return R.F("S7.EnderecoAlemDoTamanhoDo", message);
         if (message.Contains("not allowed", StringComparison.OrdinalIgnoreCase) || message.Contains("Access", StringComparison.OrdinalIgnoreCase))
-            return $"Acesso negado pelo CLP: no TIA Portal habilite 'Permit access with PUT/GET' e desmarque 'Optimized block access' no DB. ({message})";
+            return R.F("S7.AcessoNegadoPeloCLPNo", message);
         if (message.Contains("connect", StringComparison.OrdinalIgnoreCase) || message.Contains("TPKT", StringComparison.OrdinalIgnoreCase) || message.Contains("COTP", StringComparison.OrdinalIgnoreCase))
-            return $"{message}. Confira IP, rack/slot (S7-300: 0/2 · S7-1200/1500: 0/1) e se a porta 102 está liberada.";
+            return R.F("S7.ConfiraIPRackSlotS7", message);
         return message;
     }
 }
@@ -482,19 +482,19 @@ public static class S7Drivers
     {
         Protocol = S7Driver.Protocol,
         Category = "Siemens",
-        Description = "Siemens S7 (ISO-on-TCP) para S7-200/300/400/1200/1500.",
+        Description = R.T("S7.SiemensS7ISOOnTCP"),
         Factory = () => new S7Driver(),
         DefaultPort = 102,
-        AddressHelp = "DB1.DBW0 (INT), DB1.DBD4 (REAL), DB1.DBX0.0 (BOOL), MW10, M0.1, I0.0, QW2 · String S7: endereço DBB + tipo String + Tam. = tamanho máximo",
+        AddressHelp = R.T("S7.DB1DBW0INTDB1DBD4"),
         AddressExample = "DB1.DBW0",
         DefaultDataType = FpDataType.Auto,
         Options = new[]
         {
             new DriverOption("Cpu", "CPU", OptionKind.Choice, "S7-1200", new[] { "S7-1200", "S7-1500", "S7-300", "S7-400", "S7-200" }),
             new DriverOption("Rack", "Rack", OptionKind.Number, "0"),
-            new DriverOption("Slot", "Slot", OptionKind.Number, "1", Help: "S7-1200/1500: 1 · S7-300: 2 · S7-400: conforme o hardware."),
-            new DriverOption("DbList", "DBs na árvore", OptionKind.Text, "", Help: "Opcional. Preenchido pelo 'Procurar endereços...' ou ao adicionar uma variável. Ex.: 1, 10, 100"),
-            new DriverOption("AutoReconnect", "Reconexão automática", OptionKind.Bool, "true")
+            new DriverOption("Slot", "Slot", OptionKind.Number, "1", Help: R.T("S7.S7120015001S7")),
+            new DriverOption("DbList", R.T("S7.DBsNaArvore"), OptionKind.Text, "", Help: R.T("S7.OpcionalPreenchidoPeloProcurarEnderecos")),
+            new DriverOption("AutoReconnect", R.T("S7.ReconexaoAutomatica"), OptionKind.Bool, "true")
         }
     };
 }

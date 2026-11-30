@@ -5,10 +5,10 @@ namespace FieldProbe.Drivers.Siemens;
 /// <summary>Explica byte a byte um pacote S7: TPKT · COTP · S7comm (Setup, Read/Write Var, leitura de SZL).</summary>
 public static class S7FrameDecoder
 {
-    private static readonly Dictionary<byte, string> Areas = new()
+    private static Dictionary<byte, string> Areas => new()
     {
         [0x81] = "I (entradas)",
-        [0x82] = "Q (saídas)",
+        [0x82] = R.T("S7.Area.Q"),
         [0x83] = "M (marcadores)",
         [0x84] = "DB",
         [0x1C] = "C (contadores)",
@@ -24,43 +24,43 @@ public static class S7FrameDecoder
     {
         // ---------- TPKT (RFC 1006) ----------
         c.Layer("TPKT (ISO-on-TCP)");
-        c.U8("Versão", v => v == 3 ? "3" : $"{v} (deveria ser 3)");
-        c.U8("Reservado", note: "sempre 0");
-        var total = c.U16BE("Comprimento total", v => $"{v} bytes", "o pacote inteiro, incluindo este cabeçalho");
-        if (total != c.Length) c.Warn($"O TPKT diz {total} bytes, mas o pacote tem {c.Length}.");
+        c.U8(R.T("S7.Versao"), v => v == 3 ? "3" : R.F("S7.DeveriaSer3", v));
+        c.U8(R.T("S7.Reservado"), note: R.T("S7.Sempre0"));
+        var total = c.U16BE(R.T("S7.ComprimentoTotal"), v => $"{v} bytes", R.T("S7.OPacoteInteiroIncluindoEste"));
+        if (total != c.Length) c.Warn(R.F("S7.OTPKTDizBytesMas", total, c.Length));
 
         // ---------- COTP (ISO 8073) ----------
         c.Layer("COTP (ISO 8073)");
-        var cotpLength = c.U8("Comprimento do COTP", v => $"{v} bytes", "bytes do COTP depois deste campo");
-        var pduType = c.U8("Tipo de PDU", t => t switch
+        var cotpLength = c.U8(R.T("S7.ComprimentoDoCOTP"), v => $"{v} bytes", R.T("S7.BytesDoCOTPDepoisDeste"));
+        var pduType = c.U8(R.T("S7.TipoDePDU"), t => t switch
         {
-            0xE0 => "0xE0 (CR · pedido de conexão)",
-            0xD0 => "0xD0 (CC · conexão aceita)",
-            0xF0 => "0xF0 (DT · dados)",
-            0x80 => "0x80 (DR · desconexão)",
-            0x70 => "0x70 (ER · erro)",
+            0xE0 => R.T("S7.0xE0CRPedidoDeConexao"),
+            0xD0 => R.T("S7.0xD0CCConexaoAceita"),
+            0xF0 => R.T("S7.0xF0DTDados"),
+            0x80 => R.T("S7.0x80DRDesconexao"),
+            0x70 => R.T("S7.0x70ERErro"),
             _ => $"0x{t:X2}"
         });
 
         if (pduType is 0xE0 or 0xD0)
         {
-            c.U16BE("Referência de destino", FrameCursor.Hex16);
-            c.U16BE("Referência de origem", FrameCursor.Hex16);
-            c.U8("Classe", v => $"0x{v:X2}");
+            c.U16BE(R.T("S7.ReferenciaDeDestino"), FrameCursor.Hex16);
+            c.U16BE(R.T("S7.ReferenciaDeOrigem"), FrameCursor.Hex16);
+            c.U8(R.T("S7.Classe"), v => $"0x{v:X2}");
             var end = 5 + cotpLength; // TPKT (4) + byte de comprimento (1) + COTP
             while (c.Position + 2 <= end && c.Position + 2 <= c.Length)
             {
                 var code = c.PeekU8();
                 var len = c.PeekU8(1);
-                var name = code switch { 0xC0 => "Tamanho do TPDU", 0xC1 => "TSAP de origem", 0xC2 => "TSAP de destino", _ => $"Parâmetro 0x{code:X2}" };
-                c.U8(name + " · código", FrameCursor.Hex8, level: 1);
-                c.U8(name + " · tamanho", v => $"{v} byte(s)", level: 1);
+                var name = code switch { 0xC0 => R.T("S7.TamanhoDoTPDU"), 0xC1 => R.T("S7.TSAPDeOrigem"), 0xC2 => R.T("S7.TSAPDeDestino"), _ => R.F("S7.Parametro0x", code) };
+                c.U8(name + R.T("S7.Codigo"), FrameCursor.Hex8, level: 1);
+                c.U8(name + R.T("S7.Tamanho"), v => $"{v} byte(s)", level: 1);
                 if (code == 0xC2 && len == 2)
                 {
                     var type = c.PeekU8();
                     var rackSlot = c.PeekU8(1);
                     c.Field(2, name, $"0x{type:X2}{rackSlot:X2}",
-                        $"tipo {(type switch { 1 => "PG", 2 => "OP", 3 => "S7 básico", _ => type.ToString() })} · rack {rackSlot >> 5} / slot {rackSlot & 0x1F}", 1);
+                        R.F("S7.TipoRackSlot", (type switch { 1 => "PG", 2 => "OP", 3 => R.T("S7.S7Basico"), _ => type.ToString() }), rackSlot >> 5, rackSlot & 0x1F), 1);
                 }
                 else if (code == 0xC0 && len == 1)
                 {
@@ -73,22 +73,22 @@ public static class S7FrameDecoder
                 }
             }
             c.Frame.Summary = pduType == 0xE0
-                ? "COTP Connection Request · pedindo conexão à CPU (rack/slot no TSAP de destino)"
-                : "COTP Connection Confirm · a CPU aceitou a conexão";
+                ? R.T("S7.COTPConnectionRequestPedindoConexao")
+                : R.T("S7.COTPConnectionConfirmACPU");
             return;
         }
 
         if (pduType != 0xF0)
         {
-            c.Rest("Dados do COTP");
-            c.Frame.Summary = "COTP · " + (pduType == 0x80 ? "desconexão" : $"PDU 0x{pduType:X2}");
+            c.Rest(R.T("S7.DadosDoCOTP"));
+            c.Frame.Summary = "COTP · " + (pduType == 0x80 ? R.T("S7.Desconexao") : $"PDU 0x{pduType:X2}");
             return;
         }
 
-        c.U8("Número do TPDU / EOT", v => (v & 0x80) != 0 ? $"0x{v:X2} (último fragmento)" : $"0x{v:X2} (há mais fragmentos)");
+        c.U8(R.T("S7.NumeroDoTPDUEOT"), v => (v & 0x80) != 0 ? R.F("S7.0xUltimoFragmento", v) : R.F("S7.0xHaMaisFragmentos", v));
         if (c.Remaining == 0)
         {
-            c.Frame.Summary = "COTP DT sem dados";
+            c.Frame.Summary = R.T("S7.COTPDTSemDados");
             return;
         }
 
@@ -97,25 +97,25 @@ public static class S7FrameDecoder
 
     private static void DecodeS7(FrameCursor c, FrameDirection direction)
     {
-        c.Layer("S7comm · cabeçalho");
-        c.U8("Protocol ID", v => v == 0x32 ? "0x32 (S7comm)" : $"0x{v:X2} (não é S7comm clássico)");
-        var rosctr = c.U8("Tipo de mensagem (ROSCTR)", r => r switch
+        c.Layer(R.T("S7.S7commCabecalho"));
+        c.U8("Protocol ID", v => v == 0x32 ? "0x32 (S7comm)" : R.F("S7.0xNaoES7commClassico", v));
+        var rosctr = c.U8(R.T("S7.TipoDeMensagemROSCTR"), r => r switch
         {
-            1 => "1 (Job · pedido)",
+            1 => R.T("S7.1JobPedido"),
             2 => "2 (Ack)",
-            3 => "3 (Ack_Data · resposta com dados)",
-            7 => "7 (Userdata · funções de sistema/diagnóstico)",
+            3 => R.T("S7.3AckDataRespostaCom"),
+            7 => R.T("S7.7UserdataFuncoesDeSistema"),
             _ => r.ToString()
         });
-        c.U16BE("Reservado", FrameCursor.Hex16);
-        c.U16BE("Referência do PDU", note: "a resposta volta com o mesmo número");
-        var paramLength = c.U16BE("Tamanho dos parâmetros", v => $"{v} bytes");
-        var dataLength = c.U16BE("Tamanho dos dados", v => $"{v} bytes");
+        c.U16BE(R.T("S7.Reservado"), FrameCursor.Hex16);
+        c.U16BE(R.T("S7.ReferenciaDoPDU"), note: R.T("S7.ARespostaVoltaComO"));
+        var paramLength = c.U16BE(R.T("S7.TamanhoDosParametros"), v => $"{v} bytes");
+        var dataLength = c.U16BE(R.T("S7.TamanhoDosDados"), v => $"{v} bytes");
         if (rosctr is 2 or 3)
         {
-            var errClass = c.U8("Classe de erro", v => v == 0 ? "0 (sem erro)" : $"0x{v:X2} ({ErrorClass(v)})");
-            c.U8("Código de erro", v => $"0x{v:X2}");
-            if (errClass != 0) c.Warn($"A CPU respondeu com erro: {ErrorClass(errClass)}.");
+            var errClass = c.U8(R.T("S7.ClasseDeErro"), v => v == 0 ? R.T("S7.0SemErro") : $"0x{v:X2} ({ErrorClass(v)})");
+            c.U8(R.T("S7.CodigoDeErro"), v => $"0x{v:X2}");
+            if (errClass != 0) c.Warn(R.F("S7.ACPURespondeuComErro", ErrorClass(errClass)));
         }
 
         var paramStart = c.Position;
@@ -129,19 +129,19 @@ public static class S7FrameDecoder
 
         if (paramLength == 0)
         {
-            c.Frame.Summary = "S7comm · sem parâmetros";
+            c.Frame.Summary = R.T("S7.S7commSemParametros");
             return;
         }
 
-        c.Layer("S7comm · parâmetros");
-        var function = c.U8("Função", f => f switch
+        c.Layer(R.T("S7.S7commParametros"));
+        var function = c.U8(R.T("S7.Funcao"), f => f switch
         {
             0xF0 => "0xF0 (Setup Communication)",
-            0x04 => "0x04 (Read Var · ler variáveis)",
-            0x05 => "0x05 (Write Var · escrever variáveis)",
+            0x04 => R.T("S7.0x04ReadVarLerVariaveis"),
+            0x05 => R.T("S7.0x05WriteVarEscreverVariaveis"),
             0x1A => "0x1A (Request download)",
             0x1D => "0x1D (Start upload)",
-            0x28 => "0x28 (PLC control · ex.: RUN)",
+            0x28 => R.T("S7.0x28PLCControlExRUN"),
             0x29 => "0x29 (PLC stop)",
             _ => $"0x{f:X2}"
         });
@@ -150,18 +150,18 @@ public static class S7FrameDecoder
         {
             case 0xF0:
             {
-                c.U8("Reservado", FrameCursor.Hex8);
-                c.U16BE("Máx. pedidos paralelos (chamador)", v => v.ToString());
-                c.U16BE("Máx. pedidos paralelos (chamado)", v => v.ToString());
-                var pdu = c.U16BE("Tamanho do PDU", v => $"{v} bytes", "maior pacote S7 que os dois lados aceitam (S7-1200: 240 ou 480)");
+                c.U8(R.T("S7.Reservado"), FrameCursor.Hex8);
+                c.U16BE(R.T("S7.MaxPedidosParalelosChamador"), v => v.ToString());
+                c.U16BE(R.T("S7.MaxPedidosParalelosChamado"), v => v.ToString());
+                var pdu = c.U16BE(R.T("S7.TamanhoDoPDU"), v => $"{v} bytes", R.T("S7.MaiorPacoteS7QueOs"));
                 c.Frame.Summary = direction == FrameDirection.Tx
-                    ? $"S7 Setup Communication · pedindo PDU de {pdu} bytes"
-                    : $"S7 Setup Communication · CPU aceitou PDU de {pdu} bytes";
+                    ? R.F("S7.S7SetupCommunicationPedindoPDU", pdu)
+                    : R.F("S7.S7SetupCommunicationCPUAceitou", pdu);
                 return;
             }
             case 0x04 or 0x05:
             {
-                var count = c.U8("Quantidade de itens", v => v.ToString());
+                var count = c.U8(R.T("S7.QuantidadeDeItens"), v => v.ToString());
                 var isRead = function == 0x04;
                 var items = new List<string>();
                 if (rosctr == 1)
@@ -172,49 +172,49 @@ public static class S7FrameDecoder
                 c.Position = dataStart;
                 if (dataLength > 0)
                 {
-                    c.Layer("S7comm · dados");
+                    c.Layer(R.T("S7.S7commDados"));
                     var errors = 0;
                     var errorTexts = new List<string>();
                     for (var i = 0; i < count && c.Remaining > 0; i++)
                     {
                         if (!isRead && rosctr == 3)
                         {
-                            var rc = c.U8($"Item {i + 1} · resultado", ReturnCode, level: 1);
+                            var rc = c.U8(R.F("S7.ItemResultado", i + 1), ReturnCode, level: 1);
                             if (rc != 0xFF)
                             {
                                 errors++;
-                                errorTexts.Add($"item {i + 1} (byte {c.Position - 1}): {ReturnCode(rc)}");
+                                errorTexts.Add(R.F("S7.ItemByte", i + 1, c.Position - 1, ReturnCode(rc)));
                             }
                             continue;
                         }
-                        var code = c.U8($"Item {i + 1} · resultado", ReturnCode, level: 1);
+                        var code = c.U8(R.F("S7.ItemResultado", i + 1), ReturnCode, level: 1);
                         if (code != 0xFF && code != 0x00)
                         {
                             errors++;
-                            errorTexts.Add($"item {i + 1} (byte {c.Position - 1}): {ReturnCode(code)}");
+                            errorTexts.Add(R.F("S7.ItemByte", i + 1, c.Position - 1, ReturnCode(code)));
                         }
-                        var transport = c.U8($"Item {i + 1} · tipo de transporte", Transport, level: 1);
-                        var size = c.U16BE($"Item {i + 1} · tamanho", v => (transport is 0x03 or 0x04 or 0x05) ? $"{v} bits" : $"{v} bytes", level: 1);
+                        var transport = c.U8(R.F("S7.ItemTipoDeTransporte", i + 1), Transport, level: 1);
+                        var size = c.U16BE(R.F("S7.ItemTamanho", i + 1), v => (transport is 0x03 or 0x04 or 0x05) ? $"{v} bits" : $"{v} bytes", level: 1);
                         var bytes = (transport is 0x03 or 0x04 or 0x05) ? (size + 7) / 8 : size;
                         if (code == 0xFF || (rosctr == 1 && !isRead))
                         {
-                            if (bytes > 0) c.Bytes(Math.Min(bytes, c.Remaining), $"Item {i + 1} · valor", ValuePreview(c, bytes), level: 1);
-                            if (bytes % 2 == 1 && i < count - 1 && c.Remaining > 0) c.Field(1, "Preenchimento", "0x00", "alinha o próximo item em byte par", 1);
+                            if (bytes > 0) c.Bytes(Math.Min(bytes, c.Remaining), R.F("S7.ItemValor", i + 1), ValuePreview(c, bytes), level: 1);
+                            if (bytes % 2 == 1 && i < count - 1 && c.Remaining > 0) c.Field(1, R.T("S7.Preenchimento"), "0x00", R.T("S7.AlinhaOProximoItemEm"), 1);
                         }
                     }
-                    foreach (var text in errorTexts.Take(5)) c.Warn($"Erro no {text}");
-                    if (errorTexts.Count > 5) c.Warn($"… e mais {errorTexts.Count - 5} item(ns) com erro (veja os campos 'resultado' na seção S7comm · dados).");
-                    c.Frame.Summary = $"S7 {(isRead ? "Read Var" : "Write Var")} · resposta com {count} item(ns){(errors > 0 ? $", {errors} com erro" : string.Empty)}";
+                    foreach (var text in errorTexts.Take(5)) c.Warn(R.F("S7.ErroNo", text));
+                    if (errorTexts.Count > 5) c.Warn(R.F("S7.EMaisItemNsCom", errorTexts.Count - 5));
+                    c.Frame.Summary = R.F("S7.S7RespostaComItemNs", (isRead ? "Read Var" : "Write Var"), count, (errors > 0 ? R.F("S7.ComErro", errors) : string.Empty));
                     return;
                 }
                 c.Frame.Summary = rosctr == 1
-                    ? $"S7 {(isRead ? "Read Var" : "Write Var")} · {count} item(ns): {string.Join(", ", items.Take(4))}{(items.Count > 4 ? ", …" : string.Empty)}"
-                    : $"S7 {(isRead ? "Read Var" : "Write Var")} · confirmação de {count} item(ns)";
+                    ? R.F("S7.S7ItemNs", (isRead ? "Read Var" : "Write Var"), count, string.Join(", ", items.Take(4)), (items.Count > 4 ? ", …" : string.Empty))
+                    : R.F("S7.S7ConfirmacaoDeItemNs", (isRead ? "Read Var" : "Write Var"), count);
                 return;
             }
             default:
-                if (c.Position < dataStart) c.Bytes(Math.Min(dataStart - c.Position, c.Remaining), "Parâmetros", level: 1);
-                c.Frame.Summary = $"S7comm · função 0x{function:X2}";
+                if (c.Position < dataStart) c.Bytes(Math.Min(dataStart - c.Position, c.Remaining), R.T("S7.Parametros"), level: 1);
+                c.Frame.Summary = R.F("S7.S7commFuncao0x", function);
                 return;
         }
     }
@@ -223,23 +223,23 @@ public static class S7FrameDecoder
     private static string DecodeItemAddress(FrameCursor c, int index)
     {
         var p = $"Item {index + 1}";
-        c.U8($"{p} · especificação", v => v == 0x12 ? "0x12 (variável)" : $"0x{v:X2}", level: 1);
-        var len = c.U8($"{p} · tamanho do item", v => $"{v} bytes", level: 1);
-        var syntax = c.U8($"{p} · sintaxe", v => v == 0x10 ? "0x10 (S7ANY: área + endereço)" : $"0x{v:X2}", level: 1);
+        c.U8(R.F("S7.Especificacao", p), v => v == 0x12 ? R.T("S7.0x12Variavel") : $"0x{v:X2}", level: 1);
+        var len = c.U8(R.F("S7.TamanhoDoItem", p), v => $"{v} bytes", level: 1);
+        var syntax = c.U8(R.F("S7.Sintaxe", p), v => v == 0x10 ? R.T("S7.0x10S7ANYAreaEndereco") : $"0x{v:X2}", level: 1);
         if (syntax != 0x10)
         {
-            if (len > 2) c.Bytes(Math.Min(len - 2, c.Remaining), $"{p} · endereço", level: 1);
+            if (len > 2) c.Bytes(Math.Min(len - 2, c.Remaining), R.F("S7.Endereco", p), level: 1);
             return $"item {index + 1}";
         }
-        var transport = c.U8($"{p} · tipo", v => v switch
+        var transport = c.U8(R.F("S7.Tipo", p), v => v switch
         {
             0x01 => "0x01 (BIT)", 0x02 => "0x02 (BYTE)", 0x03 => "0x03 (CHAR)", 0x04 => "0x04 (WORD)",
             0x05 => "0x05 (INT)", 0x06 => "0x06 (DWORD)", 0x07 => "0x07 (DINT)", 0x08 => "0x08 (REAL)",
             _ => $"0x{v:X2}"
         }, level: 1);
-        var count = c.U16BE($"{p} · quantidade", v => v.ToString(), level: 1);
-        var db = c.U16BE($"{p} · número do DB", v => v == 0 ? "0 (não é DB)" : v.ToString(), level: 1);
-        var area = c.U8($"{p} · área", a => Areas.TryGetValue(a, out var n) ? $"0x{a:X2} = {n}" : $"0x{a:X2}", level: 1);
+        var count = c.U16BE(R.F("S7.Quantidade", p), v => v.ToString(), level: 1);
+        var db = c.U16BE(R.F("S7.NumeroDoDB", p), v => v == 0 ? R.T("S7.0NaoEDB") : v.ToString(), level: 1);
+        var area = c.U8(R.F("S7.Area", p), a => Areas.TryGetValue(a, out var n) ? $"0x{a:X2} = {n}" : $"0x{a:X2}", level: 1);
         var b0 = c.PeekU8();
         var b1 = c.PeekU8(1);
         var b2 = c.PeekU8(2);
@@ -247,13 +247,13 @@ public static class S7FrameDecoder
         var byteOffset = bitAddress >> 3;
         var bit = bitAddress & 7;
         var address = FormatAddress(area, db, byteOffset, bit, transport, count);
-        c.Field(3, $"{p} · endereço", $"bit {bitAddress} = byte {byteOffset}.{bit}", $"→ {address}", 1);
+        c.Field(3, R.F("S7.Endereco", p), R.F("S7.BitByte", bitAddress, byteOffset, bit), $"→ {address}", 1);
         return address;
     }
 
     private static string FormatAddress(byte area, ushort db, int byteOffset, int bit, byte transport, ushort count)
     {
-        var prefix = AreaPrefix.TryGetValue(area, out var p) ? p : $"área 0x{area:X2}";
+        var prefix = AreaPrefix.TryGetValue(area, out var p) ? p : R.F("S7.Area0x", area);
         if (transport == 0x01)
             return area == 0x84 ? $"DB{db}.DBX{byteOffset}.{bit}" : $"{prefix}{byteOffset}.{bit}";
         var size = transport switch { 0x04 or 0x05 => 2, 0x06 or 0x07 or 0x08 => 4, _ => 1 } * count;
@@ -264,105 +264,105 @@ public static class S7FrameDecoder
 
     private static void DecodeUserdata(FrameCursor c, ushort paramLength, ushort dataLength, int dataStart)
     {
-        c.Layer("S7comm · parâmetros (Userdata)");
-        c.Bytes(3, "Cabeçalho de parâmetros", note: "00 01 12 = parâmetros de Userdata");
-        c.U8("Tamanho", v => $"{v} bytes");
-        c.U8("Método", v => v switch { 0x11 => "0x11 (pedido)", 0x12 => "0x12 (resposta)", _ => $"0x{v:X2}" });
-        var typeGroup = c.U8("Tipo / grupo de função", v =>
+        c.Layer(R.T("S7.S7commParametrosUserdata"));
+        c.Bytes(3, R.T("S7.CabecalhoDeParametros"), note: R.T("S7.000112ParametrosDe"));
+        c.U8(R.T("S7.Tamanho2"), v => $"{v} bytes");
+        c.U8(R.T("S7.Metodo"), v => v switch { 0x11 => R.T("S7.0x11Pedido"), 0x12 => R.T("S7.0x12Resposta"), _ => $"0x{v:X2}" });
+        var typeGroup = c.U8(R.T("S7.TipoGrupoDeFuncao"), v =>
         {
-            var type = (v >> 4) switch { 4 => "pedido", 8 => "resposta", 0 => "push", _ => (v >> 4).ToString() };
+            var type = (v >> 4) switch { 4 => R.T("S7.Pedido"), 8 => R.T("S7.Resposta"), 0 => "push", _ => (v >> 4).ToString() };
             var group = (v & 0x0F) switch
             {
-                1 => "modo de programação", 2 => "dados cíclicos", 3 => "blocos", 4 => "CPU (SZL e diagnóstico)",
-                5 => "segurança", 7 => "relógio", _ => (v & 0x0F).ToString()
+                1 => R.T("S7.ModoDeProgramacao"), 2 => R.T("S7.DadosCiclicos"), 3 => "blocos", 4 => R.T("S7.CPUSZLEDiagnostico"),
+                5 => R.T("S7.Seguranca2"), 7 => R.T("S7.Relogio"), _ => (v & 0x0F).ToString()
             };
             return $"0x{v:X2} ({type} · {group})";
         });
-        var sub = c.U8("Subfunção", v => (typeGroup & 0x0F) == 4 && v == 1 ? "0x01 (Read SZL · ler lista de estado do sistema)" : $"0x{v:X2}");
-        c.U8("Sequência", v => v.ToString());
-        if (c.Position < dataStart) c.Bytes(Math.Min(dataStart - c.Position, c.Remaining), "Restante dos parâmetros", level: 1);
+        var sub = c.U8(R.T("S7.Subfuncao"), v => (typeGroup & 0x0F) == 4 && v == 1 ? R.T("S7.0x01ReadSZLLerLista") : $"0x{v:X2}");
+        c.U8(R.T("S7.Sequencia"), v => v.ToString());
+        if (c.Position < dataStart) c.Bytes(Math.Min(dataStart - c.Position, c.Remaining), R.T("S7.RestanteDosParametros"), level: 1);
         c.Position = dataStart;
 
         if (dataLength == 0 || c.Remaining == 0)
         {
-            c.Frame.Summary = "S7 Userdata · sem dados";
+            c.Frame.Summary = R.T("S7.S7UserdataSemDados");
             return;
         }
 
-        c.Layer("S7comm · dados (Userdata)");
-        var rc = c.U8("Resultado", ReturnCode);
-        c.U8("Tipo de transporte", Transport);
-        var length = c.U16BE("Tamanho", v => $"{v} bytes");
+        c.Layer(R.T("S7.S7commDadosUserdata"));
+        var rc = c.U8(R.T("S7.Resultado"), ReturnCode);
+        c.U8(R.T("S7.TipoDeTransporte"), Transport);
+        var length = c.U16BE(R.T("S7.Tamanho2"), v => $"{v} bytes");
         if ((typeGroup & 0x0F) != 4 || sub != 1 || c.Remaining < 4)
         {
-            c.Rest("Dados");
-            c.Frame.Summary = $"S7 Userdata · grupo {typeGroup & 0x0F}, subfunção 0x{sub:X2}";
+            c.Rest(R.T("S7.Dados"));
+            c.Frame.Summary = R.F("S7.S7UserdataGrupoSubfuncao0x", typeGroup & 0x0F, sub);
             return;
         }
 
-        var szl = c.U16BE("ID da SZL", v => $"0x{v:X4} ({SzlName(v)})");
-        var index = c.U16BE("Índice", v => $"0x{v:X4}");
+        var szl = c.U16BE(R.T("S7.IDDaSZL"), v => $"0x{v:X4} ({SzlName(v)})");
+        var index = c.U16BE(R.T("S7.Indice"), v => $"0x{v:X4}");
         if (rc != 0xFF || length <= 4 || c.Remaining < 4)
         {
-            c.Frame.Summary = $"S7 Read SZL · pedido da SZL 0x{szl:X4} ({SzlName(szl)}), índice 0x{index:X4}";
+            c.Frame.Summary = R.F("S7.S7ReadSZLPedidoDa", szl, SzlName(szl), index);
             return;
         }
 
-        var recordLength = c.U16BE("Tamanho de cada registro", v => $"{v} bytes");
-        var records = c.U16BE("Quantidade de registros", v => v.ToString());
+        var recordLength = c.U16BE(R.T("S7.TamanhoDeCadaRegistro"), v => $"{v} bytes");
+        var records = c.U16BE(R.T("S7.QuantidadeDeRegistros"), v => v.ToString());
         for (var i = 0; i < records && c.Remaining > 0; i++)
         {
             var take = Math.Min(recordLength, c.Remaining);
             var preview = (szl is 0x0011 or 0x001C) ? $"\"{FrameCursor.Printable(c.Data.AsSpan(c.Position + 2, Math.Max(0, Math.Min(take - 2, 32))))}\"" : null;
-            c.Bytes(take, $"Registro {i + 1}", preview, level: 1);
+            c.Bytes(take, R.F("S7.Registro", i + 1), preview, level: 1);
         }
-        c.Frame.Summary = $"S7 Read SZL · resposta da SZL 0x{szl:X4} ({SzlName(szl)}), {records} registro(s)";
+        c.Frame.Summary = R.F("S7.S7ReadSZLRespostaDa", szl, SzlName(szl), records);
     }
 
     private static string SzlName(ushort id) => id switch
     {
-        0x0011 => "identificação do módulo: código de pedido e firmware",
-        0x001C => "identificação: nome, número de série",
-        0x0424 => "modo de operação da CPU (RUN/STOP)",
-        0x0132 => "estado de comunicação/proteção",
-        0x0074 => "LEDs da CPU",
-        0x00A0 or 0x01A0 => "buffer de diagnóstico",
-        _ => "lista de estado do sistema"
+        0x0011 => R.T("S7.IdentificacaoDoModuloCodigoDe"),
+        0x001C => R.T("S7.IdentificacaoNomeNumeroDeSerie"),
+        0x0424 => R.T("S7.ModoDeOperacaoDaCPU"),
+        0x0132 => R.T("S7.EstadoDeComunicacaoProtecao"),
+        0x0074 => R.T("S7.LEDsDaCPU"),
+        0x00A0 or 0x01A0 => R.T("S7.BufferDeDiagnostico2"),
+        _ => R.T("S7.ListaDeEstadoDoSistema")
     };
 
     private static string ReturnCode(byte code) => code switch
     {
         0xFF => "0xFF (OK)",
-        0x00 => "0x00 (reservado/pedido)",
-        0x01 => "0x01 (erro de hardware)",
-        0x03 => "0x03 (acesso negado: DB otimizado ou PUT/GET desabilitado)",
-        0x05 => "0x05 (endereço além do tamanho do DB/área)",
-        0x06 => "0x06 (tipo de dado não suportado)",
-        0x07 => "0x07 (tipo de dado inconsistente)",
-        0x0A => "0x0A (objeto não existe: DB inexistente)",
+        0x00 => R.T("S7.0x00ReservadoPedido"),
+        0x01 => R.T("S7.0x01ErroDeHardware"),
+        0x03 => R.T("S7.0x03AcessoNegadoDBOtimizado"),
+        0x05 => R.T("S7.0x05EnderecoAlemDoTamanho"),
+        0x06 => R.T("S7.0x06TipoDeDadoNao"),
+        0x07 => R.T("S7.0x07TipoDeDadoInconsistente"),
+        0x0A => R.T("S7.0x0AObjetoNaoExisteDB"),
         _ => $"0x{code:X2}"
     };
 
     private static string Transport(byte t) => t switch
     {
-        0x00 => "0x00 (nenhum)",
-        0x03 => "0x03 (BIT, tamanho em bits)",
-        0x04 => "0x04 (BYTE/WORD/DWORD, tamanho em bits)",
-        0x05 => "0x05 (INTEGER, tamanho em bits)",
+        0x00 => R.T("S7.0x00Nenhum"),
+        0x03 => R.T("S7.0x03BITTamanhoEmBits"),
+        0x04 => R.T("S7.0x04BYTEWORDDWORDTamanho"),
+        0x05 => R.T("S7.0x05INTEGERTamanhoEmBits"),
         0x07 => "0x07 (REAL)",
-        0x09 => "0x09 (OCTET STRING, tamanho em bytes)",
+        0x09 => R.T("S7.0x09OCTETSTRINGTamanhoEm"),
         _ => $"0x{t:X2}"
     };
 
     private static string ErrorClass(byte v) => v switch
     {
-        0x81 => "erro na aplicação",
-        0x82 => "erro no objeto",
-        0x83 => "sem recursos",
-        0x84 => "erro de serviço",
-        0x85 => "erro de fornecimento",
-        0x87 => "erro de acesso",
-        _ => $"classe 0x{v:X2}"
+        0x81 => R.T("S7.ErroNaAplicacao"),
+        0x82 => R.T("S7.ErroNoObjeto"),
+        0x83 => R.T("S7.SemRecursos"),
+        0x84 => R.T("S7.ErroDeServico"),
+        0x85 => R.T("S7.ErroDeFornecimento"),
+        0x87 => R.T("S7.ErroDeAcesso"),
+        _ => R.F("S7.Classe0x", v)
     };
 
     /// <summary>Valor lido em formatos comuns (1, 2 ou 4 bytes).</summary>

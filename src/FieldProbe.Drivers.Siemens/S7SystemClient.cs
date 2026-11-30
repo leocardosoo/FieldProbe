@@ -14,7 +14,7 @@ public sealed record S7Identity(string? TypeName, string? OrderNumber, string? F
         if (!string.IsNullOrEmpty(OrderNumber)) parts.Add(OrderNumber);
         if (!string.IsNullOrEmpty(Firmware)) parts.Add($"FW {Firmware}");
         if (!string.IsNullOrEmpty(SerialNumber)) parts.Add($"S/N {SerialNumber}");
-        if (!string.IsNullOrEmpty(PlcName)) parts.Add($"nome '{PlcName}'");
+        if (!string.IsNullOrEmpty(PlcName)) parts.Add(R.F("S7.Nome", PlcName));
         return string.Join(" · ", parts);
     }
 }
@@ -35,7 +35,7 @@ public sealed record S7DiagnosticEvent(ushort EventId, DateTime? Timestamp, stri
 public sealed class S7SzlException : Exception
 {
     public S7SzlException(ushort szlId, byte returnCode)
-        : base($"A CPU não forneceu a SZL 0x{szlId:X4} (código 0x{returnCode:X2}{(returnCode == 0x0A ? ": lista não disponível nesta CPU" : string.Empty)}).")
+        : base(R.F("S7.ACPUNaoForneceuA", szlId, returnCode, (returnCode == 0x0A ? R.T("S7.ListaNaoDisponivelNestaCPU") : string.Empty)))
     {
         SzlId = szlId;
         ReturnCode = returnCode;
@@ -89,7 +89,7 @@ public sealed class S7SystemClient : IAsyncDisposable
             };
             var cc = await client.ExchangeAsync(cr, $"COTP Connection Request (rack {rack} / slot {slot})", ct).ConfigureAwait(false);
             if (cc.Length < 2 || cc[1] != 0xD0)
-                throw new IOException($"A CPU recusou a conexão em rack {rack} / slot {slot}.");
+                throw new IOException(R.F("S7.ACPURecusouAConexao", rack, slot));
 
             byte[] setup =
             {
@@ -100,7 +100,7 @@ public sealed class S7SystemClient : IAsyncDisposable
             };
             var response = await client.ExchangeAsync(setup, "S7 Setup Communication", ct).ConfigureAwait(false);
             if (response.Length < 5 || response[3] != 0x32)
-                throw new IOException("Resposta inesperada ao Setup Communication.");
+                throw new IOException(R.T("S7.RespostaInesperadaAoSetupCommunication"));
 
             return client;
         }
@@ -192,9 +192,9 @@ public sealed class S7SystemClient : IAsyncDisposable
     {
         S7CpuMode.Run => "RUN",
         S7CpuMode.Stop => "STOP",
-        S7CpuMode.Startup => "STARTUP (partida)",
+        S7CpuMode.Startup => R.T("S7.STARTUPPartida"),
         S7CpuMode.Hold => "HOLD",
-        _ => "desconhecido"
+        _ => R.T("S7.Desconhecido")
     };
 
     // ===================== Teste de existência de DBs =====================
@@ -239,20 +239,20 @@ public sealed class S7SystemClient : IAsyncDisposable
         var request = new List<byte> { 0x03, 0x00, (byte)(length >> 8), (byte)length, 0x02, 0xF0, 0x80 };
         request.AddRange(s7);
 
-        var body = await ExchangeAsync(request.ToArray(), $"Read Var · teste de {items.Count} DB(s)", ct).ConfigureAwait(false);
+        var body = await ExchangeAsync(request.ToArray(), R.F("S7.ReadVarTesteDeDB", items.Count), ct).ConfigureAwait(false);
 
         const int h = 3; // depois do COTP DT
         if (body.Length < h + 12 || body[h] != 0x32 || body[h + 1] != 0x03)
-            throw new InvalidDataException("Resposta S7 inesperada ao Read Var.");
+            throw new InvalidDataException(R.T("S7.RespostaS7InesperadaAoRead"));
         if (body[h + 10] != 0x00)
-            throw new IOException($"O CLP recusou a leitura (erro S7 classe 0x{body[h + 10]:X2}, código 0x{body[h + 11]:X2}): o acesso PUT/GET pode estar desabilitado.");
+            throw new IOException(R.F("S7.OCLPRecusouALeitura2", body[h + 10], body[h + 11]));
 
         var paramLength = (body[h + 6] << 8) | body[h + 7];
         var pos = h + 12 + paramLength;
         var codes = new byte[items.Count];
         for (var i = 0; i < items.Count; i++)
         {
-            if (pos + 4 > body.Length) throw new InvalidDataException("Resposta Read Var incompleta.");
+            if (pos + 4 > body.Length) throw new InvalidDataException(R.T("S7.RespostaReadVarIncompleta"));
             codes[i] = body[pos];
             var transport = body[pos + 1];
             var size = (body[pos + 2] << 8) | body[pos + 3];
@@ -278,16 +278,16 @@ public sealed class S7SystemClient : IAsyncDisposable
             0xFF, 0x09, 0x00, 0x04,                                 // dados: 4 bytes
             (byte)(szlId >> 8), (byte)szlId, (byte)(index >> 8), (byte)index
         };
-        var body = await ExchangeAsync(request, $"Read SZL 0x{szlId:X4} índice 0x{index:X4}", ct).ConfigureAwait(false);
+        var body = await ExchangeAsync(request, R.F("S7.ReadSZL0xIndice0x", szlId, index), ct).ConfigureAwait(false);
 
         // body = COTP DT (3) + cabeçalho S7 userdata (10) + parâmetros + dados
         const int s7 = 3;
         if (body.Length < s7 + 10 || body[s7] != 0x32 || body[s7 + 1] != 0x07)
-            throw new InvalidDataException("Resposta S7 inesperada.");
+            throw new InvalidDataException(R.T("S7.RespostaS7Inesperada"));
 
         var paramLength = (body[s7 + 6] << 8) | body[s7 + 7];
         var data = s7 + 10 + paramLength;
-        if (body.Length < data + 4) throw new InvalidDataException("Resposta de SZL sem dados.");
+        if (body.Length < data + 4) throw new InvalidDataException(R.T("S7.RespostaDeSZLSemDados"));
         if (body[data] != 0xFF) throw new S7SzlException(szlId, body[data]);
         if (body.Length < data + 12) return new List<byte[]>();
 
@@ -305,7 +305,7 @@ public sealed class S7SystemClient : IAsyncDisposable
 
     private async Task<byte[]> ExchangeAsync(byte[] request, string description, CancellationToken ct)
     {
-        var stream = _stream ?? throw new InvalidOperationException("Conexão de diagnóstico não aberta.");
+        var stream = _stream ?? throw new InvalidOperationException(R.T("S7.ConexaoDeDiagnosticoNaoAberta"));
         using var cts = Timeout(ct);
         _log?.Invoke(FrameDirection.Tx, request, description);
         await stream.WriteAsync(request, cts.Token).ConfigureAwait(false);
@@ -313,10 +313,10 @@ public sealed class S7SystemClient : IAsyncDisposable
         var tpkt = new byte[4];
         await stream.ReadExactlyAsync(tpkt, cts.Token).ConfigureAwait(false);
         var length = (tpkt[2] << 8) | tpkt[3];
-        if (length is < 7 or > 4096) throw new InvalidDataException("TPKT inválido.");
+        if (length is < 7 or > 4096) throw new InvalidDataException(R.T("S7.TPKTInvalido"));
         var body = new byte[length - 4];
         await stream.ReadExactlyAsync(body, cts.Token).ConfigureAwait(false);
-        _log?.Invoke(FrameDirection.Rx, tpkt.Concat(body).ToArray(), $"Resposta ({length} bytes)");
+        _log?.Invoke(FrameDirection.Rx, tpkt.Concat(body).ToArray(), R.F("S7.RespostaBytes", length));
         return body;
     }
 
@@ -346,23 +346,23 @@ public sealed class S7SystemClient : IAsyncDisposable
         }
     }
 
-    private static readonly Dictionary<ushort, string> KnownEvents = new()
+    private static Dictionary<ushort, string> KnownEvents => new()
     {
-        [0x4301] = "Mudança de modo: STOP → STARTUP",
-        [0x4302] = "Mudança de modo: STARTUP → RUN",
-        [0x4303] = "STOP pela chave/botão de modo da CPU",
-        [0x4304] = "STOP por comando do PG (TIA Portal/STEP 7) ou pela instrução STOP",
-        [0x4307] = "Reset de memória iniciado pelo PG",
-        [0x4309] = "Reset de memória automático (retentividade perdida na energização)",
-        [0x4562] = "STOP por erro de programação (OB de erro ausente ou não tratado)",
-        [0x4563] = "STOP por erro de acesso à periferia (OB de erro ausente ou não tratado)",
-        [0x4568] = "STOP por erro de tempo de ciclo (watchdog)",
+        [0x4301] = R.T("S7.Ev.StopToStartup"),
+        [0x4302] = R.T("S7.Ev.StartupToRun"),
+        [0x4303] = R.T("S7.Ev.StopSwitch"),
+        [0x4304] = R.T("S7.Ev.StopPg"),
+        [0x4307] = R.T("S7.Ev.MemResetPg"),
+        [0x4309] = R.T("S7.Ev.MemResetAuto"),
+        [0x4562] = R.T("S7.Ev.StopProgError"),
+        [0x4563] = R.T("S7.Ev.StopIoError"),
+        [0x4568] = R.T("S7.Ev.StopCycle"),
         [0x457F] = "STOP por comando STOP",
-        [0x2521] = "Erro de programação: conversão BCD inválida",
-        [0x2522] = "Erro de programação: área fora da faixa na leitura",
-        [0x2523] = "Erro de programação: área fora da faixa na escrita",
-        [0x2942] = "Erro de acesso à periferia na leitura (módulo ausente ou com falha)",
-        [0x2943] = "Erro de acesso à periferia na escrita (módulo ausente ou com falha)"
+        [0x2521] = R.T("S7.Ev.Bcd"),
+        [0x2522] = R.T("S7.Ev.AreaRead"),
+        [0x2523] = R.T("S7.Ev.AreaWrite"),
+        [0x2942] = R.T("S7.Ev.IoRead"),
+        [0x2943] = R.T("S7.Ev.IoWrite")
     };
 
     /// <summary>Descrição do evento: texto conhecido ou a classe do evento (4 bits mais altos do ID).</summary>
@@ -373,18 +373,18 @@ public sealed class S7SystemClient : IAsyncDisposable
         var incoming = (id & 0x0100) != 0;
         var cls = (id >> 12) switch
         {
-            0x1 => "Início de bloco de organização (OB)",
-            0x2 => "Erro síncrono (programação ou acesso)",
-            0x3 => incoming ? "Erro/diagnóstico de módulo (entrando)" : "Erro/diagnóstico de módulo (saindo)",
-            0x4 => "Mudança de modo da CPU / STOP",
-            0x5 => "Mensagem de modo de operação",
-            0x6 => "Evento de comunicação",
-            0x7 => "Evento de sistema H/F",
-            0x8 => "Diagnóstico de módulo",
-            0x9 or 0xA or 0xB => "Evento definido pelo usuário",
-            _ => "Evento"
+            0x1 => R.T("S7.InicioDeBlocoDeOrganizacao"),
+            0x2 => R.T("S7.ErroSincronoProgramacaoOuAcesso"),
+            0x3 => incoming ? R.T("S7.ErroDiagnosticoDeModuloEntrando") : R.T("S7.ErroDiagnosticoDeModuloSaindo"),
+            0x4 => R.T("S7.MudancaDeModoDaCPU"),
+            0x5 => R.T("S7.MensagemDeModoDeOperacao"),
+            0x6 => R.T("S7.EventoDeComunicacao"),
+            0x7 => R.T("S7.EventoDeSistemaHF"),
+            0x8 => R.T("S7.DiagnosticoDeModulo"),
+            0x9 or 0xA or 0xB => R.T("S7.EventoDefinidoPeloUsuario"),
+            _ => R.T("S7.Evento")
         };
-        return $"{cls} · ID 0x{id:X4} (veja o texto completo no buffer de diagnóstico do TIA Portal)";
+        return R.F("S7.ID0xVejaOTexto", cls, id);
     }
 
     private static DiagnosticSeverity EventSeverity(ushort id) => id switch
@@ -405,5 +405,5 @@ public sealed class S7SystemClient : IAsyncDisposable
     private static string? NullIfEmpty(string? text) => string.IsNullOrWhiteSpace(text) ? null : text;
 
     internal static string FormatTime(DateTime? time) =>
-        time?.ToString("dd/MM/yyyy HH:mm:ss", CultureInfo.CurrentCulture) ?? "sem data";
+        time?.ToString(R.T("S7.DdMMYyyyHHMm"), CultureInfo.CurrentCulture) ?? R.T("S7.SemData");
 }

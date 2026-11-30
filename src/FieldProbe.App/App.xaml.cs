@@ -37,13 +37,13 @@ public partial class App : Application
     /// <summary>Para adicionar um protocolo: crie o projeto do driver e registre aqui.</summary>
     private static void RegisterDrivers()
     {
-        foreach (var info in ModbusDrivers.All()) DriverRegistry.Register(info);
-        DriverRegistry.Register(OpcUaDrivers.Info);
-        DriverRegistry.Register(MqttDrivers.Info);
-        DriverRegistry.Register(S7Drivers.Info);
-        DriverRegistry.Register(EtherNetIpDrivers.Info);
-        DriverRegistry.Register(MitsubishiDrivers.Info);
-        DriverRegistry.Register(OmronDrivers.Info);
+        DriverRegistry.Register(ModbusDrivers.All);
+        DriverRegistry.Register(() => OpcUaDrivers.Info);
+        DriverRegistry.Register(() => MqttDrivers.Info);
+        DriverRegistry.Register(() => S7Drivers.Info);
+        DriverRegistry.Register(() => EtherNetIpDrivers.Info);
+        DriverRegistry.Register(() => MitsubishiDrivers.Info);
+        DriverRegistry.Register(() => OmronDrivers.Info);
     }
 
     private static void OnUnhandledException(object sender, DispatcherUnhandledExceptionEventArgs args)

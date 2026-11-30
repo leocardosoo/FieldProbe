@@ -312,7 +312,7 @@ public static class MitsubishiDrivers
     public const string SeriesIqF = "iQ-F (FX5)";
     public const int DefaultPort = 5000;
 
-    public static DriverInfo Info { get; } = new()
+    public static DriverInfo Info => new()
     {
         Protocol = MitsubishiDriver.Protocol,
         Category = "Mitsubishi",

@@ -507,7 +507,7 @@ internal sealed class OpcUaMonitoredItem : IDisposable, IObserver<PublishRespons
 
 public static class OpcUaDrivers
 {
-    public static DriverInfo Info { get; } = new()
+    public static DriverInfo Info => new()
     {
         Protocol = OpcUaDriver.Protocol,
         Category = "OPC",

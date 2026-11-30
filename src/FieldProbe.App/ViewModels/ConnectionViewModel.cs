@@ -21,8 +21,7 @@ public sealed class ConnectionViewModel : ObservableObject
     public ConnectionViewModel(ConnectionSettings settings)
     {
         Settings = settings;
-        Info = DriverRegistry.Get(settings.Protocol);
-        Driver = Info.Factory();
+        Driver = DriverRegistry.Get(settings.Protocol).Factory();
         Driver.StatusChanged += (_, message) => Ui(() =>
         {
             Status = message;
@@ -32,7 +31,8 @@ public sealed class ConnectionViewModel : ObservableObject
 
     public ConnectionSettings Settings { get; private set; }
 
-    public DriverInfo Info { get; }
+    /// <summary>Metadados do protocolo, no idioma atual (o registro é recriado na troca de idioma).</summary>
+    public DriverInfo Info => DriverRegistry.Get(Settings.Protocol);
 
     public IProtocolDriver Driver { get; }
 

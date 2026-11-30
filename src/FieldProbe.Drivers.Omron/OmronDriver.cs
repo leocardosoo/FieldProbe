@@ -217,7 +217,7 @@ public static class OmronDrivers
     public const string TransportUdp = "UDP";
     public const int DefaultPort = 9600;
 
-    public static DriverInfo Info { get; } = new()
+    public static DriverInfo Info => new()
     {
         Protocol = OmronDriver.Protocol,
         Category = "Omron",

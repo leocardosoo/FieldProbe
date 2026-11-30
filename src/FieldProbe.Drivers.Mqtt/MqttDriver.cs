@@ -491,7 +491,7 @@ public sealed class MqttDriver : DriverBase, IDiagnosticsProvider, IFrameDecoder
 
 public static class MqttDrivers
 {
-    public static DriverInfo Info { get; } = new()
+    public static DriverInfo Info => new()
     {
         Protocol = MqttDriver.Protocol,
         Category = "IIoT",

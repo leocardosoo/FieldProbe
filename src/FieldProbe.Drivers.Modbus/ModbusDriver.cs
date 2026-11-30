@@ -133,7 +133,7 @@ public sealed class ModbusDriver : DriverBase, IDiagnosticsProvider, IRegisterIn
     public DecodedFrame? DecodeFrame(byte[] data, FrameDirection direction) =>
         data.Length < 2 ? null : ModbusFrameDecoder.Decode(data, direction, rtu: _mode != ModbusMode.Tcp);
 
-    private const string AddNote = "\nClique em + para criar uma variável com nome, tipo e ordem dos bytes (ex.: Temperatura = HR:100, Float32).";
+    private static string AddNote => "\nClique em + para criar uma variável com nome, tipo e ordem dos bytes (ex.: Temperatura = HR:100, Float32).";
 
     // ===================== Procurar registradores =====================
 
@@ -404,10 +404,10 @@ public static class ModbusDrivers
     public const string RtuSerialName = "Modbus RTU (serial)";
     public const string RtuTcpName = "Modbus RTU over TCP";
 
-    private const string AddressHelp = "HR:0, IR:10, CO:3, DI:7 (offset 0-based) ou 40001, 30011, 00004, 10008 (clássico 1-based)";
+    private static string AddressHelp => "HR:0, IR:10, CO:3, DI:7 (offset 0-based) ou 40001, 30011, 00004, 10008 (clássico 1-based)";
 
-    private static readonly DriverOption UnitId = new("UnitId", "Unit ID (escravo)", OptionKind.Number, "1", Help: "Endereço do escravo. Em gateways indica o device na rede serial.");
-    private static readonly DriverOption AutoReconnect = new("AutoReconnect", "Reconexão automática", OptionKind.Bool, "true");
+    private static DriverOption UnitId => new("UnitId", "Unit ID (escravo)", OptionKind.Number, "1", Help: "Endereço do escravo. Em gateways indica o device na rede serial.");
+    private static DriverOption AutoReconnect => new("AutoReconnect", "Reconexão automática", OptionKind.Bool, "true");
 
     public static IEnumerable<DriverInfo> All()
     {

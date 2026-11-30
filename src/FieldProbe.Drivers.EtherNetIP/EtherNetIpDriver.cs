@@ -504,7 +504,7 @@ public sealed class EtherNetIpDriver : DriverBase, IDiagnosticsProvider, IFrameD
 
 public static class EtherNetIpDrivers
 {
-    public static DriverInfo Info { get; } = new()
+    public static DriverInfo Info => new()
     {
         Protocol = EtherNetIpDriver.Protocol,
         Category = "Rockwell / CIP",

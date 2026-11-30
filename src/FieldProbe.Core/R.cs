@@ -1,0 +1,11 @@
+namespace FieldProbe.Core;
+
+/// <summary>Textos deste projeto (Strings.resx / Strings.en.resx) no idioma atual.</summary>
+internal static class R
+{
+    private static readonly TextSource Source = new("FieldProbe.Core.Strings", typeof(R).Assembly);
+
+    public static string T(string key) => Source.T(key);
+
+    public static string F(string key, params object?[] args) => Source.F(key, args);
+}

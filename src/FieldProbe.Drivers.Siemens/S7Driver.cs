@@ -478,7 +478,7 @@ public sealed class S7Driver : DriverBase, IDiagnosticsProvider, IAddressScanner
 
 public static class S7Drivers
 {
-    public static DriverInfo Info { get; } = new()
+    public static DriverInfo Info => new()
     {
         Protocol = S7Driver.Protocol,
         Category = "Siemens",

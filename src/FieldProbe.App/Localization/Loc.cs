@@ -92,6 +92,7 @@ public sealed class Loc : INotifyPropertyChanged
     {
         Language = language;
         Instance._culture = new CultureInfo(language == AppLanguage.English ? "en" : "pt-BR");
+        FieldProbe.Core.Text.SetCulture(Instance._culture);
         Instance.PropertyChanged?.Invoke(Instance, new PropertyChangedEventArgs("Item[]"));
         LanguageChanged?.Invoke(null, EventArgs.Empty);
         if (!save) return;

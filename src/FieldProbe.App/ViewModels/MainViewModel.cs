@@ -91,6 +91,8 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
             TrendWindows = CreateTrendWindows();
             OnPropertyChanged(string.Empty);
             foreach (var connection in Connections) connection.RefreshTexts();
+            // Pastas e nomes da árvore vêm do driver no idioma atual: recarrega as conexões abertas
+            foreach (var connection in Connections.Where(c => c.IsOpen).ToList()) _ = ReloadTreeAsync(connection);
             foreach (var item in WatchItems) item.RefreshTexts();
         };
         ToggleThemeCommand = new RelayCommand(() =>
@@ -341,6 +343,21 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
 
     private void RefreshTrendItems() =>
         TrendItems = SelectedWatchItem is null ? Array.Empty<WatchItemViewModel>() : new[] { SelectedWatchItem };
+
+    /// <summary>Recarrega a árvore de uma conexão aberta mantendo-a expandida ou recolhida como estava.</summary>
+    private async Task ReloadTreeAsync(ConnectionViewModel connection)
+    {
+        var expanded = connection.IsExpanded;
+        try
+        {
+            await connection.RefreshAsync();
+            connection.IsExpanded = expanded;
+        }
+        catch (Exception ex)
+        {
+            AddLog(connection.Name, "AVISO", Loc.F("Conn.BrowseUnavailable", ex.Message));
+        }
+    }
 
     // ===================== Log =====================
 

@@ -3,7 +3,8 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="Decodificar pacote" Width="1000" Height="720" MinWidth="760" MinHeight="480"
         WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
-        FontFamily="Segoe UI" FontSize="12.5" Background="{StaticResource WindowBackground}">
+        FontFamily="Segoe UI" FontSize="12.5" Background="{DynamicResource WindowBackground}"
+        Foreground="{DynamicResource TextBrush}">
     <Window.Resources>
         <BooleanToVisibilityConverter x:Key="Bool2Vis" />
     </Window.Resources>
@@ -28,8 +29,8 @@
             <ItemsControl x:Name="WarningsList" Margin="0,6,0,0">
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
-                        <Border Background="#FFF8C5" BorderBrush="#D4A72C" BorderThickness="1" CornerRadius="4" Padding="8,4" Margin="0,2">
-                            <TextBlock Text="{Binding}" Foreground="#7D4E00" TextWrapping="Wrap" />
+                        <Border Background="{DynamicResource WarnSoftBrush}" BorderBrush="{DynamicResource WarnBrush}" BorderThickness="1" CornerRadius="4" Padding="8,4" Margin="0,2">
+                            <TextBlock Text="{Binding}" Foreground="{DynamicResource WarnBrush}" TextWrapping="Wrap" />
                         </Border>
                     </DataTemplate>
                 </ItemsControl.ItemTemplate>
@@ -52,22 +53,22 @@
                         <Style TargetType="DataGridRow">
                             <Style.Triggers>
                                 <DataTrigger Binding="{Binding IsLayer}" Value="True">
-                                    <Setter Property="Background" Value="#EEF1F5" />
+                                    <Setter Property="Background" Value="{DynamicResource HoverBrush}" />
                                     <Setter Property="FontWeight" Value="SemiBold" />
-                                    <Setter Property="Foreground" Value="#0F6CBD" />
+                                    <Setter Property="Foreground" Value="{DynamicResource AccentBrush}" />
                                 </DataTrigger>
                             </Style.Triggers>
                         </Style>
                     </DataGrid.RowStyle>
                     <DataGrid.Columns>
-                        <DataGridTextColumn Header="Offset" Binding="{Binding OffsetText}" Width="56" FontFamily="Consolas" />
-                        <DataGridTextColumn Header="Bytes" Binding="{Binding BytesText}" Width="180" FontFamily="Consolas" />
+                        <DataGridTextColumn Header="Offset" Binding="{Binding OffsetText}" Width="56" FontFamily="{StaticResource MonoFont}" />
+                        <DataGridTextColumn Header="Bytes" Binding="{Binding BytesText}" Width="180" FontFamily="{StaticResource MonoFont}" />
                         <DataGridTextColumn Header="Campo" Binding="{Binding NameText}" Width="250" />
-                        <DataGridTextColumn Header="Valor" Binding="{Binding Value}" Width="250" FontFamily="Consolas" />
+                        <DataGridTextColumn Header="Valor" Binding="{Binding Value}" Width="250" FontFamily="{StaticResource MonoFont}" />
                         <DataGridTextColumn Header="O que significa" Binding="{Binding Note}" Width="*">
                             <DataGridTextColumn.ElementStyle>
                                 <Style TargetType="TextBlock">
-                                    <Setter Property="Foreground" Value="#57606A" />
+                                    <Setter Property="Foreground" Value="{DynamicResource MutedBrush}" />
                                     <Setter Property="TextTrimming" Value="CharacterEllipsis" />
                                     <Setter Property="ToolTip" Value="{Binding Note}" />
                                 </Style>
@@ -84,7 +85,7 @@
                         <ItemsControl.ItemTemplate>
                             <DataTemplate>
                                 <StackPanel Orientation="Horizontal" Margin="0,1">
-                                    <TextBlock Text="{Binding OffsetText}" FontFamily="Consolas" Foreground="#8C959F" Width="44" VerticalAlignment="Center" />
+                                    <TextBlock Text="{Binding OffsetText}" FontFamily="{StaticResource MonoFont}" Foreground="{DynamicResource SubtleBrush}" Width="44" VerticalAlignment="Center" />
                                     <ItemsControl ItemsSource="{Binding Cells}">
                                         <ItemsControl.ItemsPanel>
                                             <ItemsPanelTemplate>
@@ -95,17 +96,17 @@
                                             <DataTemplate>
                                                 <Border x:Name="Cell" Width="24" Height="20" CornerRadius="3" Margin="0,0,2,0" Cursor="Hand"
                                                         Background="Transparent" MouseLeftButtonUp="Cell_Click" ToolTip="{Binding ToolTip}">
-                                                    <TextBlock Text="{Binding Text}" FontFamily="Consolas" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                                    <TextBlock Text="{Binding Text}" FontFamily="{StaticResource MonoFont}" HorizontalAlignment="Center" VerticalAlignment="Center" />
                                                 </Border>
                                                 <DataTemplate.Triggers>
                                                     <DataTrigger Binding="{Binding IsHighlighted}" Value="True">
-                                                        <Setter TargetName="Cell" Property="Background" Value="#B6E3FF" />
+                                                        <Setter TargetName="Cell" Property="Background" Value="{DynamicResource HighlightBrush}" />
                                                     </DataTrigger>
                                                 </DataTemplate.Triggers>
                                             </DataTemplate>
                                         </ItemsControl.ItemTemplate>
                                     </ItemsControl>
-                                    <TextBlock Text="{Binding Ascii}" FontFamily="Consolas" Foreground="#57606A" Margin="12,0,0,0" VerticalAlignment="Center" />
+                                    <TextBlock Text="{Binding Ascii}" FontFamily="{StaticResource MonoFont}" Foreground="{DynamicResource MutedBrush}" Margin="12,0,0,0" VerticalAlignment="Center" />
                                 </StackPanel>
                             </DataTemplate>
                         </ItemsControl.ItemTemplate>

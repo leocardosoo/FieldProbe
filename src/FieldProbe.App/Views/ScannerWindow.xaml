@@ -3,7 +3,8 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="Scanner de rede OT" Width="1180" Height="780" MinWidth="900" MinHeight="560"
         WindowStartupLocation="CenterOwner" Icon="/Assets/fieldprobe.ico"
-        FontFamily="Segoe UI" FontSize="12.5" Background="{StaticResource WindowBackground}">
+        FontFamily="Segoe UI" FontSize="12.5" Background="{DynamicResource WindowBackground}"
+        Foreground="{DynamicResource TextBrush}">
     <Window.Resources>
         <!-- Texto longo: corta com "…" e mostra tudo no tooltip -->
         <Style x:Key="TrimCell" TargetType="TextBlock">
@@ -14,7 +15,7 @@
         <!-- Link discreto (Industriais | Todas | Nenhuma); fica em negrito quando é o perfil ativo -->
         <Style x:Key="LinkButton" TargetType="Button">
             <Setter Property="Cursor" Value="Hand" />
-            <Setter Property="Foreground" Value="#0F6CBD" />
+            <Setter Property="Foreground" Value="{DynamicResource AccentBrush}" />
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
@@ -33,7 +34,7 @@
         </Style>
 
         <Style x:Key="PortGroup" TargetType="Border">
-            <Setter Property="BorderBrush" Value="#D8DEE4" />
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
             <Setter Property="BorderThickness" Value="1" />
             <Setter Property="CornerRadius" Value="4" />
             <Setter Property="Padding" Value="10,6,10,4" />
@@ -41,7 +42,7 @@
 
         <Style x:Key="GroupTitle" TargetType="TextBlock">
             <Setter Property="FontWeight" Value="SemiBold" />
-            <Setter Property="Foreground" Value="#57606A" />
+            <Setter Property="Foreground" Value="{DynamicResource MutedBrush}" />
             <Setter Property="Margin" Value="0,0,0,4" />
         </Style>
 
@@ -49,7 +50,7 @@
         <DataTemplate x:Key="PortItemTemplate">
             <CheckBox IsChecked="{Binding IsSelected}" Margin="0,2,12,2" VerticalContentAlignment="Center">
                 <StackPanel Orientation="Horizontal">
-                    <TextBlock Text="{Binding Definition.Port}" FontFamily="Consolas" Foreground="#8C959F" Width="44" />
+                    <TextBlock Text="{Binding Definition.Port}" FontFamily="{StaticResource MonoFont}" Foreground="{DynamicResource SubtleBrush}" Width="44" />
                     <TextBlock Text="{Binding Definition.Name}" />
                 </StackPanel>
             </CheckBox>
@@ -65,18 +66,18 @@
                         <Style TargetType="TextBlock">
                             <Setter Property="VerticalAlignment" Value="Center" />
                             <Setter Property="Margin" Value="0,0,6,0" />
-                            <Setter Property="Foreground" Value="{StaticResource MutedBrush}" />
+                            <Setter Property="Foreground" Value="{DynamicResource MutedBrush}" />
                         </Style>
                     </WrapPanel.Resources>
                     <TextBlock Text="Faixa de IPs" />
-                    <TextBox Width="300" Margin="0,0,14,0" FontFamily="Consolas" Text="{Binding RangeText, UpdateSourceTrigger=PropertyChanged}"
+                    <TextBox Width="300" Margin="0,0,14,0" FontFamily="{StaticResource MonoFont}" Text="{Binding RangeText, UpdateSourceTrigger=PropertyChanged}"
                              ToolTip="Ex.: 192.168.1.0/24 · 192.168.1.10-50 · 10.0.0.1-10.0.0.20 · 10.0.0.5, 10.0.0.9" />
                     <TextBlock Text="Timeout (ms)" />
                     <TextBox Width="60" Margin="0,0,14,0" Text="{Binding TimeoutMs, UpdateSourceTrigger=PropertyChanged}" ToolTip="Tempo de espera por porta. Redes lentas/VPN: 800+" />
                     <TextBlock Text="Paralelo" />
                     <TextBox Width="50" Margin="0,0,14,0" Text="{Binding Parallelism, UpdateSourceTrigger=PropertyChanged}" ToolTip="Hosts verificados ao mesmo tempo. Redes OT sensíveis: use 8 a 16." />
                     <Button Style="{StaticResource PrimaryButton}" Command="{Binding StartCommand}">
-                        <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Glyph}" Text="&#xE768;" Foreground="White" FontSize="12" Margin="0,0,6,0" /><TextBlock Text="Iniciar varredura" Foreground="White" Margin="0" /></StackPanel>
+                        <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Glyph}" Text="&#xE768;" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" FontSize="12" Margin="0,0,6,0" /><TextBlock Text="Iniciar varredura" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" Margin="0" /></StackPanel>
                     </Button>
                     <Button Content="Parar" Command="{Binding StopCommand}" />
                 </WrapPanel>
@@ -86,15 +87,15 @@
                     <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
                         <Button Content="Industriais" Style="{StaticResource LinkButton}" Tag="{Binding IsIndustrialPreset}"
                                 Command="{Binding SelectIndustrialCommand}" ToolTip="Só os protocolos de automação" />
-                        <TextBlock Text="|" Foreground="#C4CBD2" Margin="6,0" />
+                        <TextBlock Text="|" Foreground="{DynamicResource BorderStrongBrush}" Margin="6,0" />
                         <Button Content="Todas" Style="{StaticResource LinkButton}" Tag="{Binding IsAllPreset}" Command="{Binding SelectAllCommand}" />
-                        <TextBlock Text="|" Foreground="#C4CBD2" Margin="6,0" />
+                        <TextBlock Text="|" Foreground="{DynamicResource BorderStrongBrush}" Margin="6,0" />
                         <Button Content="Nenhuma" Style="{StaticResource LinkButton}" Tag="{Binding IsNonePreset}" Command="{Binding SelectNoneCommand}" />
                     </StackPanel>
                     <TextBlock VerticalAlignment="Center">
                         <Run Text="Portas a verificar" FontWeight="SemiBold" />
-                        <Run Text="·" Foreground="#8C959F" />
-                        <Run Text="{Binding SelectedPortsText, Mode=OneWay}" Foreground="#57606A" />
+                        <Run Text="·" Foreground="{DynamicResource SubtleBrush}" />
+                        <Run Text="{Binding SelectedPortsText, Mode=OneWay}" Foreground="{DynamicResource MutedBrush}" />
                     </TextBlock>
                 </DockPanel>
 
@@ -128,9 +129,9 @@
                     </Border>
                 </Grid>
 
-                <ProgressBar Height="6" Margin="0,10,0,4" Maximum="100" Value="{Binding Progress, Mode=OneWay}" Foreground="{StaticResource AccentBrush}" />
+                <ProgressBar Height="6" Margin="0,10,0,4" Maximum="100" Value="{Binding Progress, Mode=OneWay}" Foreground="{DynamicResource AccentBrush}" />
                 <TextBlock Text="{Binding StatusText}" Style="{StaticResource Muted}" />
-                <TextBlock Style="{StaticResource Muted}" Margin="0,4,0,0" Foreground="{StaticResource WarnBrush}"
+                <TextBlock Style="{StaticResource Muted}" Margin="0,4,0,0" Foreground="{DynamicResource WarnBrush}"
                            Text="⚠ Use somente em redes que você tem autorização para analisar. A varredura só abre conexões TCP e faz handshakes de identificação, mas equipamentos antigos podem ser sensíveis: em produção, prefira paralelismo baixo." />
             </StackPanel>
         </Border>
@@ -141,7 +142,7 @@
                 <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Glyph}" Text="&#xE896;" FontSize="12" /><TextBlock Text="Exportar CSV" /></StackPanel>
             </Button>
             <Button Style="{StaticResource PrimaryButton}" Command="{Binding CreateConnectionCommand}" ToolTip="Cria a conexão no projeto com o protocolo mais completo encontrado">
-                <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Glyph}" Text="&#xE710;" Foreground="White" FontSize="12" Margin="0,0,6,0" /><TextBlock Text="Criar conexão" Foreground="White" Margin="0" /></StackPanel>
+                <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Glyph}" Text="&#xE710;" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" FontSize="12" Margin="0,0,6,0" /><TextBlock Text="Criar conexão" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" Margin="0" /></StackPanel>
             </Button>
             <Button Content="Fechar" Margin="0" Click="Close_Click" />
         </StackPanel>
@@ -163,10 +164,10 @@
                                     <Border CornerRadius="8" Padding="7,1" HorizontalAlignment="Left">
                                         <Border.Style>
                                             <Style TargetType="Border">
-                                                <Setter Property="Background" Value="#DAFBE1" />
+                                                <Setter Property="Background" Value="{DynamicResource GoodSoftBrush}" />
                                                 <Style.Triggers>
-                                                    <DataTrigger Binding="{Binding WorstSeverity}" Value="Warning"><Setter Property="Background" Value="#FFF8C5" /></DataTrigger>
-                                                    <DataTrigger Binding="{Binding WorstSeverity}" Value="Critical"><Setter Property="Background" Value="#FFEBE9" /></DataTrigger>
+                                                    <DataTrigger Binding="{Binding WorstSeverity}" Value="Warning"><Setter Property="Background" Value="{DynamicResource WarnSoftBrush}" /></DataTrigger>
+                                                    <DataTrigger Binding="{Binding WorstSeverity}" Value="Critical"><Setter Property="Background" Value="{DynamicResource BadSoftBrush}" /></DataTrigger>
                                                 </Style.Triggers>
                                             </Style>
                                         </Border.Style>
@@ -175,12 +176,12 @@
                                 </DataTemplate>
                             </DataGridTemplateColumn.CellTemplate>
                         </DataGridTemplateColumn>
-                        <DataGridTextColumn Header="IP" Binding="{Binding Ip, Mode=OneWay}" Width="115" FontFamily="Consolas" FontWeight="SemiBold" />
+                        <DataGridTextColumn Header="IP" Binding="{Binding Ip, Mode=OneWay}" Width="115" FontFamily="{StaticResource MonoFont}" FontWeight="SemiBold" />
                         <DataGridTextColumn Header="Hostname" Binding="{Binding Hostname, Mode=OneWay}" Width="130" ElementStyle="{StaticResource TrimCell}" />
-                        <DataGridTextColumn Header="MAC" Binding="{Binding Mac, Mode=OneWay}" Width="130" FontFamily="Consolas" ElementStyle="{StaticResource TrimCell}" />
+                        <DataGridTextColumn Header="MAC" Binding="{Binding Mac, Mode=OneWay}" Width="130" FontFamily="{StaticResource MonoFont}" ElementStyle="{StaticResource TrimCell}" />
                         <DataGridTextColumn Header="Protocolos" Binding="{Binding ProtocolsText, Mode=OneWay}" Width="190" ElementStyle="{StaticResource TrimCell}" />
                         <DataGridTextColumn Header="Identificação" Binding="{Binding IdentityText, Mode=OneWay}" Width="*" MinWidth="160" ElementStyle="{StaticResource TrimCell}" />
-                        <DataGridTextColumn Header="Portas" Binding="{Binding PortsText, Mode=OneWay}" Width="120" FontFamily="Consolas" ElementStyle="{StaticResource TrimCell}" />
+                        <DataGridTextColumn Header="Portas" Binding="{Binding PortsText, Mode=OneWay}" Width="120" FontFamily="{StaticResource MonoFont}" ElementStyle="{StaticResource TrimCell}" />
                         <DataGridTextColumn Header="Achados" Binding="{Binding FindingsText, Mode=OneWay}" Width="150" />
                     </DataGrid.Columns>
                 </DataGrid>
@@ -195,7 +196,7 @@
                         <Run Text="Achados ·" />
                         <Run Text="{Binding SelectedResult.Ip, Mode=OneWay}" />
                     </TextBlock>
-                    <TextBlock DockPanel.Dock="Top" TextWrapping="Wrap" Margin="0,2,0,8" Foreground="#57606A"
+                    <TextBlock DockPanel.Dock="Top" TextWrapping="Wrap" Margin="0,2,0,8" Foreground="{DynamicResource MutedBrush}"
                                Text="{Binding SelectedResult.IdentityText, Mode=OneWay}" />
                     <ScrollViewer VerticalScrollBarVisibility="Auto">
                         <ItemsControl ItemsSource="{Binding SelectedResult.Findings}">
@@ -209,11 +210,11 @@
                                         <TextBlock Text="{Binding SeverityText}" FontWeight="SemiBold">
                                             <TextBlock.Style>
                                                 <Style TargetType="TextBlock">
-                                                    <Setter Property="Foreground" Value="#57606A" />
+                                                    <Setter Property="Foreground" Value="{DynamicResource MutedBrush}" />
                                                     <Style.Triggers>
-                                                        <DataTrigger Binding="{Binding Severity}" Value="Critical"><Setter Property="Foreground" Value="#CF222E" /></DataTrigger>
-                                                        <DataTrigger Binding="{Binding Severity}" Value="Warning"><Setter Property="Foreground" Value="#9A6700" /></DataTrigger>
-                                                        <DataTrigger Binding="{Binding Severity}" Value="Ok"><Setter Property="Foreground" Value="#1A7F37" /></DataTrigger>
+                                                        <DataTrigger Binding="{Binding Severity}" Value="Critical"><Setter Property="Foreground" Value="{DynamicResource BadBrush}" /></DataTrigger>
+                                                        <DataTrigger Binding="{Binding Severity}" Value="Warning"><Setter Property="Foreground" Value="{DynamicResource WarnBrush}" /></DataTrigger>
+                                                        <DataTrigger Binding="{Binding Severity}" Value="Ok"><Setter Property="Foreground" Value="{DynamicResource GoodBrush}" /></DataTrigger>
                                                     </Style.Triggers>
                                                 </Style>
                                             </TextBlock.Style>

@@ -3,7 +3,8 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="Procurar endereços" Width="780" Height="560" MinWidth="620" MinHeight="420"
         WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
-        FontFamily="Segoe UI" FontSize="12.5" Background="{StaticResource WindowBackground}">
+        FontFamily="Segoe UI" FontSize="12.5" Background="{DynamicResource WindowBackground}"
+        Foreground="{DynamicResource TextBrush}">
     <DockPanel Margin="14">
         <Grid DockPanel.Dock="Bottom" Margin="0,12,0,0">
             <TextBlock x:Name="SelectionText" Style="{StaticResource Muted}" VerticalAlignment="Center" />
@@ -26,7 +27,7 @@
                     <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
                 <TextBlock Text="Faixa:" VerticalAlignment="Center" Margin="0,0,8,0" />
-                <TextBox x:Name="RangeBox" Grid.Column="1" FontFamily="Consolas" Padding="4,3" VerticalContentAlignment="Center" />
+                <TextBox x:Name="RangeBox" Grid.Column="1" FontFamily="{StaticResource MonoFont}" Padding="4,3" VerticalContentAlignment="Center" />
                 <Button x:Name="StartButton" Grid.Column="2" Content="Procurar" Style="{StaticResource PrimaryButton}"
                         MinWidth="100" Margin="8,0,0,0" IsDefault="True" Click="Start_Click" />
             </Grid>
@@ -42,7 +43,7 @@
                     <Style TargetType="DataGridRow">
                         <Style.Triggers>
                             <DataTrigger Binding="{Binding Block.Accessible}" Value="False">
-                                <Setter Property="Foreground" Value="{StaticResource MutedBrush}" />
+                                <Setter Property="Foreground" Value="{DynamicResource MutedBrush}" />
                             </DataTrigger>
                         </Style.Triggers>
                     </Style>
@@ -57,7 +58,7 @@
                         </DataGridTemplateColumn.CellTemplate>
                     </DataGridTemplateColumn>
                     <DataGridTextColumn Header="Endereço" Binding="{Binding Block.Title, Mode=OneWay}" Width="160"
-                                        FontFamily="Consolas" FontWeight="SemiBold" />
+                                        FontFamily="{StaticResource MonoFont}" FontWeight="SemiBold" />
                     <DataGridTextColumn Header="Situação" Binding="{Binding StateText, Mode=OneWay}" Width="110" />
                     <DataGridTextColumn Header="Detalhe" Binding="{Binding Block.Detail, Mode=OneWay}" Width="*" />
                 </DataGrid.Columns>

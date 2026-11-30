@@ -3,7 +3,8 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="Sobre o FieldProbe" Width="640" Height="560" WindowStartupLocation="CenterOwner"
         ResizeMode="NoResize" ShowInTaskbar="False"
-        FontFamily="Segoe UI" FontSize="12.5" Background="{StaticResource WindowBackground}">
+        FontFamily="Segoe UI" FontSize="12.5" Background="{DynamicResource WindowBackground}"
+        Foreground="{DynamicResource TextBrush}">
     <DockPanel Margin="18">
         <Button DockPanel.Dock="Bottom" Content="Fechar" Style="{StaticResource PrimaryButton}" HorizontalAlignment="Right"
                 IsCancel="True" IsDefault="True" Margin="0,12,0,0" MinWidth="90" Click="Close_Click" />
@@ -12,8 +13,8 @@
             <Image Source="/Assets/fieldprobe-256.png" Width="72" Height="72" Margin="0,0,16,0" />
             <StackPanel VerticalAlignment="Center">
                 <TextBlock Text="FieldProbe" FontSize="24" FontWeight="SemiBold" />
-                <TextBlock x:Name="VersionText" Foreground="{StaticResource MutedBrush}" />
-                <TextBlock Text="Teste de comunicação com devices industriais" Foreground="{StaticResource MutedBrush}" />
+                <TextBlock x:Name="VersionText" Foreground="{DynamicResource MutedBrush}" />
+                <TextBlock Text="Teste de comunicação com devices industriais" Foreground="{DynamicResource MutedBrush}" />
             </StackPanel>
         </StackPanel>
 
@@ -23,6 +24,6 @@
 
         <TextBlock DockPanel.Dock="Top" Text="Componentes de terceiros" Style="{StaticResource SectionTitle}" />
         <TextBox x:Name="NoticesText" IsReadOnly="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"
-                 FontFamily="Consolas" FontSize="11.5" Background="{StaticResource SurfaceBrush}" />
+                 FontFamily="{StaticResource MonoFont}" FontSize="11.5" Background="{DynamicResource SurfaceBrush}" />
     </DockPanel>
 </Window>

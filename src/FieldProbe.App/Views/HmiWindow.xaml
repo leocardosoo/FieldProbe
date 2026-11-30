@@ -4,7 +4,8 @@
         xmlns:hmi="clr-namespace:FieldProbe.App.Hmi"
         Title="FieldProbe · Tela de teste (IHM)" Width="1480" Height="900" MinWidth="900" MinHeight="560"
         WindowStartupLocation="CenterScreen" FontFamily="Segoe UI" FontSize="12.5"
-        Background="{StaticResource WindowBackground}" PreviewKeyDown="Window_PreviewKeyDown">
+        Background="{DynamicResource WindowBackground}"
+        Foreground="{DynamicResource TextBrush}" PreviewKeyDown="Window_PreviewKeyDown">
 
     <Window.Resources>
         <BooleanToVisibilityConverter x:Key="B2V" />
@@ -47,12 +48,12 @@
         </Style>
 
         <Style x:Key="PropLabel" TargetType="TextBlock">
-            <Setter Property="Foreground" Value="{StaticResource MutedBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource MutedBrush}" />
             <Setter Property="Margin" Value="0,6,0,2" />
         </Style>
         <Style x:Key="PropGroup" TargetType="TextBlock">
             <Setter Property="FontWeight" Value="SemiBold" />
-            <Setter Property="Foreground" Value="#0F6CBD" />
+            <Setter Property="Foreground" Value="{DynamicResource StrongTextBrush}" />
             <Setter Property="Margin" Value="0,14,0,0" />
         </Style>
         <Style TargetType="TextBox" BasedOn="{StaticResource {x:Type TextBox}}">
@@ -92,7 +93,7 @@
         <!-- Item de cor nos combos: amostra + nome -->
         <DataTemplate x:Key="ColorItem">
             <StackPanel Orientation="Horizontal">
-                <Border Width="14" Height="14" CornerRadius="3" Background="{Binding Hex}" BorderBrush="#D0D7DE" BorderThickness="1" Margin="0,0,8,0" />
+                <Border Width="14" Height="14" CornerRadius="3" Background="{Binding Hex}" BorderBrush="{DynamicResource BorderStrongBrush}" BorderThickness="1" Margin="0,0,8,0" />
                 <TextBlock Text="{Binding Name}" />
             </StackPanel>
         </DataTemplate>
@@ -100,7 +101,7 @@
 
     <DockPanel>
         <!-- ===== Barra superior ===== -->
-        <Border x:Name="TopBar" DockPanel.Dock="Top" Background="White" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,0,1" Padding="12,8">
+        <Border x:Name="TopBar" DockPanel.Dock="Top" Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,0,0,1" Padding="12,8">
             <DockPanel>
                 <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
                     <Button x:Name="FullscreenButton" Content="⛶  Tela cheia" Margin="0,0,12,0" Padding="10,6" Click="Fullscreen_Click"
@@ -112,40 +113,40 @@
                     </ToggleButton>
                 </StackPanel>
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                    <TextBlock Text="Tela" VerticalAlignment="Center" Margin="0,0,8,0" Foreground="{StaticResource MutedBrush}" />
+                    <TextBlock Text="Tela" VerticalAlignment="Center" Margin="0,0,8,0" Foreground="{DynamicResource MutedBrush}" />
                     <ComboBox x:Name="ScreensBox" Width="200" DisplayMemberPath="Name" SelectionChanged="ScreensBox_SelectionChanged" />
                     <StackPanel x:Name="ScreenTools" Orientation="Horizontal">
                         <Button Content="+ Nova tela" Margin="8,0,0,0" Click="NewScreen_Click" />
-                        <TextBlock Text="Nome" VerticalAlignment="Center" Margin="16,0,6,0" Foreground="{StaticResource MutedBrush}" />
+                        <TextBlock Text="Nome" VerticalAlignment="Center" Margin="16,0,6,0" Foreground="{DynamicResource MutedBrush}" />
                         <TextBox x:Name="ScreenNameBox" Width="170" LostFocus="ScreenName_LostFocus" KeyDown="ScreenName_KeyDown" />
                         <Button Content="Excluir tela" Margin="8,0,0,0" Click="DeleteScreen_Click" />
                     </StackPanel>
-                    <TextBlock x:Name="ModeText" VerticalAlignment="Center" Margin="20,0,0,0" Foreground="{StaticResource MutedBrush}" />
+                    <TextBlock x:Name="ModeText" VerticalAlignment="Center" Margin="20,0,0,0" Foreground="{DynamicResource MutedBrush}" />
                 </StackPanel>
             </DockPanel>
         </Border>
 
         <!-- ===== Configuração da tela (modo edição) ===== -->
-        <Border x:Name="ScreenSettingsBar" DockPanel.Dock="Top" Background="#F6F8FA" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,0,1" Padding="12,4">
+        <Border x:Name="ScreenSettingsBar" DockPanel.Dock="Top" Background="{DynamicResource Surface2Brush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,0,0,1" Padding="12,4">
             <WrapPanel>
                 <!-- Desfazer / copiar / alinhar / zoom -->
                 <Button x:Name="UndoButton" Content="↶" FontSize="15" Padding="8,1" Margin="0,2,2,2" Click="Undo_Click" ToolTip="Desfazer (Ctrl+Z)" />
                 <Button x:Name="RedoButton" Content="↷" FontSize="15" Padding="8,1" Margin="0,2,10,2" Click="Redo_Click" ToolTip="Refazer (Ctrl+Y)" />
                 <Button Content="Copiar" Margin="0,2,2,2" Click="Copy_Click" ToolTip="Copiar os elementos selecionados (Ctrl+C)" />
                 <Button Content="Colar" Margin="0,2,10,2" Click="Paste_Click" ToolTip="Colar nesta tela (Ctrl+V). Funciona entre telas" />
-                <TextBlock Text="Zoom" VerticalAlignment="Center" Margin="4,0,6,0" Foreground="{StaticResource MutedBrush}" />
+                <TextBlock Text="Zoom" VerticalAlignment="Center" Margin="4,0,6,0" Foreground="{DynamicResource MutedBrush}" />
                 <ComboBox x:Name="ZoomBox" Width="78" Margin="0,2,0,2" SelectionChanged="ZoomBox_SelectionChanged" ToolTip="Ctrl + roda do mouse também dá zoom" />
-                <Rectangle Width="1" Fill="{StaticResource BorderBrush}" Margin="14,4" />
+                <Rectangle Width="1" Fill="{DynamicResource BorderBrush}" Margin="14,4" />
                 <StackPanel Orientation="Horizontal" Margin="0,2">
-                <TextBlock Text="Visual" VerticalAlignment="Center" Margin="0,0,6,0" Foreground="{StaticResource MutedBrush}" />
+                <TextBlock Text="Visual" VerticalAlignment="Center" Margin="0,0,6,0" Foreground="{DynamicResource MutedBrush}" />
                 <ComboBox x:Name="ThemeBox" Width="150" SelectionChanged="ThemeBox_SelectionChanged" DisplayMemberPath="Value" SelectedValuePath="Key" />
-                <Rectangle Width="1" Fill="{StaticResource BorderBrush}" Margin="14,2" />
+                <Rectangle Width="1" Fill="{DynamicResource BorderBrush}" Margin="14,2" />
                 <Button Content="Imagem de fundo..." Click="BackgroundImage_Click" ToolTip="Foto ou desenho da máquina/linha (PNG, JPG, BMP). Fica guardada dentro do projeto." />
                 <Button x:Name="RemoveImageButton" Content="Remover imagem" Margin="6,0,0,0" Click="RemoveImage_Click" />
-                <TextBlock Text="Ajuste" VerticalAlignment="Center" Margin="12,0,6,0" Foreground="{StaticResource MutedBrush}" />
+                <TextBlock Text="Ajuste" VerticalAlignment="Center" Margin="12,0,6,0" Foreground="{DynamicResource MutedBrush}" />
                 <ComboBox x:Name="ImageFitBox" Width="110" SelectionChanged="ImageFitBox_SelectionChanged" />
-                <Rectangle Width="1" Fill="{StaticResource BorderBrush}" Margin="14,2" />
-                <TextBlock Text="Tamanho da tela" VerticalAlignment="Center" Margin="0,0,6,0" Foreground="{StaticResource MutedBrush}" />
+                <Rectangle Width="1" Fill="{DynamicResource BorderBrush}" Margin="14,2" />
+                <TextBlock Text="Tamanho da tela" VerticalAlignment="Center" Margin="0,0,6,0" Foreground="{DynamicResource MutedBrush}" />
                 <TextBox x:Name="ScreenWidthBox" Width="56" />
                 <TextBlock Text="×" VerticalAlignment="Center" Margin="4,0" />
                 <TextBox x:Name="ScreenHeightBox" Width="56" />
@@ -155,74 +156,74 @@
         </Border>
 
         <!-- ===== Barra de status ===== -->
-        <Border x:Name="StatusBar" DockPanel.Dock="Bottom" Background="White" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,1,0,0" Padding="12,5">
-            <TextBlock x:Name="StatusText" Foreground="{StaticResource MutedBrush}" TextTrimming="CharacterEllipsis" />
+        <Border x:Name="StatusBar" DockPanel.Dock="Bottom" Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,1,0,0" Padding="12,5">
+            <TextBlock x:Name="StatusText" Foreground="{DynamicResource MutedBrush}" TextTrimming="CharacterEllipsis" />
         </Border>
 
         <!-- ===== Elementos (modo edição) ===== -->
-        <Border x:Name="Toolbox" DockPanel.Dock="Left" Width="184" Background="White" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,1,0">
+        <Border x:Name="Toolbox" DockPanel.Dock="Left" Width="184" Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,0,1,0">
             <ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel Margin="12">
                 <TextBlock Text="Elementos" Style="{StaticResource SectionTitle}" Margin="0,0,0,8" />
                 <UniformGrid Columns="2">
                     <Button Style="{StaticResource ToolTile}" Tag="Lampada" Click="AddElement_Click" ToolTip="Acende conforme um bit (sensor, motor ligado, falha)">
-                        <StackPanel><Image Source="{StaticResource IconLampada}" Width="26" Height="26" /><TextBlock Text="Lâmpada" FontSize="11" HorizontalAlignment="Center" Margin="0,4,0,0" /></StackPanel>
+                        <StackPanel><Border Background="{DynamicResource IconWellBrush}" CornerRadius="3" Width="32" Height="32" HorizontalAlignment="Center"><Image Source="{StaticResource IconLampada}" Width="26" Height="26" /></Border><TextBlock Text="Lâmpada" FontSize="11" HorizontalAlignment="Center" Margin="0,4,0,0" /></StackPanel>
                     </Button>
                     <Button Style="{StaticResource ToolTile}" Tag="Botao" Click="AddElement_Click" ToolTip="Liga/desliga um bit ou escreve um valor fixo">
-                        <StackPanel><Image Source="{StaticResource IconBotao}" Width="26" Height="26" /><TextBlock Text="Botão" FontSize="11" HorizontalAlignment="Center" Margin="0,4,0,0" /></StackPanel>
+                        <StackPanel><Border Background="{DynamicResource IconWellBrush}" CornerRadius="3" Width="32" Height="32" HorizontalAlignment="Center"><Image Source="{StaticResource IconBotao}" Width="26" Height="26" /></Border><TextBlock Text="Botão" FontSize="11" HorizontalAlignment="Center" Margin="0,4,0,0" /></StackPanel>
                     </Button>
                     <Button Style="{StaticResource ToolTile}" Tag="Valor" Click="AddElement_Click" ToolTip="Mostra um valor grande, com unidade, tendência e alarme">
-                        <StackPanel><Image Source="{StaticResource IconValor}" Width="26" Height="26" /><TextBlock Text="Mostrador" FontSize="11" HorizontalAlignment="Center" Margin="0,4,0,0" /></StackPanel>
+                        <StackPanel><Border Background="{DynamicResource IconWellBrush}" CornerRadius="3" Width="32" Height="32" HorizontalAlignment="Center"><Image Source="{StaticResource IconValor}" Width="26" Height="26" /></Border><TextBlock Text="Mostrador" FontSize="11" HorizontalAlignment="Center" Margin="0,4,0,0" /></StackPanel>
                     </Button>
                     <Button Style="{StaticResource ToolTile}" Tag="Setpoint" Click="AddElement_Click" ToolTip="Campo para digitar e enviar um valor">
-                        <StackPanel><Image Source="{StaticResource IconSetpoint}" Width="26" Height="26" /><TextBlock Text="Setpoint" FontSize="11" HorizontalAlignment="Center" Margin="0,4,0,0" /></StackPanel>
+                        <StackPanel><Border Background="{DynamicResource IconWellBrush}" CornerRadius="3" Width="32" Height="32" HorizontalAlignment="Center"><Image Source="{StaticResource IconSetpoint}" Width="26" Height="26" /></Border><TextBlock Text="Setpoint" FontSize="11" HorizontalAlignment="Center" Margin="0,4,0,0" /></StackPanel>
                     </Button>
                     <Button Style="{StaticResource ToolTile}" Tag="Barra" Click="AddElement_Click" ToolTip="Barra de nível com régua e marcas de alarme">
-                        <StackPanel><Image Source="{StaticResource IconBarra}" Width="26" Height="26" /><TextBlock Text="Barra" FontSize="11" HorizontalAlignment="Center" Margin="0,4,0,0" /></StackPanel>
+                        <StackPanel><Border Background="{DynamicResource IconWellBrush}" CornerRadius="3" Width="32" Height="32" HorizontalAlignment="Center"><Image Source="{StaticResource IconBarra}" Width="26" Height="26" /></Border><TextBlock Text="Barra" FontSize="11" HorizontalAlignment="Center" Margin="0,4,0,0" /></StackPanel>
                     </Button>
                     <Button Style="{StaticResource ToolTile}" Tag="Texto" Click="AddElement_Click" ToolTip="Título, nome de área, observação">
-                        <StackPanel><Image Source="{StaticResource IconTexto}" Width="26" Height="26" /><TextBlock Text="Texto" FontSize="11" HorizontalAlignment="Center" Margin="0,4,0,0" /></StackPanel>
+                        <StackPanel><Border Background="{DynamicResource IconWellBrush}" CornerRadius="3" Width="32" Height="32" HorizontalAlignment="Center"><Image Source="{StaticResource IconTexto}" Width="26" Height="26" /></Border><TextBlock Text="Texto" FontSize="11" HorizontalAlignment="Center" Margin="0,4,0,0" /></StackPanel>
                     </Button>
                 </UniformGrid>
                 <TextBlock Text="Símbolos" Style="{StaticResource SectionTitle}" Margin="0,8,0,8" />
                 <UniformGrid Columns="2">
                     <Button Style="{StaticResource ToolTile}" Tag="Motor" Click="AddElement_Click" ToolTip="Gira quando o bit está ligado">
-                        <StackPanel><Image Source="{StaticResource IconMotor}" Width="26" Height="26" /><TextBlock Text="Motor" FontSize="11" HorizontalAlignment="Center" Margin="0,4,0,0" /></StackPanel>
+                        <StackPanel><Border Background="{DynamicResource IconWellBrush}" CornerRadius="3" Width="32" Height="32" HorizontalAlignment="Center"><Image Source="{StaticResource IconMotor}" Width="26" Height="26" /></Border><TextBlock Text="Motor" FontSize="11" HorizontalAlignment="Center" Margin="0,4,0,0" /></StackPanel>
                     </Button>
                     <Button Style="{StaticResource ToolTile}" Tag="Bomba" Click="AddElement_Click" ToolTip="Rotor gira quando o bit está ligado">
-                        <StackPanel><Image Source="{StaticResource IconBomba}" Width="26" Height="26" /><TextBlock Text="Bomba" FontSize="11" HorizontalAlignment="Center" Margin="0,4,0,0" /></StackPanel>
+                        <StackPanel><Border Background="{DynamicResource IconWellBrush}" CornerRadius="3" Width="32" Height="32" HorizontalAlignment="Center"><Image Source="{StaticResource IconBomba}" Width="26" Height="26" /></Border><TextBlock Text="Bomba" FontSize="11" HorizontalAlignment="Center" Margin="0,4,0,0" /></StackPanel>
                     </Button>
                     <Button Style="{StaticResource ToolTile}" Tag="Valvula" Click="AddElement_Click" ToolTip="Aberta ou fechada conforme o bit">
-                        <StackPanel><Image Source="{StaticResource IconValvula}" Width="26" Height="26" /><TextBlock Text="Válvula" FontSize="11" HorizontalAlignment="Center" Margin="0,4,0,0" /></StackPanel>
+                        <StackPanel><Border Background="{DynamicResource IconWellBrush}" CornerRadius="3" Width="32" Height="32" HorizontalAlignment="Center"><Image Source="{StaticResource IconValvula}" Width="26" Height="26" /></Border><TextBlock Text="Válvula" FontSize="11" HorizontalAlignment="Center" Margin="0,4,0,0" /></StackPanel>
                     </Button>
                     <Button Style="{StaticResource ToolTile}" Tag="Tanque" Click="AddElement_Click" ToolTip="Nível com régua e limite de alarme (mín/máx)">
-                        <StackPanel><Image Source="{StaticResource IconTanque}" Width="26" Height="26" /><TextBlock Text="Tanque" FontSize="11" HorizontalAlignment="Center" Margin="0,4,0,0" /></StackPanel>
+                        <StackPanel><Border Background="{DynamicResource IconWellBrush}" CornerRadius="3" Width="32" Height="32" HorizontalAlignment="Center"><Image Source="{StaticResource IconTanque}" Width="26" Height="26" /></Border><TextBlock Text="Tanque" FontSize="11" HorizontalAlignment="Center" Margin="0,4,0,0" /></StackPanel>
                     </Button>
                     <Button Style="{StaticResource ToolTile}" Tag="Esteira" Click="AddElement_Click" ToolTip="A correia anda quando o bit está ligado">
-                        <StackPanel><Image Source="{StaticResource IconEsteira}" Width="26" Height="26" /><TextBlock Text="Esteira" FontSize="11" HorizontalAlignment="Center" Margin="0,4,0,0" /></StackPanel>
+                        <StackPanel><Border Background="{DynamicResource IconWellBrush}" CornerRadius="3" Width="32" Height="32" HorizontalAlignment="Center"><Image Source="{StaticResource IconEsteira}" Width="26" Height="26" /></Border><TextBlock Text="Esteira" FontSize="11" HorizontalAlignment="Center" Margin="0,4,0,0" /></StackPanel>
                     </Button>
                     <Button Style="{StaticResource ToolTile}" Tag="Sinaleiro" Click="AddElement_Click" ToolTip="Torre de luz: verde, amarelo e vermelho (um bit para cada)">
-                        <StackPanel><Image Source="{StaticResource IconSinaleiro}" Width="26" Height="26" /><TextBlock Text="Sinaleiro" FontSize="11" HorizontalAlignment="Center" Margin="0,4,0,0" /></StackPanel>
+                        <StackPanel><Border Background="{DynamicResource IconWellBrush}" CornerRadius="3" Width="32" Height="32" HorizontalAlignment="Center"><Image Source="{StaticResource IconSinaleiro}" Width="26" Height="26" /></Border><TextBlock Text="Sinaleiro" FontSize="11" HorizontalAlignment="Center" Margin="0,4,0,0" /></StackPanel>
                     </Button>
                 </UniformGrid>
                 <TextBlock Text="Supervisão" Style="{StaticResource SectionTitle}" Margin="0,8,0,8" />
                 <UniformGrid Columns="2">
                     <Button Style="{StaticResource ToolTile}" Tag="Tubo" Click="AddElement_Click" ToolTip="Trecho de cano: o fluido anda quando o bit está ligado. Junte trechos para fazer curvas">
-                        <StackPanel><Image Source="{StaticResource IconTubo}" Width="26" Height="26" /><TextBlock Text="Tubulação" FontSize="11" HorizontalAlignment="Center" Margin="0,4,0,0" /></StackPanel>
+                        <StackPanel><Border Background="{DynamicResource IconWellBrush}" CornerRadius="3" Width="32" Height="32" HorizontalAlignment="Center"><Image Source="{StaticResource IconTubo}" Width="26" Height="26" /></Border><TextBlock Text="Tubulação" FontSize="11" HorizontalAlignment="Center" Margin="0,4,0,0" /></StackPanel>
                     </Button>
                     <Button Style="{StaticResource ToolTile}" Tag="Estados" Click="AddElement_Click" ToolTip="Traduz números em texto e cor: 0 = Parada, 1 = Pronta, 2 = Em ciclo, 3 = Falha">
-                        <StackPanel><Image Source="{StaticResource IconEstados}" Width="26" Height="26" /><TextBlock Text="Estados" FontSize="11" HorizontalAlignment="Center" Margin="0,4,0,0" /></StackPanel>
+                        <StackPanel><Border Background="{DynamicResource IconWellBrush}" CornerRadius="3" Width="32" Height="32" HorizontalAlignment="Center"><Image Source="{StaticResource IconEstados}" Width="26" Height="26" /></Border><TextBlock Text="Estados" FontSize="11" HorizontalAlignment="Center" Margin="0,4,0,0" /></StackPanel>
                     </Button>
                     <Button Style="{StaticResource ToolTile}" Tag="Medidor" Click="AddElement_Click" ToolTip="Mostrador de ponteiro com escala e faixas de alarme">
-                        <StackPanel><Image Source="{StaticResource IconMedidor}" Width="26" Height="26" /><TextBlock Text="Medidor" FontSize="11" HorizontalAlignment="Center" Margin="0,4,0,0" /></StackPanel>
+                        <StackPanel><Border Background="{DynamicResource IconWellBrush}" CornerRadius="3" Width="32" Height="32" HorizontalAlignment="Center"><Image Source="{StaticResource IconMedidor}" Width="26" Height="26" /></Border><TextBlock Text="Medidor" FontSize="11" HorizontalAlignment="Center" Margin="0,4,0,0" /></StackPanel>
                     </Button>
                     <Button Style="{StaticResource ToolTile}" Tag="Tendencia" Click="AddElement_Click" ToolTip="Gráfico dos últimos valores com linha de alarme">
-                        <StackPanel><Image Source="{StaticResource IconTendencia}" Width="26" Height="26" /><TextBlock Text="Tendência" FontSize="11" HorizontalAlignment="Center" Margin="0,4,0,0" /></StackPanel>
+                        <StackPanel><Border Background="{DynamicResource IconWellBrush}" CornerRadius="3" Width="32" Height="32" HorizontalAlignment="Center"><Image Source="{StaticResource IconTendencia}" Width="26" Height="26" /></Border><TextBlock Text="Tendência" FontSize="11" HorizontalAlignment="Center" Margin="0,4,0,0" /></StackPanel>
                     </Button>
                     <Button Style="{StaticResource ToolTile}" Tag="Painel" Click="AddElement_Click" ToolTip="Retângulo para agrupar uma área (ex.: Estação 20). Use 'Enviar para trás'">
-                        <StackPanel><Image Source="{StaticResource IconPainel}" Width="26" Height="26" /><TextBlock Text="Painel" FontSize="11" HorizontalAlignment="Center" Margin="0,4,0,0" /></StackPanel>
+                        <StackPanel><Border Background="{DynamicResource IconWellBrush}" CornerRadius="3" Width="32" Height="32" HorizontalAlignment="Center"><Image Source="{StaticResource IconPainel}" Width="26" Height="26" /></Border><TextBlock Text="Painel" FontSize="11" HorizontalAlignment="Center" Margin="0,4,0,0" /></StackPanel>
                     </Button>
                     <Button Style="{StaticResource ToolTile}" Tag="Imagem" Click="AddElement_Click" ToolTip="Logo, ícone ou foto (PNG/JPG), guardada no projeto">
-                        <StackPanel><Image Source="{StaticResource IconImagem}" Width="26" Height="26" /><TextBlock Text="Imagem" FontSize="11" HorizontalAlignment="Center" Margin="0,4,0,0" /></StackPanel>
+                        <StackPanel><Border Background="{DynamicResource IconWellBrush}" CornerRadius="3" Width="32" Height="32" HorizontalAlignment="Center"><Image Source="{StaticResource IconImagem}" Width="26" Height="26" /></Border><TextBlock Text="Imagem" FontSize="11" HorizontalAlignment="Center" Margin="0,4,0,0" /></StackPanel>
                     </Button>
                 </UniformGrid>
                 <TextBlock Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,12,0,0" FontSize="11.5"
@@ -231,7 +232,7 @@
         </Border>
 
         <!-- ===== Propriedades (modo edição) ===== -->
-        <Border x:Name="PropertiesHost" DockPanel.Dock="Right" Width="300" Background="White" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1,0,0,0">
+        <Border x:Name="PropertiesHost" DockPanel.Dock="Right" Width="300" Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1,0,0,0">
             <Grid>
                 <TextBlock x:Name="NoSelectionText" Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="16"
                            Text="Selecione um elemento na tela para editar o texto, a variável ligada e a aparência." />
@@ -243,7 +244,7 @@
                         <Button Content="Duplicar" Click="Duplicate_Click" Margin="0,0,6,6" />
                         <Button Content="Travar" Click="LockAll_Click" Margin="0,0,6,6" />
                         <Button Content="Destravar" Click="UnlockAll_Click" Margin="0,0,6,6" />
-                        <Button Content="Excluir" Click="Delete_Click" Margin="0,0,0,6" Foreground="#CF222E" />
+                        <Button Content="Excluir" Click="Delete_Click" Margin="0,0,0,6" Foreground="{DynamicResource BadBrush}" />
                     </WrapPanel>
                 </StackPanel>
                 <ScrollViewer x:Name="PropertiesPanel" VerticalScrollBarVisibility="Auto" Visibility="Collapsed">
@@ -258,10 +259,10 @@
                         <!-- Variável -->
                         <StackPanel Visibility="{Binding HasBinding, Converter={StaticResource B2V}}">
                             <TextBlock Text="Variável" Style="{StaticResource PropGroup}" />
-                            <Border Visibility="{Binding IsLinked, Converter={StaticResource B2V}}" Background="#DDF4FF" BorderBrush="#54AEFF"
+                            <Border Visibility="{Binding IsLinked, Converter={StaticResource B2V}}" Background="{DynamicResource InfoSoftBrush}" BorderBrush="{DynamicResource InfoBrush}"
                                     BorderThickness="1" CornerRadius="6" Padding="8,6" Margin="0,8,0,0">
                                 <StackPanel>
-                                    <TextBlock Text="{Binding LinkText}" TextWrapping="Wrap" Foreground="#0A3069" FontSize="11.5" />
+                                    <TextBlock Text="{Binding LinkText}" TextWrapping="Wrap" Foreground="{DynamicResource TextBrush}" FontSize="11.5" />
                                     <Button Content="Desligar do item" HorizontalAlignment="Left" Margin="0,6,0,0" Click="Unlink_Click"
                                             ToolTip="O elemento passa a ler a variável direto e a usar unidade/alarme próprios (sem a escala do item)" />
                                 </StackPanel>
@@ -272,7 +273,7 @@
                                     <DataTemplate>
                                         <StackPanel>
                                             <TextBlock Text="{Binding Label}" FontWeight="SemiBold" />
-                                            <TextBlock FontFamily="Consolas" FontSize="11" Foreground="#8C959F">
+                                            <TextBlock FontFamily="{StaticResource MonoFont}" FontSize="11" Foreground="{DynamicResource SubtleBrush}">
                                                 <Run Text="{Binding ConnectionName, Mode=OneWay}" /><Run Text=" · " /><Run Text="{Binding AddressText, Mode=OneWay}" />
                                             </TextBlock>
                                         </StackPanel>
@@ -283,14 +284,14 @@
                             <TextBlock Text="Conexão" Style="{StaticResource PropLabel}" />
                             <ComboBox x:Name="ConnectionBox" SelectedItem="{Binding ConnectionName}" />
                             <TextBlock Text="Endereço" Style="{StaticResource PropLabel}" />
-                            <TextBox Text="{Binding Address}" FontFamily="Consolas" ToolTip="Ex.: DB1.DBX0.0, DB1.DBD4, HR:100, CO:3, ns=2;s=Tag, Programa.Tag" />
+                            <TextBox Text="{Binding Address}" FontFamily="{StaticResource MonoFont}" ToolTip="Ex.: DB1.DBX0.0, DB1.DBD4, HR:100, CO:3, ns=2;s=Tag, Programa.Tag" />
                             </StackPanel>
                             <StackPanel Visibility="{Binding IsStackLight, Converter={StaticResource B2V}}">
                                 <TextBlock Style="{StaticResource Muted}" FontSize="11" TextWrapping="Wrap" Margin="0,4,0,0" Text="O endereço acima é a luz verde. Bits das outras luzes (vazio = não usa):" />
                                 <TextBlock Text="Endereço da luz amarela" Style="{StaticResource PropLabel}" />
-                                <TextBox Text="{Binding Address2}" FontFamily="Consolas" />
+                                <TextBox Text="{Binding Address2}" FontFamily="{StaticResource MonoFont}" />
                                 <TextBlock Text="Endereço da luz vermelha" Style="{StaticResource PropLabel}" />
-                                <TextBox Text="{Binding Address3}" FontFamily="Consolas" />
+                                <TextBox Text="{Binding Address3}" FontFamily="{StaticResource MonoFont}" />
                             </StackPanel>
                             <Grid Margin="0,0,0,0" IsEnabled="{Binding IsNotLinked}">
                                 <Grid.ColumnDefinitions>
@@ -329,7 +330,7 @@
                             <TextBlock Text="Estados" Style="{StaticResource PropGroup}" />
                             <TextBlock Style="{StaticResource Muted}" FontSize="11" TextWrapping="Wrap" Margin="0,4,0,4"
                                        Text="Uma linha por estado: valor = texto = cor. Cores: Verde, Vermelho, Amarelo, Laranja, Azul, Roxo, Cinza, Preto, Branco." />
-                            <TextBox Text="{Binding States}" AcceptsReturn="True" TextWrapping="NoWrap" Height="110" FontFamily="Consolas"
+                            <TextBox Text="{Binding States}" AcceptsReturn="True" TextWrapping="NoWrap" Height="110" FontFamily="{StaticResource MonoFont}"
                                      VerticalScrollBarVisibility="Auto" />
                         </StackPanel>
 
@@ -442,7 +443,7 @@
                                 </Style>
                             </StackPanel.Style>
                             <TextBlock Text="Bit da condição" Style="{StaticResource PropLabel}" />
-                            <TextBox Text="{Binding VisibilityAddress}" FontFamily="Consolas" ToolTip="Ex.: DB16.DBX0.4 · usa a mesma conexão do elemento" />
+                            <TextBox Text="{Binding VisibilityAddress}" FontFamily="{StaticResource MonoFont}" ToolTip="Ex.: DB16.DBX0.4 · usa a mesma conexão do elemento" />
                             <StackPanel Visibility="{Binding HasBinding, Converter={StaticResource InverseB2V}}">
                                 <TextBlock Text="Conexão do bit" Style="{StaticResource PropLabel}" />
                                 <ComboBox x:Name="VisibilityConnectionBox" SelectedItem="{Binding ConnectionName}" />
@@ -454,17 +455,17 @@
                         <!-- Posição -->
                         <TextBlock Text="Posição e tamanho" Style="{StaticResource PropGroup}" />
                         <UniformGrid Columns="4" Margin="0,6,0,0">
-                            <StackPanel Margin="0,0,4,0"><TextBlock Text="X" Foreground="{StaticResource MutedBrush}" /><TextBox Text="{Binding X}" /></StackPanel>
-                            <StackPanel Margin="0,0,4,0"><TextBlock Text="Y" Foreground="{StaticResource MutedBrush}" /><TextBox Text="{Binding Y}" /></StackPanel>
-                            <StackPanel Margin="0,0,4,0"><TextBlock Text="Larg." Foreground="{StaticResource MutedBrush}" /><TextBox Text="{Binding Width}" /></StackPanel>
-                            <StackPanel><TextBlock Text="Alt." Foreground="{StaticResource MutedBrush}" /><TextBox Text="{Binding Height}" /></StackPanel>
+                            <StackPanel Margin="0,0,4,0"><TextBlock Text="X" Foreground="{DynamicResource MutedBrush}" /><TextBox Text="{Binding X}" /></StackPanel>
+                            <StackPanel Margin="0,0,4,0"><TextBlock Text="Y" Foreground="{DynamicResource MutedBrush}" /><TextBox Text="{Binding Y}" /></StackPanel>
+                            <StackPanel Margin="0,0,4,0"><TextBlock Text="Larg." Foreground="{DynamicResource MutedBrush}" /><TextBox Text="{Binding Width}" /></StackPanel>
+                            <StackPanel><TextBlock Text="Alt." Foreground="{DynamicResource MutedBrush}" /><TextBox Text="{Binding Height}" /></StackPanel>
                         </UniformGrid>
 
                         <WrapPanel Margin="0,16,0,0">
                             <Button Content="Duplicar" Click="Duplicate_Click" Margin="0,0,6,6" />
                             <Button Content="Trazer à frente" Click="BringFront_Click" Margin="0,0,6,6" />
                             <Button Content="Enviar para trás" Click="SendBack_Click" Margin="0,0,6,6" />
-                            <Button Content="Excluir" Click="Delete_Click" Margin="0,0,0,6" Foreground="#CF222E" />
+                            <Button Content="Excluir" Click="Delete_Click" Margin="0,0,0,6" Foreground="{DynamicResource BadBrush}" />
                         </WrapPanel>
                     </StackPanel>
                 </ScrollViewer>
@@ -482,7 +483,7 @@
               <!-- Cabeçalho da tela no modo Executar (nome + relógio), como num SCADA -->
               <Border x:Name="RunHeader" Visibility="Collapsed" Padding="14,8" Background="#1E2D3D">
                   <DockPanel>
-                      <TextBlock x:Name="ClockText" DockPanel.Dock="Right" Foreground="White" FontFamily="Consolas" FontSize="14" VerticalAlignment="Center" />
+                      <TextBlock x:Name="ClockText" DockPanel.Dock="Right" Foreground="White" FontFamily="{StaticResource MonoFont}" FontSize="14" VerticalAlignment="Center" />
                       <TextBlock x:Name="HeaderTitle" Foreground="White" FontSize="16" FontWeight="SemiBold" VerticalAlignment="Center" />
                   </DockPanel>
               </Border>
@@ -639,11 +640,11 @@
                                             <DockPanel Visibility="{Binding IsSetpoint, Converter={StaticResource B2V}}">
                                                 <TextBlock DockPanel.Dock="Top" Text="{Binding Text}" FontSize="{Binding FontSize}" Foreground="#57606A" TextTrimming="CharacterEllipsis" />
                                                 <TextBlock DockPanel.Dock="Top" Foreground="#8C959F" FontSize="11" Margin="0,2,0,6">
-                                                    <Run Text="Atual: " /><Run Text="{Binding DisplayText, Mode=OneWay}" FontFamily="Consolas" /><Run Text=" " /><Run Text="{Binding UnitText, Mode=OneWay}" />
+                                                    <Run Text="Atual: " /><Run Text="{Binding DisplayText, Mode=OneWay}" FontFamily="{StaticResource MonoFont}" /><Run Text=" " /><Run Text="{Binding UnitText, Mode=OneWay}" />
                                                 </TextBlock>
                                                 <DockPanel VerticalAlignment="Top">
                                                     <Button DockPanel.Dock="Right" Content="Enviar" Margin="6,0,0,0" Click="SendSetpoint_Click" IsEnabled="{Binding IsRunMode}" />
-                                                    <TextBox Text="{Binding SetpointText, UpdateSourceTrigger=PropertyChanged}" FontFamily="Consolas" FontSize="{Binding FontSize}"
+                                                    <TextBox Text="{Binding SetpointText, UpdateSourceTrigger=PropertyChanged}" FontFamily="{StaticResource MonoFont}" FontSize="{Binding FontSize}"
                                                              KeyDown="Setpoint_KeyDown" IsEnabled="{Binding IsRunMode}" />
                                                 </DockPanel>
                                             </DockPanel>
@@ -988,7 +989,7 @@
                                                 </Style>
                                             </Rectangle.Style>
                                         </Rectangle>
-                                        <TextBlock Text="{Binding BindingText}" FontSize="10" Foreground="#8C959F" FontFamily="Consolas"
+                                        <TextBlock Text="{Binding BindingText}" FontSize="10" Foreground="#8C959F" FontFamily="{StaticResource MonoFont}"
                                                    HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="4,0,0,-16" IsHitTestVisible="False" />
                                         <TextBlock Text="🔒" FontSize="11" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,-14,0,0"
                                                    Visibility="{Binding Locked, Converter={StaticResource B2V}}" IsHitTestVisible="False" />

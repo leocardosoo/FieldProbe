@@ -3,12 +3,13 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="Adicionar variável" Width="480" SizeToContent="Height" WindowStartupLocation="CenterOwner"
         ResizeMode="NoResize" ShowInTaskbar="False"
-        FontFamily="Segoe UI" FontSize="12.5" Background="{StaticResource WindowBackground}">
+        FontFamily="Segoe UI" FontSize="12.5" Background="{DynamicResource WindowBackground}"
+        Foreground="{DynamicResource TextBrush}">
 
     <Window.Resources>
         <Style x:Key="FieldLabel" TargetType="TextBlock">
             <Setter Property="VerticalAlignment" Value="Center" />
-            <Setter Property="Foreground" Value="{StaticResource MutedBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource MutedBrush}" />
         </Style>
         <Style TargetType="TextBox" BasedOn="{StaticResource {x:Type TextBox}}">
             <Setter Property="Margin" Value="0,4" />
@@ -42,7 +43,7 @@
                 <TextBox x:Name="NameBox" Grid.Column="1" ToolTip="Como a variável aparece na árvore e na lista (ex.: Velocidade_Linha)" />
 
                 <TextBlock Grid.Row="1" Text="Endereço" Style="{StaticResource FieldLabel}" />
-                <TextBox x:Name="AddressBox" Grid.Row="1" Grid.Column="1" FontFamily="Consolas" />
+                <TextBox x:Name="AddressBox" Grid.Row="1" Grid.Column="1" FontFamily="{StaticResource MonoFont}" />
 
                 <TextBlock Grid.Row="2" Text="Tipo" Style="{StaticResource FieldLabel}" />
                 <ComboBox x:Name="TypeBox" Grid.Row="2" Grid.Column="1" SelectionChanged="TypeBox_SelectionChanged" />
@@ -62,10 +63,10 @@
                 <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
             <Button x:Name="TestButton" Content="Testar leitura" MinWidth="110" Click="Test_Click" />
-            <TextBlock x:Name="TestText" Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center" TextWrapping="Wrap" FontFamily="Consolas" />
+            <TextBlock x:Name="TestText" Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center" TextWrapping="Wrap" FontFamily="{StaticResource MonoFont}" />
         </Grid>
 
-        <TextBlock x:Name="ErrorText" Foreground="{StaticResource BadBrush}" FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,10,0,0" />
+        <TextBlock x:Name="ErrorText" Foreground="{DynamicResource BadBrush}" FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,10,0,0" />
 
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,14,0,0">
             <Button Content="Cancelar" IsCancel="True" MinWidth="90" />

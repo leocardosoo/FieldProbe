@@ -4,7 +4,7 @@ namespace FieldProbe.Drivers.Modbus;
 public sealed class ModbusException : Exception
 {
     public ModbusException(byte functionCode, byte exceptionCode)
-        : base($"Exceção Modbus {exceptionCode:X2} em FC {functionCode:X2}: {Describe(exceptionCode)}")
+        : base(R.F("Modbus.ExcecaoModbusEmFC", exceptionCode, functionCode, Describe(exceptionCode)))
     {
         FunctionCode = functionCode;
         ExceptionCode = exceptionCode;
@@ -16,15 +16,15 @@ public sealed class ModbusException : Exception
 
     public static string Describe(byte code) => code switch
     {
-        0x01 => "Illegal Function (função não suportada pelo device)",
-        0x02 => "Illegal Data Address (endereço não existe no device)",
-        0x03 => "Illegal Data Value (valor ou quantidade inválida)",
+        0x01 => R.T("Modbus.IllegalFunctionFuncaoNaoSuportada"),
+        0x02 => R.T("Modbus.IllegalDataAddressEnderecoNao"),
+        0x03 => R.T("Modbus.IllegalDataValueValorOu"),
         0x04 => "Server Device Failure (falha interna do device)",
-        0x05 => "Acknowledge (processando, tente depois)",
+        0x05 => R.T("Modbus.AcknowledgeProcessandoTenteDepois"),
         0x06 => "Server Device Busy (device ocupado)",
         0x08 => "Memory Parity Error",
-        0x0A => "Gateway Path Unavailable (gateway sem rota)",
-        0x0B => "Gateway Target Failed to Respond (device atrás do gateway não respondeu; confira o Unit ID)",
-        _ => "Código desconhecido"
+        0x0A => R.T("Modbus.GatewayPathUnavailableGatewaySem"),
+        0x0B => R.T("Modbus.GatewayTargetFailedToRespond"),
+        _ => R.T("Modbus.CodigoDesconhecido")
     };
 }

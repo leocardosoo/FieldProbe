@@ -56,7 +56,7 @@ public sealed class ModbusTcpTransport : IModbusTransport
         await _lock.WaitAsync(ct).ConfigureAwait(false);
         try
         {
-            var stream = _stream ?? throw new IOException("Não conectado.");
+            var stream = _stream ?? throw new IOException(R.T("Modbus.NaoConectado"));
             var tid = unchecked(++_transactionId);
 
             var adu = new byte[7 + pdu.Length];
@@ -78,7 +78,7 @@ public sealed class ModbusTcpTransport : IModbusTransport
                 await stream.ReadExactlyAsync(header, cts.Token).ConfigureAwait(false);
                 var length = BinaryPrimitives.ReadUInt16BigEndian(header.AsSpan(4));
                 if (length < 2 || length > 260)
-                    throw new InvalidDataException($"Campo Length inválido na resposta: {length}.");
+                    throw new InvalidDataException(R.F("Modbus.CampoLengthInvalidoNaResposta", length));
 
                 var body = new byte[length - 1];
                 await stream.ReadExactlyAsync(body, cts.Token).ConfigureAwait(false);
@@ -98,7 +98,7 @@ public sealed class ModbusTcpTransport : IModbusTransport
             catch (OperationCanceledException) when (!ct.IsCancellationRequested)
             {
                 Close();
-                throw new TimeoutException($"Sem resposta do device em {_timeoutMs} ms (confira IP, porta e Unit ID).");
+                throw new TimeoutException(R.F("Modbus.SemRespostaDoDeviceEm", _timeoutMs));
             }
             catch (InvalidDataException)
             {
@@ -108,7 +108,7 @@ public sealed class ModbusTcpTransport : IModbusTransport
             catch (Exception ex) when (ex is IOException or SocketException or ObjectDisposedException)
             {
                 Close();
-                throw new IOException($"Conexão perdida: {ex.Message}", ex);
+                throw new IOException(R.F("Modbus.ConexaoPerdida", ex.Message), ex);
             }
         }
         finally
@@ -182,7 +182,7 @@ public abstract class ModbusRtuTransport : IModbusTransport
         await _lock.WaitAsync(ct).ConfigureAwait(false);
         try
         {
-            if (!IsConnected) throw new IOException("Não conectado.");
+            if (!IsConnected) throw new IOException(R.T("Modbus.NaoConectado"));
 
             var frame = new byte[pdu.Length + 3];
             frame[0] = unitId;
@@ -229,7 +229,7 @@ public abstract class ModbusRtuTransport : IModbusTransport
             catch (TimeoutException)
             {
                 throw new TimeoutException(
-                    $"Sem resposta em {TimeoutMs} ms. Confira Unit ID, baud rate, paridade, stop bits e a polaridade A/B do RS-485.");
+                    R.F("Modbus.SemRespostaEmMsConfira", TimeoutMs));
             }
 
             var pduLength = response.Length - 3;
@@ -237,22 +237,22 @@ public abstract class ModbusRtuTransport : IModbusTransport
             Frame?.Invoke(FrameDirection.Rx, response, ModbusDescriber.Describe(FrameDirection.Rx, response[0], responsePdu, string.Empty));
 
             if (response.Length < 4)
-                throw new InvalidDataException("Resposta RTU muito curta.");
+                throw new InvalidDataException(R.T("Modbus.RespostaRTUMuitoCurta"));
 
             var expectedCrc = Crc16.Compute(response.AsSpan(0, response.Length - 2));
             var receivedCrc = (ushort)(response[^2] | (response[^1] << 8));
             if (expectedCrc != receivedCrc)
-                throw new InvalidDataException($"CRC inválido (recebido {receivedCrc:X4}, calculado {expectedCrc:X4}). Ruído na linha ou configuração serial errada.");
+                throw new InvalidDataException(R.F("Modbus.CRCInvalidoRecebidoCalculadoRuido", receivedCrc, expectedCrc));
 
             if (response[0] != unitId)
-                throw new InvalidDataException($"Resposta de outro escravo (esperado {unitId}, recebido {response[0]}). Possível conflito de endereço.");
+                throw new InvalidDataException(R.F("Modbus.RespostaDeOutroEscravoEsperado", unitId, response[0]));
 
             return ModbusDescriber.ValidateResponse(pdu[0], responsePdu);
         }
         catch (Exception ex) when (ex is IOException or SocketException or ObjectDisposedException or UnauthorizedAccessException)
         {
             Close();
-            throw new IOException($"Conexão perdida: {ex.Message}", ex);
+            throw new IOException(R.F("Modbus.ConexaoPerdida", ex.Message), ex);
         }
         finally
         {
@@ -367,13 +367,13 @@ public sealed class RtuTcpTransport : ModbusRtuTransport
 
     protected override Task WriteAsync(byte[] data, CancellationToken ct)
     {
-        var stream = _stream ?? throw new IOException("Não conectado.");
+        var stream = _stream ?? throw new IOException(R.T("Modbus.NaoConectado"));
         return stream.WriteAsync(data, 0, data.Length, ct);
     }
 
     protected override async Task<byte[]> ReadAsync(int count, int timeoutMs, CancellationToken ct)
     {
-        var stream = _stream ?? throw new IOException("Não conectado.");
+        var stream = _stream ?? throw new IOException(R.T("Modbus.NaoConectado"));
         var buffer = new byte[count];
         var read = 0;
         var deadline = DateTime.UtcNow.AddMilliseconds(timeoutMs);
@@ -385,7 +385,7 @@ public sealed class RtuTcpTransport : ModbusRtuTransport
             if (stream.DataAvailable)
             {
                 var n = await stream.ReadAsync(buffer.AsMemory(read, count - read), ct).ConfigureAwait(false);
-                if (n == 0) throw new IOException("Conexão fechada pelo conversor.");
+                if (n == 0) throw new IOException(R.T("Modbus.ConexaoFechadaPeloConversor"));
                 read += n;
                 continue;
             }
@@ -447,12 +447,12 @@ internal static class TcpHelper
         catch (OperationCanceledException) when (!ct.IsCancellationRequested)
         {
             tcp.Dispose();
-            throw new TimeoutException($"Timeout ao conectar em {host}:{port} ({timeoutMs} ms). Confira IP, rota e firewall.");
+            throw new TimeoutException(R.F("Modbus.TimeoutAoConectarEmMs", host, port, timeoutMs));
         }
         catch (SocketException ex) when (ex.SocketErrorCode == SocketError.ConnectionRefused)
         {
             tcp.Dispose();
-            throw new IOException($"Conexão recusada em {host}:{port}: o host respondeu, mas nenhum serviço escuta nessa porta.", ex);
+            throw new IOException(R.F("Modbus.ConexaoRecusadaEmOHost", host, port), ex);
         }
         catch
         {

@@ -34,7 +34,7 @@ public readonly record struct ModbusAddress(ModbusArea Area, ushort Offset)
     public static ModbusAddress Parse(string text)
     {
         var s = (text ?? string.Empty).Trim().ToUpperInvariant();
-        if (s.Length == 0) throw new FormatException("Endereço vazio.");
+        if (s.Length == 0) throw new FormatException(R.T("Modbus.EnderecoVazio"));
 
         var colon = s.IndexOf(':');
         if (colon > 0)
@@ -45,17 +45,17 @@ public readonly record struct ModbusAddress(ModbusArea Area, ushort Offset)
                 "DI" or "1X" => ModbusArea.DiscreteInput,
                 "IR" or "3X" => ModbusArea.InputRegister,
                 "HR" or "4X" => ModbusArea.HoldingRegister,
-                var p => throw new FormatException($"Prefixo '{p}' inválido. Use CO, DI, IR ou HR.")
+                var p => throw new FormatException(R.F("Modbus.PrefixoInvalidoUseCODI", p))
             };
 
             if (!ushort.TryParse(s[(colon + 1)..], NumberStyles.Integer, CultureInfo.InvariantCulture, out var offset))
-                throw new FormatException($"Offset inválido em '{text}' (0 a 65535).");
+                throw new FormatException(R.F("Modbus.OffsetInvalidoEm0A", text));
 
             return new ModbusAddress(area, offset);
         }
 
         if (!int.TryParse(s, NumberStyles.Integer, CultureInfo.InvariantCulture, out var number) || number < 1)
-            throw new FormatException($"Endereço '{text}' inválido. Ex.: HR:0, IR:10 ou 40001.");
+            throw new FormatException(R.F("Modbus.EnderecoInvalidoExHR0", text));
 
         int areaDigit, oneBased;
         if (s.Length >= 6)
@@ -70,7 +70,7 @@ public readonly record struct ModbusAddress(ModbusArea Area, ushort Offset)
         }
 
         if (oneBased < 1 || oneBased > 65536)
-            throw new FormatException($"Endereço '{text}' fora da faixa.");
+            throw new FormatException(R.F("Modbus.EnderecoForaDaFaixa", text));
 
         var classicArea = areaDigit switch
         {
@@ -78,7 +78,7 @@ public readonly record struct ModbusAddress(ModbusArea Area, ushort Offset)
             1 => ModbusArea.DiscreteInput,
             3 => ModbusArea.InputRegister,
             4 => ModbusArea.HoldingRegister,
-            _ => throw new FormatException($"Endereço '{text}' inválido: o primeiro dígito deve ser 0, 1, 3 ou 4.")
+            _ => throw new FormatException(R.F("Modbus.EnderecoInvalidoOPrimeiroDigito", text))
         };
 
         return new ModbusAddress(classicArea, (ushort)(oneBased - 1));

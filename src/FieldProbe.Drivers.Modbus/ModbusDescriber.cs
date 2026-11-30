@@ -17,7 +17,7 @@ public static class ModbusDescriber
         0x0F => "Write Multiple Coils",
         0x10 => "Write Multiple Registers",
         0x2B => "Read Device Identification",
-        _ => "Função desconhecida"
+        _ => R.T("Modbus.FuncaoDesconhecida")
     };
 
     public static string Describe(FrameDirection direction, byte unit, ReadOnlySpan<byte> pdu, string prefix)
@@ -28,7 +28,7 @@ public static class ModbusDescriber
         if ((function & 0x80) != 0)
         {
             var code = pdu.Length > 1 ? pdu[1] : (byte)0;
-            return $"{prefix}Unit={unit} EXCEÇÃO FC{function & 0x7F:X2}: {ModbusException.Describe(code)}";
+            return R.F("Modbus.UnitEXCECAOFC", prefix, unit, function & 0x7F, ModbusException.Describe(code));
         }
 
         var detail = string.Empty;
@@ -36,7 +36,7 @@ public static class ModbusDescriber
         {
             var first = BinaryPrimitives.ReadUInt16BigEndian(pdu[1..]);
             var second = BinaryPrimitives.ReadUInt16BigEndian(pdu[3..]);
-            detail = function is 0x05 or 0x06 ? $" end={first} valor=0x{second:X4}" : $" início={first} qtd={second}";
+            detail = function is 0x05 or 0x06 ? R.F("Modbus.EndValor0x", first, second) : R.F("Modbus.InicioQtd", first, second);
         }
         else if (direction == FrameDirection.Rx && function is >= 0x01 and <= 0x04 && pdu.Length >= 2)
         {
@@ -50,7 +50,7 @@ public static class ModbusDescriber
     public static byte[] ValidateResponse(byte requestFunction, byte[] responsePdu)
     {
         if (responsePdu.Length == 0)
-            throw new InvalidDataException("Resposta vazia.");
+            throw new InvalidDataException(R.T("Modbus.RespostaVazia"));
 
         var function = responsePdu[0];
         if ((function & 0x80) != 0)

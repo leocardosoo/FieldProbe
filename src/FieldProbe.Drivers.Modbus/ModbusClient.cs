@@ -15,11 +15,11 @@ public sealed class ModbusClient
 
     public async Task<ushort[]> ReadRegistersAsync(byte unit, byte function, ushort start, ushort count, CancellationToken ct)
     {
-        if (count is 0 or > 125) throw new ArgumentOutOfRangeException(nameof(count), "Quantidade deve ser de 1 a 125 registradores.");
+        if (count is 0 or > 125) throw new ArgumentOutOfRangeException(nameof(count), R.T("Modbus.QuantidadeDeveSerDe1"));
 
         var response = await _transport.TransactAsync(unit, Request(function, start, count), ct).ConfigureAwait(false);
         if (response.Length < 2 || response[1] != count * 2 || response.Length < 2 + count * 2)
-            throw new InvalidDataException($"Resposta com tamanho inesperado (esperado {count * 2} bytes de dados).");
+            throw new InvalidDataException(R.F("Modbus.RespostaComTamanhoInesperadoEsperado", count * 2));
 
         var registers = new ushort[count];
         for (var i = 0; i < count; i++)
@@ -29,12 +29,12 @@ public sealed class ModbusClient
 
     public async Task<bool[]> ReadBitsAsync(byte unit, byte function, ushort start, ushort count, CancellationToken ct)
     {
-        if (count is 0 or > 2000) throw new ArgumentOutOfRangeException(nameof(count), "Quantidade deve ser de 1 a 2000 bits.");
+        if (count is 0 or > 2000) throw new ArgumentOutOfRangeException(nameof(count), R.T("Modbus.QuantidadeDeveSerDe12"));
 
         var response = await _transport.TransactAsync(unit, Request(function, start, count), ct).ConfigureAwait(false);
         var byteCount = (count + 7) / 8;
         if (response.Length < 2 + byteCount || response[1] != byteCount)
-            throw new InvalidDataException("Resposta de bits com tamanho inesperado.");
+            throw new InvalidDataException(R.T("Modbus.RespostaDeBitsComTamanho"));
 
         var bits = new bool[count];
         for (var i = 0; i < count; i++)
@@ -50,7 +50,7 @@ public sealed class ModbusClient
 
     public Task WriteMultipleRegistersAsync(byte unit, ushort start, ushort[] values, CancellationToken ct)
     {
-        if (values.Length is 0 or > 123) throw new ArgumentOutOfRangeException(nameof(values), "Quantidade deve ser de 1 a 123 registradores.");
+        if (values.Length is 0 or > 123) throw new ArgumentOutOfRangeException(nameof(values), R.T("Modbus.QuantidadeDeveSerDe13"));
 
         var pdu = new byte[6 + values.Length * 2];
         pdu[0] = 0x10;
@@ -66,7 +66,7 @@ public sealed class ModbusClient
     public async Task<IReadOnlyList<(string Name, string Value)>> ReadDeviceIdentificationAsync(byte unit, CancellationToken ct)
     {
         var response = await _transport.TransactAsync(unit, new byte[] { 0x2B, 0x0E, 0x01, 0x00 }, ct).ConfigureAwait(false);
-        if (response.Length < 7) throw new InvalidDataException("Resposta de identificação muito curta.");
+        if (response.Length < 7) throw new InvalidDataException(R.T("Modbus.RespostaDeIdentificacaoMuitoCurta"));
 
         var result = new List<(string, string)>();
         var count = response[6];
@@ -82,12 +82,12 @@ public sealed class ModbusClient
             result.Add((id switch
             {
                 0x00 => "Fabricante",
-                0x01 => "Código do produto",
-                0x02 => "Revisão",
+                0x01 => R.T("Modbus.CodigoDoProduto"),
+                0x02 => R.T("Modbus.Revisao"),
                 0x03 => "URL do fabricante",
                 0x04 => "Nome do produto",
                 0x05 => "Modelo",
-                0x06 => "Aplicação",
+                0x06 => R.T("Modbus.Aplicacao"),
                 _ => $"Objeto 0x{id:X2}"
             }, value));
         }

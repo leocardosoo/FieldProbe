@@ -4,4 +4,402 @@
   <resheader name="version"><value>2.0</value></resheader>
   <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Modbus.EnderecoVazio" xml:space="preserve">
+    <value>Endereço vazio.</value>
+  </data>
+  <data name="Modbus.PrefixoInvalidoUseCODI" xml:space="preserve">
+    <value>Prefixo '{0}' inválido. Use CO, DI, IR ou HR.</value>
+  </data>
+  <data name="Modbus.OffsetInvalidoEm0A" xml:space="preserve">
+    <value>Offset inválido em '{0}' (0 a 65535).</value>
+  </data>
+  <data name="Modbus.EnderecoInvalidoExHR0" xml:space="preserve">
+    <value>Endereço '{0}' inválido. Ex.: HR:0, IR:10 ou 40001.</value>
+  </data>
+  <data name="Modbus.EnderecoForaDaFaixa" xml:space="preserve">
+    <value>Endereço '{0}' fora da faixa.</value>
+  </data>
+  <data name="Modbus.EnderecoInvalidoOPrimeiroDigito" xml:space="preserve">
+    <value>Endereço '{0}' inválido: o primeiro dígito deve ser 0, 1, 3 ou 4.</value>
+  </data>
+  <data name="Modbus.QuantidadeDeveSerDe1" xml:space="preserve">
+    <value>Quantidade deve ser de 1 a 125 registradores.</value>
+  </data>
+  <data name="Modbus.RespostaComTamanhoInesperadoEsperado" xml:space="preserve">
+    <value>Resposta com tamanho inesperado (esperado {0} bytes de dados).</value>
+  </data>
+  <data name="Modbus.QuantidadeDeveSerDe12" xml:space="preserve">
+    <value>Quantidade deve ser de 1 a 2000 bits.</value>
+  </data>
+  <data name="Modbus.RespostaDeBitsComTamanho" xml:space="preserve">
+    <value>Resposta de bits com tamanho inesperado.</value>
+  </data>
+  <data name="Modbus.QuantidadeDeveSerDe13" xml:space="preserve">
+    <value>Quantidade deve ser de 1 a 123 registradores.</value>
+  </data>
+  <data name="Modbus.RespostaDeIdentificacaoMuitoCurta" xml:space="preserve">
+    <value>Resposta de identificação muito curta.</value>
+  </data>
+  <data name="Modbus.CodigoDoProduto" xml:space="preserve">
+    <value>Código do produto</value>
+  </data>
+  <data name="Modbus.Revisao" xml:space="preserve">
+    <value>Revisão</value>
+  </data>
+  <data name="Modbus.Aplicacao" xml:space="preserve">
+    <value>Aplicação</value>
+  </data>
+  <data name="Modbus.FuncaoDesconhecida" xml:space="preserve">
+    <value>Função desconhecida</value>
+  </data>
+  <data name="Modbus.UnitEXCECAOFC" xml:space="preserve">
+    <value>{0}Unit={1} EXCEÇÃO FC{2:X2}: {3}</value>
+  </data>
+  <data name="Modbus.EndValor0x" xml:space="preserve">
+    <value> end={0} valor=0x{1:X4}</value>
+  </data>
+  <data name="Modbus.InicioQtd" xml:space="preserve">
+    <value> início={0} qtd={1}</value>
+  </data>
+  <data name="Modbus.RespostaVazia" xml:space="preserve">
+    <value>Resposta vazia.</value>
+  </data>
+  <data name="Modbus.LeituraEEscrita" xml:space="preserve">
+    <value>Leitura e escrita. </value>
+  </data>
+  <data name="Modbus.SomenteLeitura" xml:space="preserve">
+    <value>Somente leitura. </value>
+  </data>
+  <data name="Modbus.CadaRegistradorTem16Bits" xml:space="preserve">
+    <value>
+Cada registrador tem 16 bits: Float, Int32 e textos ocupam 2 ou mais. Confira o tipo no manual do equipamento ou use o 'Detectar tipo'.</value>
+  </data>
+  <data name="Modbus.EnderecosQueOEquipamentoAceitou" xml:space="preserve">
+    <value>Endereços que o equipamento aceitou na busca: {0}.</value>
+  </data>
+  <data name="Modbus.CliqueEmParaCriarUma" xml:space="preserve">
+    <value>Clique em + para criar uma variável com o endereço e o tipo do manual do equipamento (ex.: Temperatura = HR:100, Float32). </value>
+  </data>
+  <data name="Modbus.UseProcurarEnderecosParaDescobrir" xml:space="preserve">
+    <value>Use 'Procurar endereços...' para descobrir quais endereços existem.</value>
+  </data>
+  <data name="Modbus.CliqueEmParaCriarUma2" xml:space="preserve">
+    <value>
+Clique em + para criar uma variável com nome, tipo e ordem dos bytes (ex.: Temperatura = HR:100, Float32).</value>
+  </data>
+  <data name="Modbus.ProcurarRegistradores" xml:space="preserve">
+    <value>Procurar registradores</value>
+  </data>
+  <data name="Modbus.ProcuraQuaisEnderecosOEquipamento" xml:space="preserve">
+    <value>Procura quais endereços o equipamento aceita, por área. Faixa em offset (começando em 0), ex.: 0-999. </value>
+  </data>
+  <data name="Modbus.ParaUmaAreaSoUse" xml:space="preserve">
+    <value>Para uma área só, use o prefixo: HR:0-499, IR:0-99, CO:0-63, DI:0-63. </value>
+  </data>
+  <data name="Modbus.EnderecoQueNaoExisteCusta" xml:space="preserve">
+    <value>Endereço que não existe custa 1 leitura (o equipamento responde 'Illegal Data Address'); faixas que existem são lidas em bloco. </value>
+  </data>
+  <data name="Modbus.EmRedeLentaFaixasGrandes" xml:space="preserve">
+    <value>Em rede lenta, faixas grandes levam alguns minutos: dá para parar a qualquer momento. </value>
+  </data>
+  <data name="Modbus.SoLeNaoEscreveNada" xml:space="preserve">
+    <value>Só lê, não escreve nada. O tipo de cada registrador continua vindo do manual (ou do Detectar tipo).</value>
+  </data>
+  <data name="Modbus.NaoConectado" xml:space="preserve">
+    <value>Não conectado.</value>
+  </data>
+  <data name="Modbus.PrefixoInvalidoUseHRIR" xml:space="preserve">
+    <value>Prefixo '{0}' inválido. Use HR, IR, CO ou DI.</value>
+  </data>
+  <data name="Modbus.Registradores" xml:space="preserve">
+    <value>registradores</value>
+  </data>
+  <data name="Modbus.AreaInteira" xml:space="preserve">
+    <value>{0} (área inteira)</value>
+  </data>
+  <data name="Modbus.OEquipamentoNaoSuportaEsta" xml:space="preserve">
+    <value>o equipamento não suporta esta área (Illegal Function)</value>
+  </data>
+  <data name="Modbus.ComValor0" xml:space="preserve">
+    <value>{0} {1} · {2} com valor ≠ 0</value>
+  </data>
+  <data name="Modbus.ESomenteLeituraDiscreteInputs" xml:space="preserve">
+    <value>{0} é somente leitura (Discrete Inputs e Input Registers não aceitam escrita).</value>
+  </data>
+  <data name="Modbus.CoilsEDiscreteInputsSao" xml:space="preserve">
+    <value>Coils e Discrete Inputs são bits: não há tipo para detectar.</value>
+  </data>
+  <data name="Modbus.Conexao" xml:space="preserve">
+    <value>Conexão</value>
+  </data>
+  <data name="Modbus.Estatisticas" xml:space="preserve">
+    <value>Estatísticas</value>
+  </data>
+  <data name="Modbus.Identificacao" xml:space="preserve">
+    <value>Identificação</value>
+  </data>
+  <data name="Modbus.ODeviceRespondeuAoFC" xml:space="preserve">
+    <value>O device respondeu ao FC 43 sem objetos.</value>
+  </data>
+  <data name="Modbus.ODeviceNaoSuportaRead" xml:space="preserve">
+    <value>O device não suporta Read Device Identification (FC 43). É comum em CLPs e inversores mais simples.</value>
+  </data>
+  <data name="Modbus.Falhou" xml:space="preserve">
+    <value>Falhou: {0}</value>
+  </data>
+  <data name="Modbus.Seguranca" xml:space="preserve">
+    <value>Segurança</value>
+  </data>
+  <data name="Modbus.ModbusTCPNaoTemAutenticacao" xml:space="preserve">
+    <value>Modbus TCP não tem autenticação nem criptografia. Restrinja o acesso por firewall/VLAN.</value>
+  </data>
+  <data name="Modbus.HR0IR10CO" xml:space="preserve">
+    <value>HR:0, IR:10, CO:3, DI:7 (offset 0-based) ou 40001, 30011, 00004, 10008 (clássico 1-based)</value>
+  </data>
+  <data name="Modbus.EnderecoDoEscravoEmGateways" xml:space="preserve">
+    <value>Endereço do escravo. Em gateways indica o device na rede serial.</value>
+  </data>
+  <data name="Modbus.ReconexaoAutomatica" xml:space="preserve">
+    <value>Reconexão automática</value>
+  </data>
+  <data name="Modbus.PortaCOM" xml:space="preserve">
+    <value>Porta COM</value>
+  </data>
+  <data name="Modbus.OPadraoModbusEEven" xml:space="preserve">
+    <value>O padrão Modbus é Even, mas muitos devices vêm de fábrica com None.</value>
+  </data>
+  <data name="Modbus.FramesRTUComCRCEncapsulados" xml:space="preserve">
+    <value>Frames RTU (com CRC) encapsulados em TCP, para conversores serial/Ethernet em modo transparente.</value>
+  </data>
+  <data name="Modbus.ExcecaoModbusEmFC" xml:space="preserve">
+    <value>Exceção Modbus {0:X2} em FC {1:X2}: {2}</value>
+  </data>
+  <data name="Modbus.IllegalFunctionFuncaoNaoSuportada" xml:space="preserve">
+    <value>Illegal Function (função não suportada pelo device)</value>
+  </data>
+  <data name="Modbus.IllegalDataAddressEnderecoNao" xml:space="preserve">
+    <value>Illegal Data Address (endereço não existe no device)</value>
+  </data>
+  <data name="Modbus.IllegalDataValueValorOu" xml:space="preserve">
+    <value>Illegal Data Value (valor ou quantidade inválida)</value>
+  </data>
+  <data name="Modbus.AcknowledgeProcessandoTenteDepois" xml:space="preserve">
+    <value>Acknowledge (processando, tente depois)</value>
+  </data>
+  <data name="Modbus.GatewayPathUnavailableGatewaySem" xml:space="preserve">
+    <value>Gateway Path Unavailable (gateway sem rota)</value>
+  </data>
+  <data name="Modbus.GatewayTargetFailedToRespond" xml:space="preserve">
+    <value>Gateway Target Failed to Respond (device atrás do gateway não respondeu; confira o Unit ID)</value>
+  </data>
+  <data name="Modbus.CodigoDesconhecido" xml:space="preserve">
+    <value>Código desconhecido</value>
+  </data>
+  <data name="Modbus.ModbusRTUEndereco" xml:space="preserve">
+    <value>Modbus RTU · endereço</value>
+  </data>
+  <data name="Modbus.EnderecoDoEscravoUnitID" xml:space="preserve">
+    <value>Endereço do escravo (Unit ID)</value>
+  </data>
+  <data name="Modbus.ModbusTCPCabecalhoMBAP" xml:space="preserve">
+    <value>Modbus TCP · cabeçalho MBAP</value>
+  </data>
+  <data name="Modbus.NumeroDoPedidoAResposta" xml:space="preserve">
+    <value>número do pedido: a resposta volta com o mesmo número</value>
+  </data>
+  <data name="Modbus.BytesQueVemDepoisDeste" xml:space="preserve">
+    <value>bytes que vêm depois deste campo (Unit ID + PDU)</value>
+  </data>
+  <data name="Modbus.EmGatewayTCPserialIndicaO" xml:space="preserve">
+    <value>em gateway TCP→serial, indica o equipamento do barramento</value>
+  </data>
+  <data name="Modbus.ModbusRTUVerificacao" xml:space="preserve">
+    <value>Modbus RTU · verificação</value>
+  </data>
+  <data name="Modbus.CorretoOPacoteChegouSem" xml:space="preserve">
+    <value>correto: o pacote chegou sem erro</value>
+  </data>
+  <data name="Modbus.ERRADOOCertoSeria0x" xml:space="preserve">
+    <value>ERRADO: o certo seria 0x{0:X4} (ruído na linha, baud rate ou paridade diferentes)</value>
+  </data>
+  <data name="Modbus.CRCNaoConfereOPacote" xml:space="preserve">
+    <value>CRC não confere: o pacote foi corrompido no caminho.</value>
+  </data>
+  <data name="Modbus.ModbusPDURequisicao" xml:space="preserve">
+    <value>Modbus · PDU (requisição)</value>
+  </data>
+  <data name="Modbus.ModbusPDUResposta" xml:space="preserve">
+    <value>Modbus · PDU (resposta)</value>
+  </data>
+  <data name="Modbus.CodigoDeFuncao" xml:space="preserve">
+    <value>Código de função</value>
+  </data>
+  <data name="Modbus.0xExcecaoDaFuncao0x" xml:space="preserve">
+    <value>0x{0:X2} = exceção da função 0x{1:X2}</value>
+  </data>
+  <data name="Modbus.CodigoDeExcecao" xml:space="preserve">
+    <value>Código de exceção</value>
+  </data>
+  <data name="Modbus.EXCECAONaFC" xml:space="preserve">
+    <value>EXCEÇÃO na FC{0:X2}: {1}</value>
+  </data>
+  <data name="Modbus.Classico" xml:space="preserve">
+    <value>{0} → {1}:{2} (clássico {3})</value>
+  </data>
+  <data name="Modbus.EnderecoInicial" xml:space="preserve">
+    <value>Endereço inicial</value>
+  </data>
+  <data name="Modbus.OffsetComecandoEm0" xml:space="preserve">
+    <value>offset começando em 0</value>
+  </data>
+  <data name="Modbus.Quantidade" xml:space="preserve">
+    <value>Quantidade</value>
+  </data>
+  <data name="Modbus.Maximo2000PorPedido" xml:space="preserve">
+    <value>máximo 2000 por pedido</value>
+  </data>
+  <data name="Modbus.Maximo125PorPedido" xml:space="preserve">
+    <value>máximo 125 por pedido</value>
+  </data>
+  <data name="Modbus.RequisicaoFC" xml:space="preserve">
+    <value>Requisição · FC{0:X2} {1} · {2}:{3}, {4} {5}</value>
+  </data>
+  <data name="Modbus.ContagemDeBytes" xml:space="preserve">
+    <value>Contagem de bytes</value>
+  </data>
+  <data name="Modbus.CadaByteGuarda8Entradas" xml:space="preserve">
+    <value>cada byte guarda 8 entradas; o bit 0 é o primeiro endereço pedido</value>
+  </data>
+  <data name="Modbus.RespostaFCByteSBit" xml:space="preserve">
+    <value>Resposta · FC{0:X2} {1} · {2} byte(s), {3} bit(s) ligados</value>
+  </data>
+  <data name="Modbus.0xComSinal" xml:space="preserve">
+    <value>{0}  (0x{1:X4}, com sinal {2})</value>
+  </data>
+  <data name="Modbus.16BitsBigEndianO" xml:space="preserve">
+    <value>16 bits, big-endian. O endereço é o inicial do pedido + índice</value>
+  </data>
+  <data name="Modbus.RespostaFCRegistradorEs" xml:space="preserve">
+    <value>Resposta · FC{0:X2} {1} · {2} registrador(es)</value>
+  </data>
+  <data name="Modbus.Endereco" xml:space="preserve">
+    <value>Endereço</value>
+  </data>
+  <data name="Modbus.Valor" xml:space="preserve">
+    <value>Valor</value>
+  </data>
+  <data name="Modbus.0xInvalidoSo0xFF00Ou" xml:space="preserve">
+    <value>0x{0:X4} (inválido: só 0xFF00 ou 0x0000)</value>
+  </data>
+  <data name="Modbus.0xComSinal2" xml:space="preserve">
+    <value>{0} (0x{1:X4}, com sinal {2})</value>
+  </data>
+  <data name="Modbus.ValorHR" xml:space="preserve">
+    <value>Valor [{0}] → HR:{1}</value>
+  </data>
+  <data name="Modbus.Bit0DoPrimeiroByte" xml:space="preserve">
+    <value>bit 0 do primeiro byte = primeiro endereço</value>
+  </data>
+  <data name="Modbus.QuantidadeEscrita" xml:space="preserve">
+    <value>Quantidade escrita</value>
+  </data>
+  <data name="Modbus.RespostaFCEscritoS" xml:space="preserve">
+    <value>Resposta · FC{0:X2} {1} · {2}:{3}, {4} escrito(s)</value>
+  </data>
+  <data name="Modbus.CodigoDeLeitura" xml:space="preserve">
+    <value>Código de leitura</value>
+  </data>
+  <data name="Modbus.1BasicaFabricanteCodigoRevisao" xml:space="preserve">
+    <value>1 (básica: fabricante, código, revisão)</value>
+  </data>
+  <data name="Modbus.4ObjetoEspecifico" xml:space="preserve">
+    <value>4 (objeto específico)</value>
+  </data>
+  <data name="Modbus.RequisicaoFC2BReadDeviceIdentification" xml:space="preserve">
+    <value>Requisição · FC2B Read Device Identification</value>
+  </data>
+  <data name="Modbus.NivelDeConformidade" xml:space="preserve">
+    <value>Nível de conformidade</value>
+  </data>
+  <data name="Modbus.Nao" xml:space="preserve">
+    <value>não</value>
+  </data>
+  <data name="Modbus.ProximoObjeto" xml:space="preserve">
+    <value>Próximo objeto</value>
+  </data>
+  <data name="Modbus.QuantidadeDeObjetos" xml:space="preserve">
+    <value>Quantidade de objetos</value>
+  </data>
+  <data name="Modbus.1CodigoDoProduto" xml:space="preserve">
+    <value>1 (Código do produto)</value>
+  </data>
+  <data name="Modbus.2Revisao" xml:space="preserve">
+    <value>2 (Revisão)</value>
+  </data>
+  <data name="Modbus.Tamanho" xml:space="preserve">
+    <value>Tamanho</value>
+  </data>
+  <data name="Modbus.RespostaFC2BIdentificacao" xml:space="preserve">
+    <value>Resposta · FC2B Identificação · {0}</value>
+  </data>
+  <data name="Modbus.DadosDaFuncao" xml:space="preserve">
+    <value>Dados da função</value>
+  </data>
+  <data name="Modbus.FuncaoNaoDecodificada" xml:space="preserve">
+    <value>função não decodificada</value>
+  </data>
+  <data name="Modbus.CampoLengthInvalidoNaResposta" xml:space="preserve">
+    <value>Campo Length inválido na resposta: {0}.</value>
+  </data>
+  <data name="Modbus.SemRespostaDoDeviceEm" xml:space="preserve">
+    <value>Sem resposta do device em {0} ms (confira IP, porta e Unit ID).</value>
+  </data>
+  <data name="Modbus.ConexaoPerdida" xml:space="preserve">
+    <value>Conexão perdida: {0}</value>
+  </data>
+  <data name="Modbus.SemRespostaEmMsConfira" xml:space="preserve">
+    <value>Sem resposta em {0} ms. Confira Unit ID, baud rate, paridade, stop bits e a polaridade A/B do RS-485.</value>
+  </data>
+  <data name="Modbus.RespostaRTUMuitoCurta" xml:space="preserve">
+    <value>Resposta RTU muito curta.</value>
+  </data>
+  <data name="Modbus.CRCInvalidoRecebidoCalculadoRuido" xml:space="preserve">
+    <value>CRC inválido (recebido {0:X4}, calculado {1:X4}). Ruído na linha ou configuração serial errada.</value>
+  </data>
+  <data name="Modbus.RespostaDeOutroEscravoEsperado" xml:space="preserve">
+    <value>Resposta de outro escravo (esperado {0}, recebido {1}). Possível conflito de endereço.</value>
+  </data>
+  <data name="Modbus.ConexaoFechadaPeloConversor" xml:space="preserve">
+    <value>Conexão fechada pelo conversor.</value>
+  </data>
+  <data name="Modbus.TimeoutAoConectarEmMs" xml:space="preserve">
+    <value>Timeout ao conectar em {0}:{1} ({2} ms). Confira IP, rota e firewall.</value>
+  </data>
+  <data name="Modbus.ConexaoRecusadaEmOHost" xml:space="preserve">
+    <value>Conexão recusada em {0}:{1}: o host respondeu, mas nenhum serviço escuta nessa porta.</value>
+  </data>
+  <data name="Modbus.MorePackets" xml:space="preserve">
+    <value>Mais pacotes</value>
+  </data>
+  <data name="Modbus.Yes" xml:space="preserve">
+    <value>sim</value>
+  </data>
+  <data name="Modbus.Request" xml:space="preserve">
+    <value>Requisição</value>
+  </data>
+  <data name="Modbus.ResponseEcho" xml:space="preserve">
+    <value>Resposta (eco)</value>
+  </data>
+  <data name="Modbus.On" xml:space="preserve">
+    <value>LIGA</value>
+  </data>
+  <data name="Modbus.Off" xml:space="preserve">
+    <value>DESLIGA</value>
+  </data>
+  <data name="Modbus.Fc05Summary" xml:space="preserve">
+    <value>{0} · FC05 {1} · CO:{2} = {3}</value>
+  </data>
+  <data name="Modbus.Fc06Summary" xml:space="preserve">
+    <value>{0} · FC06 {1} · HR:{2} = {3}</value>
+  </data>
 </root>

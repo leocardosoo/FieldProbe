@@ -14,17 +14,17 @@ public static class ModbusFrameDecoder
             var pduEnd = c.Length;
             if (rtu)
             {
-                c.Layer("Modbus RTU · endereço");
-                unit = c.U8("Endereço do escravo (Unit ID)", note: "qual equipamento do barramento RS-485 responde");
+                c.Layer(R.T("Modbus.ModbusRTUEndereco"));
+                unit = c.U8(R.T("Modbus.EnderecoDoEscravoUnitID"), note: "qual equipamento do barramento RS-485 responde");
                 pduEnd = c.Length - 2; // os 2 últimos bytes são o CRC
             }
             else
             {
-                c.Layer("Modbus TCP · cabeçalho MBAP");
-                c.U16BE("Transaction ID", note: "número do pedido: a resposta volta com o mesmo número");
+                c.Layer(R.T("Modbus.ModbusTCPCabecalhoMBAP"));
+                c.U16BE("Transaction ID", note: R.T("Modbus.NumeroDoPedidoAResposta"));
                 c.U16BE("Protocol ID", v => v == 0 ? "0 (Modbus)" : $"{v} (inesperado: deveria ser 0)");
-                var length = c.U16BE("Comprimento", v => $"{v} bytes", "bytes que vêm depois deste campo (Unit ID + PDU)");
-                unit = c.U8("Unit ID", note: "em gateway TCP→serial, indica o equipamento do barramento");
+                var length = c.U16BE("Comprimento", v => $"{v} bytes", R.T("Modbus.BytesQueVemDepoisDeste"));
+                unit = c.U8("Unit ID", note: R.T("Modbus.EmGatewayTCPserialIndicaO"));
                 if (length != c.Length - 6) c.Warn($"O campo Comprimento diz {length} bytes, mas o pacote tem {c.Length - 6} depois dele.");
             }
 
@@ -34,27 +34,27 @@ public static class ModbusFrameDecoder
             if (rtu && c.Length >= 4)
             {
                 c.Position = c.Length - 2;
-                c.Layer("Modbus RTU · verificação");
+                c.Layer(R.T("Modbus.ModbusRTUVerificacao"));
                 var received = (ushort)(c.Data[^2] | (c.Data[^1] << 8));
                 var expected = Crc16(c.Data.AsSpan(0, c.Length - 2));
                 c.Field(2, "CRC-16", $"0x{received:X4}",
-                    received == expected ? "correto: o pacote chegou sem erro" : $"ERRADO: o certo seria 0x{expected:X4} (ruído na linha, baud rate ou paridade diferentes)");
-                if (received != expected) c.Warn("CRC não confere: o pacote foi corrompido no caminho.");
+                    received == expected ? R.T("Modbus.CorretoOPacoteChegouSem") : R.F("Modbus.ERRADOOCertoSeria0x", expected));
+                if (received != expected) c.Warn(R.T("Modbus.CRCNaoConfereOPacote"));
             }
         });
     }
 
     private static void DecodePdu(FrameCursor c, bool request, int pduEnd, out string summary)
     {
-        c.Layer(request ? "Modbus · PDU (requisição)" : "Modbus · PDU (resposta)");
-        var function = c.U8("Código de função", f => (f & 0x80) != 0
-            ? $"0x{f:X2} = exceção da função 0x{f & 0x7F:X2}"
+        c.Layer(request ? R.T("Modbus.ModbusPDURequisicao") : R.T("Modbus.ModbusPDUResposta"));
+        var function = c.U8(R.T("Modbus.CodigoDeFuncao"), f => (f & 0x80) != 0
+            ? R.F("Modbus.0xExcecaoDaFuncao0x", f, f & 0x7F)
             : $"0x{f:X2} ({ModbusDescriber.FunctionName(f)})");
 
         if ((function & 0x80) != 0)
         {
-            var code = c.U8("Código de exceção", e => $"0x{e:X2}", ModbusException.Describe(c.Data[c.Position]));
-            summary = $"EXCEÇÃO na FC{function & 0x7F:X2}: {ModbusException.Describe(code)}";
+            var code = c.U8(R.T("Modbus.CodigoDeExcecao"), e => $"0x{e:X2}", ModbusException.Describe(c.Data[c.Position]));
+            summary = R.F("Modbus.EXCECAONaFC", function & 0x7F, ModbusException.Describe(code));
             return;
         }
 
@@ -68,113 +68,113 @@ public static class ModbusFrameDecoder
             _ => string.Empty
         };
         var classicBase = area switch { "CO" => 1, "DI" => 10001, "IR" => 30001, _ => 40001 };
-        string Address(ushort a) => area.Length == 0 ? a.ToString() : $"{a} → {area}:{a} (clássico {classicBase + a})";
+        string Address(ushort a) => area.Length == 0 ? a.ToString() : R.F("Modbus.Classico", a, area, a, classicBase + a);
 
         switch (function)
         {
             case 0x01 or 0x02 or 0x03 or 0x04 when request:
             {
-                var start = c.U16BE("Endereço inicial", Address, "offset começando em 0");
-                var count = c.U16BE("Quantidade", q => function <= 0x02 ? $"{q} bit(s)" : $"{q} registrador(es)",
-                    function <= 0x02 ? "máximo 2000 por pedido" : "máximo 125 por pedido");
-                summary = $"Requisição · FC{function:X2} {name} · {area}:{start}, {count} {(function <= 0x02 ? "bit(s)" : "registrador(es)")}";
+                var start = c.U16BE(R.T("Modbus.EnderecoInicial"), Address, R.T("Modbus.OffsetComecandoEm0"));
+                var count = c.U16BE(R.T("Modbus.Quantidade"), q => function <= 0x02 ? $"{q} bit(s)" : $"{q} registrador(es)",
+                    function <= 0x02 ? R.T("Modbus.Maximo2000PorPedido") : R.T("Modbus.Maximo125PorPedido"));
+                summary = R.F("Modbus.RequisicaoFC", function, name, area, start, count, (function <= 0x02 ? "bit(s)" : "registrador(es)"));
                 return;
             }
             case 0x01 or 0x02:
             {
-                var bytes = c.U8("Contagem de bytes", b => $"{b} bytes");
+                var bytes = c.U8(R.T("Modbus.ContagemDeBytes"), b => $"{b} bytes");
                 var start = c.Position;
-                c.Bytes(Math.Max(0, Math.Min(bytes, pduEnd - c.Position)), "Bits", null, "cada byte guarda 8 entradas; o bit 0 é o primeiro endereço pedido");
+                c.Bytes(Math.Max(0, Math.Min(bytes, pduEnd - c.Position)), "Bits", null, R.T("Modbus.CadaByteGuarda8Entradas"));
                 var on = 0;
                 for (var i = start; i < start + bytes && i < c.Length; i++) on += System.Numerics.BitOperations.PopCount(c.Data[i]);
-                summary = $"Resposta · FC{function:X2} {name} · {bytes} byte(s), {on} bit(s) ligados";
+                summary = R.F("Modbus.RespostaFCByteSBit", function, name, bytes, on);
                 return;
             }
             case 0x03 or 0x04:
             {
-                var bytes = c.U8("Contagem de bytes", b => $"{b} bytes = {b / 2} registrador(es)");
+                var bytes = c.U8(R.T("Modbus.ContagemDeBytes"), b => $"{b} bytes = {b / 2} registrador(es)");
                 var count = Math.Min(bytes / 2, (pduEnd - c.Position) / 2);
                 for (var i = 0; i < count; i++)
                 {
                     var shown = i < 64;
                     var v = c.PeekU16BE();
                     if (shown)
-                        c.Field(2, $"Registrador [{i}]", $"{v}  (0x{v:X4}, com sinal {(short)v})", i == 0 ? "16 bits, big-endian. O endereço é o inicial do pedido + índice" : string.Empty, 1);
+                        c.Field(2, $"Registrador [{i}]", R.F("Modbus.0xComSinal", v, v, (short)v), i == 0 ? R.T("Modbus.16BitsBigEndianO") : string.Empty, 1);
                     else
                         c.Position += 2;
                 }
                 if (count > 64) c.AddAt(c.Position - (count - 64) * 2, (count - 64) * 2, "…", $"mais {count - 64} registrador(es)", level: 1);
-                summary = $"Resposta · FC{function:X2} {name} · {count} registrador(es)";
+                summary = R.F("Modbus.RespostaFCRegistradorEs", function, name, count);
                 return;
             }
             case 0x05:
             {
-                var address = c.U16BE("Endereço", Address);
-                var value = c.U16BE("Valor", v => v switch { 0xFF00 => "0xFF00 = LIGA", 0x0000 => "0x0000 = DESLIGA", _ => $"0x{v:X4} (inválido: só 0xFF00 ou 0x0000)" });
-                summary = $"{(request ? "Requisição" : "Resposta (eco)")} · FC05 {name} · CO:{address} = {(value == 0xFF00 ? "LIGA" : "DESLIGA")}";
+                var address = c.U16BE(R.T("Modbus.Endereco"), Address);
+                var value = c.U16BE(R.T("Modbus.Valor"), v => v switch { 0xFF00 => "0xFF00 = LIGA", 0x0000 => "0x0000 = DESLIGA", _ => R.F("Modbus.0xInvalidoSo0xFF00Ou", v) });
+                summary = R.F("Modbus.Fc05Summary", request ? R.T("Modbus.Request") : R.T("Modbus.ResponseEcho"), name, address, value == 0xFF00 ? R.T("Modbus.On") : R.T("Modbus.Off"));
                 return;
             }
             case 0x06:
             {
-                var address = c.U16BE("Endereço", Address);
-                var value = c.U16BE("Valor", v => $"{v} (0x{v:X4}, com sinal {(short)v})");
-                summary = $"{(request ? "Requisição" : "Resposta (eco)")} · FC06 {name} · HR:{address} = {value}";
+                var address = c.U16BE(R.T("Modbus.Endereco"), Address);
+                var value = c.U16BE(R.T("Modbus.Valor"), v => R.F("Modbus.0xComSinal2", v, v, (short)v));
+                summary = R.F("Modbus.Fc06Summary", request ? R.T("Modbus.Request") : R.T("Modbus.ResponseEcho"), name, address, value);
                 return;
             }
             case 0x0F or 0x10 when request:
             {
-                var start = c.U16BE("Endereço inicial", Address);
-                var count = c.U16BE("Quantidade", q => function == 0x0F ? $"{q} bit(s)" : $"{q} registrador(es)");
-                var bytes = c.U8("Contagem de bytes", b => $"{b} bytes");
+                var start = c.U16BE(R.T("Modbus.EnderecoInicial"), Address);
+                var count = c.U16BE(R.T("Modbus.Quantidade"), q => function == 0x0F ? $"{q} bit(s)" : $"{q} registrador(es)");
+                var bytes = c.U8(R.T("Modbus.ContagemDeBytes"), b => $"{b} bytes");
                 if (function == 0x10)
                 {
                     for (var i = 0; i < bytes / 2 && c.Remaining >= 2 && c.Position + 2 <= pduEnd; i++)
                     {
                         var v = c.PeekU16BE();
-                        c.Field(2, $"Valor [{i}] → HR:{start + i}", $"{v} (0x{v:X4})", level: 1);
+                        c.Field(2, R.F("Modbus.ValorHR", i, start + i), $"{v} (0x{v:X4})", level: 1);
                     }
                 }
                 else
                 {
-                    c.Bytes(Math.Max(0, Math.Min(bytes, pduEnd - c.Position)), "Bits", null, "bit 0 do primeiro byte = primeiro endereço");
+                    c.Bytes(Math.Max(0, Math.Min(bytes, pduEnd - c.Position)), "Bits", null, R.T("Modbus.Bit0DoPrimeiroByte"));
                 }
-                summary = $"Requisição · FC{function:X2} {name} · {area}:{start}, {count} {(function == 0x0F ? "bit(s)" : "registrador(es)")}";
+                summary = R.F("Modbus.RequisicaoFC", function, name, area, start, count, (function == 0x0F ? "bit(s)" : "registrador(es)"));
                 return;
             }
             case 0x0F or 0x10:
             {
-                var start = c.U16BE("Endereço inicial", Address);
-                var count = c.U16BE("Quantidade escrita", q => q.ToString());
-                summary = $"Resposta · FC{function:X2} {name} · {area}:{start}, {count} escrito(s)";
+                var start = c.U16BE(R.T("Modbus.EnderecoInicial"), Address);
+                var count = c.U16BE(R.T("Modbus.QuantidadeEscrita"), q => q.ToString());
+                summary = R.F("Modbus.RespostaFCEscritoS", function, name, area, start, count);
                 return;
             }
             case 0x2B:
             {
                 c.U8("Tipo MEI", m => m == 0x0E ? "0x0E (Read Device Identification)" : $"0x{m:X2}");
-                c.U8("Código de leitura", r => r switch { 1 => "1 (básica: fabricante, código, revisão)", 2 => "2 (normal)", 3 => "3 (estendida)", 4 => "4 (objeto específico)", _ => r.ToString() });
+                c.U8(R.T("Modbus.CodigoDeLeitura"), r => r switch { 1 => R.T("Modbus.1BasicaFabricanteCodigoRevisao"), 2 => "2 (normal)", 3 => "3 (estendida)", 4 => R.T("Modbus.4ObjetoEspecifico"), _ => r.ToString() });
                 if (request)
                 {
                     c.U8("ID do objeto inicial", o => o.ToString());
-                    summary = "Requisição · FC2B Read Device Identification";
+                    summary = R.T("Modbus.RequisicaoFC2BReadDeviceIdentification");
                     return;
                 }
-                c.U8("Nível de conformidade", l => $"0x{l:X2}");
-                c.U8("Mais pacotes", m => m == 0xFF ? "sim" : "não");
-                c.U8("Próximo objeto", o => o.ToString());
-                var objects = c.U8("Quantidade de objetos", o => o.ToString());
+                c.U8(R.T("Modbus.NivelDeConformidade"), l => $"0x{l:X2}");
+                c.U8(R.T("Modbus.MorePackets"), m => m == 0xFF ? R.T("Modbus.Yes") : R.T("Modbus.Nao"));
+                c.U8(R.T("Modbus.ProximoObjeto"), o => o.ToString());
+                var objects = c.U8(R.T("Modbus.QuantidadeDeObjetos"), o => o.ToString());
                 var parts = new List<string>();
                 for (var i = 0; i < objects && pduEnd - c.Position >= 2; i++)
                 {
-                    var id = c.U8("ID do objeto", o => o switch { 0 => "0 (Fabricante)", 1 => "1 (Código do produto)", 2 => "2 (Revisão)", 3 => "3 (URL)", 4 => "4 (Nome do produto)", 5 => "5 (Modelo)", _ => o.ToString() }, level: 1);
-                    var len = c.U8("Tamanho", l => $"{l} bytes", level: 1);
+                    var id = c.U8("ID do objeto", o => o switch { 0 => "0 (Fabricante)", 1 => R.T("Modbus.1CodigoDoProduto"), 2 => R.T("Modbus.2Revisao"), 3 => "3 (URL)", 4 => "4 (Nome do produto)", 5 => "5 (Modelo)", _ => o.ToString() }, level: 1);
+                    var len = c.U8(R.T("Modbus.Tamanho"), l => $"{l} bytes", level: 1);
                     var text = c.Ascii(Math.Max(0, Math.Min(len, pduEnd - c.Position)), "Texto", level: 1);
                     if (id <= 2) parts.Add(text);
                 }
-                summary = $"Resposta · FC2B Identificação · {string.Join(" · ", parts)}";
+                summary = R.F("Modbus.RespostaFC2BIdentificacao", string.Join(" · ", parts));
                 return;
             }
             default:
-                if (pduEnd > c.Position) c.Bytes(pduEnd - c.Position, "Dados da função", null, "função não decodificada");
+                if (pduEnd > c.Position) c.Bytes(pduEnd - c.Position, R.T("Modbus.DadosDaFuncao"), null, R.T("Modbus.FuncaoNaoDecodificada"));
                 summary = $"FC{function:X2} {name}";
                 return;
         }

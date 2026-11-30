@@ -75,19 +75,19 @@ public sealed class ModbusDriver : DriverBase, IDiagnosticsProvider, IRegisterIn
             return Task.FromResult<IReadOnlyList<TagNode>>(parent.Children);
 
         // Modbus não tem browse: cada área mostra as variáveis criadas pelo usuário
-        // e, depois de "Procurar registradores", os endereços que o equipamento aceitou.
+        // e, depois de R.T("Modbus.ProcurarRegistradores"), os endereços que o equipamento aceitou.
         var found = ParseScanRanges(Settings?.GetOption("ScanRanges", string.Empty) ?? string.Empty);
         var custom = CustomTags.Load(Settings);
 
         TagNode Folder(string name, ModbusArea area, DataType type)
         {
             var isRegister = area is ModbusArea.InputRegister or ModbusArea.HoldingRegister;
-            var access = area is ModbusArea.Coil or ModbusArea.HoldingRegister ? "Leitura e escrita. " : "Somente leitura. ";
+            var access = area is ModbusArea.Coil or ModbusArea.HoldingRegister ? R.T("Modbus.LeituraEEscrita") : R.T("Modbus.SomenteLeitura");
             var typeNote = isRegister
-                ? "\nCada registrador tem 16 bits: Float, Int32 e textos ocupam 2 ou mais. Confira o tipo no manual do equipamento ou use o 'Detectar tipo'."
+                ? R.T("Modbus.CadaRegistradorTem16Bits")
                 : string.Empty;
 
-            // Depois de "Procurar registradores": a pasta mostra quantos endereços existem (faixas no tooltip),
+            // Depois de R.T("Modbus.ProcurarRegistradores"): a pasta mostra quantos endereços existem (faixas no tooltip),
             // mas só as variáveis criadas pelo usuário aparecem dentro dela.
             var ranges = found?.Where(r => r.Area == area).ToList();
             if (ranges is { Count: > 0 })
@@ -101,7 +101,7 @@ public sealed class ModbusDriver : DriverBase, IDiagnosticsProvider, IRegisterIn
                     Subtitle = $"{total} encontrados",
                     CustomFolder = prefix,
                     AddressHint = $"{prefix}:{ranges[0].Start}",
-                    Description = access + $"Endereços que o equipamento aceitou na busca: {list}." + AddNote + typeNote
+                    Description = access + R.F("Modbus.EnderecosQueOEquipamentoAceitou", list) + AddNote + typeNote
                 };
                 CustomTags.AddTo(foundFolder, custom);
                 return foundFolder;
@@ -112,8 +112,8 @@ public sealed class ModbusDriver : DriverBase, IDiagnosticsProvider, IRegisterIn
             {
                 CustomFolder = ModbusAddress.Prefix(area),
                 AddressHint = $"{ModbusAddress.Prefix(area)}:0",
-                Description = access + "Clique em + para criar uma variável com o endereço e o tipo do manual do equipamento (ex.: Temperatura = HR:100, Float32). " +
-                              "Use 'Procurar endereços...' para descobrir quais endereços existem." + typeNote
+                Description = access + R.T("Modbus.CliqueEmParaCriarUma") +
+                              R.T("Modbus.UseProcurarEnderecosParaDescobrir") + typeNote
             };
             CustomTags.AddTo(folder, custom);
             return folder;
@@ -133,7 +133,7 @@ public sealed class ModbusDriver : DriverBase, IDiagnosticsProvider, IRegisterIn
     public DecodedFrame? DecodeFrame(byte[] data, FrameDirection direction) =>
         data.Length < 2 ? null : ModbusFrameDecoder.Decode(data, direction, rtu: _mode != ModbusMode.Tcp);
 
-    private static string AddNote => "\nClique em + para criar uma variável com nome, tipo e ordem dos bytes (ex.: Temperatura = HR:100, Float32).";
+    private static string AddNote => R.T("Modbus.CliqueEmParaCriarUma2");
 
     // ===================== Procurar registradores =====================
 
@@ -157,21 +157,21 @@ public sealed class ModbusDriver : DriverBase, IDiagnosticsProvider, IRegisterIn
         return list;
     }
 
-    public string AddressScanTitle => "Procurar registradores";
+    public string AddressScanTitle => R.T("Modbus.ProcurarRegistradores");
 
     public string AddressScanHelp =>
-        "Procura quais endereços o equipamento aceita, por área. Faixa em offset (começando em 0), ex.: 0-999. " +
-        "Para uma área só, use o prefixo: HR:0-499, IR:0-99, CO:0-63, DI:0-63. " +
-        "Endereço que não existe custa 1 leitura (o equipamento responde 'Illegal Data Address'); faixas que existem são lidas em bloco. " +
-        "Em rede lenta, faixas grandes levam alguns minutos: dá para parar a qualquer momento. " +
-        "Só lê, não escreve nada. O tipo de cada registrador continua vindo do manual (ou do Detectar tipo).";
+        R.T("Modbus.ProcuraQuaisEnderecosOEquipamento") +
+        R.T("Modbus.ParaUmaAreaSoUse") +
+        R.T("Modbus.EnderecoQueNaoExisteCusta") +
+        R.T("Modbus.EmRedeLentaFaixasGrandes") +
+        R.T("Modbus.SoLeNaoEscreveNada");
 
     public string DefaultScanRange => "0-999";
 
     public async Task ScanAddressesAsync(string range, IProgress<double>? progress, Action<AddressBlock> onFound, CancellationToken ct)
     {
         await EnsureConnectedAsync(ct).ConfigureAwait(false);
-        var client = _client ?? throw new InvalidOperationException("Não conectado.");
+        var client = _client ?? throw new InvalidOperationException(R.T("Modbus.NaoConectado"));
         var ranges = AddressRangeParser.Parse(range, 0, 65535, 4 * 65536);
 
         // Sem prefixo: procura nas 4 áreas
@@ -185,7 +185,7 @@ public sealed class ModbusDriver : DriverBase, IDiagnosticsProvider, IRegisterIn
                 "CO" or "0X" => new[] { ModbusArea.Coil },
                 "DI" or "1X" => new[] { ModbusArea.DiscreteInput },
                 null => new[] { ModbusArea.HoldingRegister, ModbusArea.InputRegister, ModbusArea.Coil, ModbusArea.DiscreteInput },
-                _ => throw new FormatException($"Prefixo '{r.Prefix}' inválido. Use HR, IR, CO ou DI.")
+                _ => throw new FormatException(R.F("Modbus.PrefixoInvalidoUseHRIR", r.Prefix))
             };
             jobs.AddRange(areas.Select(a => (a, r.Start, r.End)));
         }
@@ -268,10 +268,10 @@ public sealed class ModbusDriver : DriverBase, IDiagnosticsProvider, IRegisterIn
             progress?.Report(covered / totalAddresses);
 
             var prefix = ModbusAddress.Prefix(area);
-            var unit = isBit ? "bits" : "registradores";
+            var unit = isBit ? "bits" : R.T("Modbus.Registradores");
             if (unsupported)
             {
-                onFound(new AddressBlock(prefix, start, 0, $"{prefix} (área inteira)", "o equipamento não suporta esta área (Illegal Function)", false));
+                onFound(new AddressBlock(prefix, start, 0, R.F("Modbus.AreaInteira", prefix), R.T("Modbus.OEquipamentoNaoSuportaEsta"), false));
                 continue;
             }
 
@@ -279,7 +279,7 @@ public sealed class ModbusDriver : DriverBase, IDiagnosticsProvider, IRegisterIn
             foreach (var group in MergeRanges(valid))
             {
                 var last = group.Start + group.Count - 1;
-                var detail = isBit ? $"{group.Count} {unit} · {group.NonZero} ligados" : $"{group.Count} {unit} · {group.NonZero} com valor ≠ 0";
+                var detail = isBit ? $"{group.Count} {unit} · {group.NonZero} ligados" : R.F("Modbus.ComValor0", group.Count, unit, group.NonZero);
                 onFound(new AddressBlock(prefix, group.Start, group.Count, group.Count == 1 ? $"{prefix}:{group.Start}" : $"{prefix}:{group.Start}–{last}", detail));
             }
         }
@@ -313,7 +313,7 @@ public sealed class ModbusDriver : DriverBase, IDiagnosticsProvider, IRegisterIn
     protected override async Task<object?> ReadCoreAsync(TagAddress address, CancellationToken ct)
     {
         var modbus = ModbusAddress.Parse(address.Address);
-        var client = _client ?? throw new InvalidOperationException("Não conectado.");
+        var client = _client ?? throw new InvalidOperationException(R.T("Modbus.NaoConectado"));
 
         switch (modbus.Area)
         {
@@ -334,9 +334,9 @@ public sealed class ModbusDriver : DriverBase, IDiagnosticsProvider, IRegisterIn
     {
         var modbus = ModbusAddress.Parse(address.Address);
         if (!modbus.IsWritable)
-            throw new InvalidOperationException($"{modbus} é somente leitura (Discrete Inputs e Input Registers não aceitam escrita).");
+            throw new InvalidOperationException(R.F("Modbus.ESomenteLeituraDiscreteInputs", modbus));
 
-        var client = _client ?? throw new InvalidOperationException("Não conectado.");
+        var client = _client ?? throw new InvalidOperationException(R.T("Modbus.NaoConectado"));
 
         if (modbus.Area == ModbusArea.Coil)
         {
@@ -357,9 +357,9 @@ public sealed class ModbusDriver : DriverBase, IDiagnosticsProvider, IRegisterIn
         await EnsureConnectedAsync(ct).ConfigureAwait(false);
         var modbus = ModbusAddress.Parse(address);
         if (modbus.IsBit)
-            throw new InvalidOperationException("Coils e Discrete Inputs são bits: não há tipo para detectar.");
+            throw new InvalidOperationException(R.T("Modbus.CoilsEDiscreteInputsSao"));
 
-        var client = _client ?? throw new InvalidOperationException("Não conectado.");
+        var client = _client ?? throw new InvalidOperationException(R.T("Modbus.NaoConectado"));
         var function = modbus.Area == ModbusArea.HoldingRegister ? (byte)0x03 : (byte)0x04;
         return await client.ReadRegistersAsync(_unitId, function, modbus.Offset, (ushort)Math.Clamp(count, 1, 125), ct).ConfigureAwait(false);
     }
@@ -368,8 +368,8 @@ public sealed class ModbusDriver : DriverBase, IDiagnosticsProvider, IRegisterIn
     {
         var items = new List<DiagnosticItem>
         {
-            new("Conexão", $"{ProtocolName} · {(Settings is null ? "-" : Endpoint(Settings))}"),
-            new("Estatísticas", Statistics.Snapshot().ToString())
+            new(R.T("Modbus.Conexao"), $"{ProtocolName} · {(Settings is null ? "-" : Endpoint(Settings))}"),
+            new(R.T("Modbus.Estatisticas"), Statistics.Snapshot().ToString())
         };
 
         try
@@ -377,21 +377,21 @@ public sealed class ModbusDriver : DriverBase, IDiagnosticsProvider, IRegisterIn
             await EnsureConnectedAsync(ct).ConfigureAwait(false);
             var identification = await _client!.ReadDeviceIdentificationAsync(_unitId, ct).ConfigureAwait(false);
             if (identification.Count == 0)
-                items.Add(new("Identificação", "O device respondeu ao FC 43 sem objetos.", DiagnosticSeverity.Warning));
+                items.Add(new(R.T("Modbus.Identificacao"), R.T("Modbus.ODeviceRespondeuAoFC"), DiagnosticSeverity.Warning));
             foreach (var (name, value) in identification)
-                items.Add(new("Identificação", $"{name}: {value}", DiagnosticSeverity.Ok));
+                items.Add(new(R.T("Modbus.Identificacao"), $"{name}: {value}", DiagnosticSeverity.Ok));
         }
         catch (ModbusException ex) when (ex.ExceptionCode == 0x01)
         {
-            items.Add(new("Identificação", "O device não suporta Read Device Identification (FC 43). É comum em CLPs e inversores mais simples."));
+            items.Add(new(R.T("Modbus.Identificacao"), R.T("Modbus.ODeviceNaoSuportaRead")));
         }
         catch (Exception ex)
         {
-            items.Add(new("Identificação", $"Falhou: {ex.Message}", DiagnosticSeverity.Warning));
+            items.Add(new(R.T("Modbus.Identificacao"), R.F("Modbus.Falhou", ex.Message), DiagnosticSeverity.Warning));
         }
 
         if (_mode == ModbusMode.Tcp)
-            items.Add(new("Segurança", "Modbus TCP não tem autenticação nem criptografia. Restrinja o acesso por firewall/VLAN.", DiagnosticSeverity.Warning));
+            items.Add(new(R.T("Modbus.Seguranca"), R.T("Modbus.ModbusTCPNaoTemAutenticacao"), DiagnosticSeverity.Warning));
 
         return items;
     }
@@ -404,10 +404,10 @@ public static class ModbusDrivers
     public const string RtuSerialName = "Modbus RTU (serial)";
     public const string RtuTcpName = "Modbus RTU over TCP";
 
-    private static string AddressHelp => "HR:0, IR:10, CO:3, DI:7 (offset 0-based) ou 40001, 30011, 00004, 10008 (clássico 1-based)";
+    private static string AddressHelp => R.T("Modbus.HR0IR10CO");
 
-    private static DriverOption UnitId => new("UnitId", "Unit ID (escravo)", OptionKind.Number, "1", Help: "Endereço do escravo. Em gateways indica o device na rede serial.");
-    private static DriverOption AutoReconnect => new("AutoReconnect", "Reconexão automática", OptionKind.Bool, "true");
+    private static DriverOption UnitId => new("UnitId", "Unit ID (escravo)", OptionKind.Number, "1", Help: R.T("Modbus.EnderecoDoEscravoEmGateways"));
+    private static DriverOption AutoReconnect => new("AutoReconnect", R.T("Modbus.ReconexaoAutomatica"), OptionKind.Bool, "true");
 
     public static IEnumerable<DriverInfo> All()
     {
@@ -431,7 +431,7 @@ public static class ModbusDrivers
             Category = "Modbus",
             Description = "Modbus RTU via RS-485/RS-232 (adaptador USB-serial).",
             Factory = () => new ModbusDriver(ModbusMode.RtuSerial),
-            HostLabel = "Porta COM",
+            HostLabel = R.T("Modbus.PortaCOM"),
             DefaultHost = "COM3",
             UsesPort = false,
             AddressHelp = AddressHelp,
@@ -444,7 +444,7 @@ public static class ModbusDrivers
                 new DriverOption("BaudRate", "Baud rate", OptionKind.Choice, "9600",
                     new[] { "1200", "2400", "4800", "9600", "19200", "38400", "57600", "115200" }),
                 new DriverOption("Parity", "Paridade", OptionKind.Choice, "None", new[] { "None", "Even", "Odd" },
-                    "O padrão Modbus é Even, mas muitos devices vêm de fábrica com None."),
+                    R.T("Modbus.OPadraoModbusEEven")),
                 new DriverOption("DataBits", "Data bits", OptionKind.Choice, "8", new[] { "8", "7" }),
                 new DriverOption("StopBits", "Stop bits", OptionKind.Choice, "1", new[] { "1", "2" }),
                 AutoReconnect
@@ -455,7 +455,7 @@ public static class ModbusDrivers
         {
             Protocol = RtuTcpName,
             Category = "Modbus",
-            Description = "Frames RTU (com CRC) encapsulados em TCP, para conversores serial/Ethernet em modo transparente.",
+            Description = R.T("Modbus.FramesRTUComCRCEncapsulados"),
             Factory = () => new ModbusDriver(ModbusMode.RtuOverTcp),
             DefaultPort = 4001,
             AddressHelp = AddressHelp,

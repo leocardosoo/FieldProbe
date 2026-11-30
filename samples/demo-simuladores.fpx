@@ -1,0 +1,24 @@
+{
+  "Product": "FieldProbe",
+  "FormatVersion": 1,
+  "Connections": [
+    { "Name": "Modbus (simulador)", "Protocol": "Modbus TCP", "Host": "127.0.0.1", "Port": 502, "TimeoutMs": 3000, "Options": {} },
+    { "Name": "MQTT (simulador)", "Protocol": "MQTT", "Host": "127.0.0.1", "Port": 1883, "TimeoutMs": 3000, "Options": { "DiscoveryTopic": "fabrica/#" } },
+    { "Name": "OPC UA (simulador)", "Protocol": "OPC UA", "Host": "opc.tcp://127.0.0.1:4840/fieldprobe/", "Port": 0, "TimeoutMs": 5000, "Options": {} },
+    { "Name": "S7-1200 (simulador)", "Protocol": "Siemens S7", "Host": "127.0.0.1", "Port": 102, "TimeoutMs": 3000, "Options": { "DbList": "1" } },
+    { "Name": "CompactLogix (simulador)", "Protocol": "EtherNet/IP (Allen-Bradley)", "Host": "127.0.0.1", "Port": 44818, "TimeoutMs": 3000, "Options": {} },
+    { "Name": "Mitsubishi Q (simulador)", "Protocol": "Mitsubishi MC (SLMP)", "Host": "127.0.0.1", "Port": 5000, "TimeoutMs": 3000, "Options": {} },
+    { "Name": "Omron CJ2M (simulador)", "Protocol": "Omron FINS", "Host": "127.0.0.1", "Port": 9600, "TimeoutMs": 3000, "Options": {} }
+  ],
+  "WatchItems": [
+    { "ConnectionName": "Modbus (simulador)", "Address": "IR:1", "DataType": "Float32", "ByteOrder": "ABCD", "Length": 1, "IntervalMs": 500, "DisplayName": "Senoide", "Scale": 1, "Offset": 0, "Unit": "%", "AlarmHigh": 90, "AlarmLow": 5 },
+    { "ConnectionName": "Modbus (simulador)", "Address": "IR:0", "DataType": "UInt16", "ByteOrder": "ABCD", "Length": 1, "IntervalMs": 1000, "DisplayName": "Contador", "Scale": 1, "Offset": 0, "Unit": "" },
+    { "ConnectionName": "MQTT (simulador)", "Address": "fabrica/linha1/temperatura", "DataType": "Auto", "ByteOrder": "ABCD", "Length": 1, "IntervalMs": 1000, "DisplayName": "Temperatura linha 1", "Scale": 1, "Offset": 0, "Unit": "°C" },
+    { "ConnectionName": "OPC UA (simulador)", "Address": "ns=2;s=Linha1.Temperatura", "DataType": "Auto", "ByteOrder": "ABCD", "Length": 1, "IntervalMs": 500, "DisplayName": "Temperatura OPC UA", "Scale": 1, "Offset": 0, "Unit": "°C" },
+    { "ConnectionName": "S7-1200 (simulador)", "Address": "DB1.DBD2", "DataType": "Float32", "ByteOrder": "ABCD", "Length": 1, "IntervalMs": 500, "DisplayName": "Temperatura S7", "Scale": 1, "Offset": 0, "Unit": "°C" },
+    { "ConnectionName": "CompactLogix (simulador)", "Address": "Contador", "DataType": "Int32", "ByteOrder": "ABCD", "Length": 1, "IntervalMs": 500, "DisplayName": "Contador EIP", "Scale": 1, "Offset": 0, "Unit": "" },
+    { "ConnectionName": "Mitsubishi Q (simulador)", "Address": "D10", "DataType": "Float32", "ByteOrder": "ABCD", "Length": 1, "IntervalMs": 500, "DisplayName": "Temperatura do óleo", "Scale": 1, "Offset": 0, "Unit": "°C", "AlarmHigh": 70 },
+    { "ConnectionName": "Omron CJ2M (simulador)", "Address": "D10", "DataType": "Float32", "ByteOrder": "ABCD", "Length": 1, "IntervalMs": 500, "DisplayName": "Temperatura FINS", "Scale": 1, "Offset": 0, "Unit": "°C" }
+  ],
+  "Screens": []
+}

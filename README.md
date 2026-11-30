@@ -31,6 +31,8 @@ Também inclui:
 - **Projetos `.fpx`**. As senhas são cifradas com o DPAPI do Windows.
 - **Confirmação antes de escrever**, como proteção de processo.
 - **Reconexão automática** em todos os protocolos.
+- **Português e inglês** (Exibir → Idioma), com troca na hora; na primeira execução segue o idioma do Windows.
+- **Tema escuro industrial** (padrão) ou claro de alto contraste (Exibir → Tema, Ctrl+Shift+T).
 - Atalhos: Ctrl+N (nova conexão), F9/F10 (conectar/desconectar), F5 (atualizar), Ctrl+S, Ctrl+O, Del, Ctrl+Enter (escrever).
 
 ---
@@ -42,6 +44,7 @@ Também inclui:
 1. Abra `FieldProbe.sln` e pressione **F5**. O Visual Studio restaura os pacotes NuGet automaticamente.
    Pela linha de comando: `dotnet run --project src/FieldProbe.App`
 2. Para testar sem hardware, suba um dos simuladores da pasta `tools/` e crie a conexão correspondente.
+3. Testes automatizados: `dotnet test` na raiz do repositório.
 
 ## Simuladores (pasta `tools/`)
 
@@ -55,7 +58,7 @@ Também inclui:
 | EtherNet/IP (CompactLogix) | `python tools/eip_sim.py` (sem dependências) | EtherNet/IP · 127.0.0.1 · ControlLogix · Path 1,0 |
 | Mitsubishi (MC 3E binário) | `python tools/mc_sim.py` (sem dependências; `--serie iqf` para X/Y octais) | Mitsubishi MC (SLMP) · 127.0.0.1:5000 |
 | Omron (FINS TCP e UDP) | `python tools/fins_sim.py` (sem dependências) | Omron FINS · 127.0.0.1:9600 · TCP ou UDP |
-| Projeto pronto | abra `samples/demo-simuladores.fpx` e clique em **Conectar todas** | Modbus + MQTT + OPC UA |
+| Projeto pronto | abra `samples/demo-simuladores.fpx` e clique em **Conectar todas** | os 7 simuladores, uma variável em cada (suba os simuladores que for usar) |
 | CLI rápida | `python tools/fieldprobe_cli.py modbus 127.0.0.1 r HR:0` | (terminal) |
 
 Para Siemens S7 sem CLP, use o PLCSIM Advanced ou um S7-1200 de bancada. Para EtherNet/IP, use um CompactLogix ou o Studio 5000 Logix Emulate.
@@ -107,9 +110,10 @@ FieldProbe.sln
 ├── src/FieldProbe.Drivers.Mitsubishi   MC Protocol / SLMP frame 3E binário (implementação própria)
 ├── src/FieldProbe.Drivers.Omron        FINS sobre TCP e UDP (implementação própria)
 ├── src/FieldProbe.App                  WPF (MVVM sem frameworks), tema próprio, tendência, gravação CSV
+├── tests/FieldProbe.Tests              testes xUnit (codec, endereços, idiomas, consistência das traduções)
+├── samples/                            projeto de exemplo com os 7 simuladores
 ├── tools/                              simuladores Modbus/MQTT/OPC UA/S7/EtherNet/IP/Mitsubishi/Omron e CLI em Python
 ├── build/                              publish.ps1 (self-contained) e installer.iss (Inno Setup)
-└── docs/COMERCIALIZACAO.md             licenças, marcas e checklist para vender
 ```
 
 ### Adicionar um protocolo
@@ -118,6 +122,7 @@ FieldProbe.sln
 2. Herde de `DriverBase` e implemente `OpenAsync`, `CloseAsync`, `BrowseAsync`, `ReadCoreAsync` e `WriteCoreAsync`. Se o protocolo tiver notificação nativa, sobrescreva também `Subscribe`. Para ter diagnóstico, implemente `IDiagnosticsProvider`.
 3. Exponha um `DriverInfo` com as opções (`DriverOption`). O diálogo de conexão é gerado a partir delas.
 4. Registre em `App.xaml.cs → RegisterDrivers()` e adicione a referência no `FieldProbe.App.csproj`.
+5. Textos visíveis ao usuário vão em `Strings.resx` (português) e `Strings.en.resx` (inglês) do projeto do driver, lidos com `R.T("Chave")` / `R.F("Chave", args)` (copie o `R.cs` de outro driver). O `dotnet test` confere se os dois arquivos têm as mesmas chaves e os mesmos `{0}`.
 
 ## Distribuição
 

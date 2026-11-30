@@ -143,7 +143,7 @@ public static class FinsFrameDecoder
         c.U8(R.T("Fins.CodigoDaArea"), v => area is null ? FrameCursor.Hex8(v) : $"{FrameCursor.Hex8(v)} = {area.Description} ({(isBit ? "bits" : R.T("Fins.Palavras"))})");
         var word = c.U16BE(R.T("Fins.Endereco"), v => area is null ? v.ToString() : $"{v} → {area.Prefix}{v - area.AddressOffset}");
         var bit = c.U8("Bit", v => isBit ? v.ToString("00") : R.F("Fins.AcessoEmPalavras", v));
-        var count = c.U16BE(R.T("Fins.Quantidade"), v => isBit ? $"{v} bit(s)" : R.F("Fins.PalavraS", v));
+        var count = c.U16BE(R.T("Fins.Quantidade"), v => isBit ? $"{v} bit(s)" : R.F("Fins.WordCount", v));
         var label = area is null ? R.F("Fins.Area0x", areaCode, word) : $"{(area.Prefix == "CIO" ? string.Empty : area.Prefix)}{word - area.AddressOffset}{(isBit ? $".{bit:00}" : string.Empty)}";
         c.Frame.Summary = R.F("Fins.ComandoSID2", (src == 0x02 ? R.T("Fins.Escrita2") : R.T("Fins.Leitura2")), label, count, (isBit ? "bit(s)" : R.T("Fins.PalavraS2")), sid);
 

@@ -502,7 +502,7 @@
   <data name="Fins.Quantidade" xml:space="preserve">
     <value>Quantity</value>
   </data>
-  <data name="Fins.PalavraS" xml:space="preserve">
+  <data name="Fins.WordCount" xml:space="preserve">
     <value>{0} word(s)</value>
   </data>
   <data name="Fins.Area0x" xml:space="preserve">

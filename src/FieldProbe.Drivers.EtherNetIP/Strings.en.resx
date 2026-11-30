@@ -571,10 +571,10 @@
   <data name="Eip.FALHALEVENaoRecuperavel" xml:space="preserve">
     <value>unrecoverable MINOR FAULT</value>
   </data>
-  <data name="Eip.FALHAGRAVERecuperavel" xml:space="preserve">
+  <data name="Eip.MajorFaultRecoverableUpper" xml:space="preserve">
     <value>recoverable MAJOR FAULT</value>
   </data>
-  <data name="Eip.FALHAGRAVENaoRecuperavel" xml:space="preserve">
+  <data name="Eip.MajorFaultUnrecoverableUpper" xml:space="preserve">
     <value>unrecoverable MAJOR FAULT</value>
   </data>
   <data name="Eip.Tipo0x" xml:space="preserve">

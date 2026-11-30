@@ -61,8 +61,8 @@ public sealed record EipIdentity(
             if ((Status & 0x0004) != 0) parts.Add("configurado");
             if ((Status & 0x0100) != 0) parts.Add(R.T("Eip.FALHALEVERecuperavel"));
             if ((Status & 0x0200) != 0) parts.Add(R.T("Eip.FALHALEVENaoRecuperavel"));
-            if ((Status & 0x0400) != 0) parts.Add(R.T("Eip.FALHAGRAVERecuperavel"));
-            if ((Status & 0x0800) != 0) parts.Add(R.T("Eip.FALHAGRAVENaoRecuperavel"));
+            if ((Status & 0x0400) != 0) parts.Add(R.T("Eip.MajorFaultRecoverableUpper"));
+            if ((Status & 0x0800) != 0) parts.Add(R.T("Eip.MajorFaultUnrecoverableUpper"));
             return string.Join(" · ", parts);
         }
     }

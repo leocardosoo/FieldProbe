@@ -7,4 +7,800 @@
   <data name="Menu.Language" xml:space="preserve">
     <value>_Idioma</value>
   </data>
+  <data name="Main.Arquivo" xml:space="preserve">
+    <value>_Arquivo</value>
+  </data>
+  <data name="Main.NovoProjeto" xml:space="preserve">
+    <value>_Novo projeto</value>
+  </data>
+  <data name="Main.AbrirProjeto" xml:space="preserve">
+    <value>_Abrir projeto...</value>
+  </data>
+  <data name="Main.SalvarProjeto" xml:space="preserve">
+    <value>_Salvar projeto</value>
+  </data>
+  <data name="Main.SalvarProjetoComo" xml:space="preserve">
+    <value>Salvar projeto _como...</value>
+  </data>
+  <data name="Main.ExportarLogCSV" xml:space="preserve">
+    <value>_Exportar log (CSV)...</value>
+  </data>
+  <data name="Main.SaiR" xml:space="preserve">
+    <value>Sai_r</value>
+  </data>
+  <data name="Main.Conexao" xml:space="preserve">
+    <value>_Conexão</value>
+  </data>
+  <data name="Main.NovaConexao" xml:space="preserve">
+    <value>_Nova conexão...</value>
+  </data>
+  <data name="Main.EditarConexao" xml:space="preserve">
+    <value>_Editar conexão...</value>
+  </data>
+  <data name="Main.Conectar" xml:space="preserve">
+    <value>_Conectar</value>
+  </data>
+  <data name="Main.ConectarTodas" xml:space="preserve">
+    <value>Conectar _todas</value>
+  </data>
+  <data name="Main.Desconectar" xml:space="preserve">
+    <value>_Desconectar</value>
+  </data>
+  <data name="Main.AtualizarArvore" xml:space="preserve">
+    <value>_Atualizar árvore</value>
+  </data>
+  <data name="Main.DiaGnosticoDoDevice" xml:space="preserve">
+    <value>Dia_gnóstico do device...</value>
+  </data>
+  <data name="Main.ProcurarEnderecosDBsRegistradores" xml:space="preserve">
+    <value>Procurar _endereços (DBs / registradores)...</value>
+  </data>
+  <data name="Main.RemoverConexao" xml:space="preserve">
+    <value>_Remover conexão</value>
+  </data>
+  <data name="Main.Monitoramento" xml:space="preserve">
+    <value>_Monitoramento</value>
+  </data>
+  <data name="Main.GravarLeiturasEmCSVContinuo" xml:space="preserve">
+    <value>_Gravar leituras em CSV (contínuo)</value>
+  </data>
+  <data name="Main.ExportarValoresAtuaisCSV" xml:space="preserve">
+    <value>_Exportar valores atuais (CSV)...</value>
+  </data>
+  <data name="Main.ZerarEstatisticasEHistorico" xml:space="preserve">
+    <value>_Zerar estatísticas e histórico</value>
+  </data>
+  <data name="Main.RemoverItemSelecionado" xml:space="preserve">
+    <value>_Remover item selecionado</value>
+  </data>
+  <data name="Main.RemoverTodosOsItens" xml:space="preserve">
+    <value>Remover _todos os itens</value>
+  </data>
+  <data name="Main.ConfirmarAntesDeEscrever" xml:space="preserve">
+    <value>_Confirmar antes de escrever</value>
+  </data>
+  <data name="Main.ReconhecerAlarmes" xml:space="preserve">
+    <value>Reconhecer _alarmes</value>
+  </data>
+  <data name="Main.Ferramentas" xml:space="preserve">
+    <value>_Ferramentas</value>
+  </data>
+  <data name="Main.ScannerDeRedeOT" xml:space="preserve">
+    <value>_Scanner de rede OT...</value>
+  </data>
+  <data name="Main.TelaDeTesteIHM" xml:space="preserve">
+    <value>_Tela de teste (IHM)...</value>
+  </data>
+  <data name="Main.RelatorioDeAuditoriaDeSeguranca" xml:space="preserve">
+    <value>_Relatório de auditoria de segurança...</value>
+  </data>
+  <data name="Main.DetectarTipoModbus" xml:space="preserve">
+    <value>_Detectar tipo (Modbus)...</value>
+  </data>
+  <data name="Main.EditarItemSelecionado" xml:space="preserve">
+    <value>_Editar item selecionado...</value>
+  </data>
+  <data name="Main.EXibir" xml:space="preserve">
+    <value>E_xibir</value>
+  </data>
+  <data name="Main.TemaEscuro" xml:space="preserve">
+    <value>Tema _escuro</value>
+  </data>
+  <data name="Main.AJuda" xml:space="preserve">
+    <value>A_juda</value>
+  </data>
+  <data name="Main.SobreOFieldProbe" xml:space="preserve">
+    <value>_Sobre o FieldProbe</value>
+  </data>
+  <data name="Main.NovaConexaoCtrlN" xml:space="preserve">
+    <value>Nova conexão (Ctrl+N)</value>
+  </data>
+  <data name="Main.NovaConexao2" xml:space="preserve">
+    <value>Nova conexão</value>
+  </data>
+  <data name="Main.EditarAConexaoSelecionadaDesconectada" xml:space="preserve">
+    <value>Editar a conexão selecionada (desconectada)</value>
+  </data>
+  <data name="Main.Editar" xml:space="preserve">
+    <value>Editar</value>
+  </data>
+  <data name="Main.ConectarF9" xml:space="preserve">
+    <value>Conectar (F9)</value>
+  </data>
+  <data name="Main.Conectar2" xml:space="preserve">
+    <value>Conectar</value>
+  </data>
+  <data name="Main.ConectarTodasAsConexoesDo" xml:space="preserve">
+    <value>Conectar todas as conexões do projeto</value>
+  </data>
+  <data name="Main.ConectarTodas2" xml:space="preserve">
+    <value>Conectar todas</value>
+  </data>
+  <data name="Main.DesconectarF10" xml:space="preserve">
+    <value>Desconectar (F10)</value>
+  </data>
+  <data name="Main.Desconectar2" xml:space="preserve">
+    <value>Desconectar</value>
+  </data>
+  <data name="Main.AtualizarAArvoreF5" xml:space="preserve">
+    <value>Atualizar a árvore (F5)</value>
+  </data>
+  <data name="Main.Atualizar" xml:space="preserve">
+    <value>Atualizar</value>
+  </data>
+  <data name="Main.IdentificacaoDoDeviceSegurancaE" xml:space="preserve">
+    <value>Identificação do device, segurança e estatísticas</value>
+  </data>
+  <data name="Main.Diagnostico" xml:space="preserve">
+    <value>Diagnóstico</value>
+  </data>
+  <data name="Main.RemoverAConexaoSelecionada" xml:space="preserve">
+    <value>Remover a conexão selecionada</value>
+  </data>
+  <data name="Main.Remover" xml:space="preserve">
+    <value>Remover</value>
+  </data>
+  <data name="Main.AbrirProjetoCtrlO" xml:space="preserve">
+    <value>Abrir projeto (Ctrl+O)</value>
+  </data>
+  <data name="Main.Abrir" xml:space="preserve">
+    <value>Abrir</value>
+  </data>
+  <data name="Main.SalvarProjetoCtrlS" xml:space="preserve">
+    <value>Salvar projeto (Ctrl+S)</value>
+  </data>
+  <data name="Main.Salvar" xml:space="preserve">
+    <value>Salvar</value>
+  </data>
+  <data name="Main.DescobrirDevicesIndustriaisNumaFaixa" xml:space="preserve">
+    <value>Descobrir devices industriais numa faixa de IPs</value>
+  </data>
+  <data name="Main.GerarRelatorioDeAuditoriaDe" xml:space="preserve">
+    <value>Gerar relatório de auditoria de segurança OT (HTML/PDF)</value>
+  </data>
+  <data name="Main.Auditoria" xml:space="preserve">
+    <value>Auditoria</value>
+  </data>
+  <data name="Main.MontarUmaTelaDeTeste" xml:space="preserve">
+    <value>Montar uma tela de teste (IHM) com lâmpadas, botões, mostradores e setpoints ligados às variáveis</value>
+  </data>
+  <data name="Main.IHM" xml:space="preserve">
+    <value>IHM</value>
+  </data>
+  <data name="Main.GravaContinuamenteCadaLeituraDos" xml:space="preserve">
+    <value>Grava continuamente cada leitura dos itens monitorados num CSV até você clicar em 'Parar gravação' (Ctrl+R)</value>
+  </data>
+  <data name="Main.Sobre" xml:space="preserve">
+    <value>Sobre</value>
+  </data>
+  <data name="Main.Projeto" xml:space="preserve">
+    <value>Projeto</value>
+  </data>
+  <data name="Main.DuploCliqueNumaVariavelPara" xml:space="preserve">
+    <value>Duplo clique numa variável para monitorar</value>
+  </data>
+  <data name="Main.MonitorarVariavel" xml:space="preserve">
+    <value>Monitorar variável</value>
+  </data>
+  <data name="Main.AdicionarVariavel" xml:space="preserve">
+    <value>Adicionar variável...</value>
+  </data>
+  <data name="Main.NaConexaoQualquerEnderecoEx" xml:space="preserve">
+    <value>Na conexão: qualquer endereço (ex.: DB12.DBD4, HR:100). Numa pasta: variável dentro dela</value>
+  </data>
+  <data name="Main.EditarVariavel" xml:space="preserve">
+    <value>Editar variável...</value>
+  </data>
+  <data name="Main.RemoverVariavel" xml:space="preserve">
+    <value>Remover variável</value>
+  </data>
+  <data name="Main.RemoverDBDaArvore" xml:space="preserve">
+    <value>Remover DB da árvore</value>
+  </data>
+  <data name="Main.AtualizarArvore2" xml:space="preserve">
+    <value>Atualizar árvore</value>
+  </data>
+  <data name="Main.Diagnostico2" xml:space="preserve">
+    <value>Diagnóstico...</value>
+  </data>
+  <data name="Main.ProcurarEnderecos" xml:space="preserve">
+    <value>Procurar endereços...</value>
+  </data>
+  <data name="Main.DescobreQuaisDBsSiemensOu" xml:space="preserve">
+    <value>Descobre quais DBs (Siemens) ou registradores (Modbus) existem no equipamento</value>
+  </data>
+  <data name="Main.EditarConexao2" xml:space="preserve">
+    <value>Editar conexão...</value>
+  </data>
+  <data name="Main.RemoverConexao2" xml:space="preserve">
+    <value>Remover conexão</value>
+  </data>
+  <data name="Main.AdicionarVariavelNestaPasta" xml:space="preserve">
+    <value>Adicionar variável nesta pasta</value>
+  </data>
+  <data name="Main.NenhumaConexaoNoProjeto" xml:space="preserve">
+    <value>Nenhuma conexão no projeto</value>
+  </data>
+  <data name="Main.CrieUmaConexaoParaComecar" xml:space="preserve">
+    <value>Crie uma conexão para começar a testar Modbus, OPC UA, MQTT, Siemens S7, EtherNet/IP, Mitsubishi ou Omron.</value>
+  </data>
+  <data name="Main.Endereco" xml:space="preserve">
+    <value>Endereço</value>
+  </data>
+  <data name="Main.Tipo" xml:space="preserve">
+    <value>Tipo</value>
+  </data>
+  <data name="Main.Ordem" xml:space="preserve">
+    <value>Ordem</value>
+  </data>
+  <data name="Main.ABCDBigEndianCDABWord" xml:space="preserve">
+    <value>ABCD = big-endian · CDAB = word swap · BADC = byte swap · DCBA = little-endian (só Modbus)</value>
+  </data>
+  <data name="Main.Tam" xml:space="preserve">
+    <value>Tam.</value>
+  </data>
+  <data name="Main.StringsNoDeRegistradoresModbus" xml:space="preserve">
+    <value>Strings: nº de registradores (Modbus) ou de caracteres (S7)</value>
+  </data>
+  <data name="Main.CicloMs" xml:space="preserve">
+    <value>Ciclo (ms)</value>
+  </data>
+  <data name="Main.IntervaloDePollingOuDe" xml:space="preserve">
+    <value>Intervalo de polling ou de amostragem (OPC UA)</value>
+  </data>
+  <data name="Main.Monitorar" xml:space="preserve">
+    <value>Monitorar</value>
+  </data>
+  <data name="Main.LeORegistradorEMostra" xml:space="preserve">
+    <value>Lê o registrador e mostra todas as interpretações (UInt16, Int16, Float32 em todas as ordens...). Só para registradores HR/IR: Coils e Discrete Inputs são bits</value>
+  </data>
+  <data name="Main.DetectarTipo" xml:space="preserve">
+    <value>Detectar tipo</value>
+  </data>
+  <data name="Main.DuploCliqueOuF2Para" xml:space="preserve">
+    <value>duplo clique (ou F2) para editar · botão direito no cabeçalho para escolher as colunas</value>
+  </data>
+  <data name="Main.EditarItemNomeTipoEscala" xml:space="preserve">
+    <value>Editar item (nome, tipo, escala, unidade)...</value>
+  </data>
+  <data name="Main.RemoverItem" xml:space="preserve">
+    <value>Remover item</value>
+  </data>
+  <data name="Main.RemoverTodos" xml:space="preserve">
+    <value>Remover todos</value>
+  </data>
+  <data name="Main.ZerarEstatisticasEHistorico2" xml:space="preserve">
+    <value>Zerar estatísticas e histórico</value>
+  </data>
+  <data name="Main.Conexao2" xml:space="preserve">
+    <value>Conexão</value>
+  </data>
+  <data name="Main.Nome" xml:space="preserve">
+    <value>Nome</value>
+  </data>
+  <data name="Main.Valor" xml:space="preserve">
+    <value>Valor</value>
+  </data>
+  <data name="Main.Qualidade" xml:space="preserve">
+    <value>Qualidade</value>
+  </data>
+  <data name="Main.Alarme" xml:space="preserve">
+    <value>Alarme</value>
+  </data>
+  <data name="Main.Escala" xml:space="preserve">
+    <value>Escala</value>
+  </data>
+  <data name="Main.TipoNativo" xml:space="preserve">
+    <value>Tipo nativo</value>
+  </data>
+  <data name="Main.LatenciaMs" xml:space="preserve">
+    <value>Latência (ms)</value>
+  </data>
+  <data name="Main.Leituras" xml:space="preserve">
+    <value>Leituras</value>
+  </data>
+  <data name="Main.Erros" xml:space="preserve">
+    <value>Erros</value>
+  </data>
+  <data name="Main.UltimoErroInfo" xml:space="preserve">
+    <value>Último erro / info</value>
+  </data>
+  <data name="Main.Tendencia" xml:space="preserve">
+    <value>Tendência</value>
+  </data>
+  <data name="Main.Janela" xml:space="preserve">
+    <value>Janela</value>
+  </data>
+  <data name="Main.Pausar" xml:space="preserve">
+    <value>Pausar</value>
+  </data>
+  <data name="Main.ReconhecerTodos" xml:space="preserve">
+    <value>Reconhecer todos</value>
+  </data>
+  <data name="Main.LimparHistorico" xml:space="preserve">
+    <value>Limpar histórico</value>
+  </data>
+  <data name="Main.ConfigureLimitesAltoBaixoE" xml:space="preserve">
+    <value>Configure limites alto/baixo e falha de comunicação no item (duplo clique ou F2). Eventos novos ficam em vermelho até serem reconhecidos.</value>
+  </data>
+  <data name="Main.Hora" xml:space="preserve">
+    <value>Hora</value>
+  </data>
+  <data name="Main.Evento" xml:space="preserve">
+    <value>Evento</value>
+  </data>
+  <data name="Main.Escrita" xml:space="preserve">
+    <value>Escrita</value>
+  </data>
+  <data name="Main.ItemSelecionado" xml:space="preserve">
+    <value>Item selecionado:</value>
+  </data>
+  <data name="Main.Tipo2" xml:space="preserve">
+    <value>· tipo</value>
+  </data>
+  <data name="Main.ValorAtual" xml:space="preserve">
+    <value>· valor atual</value>
+  </data>
+  <data name="Main.NovoValor" xml:space="preserve">
+    <value>Novo valor</value>
+  </data>
+  <data name="Main.Escrever" xml:space="preserve">
+    <value>Escrever</value>
+  </data>
+  <data name="Main.ConfirmarAntesDeEscrever2" xml:space="preserve">
+    <value>Confirmar antes de escrever</value>
+  </data>
+  <data name="Main.BoolAceita10True" xml:space="preserve">
+    <value>Bool aceita 1/0, true/false, on/off. Números aceitam vírgula ou ponto decimal. No OPC UA o tipo nativo do nó é detectado automaticamente; no MQTT o valor é publicado como texto no tópico.</value>
+  </data>
+  <data name="Main.LogDeComunicacao" xml:space="preserve">
+    <value>Log de comunicação</value>
+  </data>
+  <data name="Main.DuploCliqueNumaLinhaTX" xml:space="preserve">
+    <value>Duplo clique numa linha TX/RX para decodificar o pacote byte a byte</value>
+  </data>
+  <data name="Main.ExportarOLogEmCSV" xml:space="preserve">
+    <value>Exportar o log em CSV</value>
+  </data>
+  <data name="Main.Exportar" xml:space="preserve">
+    <value>Exportar</value>
+  </data>
+  <data name="Main.Limpar" xml:space="preserve">
+    <value>Limpar</value>
+  </data>
+  <data name="Main.FiltrarPorTextoOrigemTipo" xml:space="preserve">
+    <value>Filtrar por texto, origem, tipo ou bytes</value>
+  </data>
+  <data name="Main.CapturarTrafegoTXRX" xml:space="preserve">
+    <value>Capturar tráfego (TX/RX)</value>
+  </data>
+  <data name="Main.SoErrosEAvisos" xml:space="preserve">
+    <value>Só erros e avisos</value>
+  </data>
+  <data name="Main.RolagemAutomatica" xml:space="preserve">
+    <value>Rolagem automática</value>
+  </data>
+  <data name="Main.DecodificarPacote" xml:space="preserve">
+    <value>Decodificar pacote...</value>
+  </data>
+  <data name="Main.CopiarBytesHex" xml:space="preserve">
+    <value>Copiar bytes (hex)</value>
+  </data>
+  <data name="Main.CopiarLinha" xml:space="preserve">
+    <value>Copiar linha</value>
+  </data>
+  <data name="Main.Origem" xml:space="preserve">
+    <value>Origem</value>
+  </data>
+  <data name="Main.Mensagem" xml:space="preserve">
+    <value>Mensagem</value>
+  </data>
+  <data name="Status.Ready" xml:space="preserve">
+    <value>Pronto</value>
+  </data>
+  <data name="Status.LogExported" xml:space="preserve">
+    <value>Log exportado: {0}</value>
+  </data>
+  <data name="Main.AddressHelp.NoConnection" xml:space="preserve">
+    <value>Selecione ou crie uma conexão para adicionar variáveis.</value>
+  </data>
+  <data name="Main.Recording" xml:space="preserve">
+    <value>● Gravando {0} · {1} linhas · {2}</value>
+  </data>
+  <data name="Main.StopRecording" xml:space="preserve">
+    <value>Parar gravação</value>
+  </data>
+  <data name="Main.RecordCsv" xml:space="preserve">
+    <value>Gravar CSV</value>
+  </data>
+  <data name="Main.NewProjectTitle" xml:space="preserve">
+    <value>Novo projeto</value>
+  </data>
+  <data name="Main.Summary" xml:space="preserve">
+    <value>{0}/{1} conexões ativas · {2} itens</value>
+  </data>
+  <data name="Main.Theme.ToLight" xml:space="preserve">
+    <value>Mudar para o tema claro (Ctrl+Shift+T)</value>
+  </data>
+  <data name="Main.Theme.ToDark" xml:space="preserve">
+    <value>Mudar para o tema escuro (Ctrl+Shift+T)</value>
+  </data>
+  <data name="Main.Trend.All" xml:space="preserve">
+    <value>Tudo</value>
+  </data>
+  <data name="Status.Error" xml:space="preserve">
+    <value>Erro: {0}</value>
+  </data>
+  <data name="Log.Started" xml:space="preserve">
+    <value>FieldProbe {0} iniciado · protocolos: {1}</value>
+  </data>
+  <data name="Main.Alarm.OneActive" xml:space="preserve">
+    <value>⚠ 1 alarme ativo</value>
+  </data>
+  <data name="Main.Alarm.ManyActive" xml:space="preserve">
+    <value>⚠ {0} alarmes ativos</value>
+  </data>
+  <data name="Main.Alarm.TabCount" xml:space="preserve">
+    <value>Alarmes ({0})</value>
+  </data>
+  <data name="Main.Alarm.Tab" xml:space="preserve">
+    <value>Alarmes</value>
+  </data>
+  <data name="Alarm.High" xml:space="preserve">
+    <value>ALARME ALTO (&gt; {0})</value>
+  </data>
+  <data name="Alarm.Low" xml:space="preserve">
+    <value>ALARME BAIXO (&lt; {0})</value>
+  </data>
+  <data name="Alarm.CommFailure" xml:space="preserve">
+    <value>FALHA DE COMUNICAÇÃO</value>
+  </data>
+  <data name="Alarm.DeviceFault" xml:space="preserve">
+    <value>EQUIPAMENTO EM FALHA: {0}</value>
+  </data>
+  <data name="Alarm.CommRestored" xml:space="preserve">
+    <value>Comunicação restabelecida</value>
+  </data>
+  <data name="Alarm.DeviceRunning" xml:space="preserve">
+    <value>Equipamento voltou a rodar</value>
+  </data>
+  <data name="Alarm.ReturnedToNormal" xml:space="preserve">
+    <value>Retornou ao normal</value>
+  </data>
+  <data name="Alarm.Log" xml:space="preserve">
+    <value>{0} ({1}): {2} · valor {3}</value>
+  </data>
+  <data name="Conn.Created" xml:space="preserve">
+    <value>Conexão criada: {0} · {1}</value>
+  </data>
+  <data name="Conn.Edited" xml:space="preserve">
+    <value>Conexão editada.</value>
+  </data>
+  <data name="Conn.Connecting" xml:space="preserve">
+    <value>Conectando {0}...</value>
+  </data>
+  <data name="Conn.Connected" xml:space="preserve">
+    <value>{0}: conectado</value>
+  </data>
+  <data name="Conn.ConnectFailed" xml:space="preserve">
+    <value>Falha ao conectar: {0}</value>
+  </data>
+  <data name="Conn.Disconnected" xml:space="preserve">
+    <value>{0}: desconectado</value>
+  </data>
+  <data name="Conn.TreeRefreshed" xml:space="preserve">
+    <value>{0}: árvore atualizada</value>
+  </data>
+  <data name="Conn.TreeBlocks" xml:space="preserve">
+    <value>{0}: árvore atualizada com {1} bloco(s)</value>
+  </data>
+  <data name="Conn.TreeSearch" xml:space="preserve">
+    <value>{0}: árvore atualizada com o resultado da busca</value>
+  </data>
+  <data name="Conn.Diagnosing" xml:space="preserve">
+    <value>Diagnosticando {0}...</value>
+  </data>
+  <data name="Conn.DiagTitle" xml:space="preserve">
+    <value>Diagnóstico · {0} ({1})</value>
+  </data>
+  <data name="Conn.DiagDone" xml:space="preserve">
+    <value>Diagnóstico de {0} concluído</value>
+  </data>
+  <data name="Conn.RemoveConfirm" xml:space="preserve">
+    <value>Remover a conexão '{0}'?</value>
+  </data>
+  <data name="Conn.RemoveConfirmItems" xml:space="preserve">
+    <value>Remover a conexão '{0}' e seus {1} itens monitorados?</value>
+  </data>
+  <data name="Conn.Removed" xml:space="preserve">
+    <value>Conexão removida.</value>
+  </data>
+  <data name="Project.DefaultFile" xml:space="preserve">
+    <value>projeto.fpx</value>
+  </data>
+  <data name="Project.AskSave" xml:space="preserve">
+    <value>Salvar as alterações do projeto atual?</value>
+  </data>
+  <data name="Project.Opened" xml:space="preserve">
+    <value>Projeto aberto: {0} · {1} conexões, {2} itens. Use 'Conectar todas'.</value>
+  </data>
+  <data name="Project.Saved" xml:space="preserve">
+    <value>Projeto salvo em {0}</value>
+  </data>
+  <data name="Rec.Stopped" xml:space="preserve">
+    <value>Gravação encerrada: {0} linhas em {1}</value>
+  </data>
+  <data name="Rec.DoneOpen" xml:space="preserve">
+    <value>Gravação concluída.
+
+{0} leituras em {1}
+{2}
+
+Abrir o arquivo agora?</value>
+  </data>
+  <data name="Rec.NeedItems" xml:space="preserve">
+    <value>Adicione itens à Data Access View antes de gravar: a gravação registra cada leitura desses itens.</value>
+  </data>
+  <data name="Rec.Started" xml:space="preserve">
+    <value>Gravação iniciada em {0}. Cada leitura dos itens monitorados vira uma linha; clique em 'Parar gravação' para finalizar.</value>
+  </data>
+  <data name="Rec.Recording" xml:space="preserve">
+    <value>Gravando... clique em 'Parar gravação' para finalizar.</value>
+  </data>
+  <data name="Rec.Exported" xml:space="preserve">
+    <value>Valores atuais exportados: {0} itens em {1}</value>
+  </data>
+  <data name="Rec.ExportedOpen" xml:space="preserve">
+    <value>{0} itens exportados para
+{1}
+
+Abrir o arquivo agora?</value>
+  </data>
+  <data name="Rec.ExportTitle" xml:space="preserve">
+    <value>Exportar valores</value>
+  </data>
+  <data name="Common.CouldNotOpen" xml:space="preserve">
+    <value>Não foi possível abrir {0}: {1}</value>
+  </data>
+  <data name="Scan.Finished" xml:space="preserve">
+    <value>Varredura concluída: {0} ativos.</value>
+  </data>
+  <data name="Scan.ConnCreated" xml:space="preserve">
+    <value>Conexão criada pelo scanner: {0} · {1}</value>
+  </data>
+  <data name="Audit.NothingToAudit" xml:space="preserve">
+    <value>Nada para auditar ainda. Rode o Scanner de rede e/ou adicione conexões ao projeto.</value>
+  </data>
+  <data name="Audit.Running" xml:space="preserve">
+    <value>Executando diagnósticos para o relatório...</value>
+  </data>
+  <data name="Audit.FileFilter" xml:space="preserve">
+    <value>Relatório HTML (*.html)|*.html</value>
+  </data>
+  <data name="Audit.Cancelled" xml:space="preserve">
+    <value>Relatório cancelado.</value>
+  </data>
+  <data name="Audit.Generated" xml:space="preserve">
+    <value>Relatório de auditoria gerado: {0}</value>
+  </data>
+  <data name="Audit.GeneratedStatus" xml:space="preserve">
+    <value>Relatório gerado. No navegador, use Ctrl+P → Salvar como PDF.</value>
+  </data>
+  <data name="Audit.BrowserFailed" xml:space="preserve">
+    <value>Não foi possível abrir o navegador: {0}</value>
+  </data>
+  <data name="Var.Created" xml:space="preserve">
+    <value>Variável criada: {0} = {1}</value>
+  </data>
+  <data name="Var.CreatedInFolder" xml:space="preserve">
+    <value>Variável criada: {0} = {1} (pasta {2})</value>
+  </data>
+  <data name="Var.FolderRemoved" xml:space="preserve">
+    <value>{0} removido da árvore</value>
+  </data>
+  <data name="Var.RemoveFolderConfirm" xml:space="preserve">
+    <value>Tirar o {0} da árvore de {1}?</value>
+  </data>
+  <data name="Var.RemoveFolderVars" xml:space="preserve">
+    <value>
+
+As {0} variável(is) criadas nele também serão removidas.</value>
+  </data>
+  <data name="Var.RemoveFolderNote" xml:space="preserve">
+    <value>
+
+Nada é apagado no CLP: só deixa de aparecer aqui. Itens já monitorados continuam na lista.</value>
+  </data>
+  <data name="Var.Edited" xml:space="preserve">
+    <value>Variável editada: {0} = {1}</value>
+  </data>
+  <data name="Var.RemoveConfirm" xml:space="preserve">
+    <value>Remover a variável '{0}' da árvore?
+(Itens já monitorados continuam na lista.)</value>
+  </data>
+  <data name="Var.Removed" xml:space="preserve">
+    <value>Variável removida: {0}</value>
+  </data>
+  <data name="Watch.Added" xml:space="preserve">
+    <value>{0} adicionado em {1}</value>
+  </data>
+  <data name="Watch.AddedOffline" xml:space="preserve">
+    <value>{0} adicionado em {1} (conecte para começar a ler)</value>
+  </data>
+  <data name="Watch.Edited" xml:space="preserve">
+    <value>Item editado: {0} ({1})</value>
+  </data>
+  <data name="Detect.NotRegister" xml:space="preserve">
+    <value>{0}
+
+O detector de tipo funciona com registradores Modbus, por exemplo HR:0, IR:1 ou 40001.</value>
+  </data>
+  <data name="Detect.IsBit" xml:space="preserve">
+    <value>{0} é um bit (Coil/Discrete Input): não há tipo para detectar. Use um registrador HR ou IR.</value>
+  </data>
+  <data name="Detect.Chosen" xml:space="preserve">
+    <value>Tipo escolhido: {0} {1} = {2}. Clique em Monitorar.</value>
+  </data>
+  <data name="Watch.ClearConfirm" xml:space="preserve">
+    <value>Remover todos os {0} itens monitorados?</value>
+  </data>
+  <data name="Write.RawNote" xml:space="preserve">
+    <value>
+(valor bruto enviado ao device: {0})</value>
+  </data>
+  <data name="Write.Confirm" xml:space="preserve">
+    <value>Escrever o valor
+
+    {0} {1}{2}
+
+em {3} · {4} ({5})?
+
+Confirme que a escrita é segura para o processo/máquina.</value>
+  </data>
+  <data name="Write.ConfirmTitle" xml:space="preserve">
+    <value>Confirmar escrita</value>
+  </data>
+  <data name="Write.FailedLog" xml:space="preserve">
+    <value>Escrita em {0} falhou: {1}</value>
+  </data>
+  <data name="Write.Ok" xml:space="preserve">
+    <value>Escrita OK em {0}</value>
+  </data>
+  <data name="Write.Failed" xml:space="preserve">
+    <value>Escrita falhou: {0}</value>
+  </data>
+  <data name="Watch.StatsReset" xml:space="preserve">
+    <value>Estatísticas e histórico zerados.</value>
+  </data>
+  <data name="Main.Columns.Visible" xml:space="preserve">
+    <value>Colunas visíveis</value>
+  </data>
+  <data name="Main.Columns.Reset" xml:space="preserve">
+    <value>Restaurar padrão</value>
+  </data>
+  <data name="Decode.NoBytes" xml:space="preserve">
+    <value>Esta linha não tem bytes brutos para decodificar (a biblioteca do protocolo não expõe o pacote).</value>
+  </data>
+  <data name="Decode.OnlyTxRx" xml:space="preserve">
+    <value>Só linhas TX/RX com bytes podem ser decodificadas.</value>
+  </data>
+  <data name="Decode.Title" xml:space="preserve">
+    <value>Decodificar pacote</value>
+  </data>
+  <data name="Decode.Unknown" xml:space="preserve">
+    <value>O formato deste pacote não foi reconhecido pelo decodificador.</value>
+  </data>
+  <data name="Conn.State.Connecting" xml:space="preserve">
+    <value>Conectando...</value>
+  </data>
+  <data name="Conn.State.Connected" xml:space="preserve">
+    <value>Conectado</value>
+  </data>
+  <data name="Conn.State.Reconnecting" xml:space="preserve">
+    <value>Reconectando...</value>
+  </data>
+  <data name="Conn.State.Failed" xml:space="preserve">
+    <value>Falha</value>
+  </data>
+  <data name="Conn.State.Disconnected" xml:space="preserve">
+    <value>Desconectado</value>
+  </data>
+  <data name="Conn.Items.None" xml:space="preserve">
+    <value>Nenhum item monitorado</value>
+  </data>
+  <data name="Conn.Items.One" xml:space="preserve">
+    <value>1 item monitorado</value>
+  </data>
+  <data name="Conn.Items.Many" xml:space="preserve">
+    <value>{0} itens monitorados</value>
+  </data>
+  <data name="Conn.Subtitle.One" xml:space="preserve">
+    <value>{0} · 1 item</value>
+  </data>
+  <data name="Conn.Subtitle.Many" xml:space="preserve">
+    <value>{0} · {1} itens</value>
+  </data>
+  <data name="Conn.DisconnectBeforeEdit" xml:space="preserve">
+    <value>Desconecte antes de editar a conexão.</value>
+  </data>
+  <data name="Conn.BrowseUnavailable" xml:space="preserve">
+    <value>Navegação indisponível: {0}</value>
+  </data>
+  <data name="Conn.FailedStatus" xml:space="preserve">
+    <value>Falha: {0}</value>
+  </data>
+  <data name="Watch.Waiting" xml:space="preserve">
+    <value>Aguardando conexão</value>
+  </data>
+  <data name="Watch.Alarm.High" xml:space="preserve">
+    <value>Alto</value>
+  </data>
+  <data name="Watch.Alarm.Low" xml:space="preserve">
+    <value>Baixo</value>
+  </data>
+  <data name="Watch.Alarm.NoComm" xml:space="preserve">
+    <value>Sem comunicação</value>
+  </data>
+  <data name="Watch.Alarm.Fault" xml:space="preserve">
+    <value>Equip. em falha</value>
+  </data>
+  <data name="Watch.Alarm.Normal" xml:space="preserve">
+    <value>Normal</value>
+  </data>
+  <data name="Watch.Alarm.CommShort" xml:space="preserve">
+    <value>com.</value>
+  </data>
+  <data name="Watch.Stopped" xml:space="preserve">
+    <value>Parado</value>
+  </data>
+  <data name="Watch.NullNode" xml:space="preserve">
+    <value>Nó sem valor (nulo): é um nó de configuração, escolha uma variável de processo.</value>
+  </data>
+  <data name="Tree.Loading" xml:space="preserve">
+    <value>Carregando...</value>
+  </data>
+  <data name="Tree.Empty" xml:space="preserve">
+    <value>(vazio)</value>
+  </data>
+  <data name="Tree.BrowseError" xml:space="preserve">
+    <value>Erro ao navegar: {0}</value>
+  </data>
+  <data name="Log.FileFilter" xml:space="preserve">
+    <value>CSV (*.csv)|*.csv|Texto (*.txt)|*.txt</value>
+  </data>
+  <data name="Trend.SelectItem" xml:space="preserve">
+    <value>Selecione um item na Data Access View para ver a tendência.</value>
+  </data>
+  <data name="Trend.TextItem" xml:space="preserve">
+    <value>Este item é texto: a tendência mostra apenas valores numéricos ou booleanos.</value>
+  </data>
+  <data name="Trend.Waiting" xml:space="preserve">
+    <value>Aguardando valores numéricos...</value>
+  </data>
+  <data name="Trend.Paused" xml:space="preserve">
+    <value>⏸ PAUSADO</value>
+  </data>
+  <data name="Trend.Detail" xml:space="preserve">
+    <value> = {0}{1}   (mín {2} · máx {3})</value>
+  </data>
 </root>

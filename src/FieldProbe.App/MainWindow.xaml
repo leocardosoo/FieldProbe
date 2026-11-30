@@ -25,50 +25,50 @@
 
         <!-- ===================== Menu ===================== -->
         <Menu DockPanel.Dock="Top" Background="{DynamicResource SurfaceBrush}" Padding="4,2">
-            <MenuItem Header="_Arquivo">
-                <MenuItem Header="_Novo projeto" Command="{Binding NewProjectCommand}" />
-                <MenuItem Header="_Abrir projeto..." Command="{Binding OpenProjectCommand}" InputGestureText="Ctrl+O" />
-                <MenuItem Header="_Salvar projeto" Command="{Binding SaveProjectCommand}" InputGestureText="Ctrl+S" />
-                <MenuItem Header="Salvar projeto _como..." Command="{Binding SaveProjectAsCommand}" />
+            <MenuItem Header="{l:T Main.Arquivo}">
+                <MenuItem Header="{l:T Main.NovoProjeto}" Command="{Binding NewProjectCommand}" />
+                <MenuItem Header="{l:T Main.AbrirProjeto}" Command="{Binding OpenProjectCommand}" InputGestureText="Ctrl+O" />
+                <MenuItem Header="{l:T Main.SalvarProjeto}" Command="{Binding SaveProjectCommand}" InputGestureText="Ctrl+S" />
+                <MenuItem Header="{l:T Main.SalvarProjetoComo}" Command="{Binding SaveProjectAsCommand}" />
                 <Separator />
-                <MenuItem Header="_Exportar log (CSV)..." Command="{Binding Logs.ExportCommand}" />
+                <MenuItem Header="{l:T Main.ExportarLogCSV}" Command="{Binding Logs.ExportCommand}" />
                 <Separator />
-                <MenuItem Header="Sai_r" Click="Exit_Click" />
+                <MenuItem Header="{l:T Main.SaiR}" Click="Exit_Click" />
             </MenuItem>
-            <MenuItem Header="_Conexão">
-                <MenuItem Header="_Nova conexão..." Command="{Binding NewConnectionCommand}" InputGestureText="Ctrl+N" />
-                <MenuItem Header="_Editar conexão..." Command="{Binding EditConnectionCommand}" />
+            <MenuItem Header="{l:T Main.Conexao}">
+                <MenuItem Header="{l:T Main.NovaConexao}" Command="{Binding NewConnectionCommand}" InputGestureText="Ctrl+N" />
+                <MenuItem Header="{l:T Main.EditarConexao}" Command="{Binding EditConnectionCommand}" />
                 <Separator />
-                <MenuItem Header="_Conectar" Command="{Binding ConnectCommand}" InputGestureText="F9" />
-                <MenuItem Header="Conectar _todas" Command="{Binding ConnectAllCommand}" />
-                <MenuItem Header="_Desconectar" Command="{Binding DisconnectCommand}" InputGestureText="F10" />
-                <MenuItem Header="_Atualizar árvore" Command="{Binding RefreshCommand}" InputGestureText="F5" />
-                <MenuItem Header="Dia_gnóstico do device..." Command="{Binding DiagnosticsCommand}" />
-                <MenuItem Header="Procurar _endereços (DBs / registradores)..." Command="{Binding ScanAddressesCommand}" />
+                <MenuItem Header="{l:T Main.Conectar}" Command="{Binding ConnectCommand}" InputGestureText="F9" />
+                <MenuItem Header="{l:T Main.ConectarTodas}" Command="{Binding ConnectAllCommand}" />
+                <MenuItem Header="{l:T Main.Desconectar}" Command="{Binding DisconnectCommand}" InputGestureText="F10" />
+                <MenuItem Header="{l:T Main.AtualizarArvore}" Command="{Binding RefreshCommand}" InputGestureText="F5" />
+                <MenuItem Header="{l:T Main.DiaGnosticoDoDevice}" Command="{Binding DiagnosticsCommand}" />
+                <MenuItem Header="{l:T Main.ProcurarEnderecosDBsRegistradores}" Command="{Binding ScanAddressesCommand}" />
                 <Separator />
-                <MenuItem Header="_Remover conexão" Command="{Binding RemoveConnectionCommand}" />
+                <MenuItem Header="{l:T Main.RemoverConexao}" Command="{Binding RemoveConnectionCommand}" />
             </MenuItem>
-            <MenuItem Header="_Monitoramento">
-                <MenuItem Header="_Gravar leituras em CSV (contínuo)" Command="{Binding ToggleRecordingCommand}" IsChecked="{Binding IsRecording, Mode=OneWay}" InputGestureText="Ctrl+R" />
-                <MenuItem Header="_Exportar valores atuais (CSV)..." Command="{Binding ExportSnapshotCommand}" />
-                <MenuItem Header="_Zerar estatísticas e histórico" Command="{Binding ResetStatsCommand}" />
+            <MenuItem Header="{l:T Main.Monitoramento}">
+                <MenuItem Header="{l:T Main.GravarLeiturasEmCSVContinuo}" Command="{Binding ToggleRecordingCommand}" IsChecked="{Binding IsRecording, Mode=OneWay}" InputGestureText="Ctrl+R" />
+                <MenuItem Header="{l:T Main.ExportarValoresAtuaisCSV}" Command="{Binding ExportSnapshotCommand}" />
+                <MenuItem Header="{l:T Main.ZerarEstatisticasEHistorico}" Command="{Binding ResetStatsCommand}" />
                 <Separator />
-                <MenuItem Header="_Remover item selecionado" Command="{Binding RemoveWatchCommand}" InputGestureText="Del" />
-                <MenuItem Header="Remover _todos os itens" Command="{Binding ClearWatchCommand}" />
+                <MenuItem Header="{l:T Main.RemoverItemSelecionado}" Command="{Binding RemoveWatchCommand}" InputGestureText="Del" />
+                <MenuItem Header="{l:T Main.RemoverTodosOsItens}" Command="{Binding ClearWatchCommand}" />
                 <Separator />
-                <MenuItem Header="_Confirmar antes de escrever" IsCheckable="True" IsChecked="{Binding ConfirmWrites}" />
-                <MenuItem Header="Reconhecer _alarmes" Command="{Binding AcknowledgeAlarmsCommand}" />
+                <MenuItem Header="{l:T Main.ConfirmarAntesDeEscrever}" IsCheckable="True" IsChecked="{Binding ConfirmWrites}" />
+                <MenuItem Header="{l:T Main.ReconhecerAlarmes}" Command="{Binding AcknowledgeAlarmsCommand}" />
             </MenuItem>
-            <MenuItem Header="_Ferramentas">
-                <MenuItem Header="_Scanner de rede OT..." Command="{Binding OpenScannerCommand}" />
-                <MenuItem Header="_Tela de teste (IHM)..." Command="{Binding OpenHmiCommand}" />
-                <MenuItem Header="_Relatório de auditoria de segurança..." Command="{Binding AuditReportCommand}" />
+            <MenuItem Header="{l:T Main.Ferramentas}">
+                <MenuItem Header="{l:T Main.ScannerDeRedeOT}" Command="{Binding OpenScannerCommand}" />
+                <MenuItem Header="{l:T Main.TelaDeTesteIHM}" Command="{Binding OpenHmiCommand}" />
+                <MenuItem Header="{l:T Main.RelatorioDeAuditoriaDeSeguranca}" Command="{Binding AuditReportCommand}" />
                 <Separator />
-                <MenuItem Header="_Detectar tipo (Modbus)..." Command="{Binding DetectTypeCommand}" />
-                <MenuItem Header="_Editar item selecionado..." Command="{Binding EditWatchCommand}" InputGestureText="F2" />
+                <MenuItem Header="{l:T Main.DetectarTipoModbus}" Command="{Binding DetectTypeCommand}" />
+                <MenuItem Header="{l:T Main.EditarItemSelecionado}" Command="{Binding EditWatchCommand}" InputGestureText="F2" />
             </MenuItem>
-            <MenuItem Header="E_xibir">
-                <MenuItem Header="Tema _escuro" IsCheckable="True" IsChecked="{Binding IsDarkTheme, Mode=OneWay}"
+            <MenuItem Header="{l:T Main.EXibir}">
+                <MenuItem Header="{l:T Main.TemaEscuro}" IsCheckable="True" IsChecked="{Binding IsDarkTheme, Mode=OneWay}"
                           Command="{Binding ToggleThemeCommand}" InputGestureText="Ctrl+Shift+T" />
                 <MenuItem Header="{l:T Menu.Language}">
                     <MenuItem Header="Português" IsCheckable="True" IsChecked="{Binding IsPortuguese, Mode=OneWay}"
@@ -77,59 +77,59 @@
                               Command="{Binding SetLanguageCommand}" CommandParameter="en" />
                 </MenuItem>
             </MenuItem>
-            <MenuItem Header="A_juda">
-                <MenuItem Header="_Sobre o FieldProbe" Command="{Binding AboutCommand}" />
+            <MenuItem Header="{l:T Main.AJuda}">
+                <MenuItem Header="{l:T Main.SobreOFieldProbe}" Command="{Binding AboutCommand}" />
             </MenuItem>
         </Menu>
 
         <!-- ===================== Barra de ferramentas ===================== -->
         <Border DockPanel.Dock="Top" Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,1,0,1" Padding="6,4">
             <WrapPanel>
-                <Button Style="{StaticResource ToolButton}" Command="{Binding NewConnectionCommand}" ToolTip="Nova conexão (Ctrl+N)">
-                    <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Glyph}" Text="&#xE710;" /><TextBlock Text="Nova conexão" /></StackPanel>
+                <Button Style="{StaticResource ToolButton}" Command="{Binding NewConnectionCommand}" ToolTip="{l:T Main.NovaConexaoCtrlN}">
+                    <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Glyph}" Text="&#xE710;" /><TextBlock Text="{l:T Main.NovaConexao2}" /></StackPanel>
                 </Button>
-                <Button Style="{StaticResource ToolButton}" Command="{Binding EditConnectionCommand}" ToolTip="Editar a conexão selecionada (desconectada)">
-                    <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Glyph}" Text="&#xE70F;" /><TextBlock Text="Editar" /></StackPanel>
-                </Button>
-                <Rectangle Width="1" Fill="{DynamicResource BorderBrush}" Margin="6,2" />
-                <Button Style="{StaticResource ToolButton}" Command="{Binding ConnectCommand}" ToolTip="Conectar (F9)">
-                    <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Glyph}" Text="&#xE768;" Foreground="{DynamicResource GoodBrush}" /><TextBlock Text="Conectar" /></StackPanel>
-                </Button>
-                <Button Style="{StaticResource ToolButton}" Command="{Binding ConnectAllCommand}" ToolTip="Conectar todas as conexões do projeto">
-                    <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Glyph}" Text="&#xE895;" /><TextBlock Text="Conectar todas" /></StackPanel>
-                </Button>
-                <Button Style="{StaticResource ToolButton}" Command="{Binding DisconnectCommand}" ToolTip="Desconectar (F10)">
-                    <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Glyph}" Text="&#xE71A;" Foreground="{DynamicResource BadBrush}" /><TextBlock Text="Desconectar" /></StackPanel>
-                </Button>
-                <Button Style="{StaticResource ToolButton}" Command="{Binding RefreshCommand}" ToolTip="Atualizar a árvore (F5)">
-                    <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Glyph}" Text="&#xE72C;" /><TextBlock Text="Atualizar" /></StackPanel>
-                </Button>
-                <Button Style="{StaticResource ToolButton}" Command="{Binding DiagnosticsCommand}" ToolTip="Identificação do device, segurança e estatísticas">
-                    <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Glyph}" Text="&#xE9D9;" /><TextBlock Text="Diagnóstico" /></StackPanel>
-                </Button>
-                <Button Style="{StaticResource ToolButton}" Command="{Binding RemoveConnectionCommand}" ToolTip="Remover a conexão selecionada">
-                    <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Glyph}" Text="&#xE74D;" /><TextBlock Text="Remover" /></StackPanel>
+                <Button Style="{StaticResource ToolButton}" Command="{Binding EditConnectionCommand}" ToolTip="{l:T Main.EditarAConexaoSelecionadaDesconectada}">
+                    <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Glyph}" Text="&#xE70F;" /><TextBlock Text="{l:T Main.Editar}" /></StackPanel>
                 </Button>
                 <Rectangle Width="1" Fill="{DynamicResource BorderBrush}" Margin="6,2" />
-                <Button Style="{StaticResource ToolButton}" Command="{Binding OpenProjectCommand}" ToolTip="Abrir projeto (Ctrl+O)">
-                    <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Glyph}" Text="&#xE8E5;" /><TextBlock Text="Abrir" /></StackPanel>
+                <Button Style="{StaticResource ToolButton}" Command="{Binding ConnectCommand}" ToolTip="{l:T Main.ConectarF9}">
+                    <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Glyph}" Text="&#xE768;" Foreground="{DynamicResource GoodBrush}" /><TextBlock Text="{l:T Main.Conectar2}" /></StackPanel>
                 </Button>
-                <Button Style="{StaticResource ToolButton}" Command="{Binding SaveProjectCommand}" ToolTip="Salvar projeto (Ctrl+S)">
-                    <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Glyph}" Text="&#xE74E;" /><TextBlock Text="Salvar" /></StackPanel>
+                <Button Style="{StaticResource ToolButton}" Command="{Binding ConnectAllCommand}" ToolTip="{l:T Main.ConectarTodasAsConexoesDo}">
+                    <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Glyph}" Text="&#xE895;" /><TextBlock Text="{l:T Main.ConectarTodas2}" /></StackPanel>
+                </Button>
+                <Button Style="{StaticResource ToolButton}" Command="{Binding DisconnectCommand}" ToolTip="{l:T Main.DesconectarF10}">
+                    <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Glyph}" Text="&#xE71A;" Foreground="{DynamicResource BadBrush}" /><TextBlock Text="{l:T Main.Desconectar2}" /></StackPanel>
+                </Button>
+                <Button Style="{StaticResource ToolButton}" Command="{Binding RefreshCommand}" ToolTip="{l:T Main.AtualizarAArvoreF5}">
+                    <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Glyph}" Text="&#xE72C;" /><TextBlock Text="{l:T Main.Atualizar}" /></StackPanel>
+                </Button>
+                <Button Style="{StaticResource ToolButton}" Command="{Binding DiagnosticsCommand}" ToolTip="{l:T Main.IdentificacaoDoDeviceSegurancaE}">
+                    <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Glyph}" Text="&#xE9D9;" /><TextBlock Text="{l:T Main.Diagnostico}" /></StackPanel>
+                </Button>
+                <Button Style="{StaticResource ToolButton}" Command="{Binding RemoveConnectionCommand}" ToolTip="{l:T Main.RemoverAConexaoSelecionada}">
+                    <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Glyph}" Text="&#xE74D;" /><TextBlock Text="{l:T Main.Remover}" /></StackPanel>
                 </Button>
                 <Rectangle Width="1" Fill="{DynamicResource BorderBrush}" Margin="6,2" />
-                <Button Style="{StaticResource ToolButton}" Command="{Binding OpenScannerCommand}" ToolTip="Descobrir devices industriais numa faixa de IPs">
+                <Button Style="{StaticResource ToolButton}" Command="{Binding OpenProjectCommand}" ToolTip="{l:T Main.AbrirProjetoCtrlO}">
+                    <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Glyph}" Text="&#xE8E5;" /><TextBlock Text="{l:T Main.Abrir}" /></StackPanel>
+                </Button>
+                <Button Style="{StaticResource ToolButton}" Command="{Binding SaveProjectCommand}" ToolTip="{l:T Main.SalvarProjetoCtrlS}">
+                    <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Glyph}" Text="&#xE74E;" /><TextBlock Text="{l:T Main.Salvar}" /></StackPanel>
+                </Button>
+                <Rectangle Width="1" Fill="{DynamicResource BorderBrush}" Margin="6,2" />
+                <Button Style="{StaticResource ToolButton}" Command="{Binding OpenScannerCommand}" ToolTip="{l:T Main.DescobrirDevicesIndustriaisNumaFaixa}">
                     <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Glyph}" Text="&#xE721;" /><TextBlock Text="Scanner" /></StackPanel>
                 </Button>
-                <Button Style="{StaticResource ToolButton}" Command="{Binding AuditReportCommand}" ToolTip="Gerar relatório de auditoria de segurança OT (HTML/PDF)">
-                    <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Glyph}" Text="&#xEA18;" /><TextBlock Text="Auditoria" /></StackPanel>
+                <Button Style="{StaticResource ToolButton}" Command="{Binding AuditReportCommand}" ToolTip="{l:T Main.GerarRelatorioDeAuditoriaDe}">
+                    <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Glyph}" Text="&#xEA18;" /><TextBlock Text="{l:T Main.Auditoria}" /></StackPanel>
                 </Button>
-                <Button Style="{StaticResource ToolButton}" Command="{Binding OpenHmiCommand}" ToolTip="Montar uma tela de teste (IHM) com lâmpadas, botões, mostradores e setpoints ligados às variáveis">
-                    <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Glyph}" Text="&#xE7F4;" /><TextBlock Text="IHM" /></StackPanel>
+                <Button Style="{StaticResource ToolButton}" Command="{Binding OpenHmiCommand}" ToolTip="{l:T Main.MontarUmaTelaDeTeste}">
+                    <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Glyph}" Text="&#xE7F4;" /><TextBlock Text="{l:T Main.IHM}" /></StackPanel>
                 </Button>
                 <Rectangle Width="1" Fill="{DynamicResource BorderBrush}" Margin="6,2" />
                 <Button Style="{StaticResource ToolButton}" Command="{Binding ToggleRecordingCommand}"
-                        ToolTip="Grava continuamente cada leitura dos itens monitorados num CSV até você clicar em 'Parar gravação' (Ctrl+R)">
+                        ToolTip="{l:T Main.GravaContinuamenteCadaLeituraDos}">
                     <StackPanel Orientation="Horizontal">
                         <TextBlock Text="&#xE7C8;">
                             <TextBlock.Style>
@@ -149,8 +149,8 @@
                 <Button Style="{StaticResource ToolButton}" Command="{Binding ToggleThemeCommand}" ToolTip="{Binding ThemeButtonText}">
                     <TextBlock Style="{StaticResource Glyph}" Text="&#xE706;" Margin="0" />
                 </Button>
-                <Button Style="{StaticResource ToolButton}" Command="{Binding AboutCommand}" ToolTip="Sobre">
-                    <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Glyph}" Text="&#xE946;" /><TextBlock Text="Sobre" /></StackPanel>
+                <Button Style="{StaticResource ToolButton}" Command="{Binding AboutCommand}" ToolTip="{l:T Main.Sobre}">
+                    <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Glyph}" Text="&#xE946;" /><TextBlock Text="{l:T Main.Sobre}" /></StackPanel>
                 </Button>
             </WrapPanel>
         </Border>
@@ -184,8 +184,8 @@
                 <Border Grid.Column="0" Style="{StaticResource Card}" Padding="6">
                     <DockPanel>
                         <StackPanel DockPanel.Dock="Top" Margin="4,2,4,8">
-                            <TextBlock Text="Projeto" Style="{StaticResource SectionTitle}" Margin="0,0,0,2" />
-                            <TextBlock Text="Duplo clique numa variável para monitorar" Style="{StaticResource Muted}" />
+                            <TextBlock Text="{l:T Main.Projeto}" Style="{StaticResource SectionTitle}" Margin="0,0,0,2" />
+                            <TextBlock Text="{l:T Main.DuploCliqueNumaVariavelPara}" Style="{StaticResource Muted}" />
                         </StackPanel>
 
                         <Grid>
@@ -196,22 +196,22 @@
                                       VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling">
                                 <TreeView.ContextMenu>
                                     <ContextMenu>
-                                        <MenuItem Header="Monitorar variável" Command="{Binding AddSelectedNodeCommand}" />
-                                        <MenuItem Header="Adicionar variável..." Command="{Binding AddVariableCommand}"
-                                                  ToolTip="Na conexão: qualquer endereço (ex.: DB12.DBD4, HR:100). Numa pasta: variável dentro dela" />
-                                        <MenuItem Header="Editar variável..." Command="{Binding EditVariableCommand}" />
-                                        <MenuItem Header="Remover variável" Command="{Binding RemoveVariableCommand}" />
-                                        <MenuItem Header="Remover DB da árvore" Command="{Binding RemoveFolderCommand}" />
+                                        <MenuItem Header="{l:T Main.MonitorarVariavel}" Command="{Binding AddSelectedNodeCommand}" />
+                                        <MenuItem Header="{l:T Main.AdicionarVariavel}" Command="{Binding AddVariableCommand}"
+                                                  ToolTip="{l:T Main.NaConexaoQualquerEnderecoEx}" />
+                                        <MenuItem Header="{l:T Main.EditarVariavel}" Command="{Binding EditVariableCommand}" />
+                                        <MenuItem Header="{l:T Main.RemoverVariavel}" Command="{Binding RemoveVariableCommand}" />
+                                        <MenuItem Header="{l:T Main.RemoverDBDaArvore}" Command="{Binding RemoveFolderCommand}" />
                                         <Separator />
-                                        <MenuItem Header="Conectar" Command="{Binding ConnectCommand}" />
-                                        <MenuItem Header="Desconectar" Command="{Binding DisconnectCommand}" />
-                                        <MenuItem Header="Atualizar árvore" Command="{Binding RefreshCommand}" />
-                                        <MenuItem Header="Diagnóstico..." Command="{Binding DiagnosticsCommand}" />
-                                        <MenuItem Header="Procurar endereços..." Command="{Binding ScanAddressesCommand}"
-                                                  ToolTip="Descobre quais DBs (Siemens) ou registradores (Modbus) existem no equipamento" />
+                                        <MenuItem Header="{l:T Main.Conectar2}" Command="{Binding ConnectCommand}" />
+                                        <MenuItem Header="{l:T Main.Desconectar2}" Command="{Binding DisconnectCommand}" />
+                                        <MenuItem Header="{l:T Main.AtualizarArvore2}" Command="{Binding RefreshCommand}" />
+                                        <MenuItem Header="{l:T Main.Diagnostico2}" Command="{Binding DiagnosticsCommand}" />
+                                        <MenuItem Header="{l:T Main.ProcurarEnderecos}" Command="{Binding ScanAddressesCommand}"
+                                                  ToolTip="{l:T Main.DescobreQuaisDBsSiemensOu}" />
                                         <Separator />
-                                        <MenuItem Header="Editar conexão..." Command="{Binding EditConnectionCommand}" />
-                                        <MenuItem Header="Remover conexão" Command="{Binding RemoveConnectionCommand}" />
+                                        <MenuItem Header="{l:T Main.EditarConexao2}" Command="{Binding EditConnectionCommand}" />
+                                        <MenuItem Header="{l:T Main.RemoverConexao2}" Command="{Binding RemoveConnectionCommand}" />
                                     </ContextMenu>
                                 </TreeView.ContextMenu>
                                 <TreeView.ItemContainerStyle>
@@ -337,7 +337,7 @@
                                                        FontFamily="{StaticResource MonoFont}" FontSize="10.5" Foreground="{DynamicResource SubtleBrush}" Margin="8,0,0,0" VerticalAlignment="Center" />
                                             <!-- "+": cria uma variável nesta pasta (DB de S7, área Modbus) -->
                                             <Button Visibility="{Binding CanAddVariable, Converter={StaticResource BoolToVis}}"
-                                                    Click="AddVariableButton_Click" ToolTip="Adicionar variável nesta pasta"
+                                                    Click="AddVariableButton_Click" ToolTip="{l:T Main.AdicionarVariavelNestaPasta}"
                                                     Margin="8,0,0,0" Padding="0" Width="18" Height="18" Cursor="Hand" Focusable="False">
                                                 <Button.Template>
                                                     <ControlTemplate TargetType="Button">
@@ -372,9 +372,9 @@
                                     </Style>
                                 </StackPanel.Style>
                                 <TextBlock Text="&#xE968;" FontFamily="Segoe MDL2 Assets" FontSize="34" Foreground="{DynamicResource SubtleBrush}" HorizontalAlignment="Center" />
-                                <TextBlock Text="Nenhuma conexão no projeto" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,8,0,4" />
-                                <TextBlock Text="Crie uma conexão para começar a testar Modbus, OPC UA, MQTT, Siemens S7, EtherNet/IP, Mitsubishi ou Omron." Style="{StaticResource Muted}" TextAlignment="Center" MaxWidth="230" />
-                                <Button Content="Nova conexão" Style="{StaticResource PrimaryButton}" Command="{Binding NewConnectionCommand}" Margin="0,12,0,0" HorizontalAlignment="Center" />
+                                <TextBlock Text="{l:T Main.NenhumaConexaoNoProjeto}" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,8,0,4" />
+                                <TextBlock Text="{l:T Main.CrieUmaConexaoParaComecar}" Style="{StaticResource Muted}" TextAlignment="Center" MaxWidth="230" />
+                                <Button Content="{l:T Main.NovaConexao2}" Style="{StaticResource PrimaryButton}" Command="{Binding NewConnectionCommand}" Margin="0,12,0,0" HorizontalAlignment="Center" />
                             </StackPanel>
                         </Grid>
                     </DockPanel>
@@ -402,27 +402,27 @@
                                         <Setter Property="Foreground" Value="{DynamicResource MutedBrush}" />
                                     </Style>
                                 </WrapPanel.Resources>
-                                <TextBlock Text="Endereço" />
+                                <TextBlock Text="{l:T Main.Endereco}" />
                                 <TextBox Width="260" Margin="0,0,12,0" Text="{Binding ManualAddress, UpdateSourceTrigger=PropertyChanged}" FontFamily="{StaticResource MonoFont}">
                                     <TextBox.InputBindings>
                                         <KeyBinding Key="Enter" Command="{Binding AddManualWatchCommand}" />
                                     </TextBox.InputBindings>
                                 </TextBox>
-                                <TextBlock Text="Tipo" />
+                                <TextBlock Text="{l:T Main.Tipo}" />
                                 <ComboBox Width="90" Margin="0,0,12,0" ItemsSource="{Binding DataTypes}" SelectedItem="{Binding ManualDataType}" />
-                                <TextBlock Text="Ordem" ToolTip="ABCD = big-endian · CDAB = word swap · BADC = byte swap · DCBA = little-endian (só Modbus)" />
+                                <TextBlock Text="{l:T Main.Ordem}" ToolTip="{l:T Main.ABCDBigEndianCDABWord}" />
                                 <ComboBox Width="70" Margin="0,0,12,0" ItemsSource="{Binding ByteOrders}" SelectedItem="{Binding ManualByteOrder}" IsEnabled="{Binding ByteOrderEnabled}" />
-                                <TextBlock Text="Tam." ToolTip="Strings: nº de registradores (Modbus) ou de caracteres (S7)" />
+                                <TextBlock Text="{l:T Main.Tam}" ToolTip="{l:T Main.StringsNoDeRegistradoresModbus}" />
                                 <TextBox Width="40" Margin="0,0,12,0" Text="{Binding ManualLength, UpdateSourceTrigger=PropertyChanged}" />
-                                <TextBlock Text="Ciclo (ms)" ToolTip="Intervalo de polling ou de amostragem (OPC UA)" />
+                                <TextBlock Text="{l:T Main.CicloMs}" ToolTip="{l:T Main.IntervaloDePollingOuDe}" />
                                 <TextBox Width="60" Margin="0,0,12,0" Text="{Binding PollIntervalMs, UpdateSourceTrigger=PropertyChanged}" />
                                 <Button Style="{StaticResource PrimaryButton}" Command="{Binding AddManualWatchCommand}">
-                                    <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Glyph}" Text="&#xE710;" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" FontSize="12" Margin="0,0,6,0" /><TextBlock Text="Monitorar" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" Margin="0" /></StackPanel>
+                                    <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Glyph}" Text="&#xE710;" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" FontSize="12" Margin="0,0,6,0" /><TextBlock Text="{l:T Main.Monitorar}" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" Margin="0" /></StackPanel>
                                 </Button>
                                 <Button Command="{Binding DetectTypeCommand}" Visibility="{Binding CanDetectType, Converter={StaticResource BoolToVis}}"
-                                        ToolTip="Lê o registrador e mostra todas as interpretações (UInt16, Int16, Float32 em todas as ordens...). Só para registradores HR/IR: Coils e Discrete Inputs são bits"
+                                        ToolTip="{l:T Main.LeORegistradorEMostra}"
                                         ToolTipService.ShowOnDisabled="True">
-                                    <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Glyph}" Text="&#xE721;" FontSize="12" Margin="0,0,6,0" /><TextBlock Text="Detectar tipo" Foreground="{DynamicResource TextBrush}" Margin="0" /></StackPanel>
+                                    <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Glyph}" Text="&#xE721;" FontSize="12" Margin="0,0,6,0" /><TextBlock Text="{l:T Main.DetectarTipo}" Foreground="{DynamicResource TextBrush}" Margin="0" /></StackPanel>
                                 </Button>
                             </WrapPanel>
                             <TextBlock Text="{Binding AddressHelp}" Style="{StaticResource Muted}" Margin="0,6,0,0" />
@@ -434,7 +434,7 @@
                         <DockPanel>
                             <DockPanel DockPanel.Dock="Top" Margin="10,8,10,6">
                                 <TextBlock Text="Data Access View" Style="{StaticResource SectionTitle}" Margin="0" />
-                                <TextBlock Text="duplo clique (ou F2) para editar · botão direito no cabeçalho para escolher as colunas" Style="{StaticResource Muted}" Margin="12,0,0,0" VerticalAlignment="Center" />
+                                <TextBlock Text="{l:T Main.DuploCliqueOuF2Para}" Style="{StaticResource Muted}" Margin="12,0,0,0" VerticalAlignment="Center" />
                             </DockPanel>
                             <DataGrid x:Name="WatchGrid" ItemsSource="{Binding WatchItems}" SelectedItem="{Binding SelectedWatchItem}"
                                       EnableRowVirtualization="True" MouseDoubleClick="WatchGrid_MouseDoubleClick"
@@ -444,12 +444,12 @@
                                 </DataGrid.InputBindings>
                                 <DataGrid.ContextMenu>
                                     <ContextMenu>
-                                        <MenuItem Header="Editar item (nome, tipo, escala, unidade)..." Command="{Binding EditWatchCommand}" InputGestureText="F2" />
+                                        <MenuItem Header="{l:T Main.EditarItemNomeTipoEscala}" Command="{Binding EditWatchCommand}" InputGestureText="F2" />
                                         <Separator />
-                                        <MenuItem Header="Remover item" Command="{Binding RemoveWatchCommand}" />
-                                        <MenuItem Header="Remover todos" Command="{Binding ClearWatchCommand}" />
+                                        <MenuItem Header="{l:T Main.RemoverItem}" Command="{Binding RemoveWatchCommand}" />
+                                        <MenuItem Header="{l:T Main.RemoverTodos}" Command="{Binding ClearWatchCommand}" />
                                         <Separator />
-                                        <MenuItem Header="Zerar estatísticas e histórico" Command="{Binding ResetStatsCommand}" />
+                                        <MenuItem Header="{l:T Main.ZerarEstatisticasEHistorico2}" Command="{Binding ResetStatsCommand}" />
                                     </ContextMenu>
                                 </DataGrid.ContextMenu>
                                 <DataGrid.RowStyle>
@@ -469,10 +469,10 @@
                                     </Style>
                                 </DataGrid.RowStyle>
                                 <DataGrid.Columns>
-                                    <DataGridTextColumn Header="Conexão" MinWidth="90" Binding="{Binding ConnectionName, Mode=OneWay}" />
+                                    <DataGridTextColumn Header="{l:T Main.Conexao2}" MinWidth="90" Binding="{Binding ConnectionName, Mode=OneWay}" />
 
                                     <!-- Nome em destaque + endereço embaixo, em cinza -->
-                                    <DataGridTemplateColumn Header="Nome" MinWidth="170" Width="220" SortMemberPath="Label">
+                                    <DataGridTemplateColumn Header="{l:T Main.Nome}" MinWidth="170" Width="220" SortMemberPath="Label">
                                         <DataGridTemplateColumn.CellTemplate>
                                             <DataTemplate>
                                                 <StackPanel VerticalAlignment="Center" ToolTip="{Binding LabelToolTip}">
@@ -486,7 +486,7 @@
                                     </DataGridTemplateColumn>
 
                                     <!-- Valor alinhado à direita (números) com a unidade em cinza -->
-                                    <DataGridTemplateColumn Header="Valor" MinWidth="120" Width="150" SortMemberPath="ValueText">
+                                    <DataGridTemplateColumn Header="{l:T Main.Valor}" MinWidth="120" Width="150" SortMemberPath="ValueText">
                                         <DataGridTemplateColumn.HeaderStyle>
                                             <Style TargetType="DataGridColumnHeader" BasedOn="{StaticResource {x:Type DataGridColumnHeader}}">
                                                 <Setter Property="HorizontalContentAlignment" Value="Right" />
@@ -513,7 +513,7 @@
                                     </DataGridTemplateColumn>
 
                                     <!-- Qualidade como etiqueta colorida -->
-                                    <DataGridTemplateColumn Header="Qualidade" MinWidth="95" SortMemberPath="Quality">
+                                    <DataGridTemplateColumn Header="{l:T Main.Qualidade}" MinWidth="95" SortMemberPath="Quality">
                                         <DataGridTemplateColumn.CellTemplate>
                                             <DataTemplate>
                                                 <Border CornerRadius="9" Padding="7,1,9,1" HorizontalAlignment="Left" VerticalAlignment="Center">
@@ -555,7 +555,7 @@
                                         </DataGridTemplateColumn.CellTemplate>
                                     </DataGridTemplateColumn>
 
-                                    <DataGridTemplateColumn Header="Alarme" MinWidth="110" SortMemberPath="AlarmState">
+                                    <DataGridTemplateColumn Header="{l:T Main.Alarme}" MinWidth="110" SortMemberPath="AlarmState">
                                         <DataGridTemplateColumn.CellTemplate>
                                             <DataTemplate>
                                                 <TextBlock Text="{Binding AlarmText}" FontWeight="SemiBold" VerticalAlignment="Center" ToolTip="{Binding AlarmLimitsText}">
@@ -577,7 +577,7 @@
                                     <DataGridTextColumn Header="Timestamp" MinWidth="100" Binding="{Binding Timestamp, Mode=OneWay, StringFormat=HH:mm:ss.fff}" FontFamily="{StaticResource MonoFont}" Foreground="{DynamicResource MutedBrush}" />
 
                                     <!-- Colunas técnicas: escondidas por padrão (botão direito no cabeçalho para mostrar) -->
-                                    <DataGridTextColumn Header="Endereço" MinWidth="170" Binding="{Binding AddressText, Mode=OneWay}" FontFamily="{StaticResource MonoFont}">
+                                    <DataGridTextColumn Header="{l:T Main.Endereco}" MinWidth="170" Binding="{Binding AddressText, Mode=OneWay}" FontFamily="{StaticResource MonoFont}">
                                         <DataGridTextColumn.ElementStyle>
                                             <Style TargetType="TextBlock">
                                                 <Setter Property="TextTrimming" Value="CharacterEllipsis" />
@@ -585,16 +585,16 @@
                                             </Style>
                                         </DataGridTextColumn.ElementStyle>
                                     </DataGridTextColumn>
-                                    <DataGridTextColumn Header="Tipo" MinWidth="70" Binding="{Binding DataType, Mode=OneWay}" />
-                                    <DataGridTextColumn Header="Ordem" MinWidth="60" Binding="{Binding ByteOrderText, Mode=OneWay}" />
-                                    <DataGridTextColumn Header="Escala" MinWidth="70" Binding="{Binding ScalingText, Mode=OneWay}" />
-                                    <DataGridTextColumn Header="Tipo nativo" MinWidth="95" Binding="{Binding TypeName, Mode=OneWay}" />
-                                    <DataGridTextColumn Header="Latência (ms)" MinWidth="100" Binding="{Binding LatencyMs, Mode=OneWay, StringFormat=F1}" />
-                                    <DataGridTextColumn Header="Ciclo (ms)" MinWidth="85" Binding="{Binding IntervalMs, Mode=OneWay}" />
-                                    <DataGridTextColumn Header="Leituras" MinWidth="75" Binding="{Binding ReadCount, Mode=OneWay}" />
-                                    <DataGridTextColumn Header="Erros" MinWidth="55" Binding="{Binding ErrorCount, Mode=OneWay}" />
+                                    <DataGridTextColumn Header="{l:T Main.Tipo}" MinWidth="70" Binding="{Binding DataType, Mode=OneWay}" />
+                                    <DataGridTextColumn Header="{l:T Main.Ordem}" MinWidth="60" Binding="{Binding ByteOrderText, Mode=OneWay}" />
+                                    <DataGridTextColumn Header="{l:T Main.Escala}" MinWidth="70" Binding="{Binding ScalingText, Mode=OneWay}" />
+                                    <DataGridTextColumn Header="{l:T Main.TipoNativo}" MinWidth="95" Binding="{Binding TypeName, Mode=OneWay}" />
+                                    <DataGridTextColumn Header="{l:T Main.LatenciaMs}" MinWidth="100" Binding="{Binding LatencyMs, Mode=OneWay, StringFormat=F1}" />
+                                    <DataGridTextColumn Header="{l:T Main.CicloMs}" MinWidth="85" Binding="{Binding IntervalMs, Mode=OneWay}" />
+                                    <DataGridTextColumn Header="{l:T Main.Leituras}" MinWidth="75" Binding="{Binding ReadCount, Mode=OneWay}" />
+                                    <DataGridTextColumn Header="{l:T Main.Erros}" MinWidth="55" Binding="{Binding ErrorCount, Mode=OneWay}" />
 
-                                    <DataGridTextColumn Header="Último erro / info" Binding="{Binding Error, Mode=OneWay}" Width="*" MinWidth="220">
+                                    <DataGridTextColumn Header="{l:T Main.UltimoErroInfo}" Binding="{Binding Error, Mode=OneWay}" Width="*" MinWidth="220">
                                         <DataGridTextColumn.ElementStyle>
                                             <Style TargetType="TextBlock">
                                                 <Setter Property="TextTrimming" Value="CharacterEllipsis" />
@@ -616,16 +616,16 @@
                         <TabControl BorderThickness="0" Background="Transparent">
                             <TabItem>
                                 <TabItem.Header>
-                                    <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Glyph}" Text="&#xE9D2;" FontSize="12" /><TextBlock Text="Tendência" /></StackPanel>
+                                    <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Glyph}" Text="&#xE9D2;" FontSize="12" /><TextBlock Text="{l:T Main.Tendencia}" /></StackPanel>
                                 </TabItem.Header>
                                 <DockPanel Margin="6,4,6,6">
                                     <DockPanel DockPanel.Dock="Top" Margin="0,0,0,6">
                                         <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
-                                            <TextBlock Text="Janela" VerticalAlignment="Center" Margin="0,0,6,0" Foreground="{DynamicResource MutedBrush}" />
+                                            <TextBlock Text="{l:T Main.Janela}" VerticalAlignment="Center" Margin="0,0,6,0" Foreground="{DynamicResource MutedBrush}" />
                                             <ComboBox Width="80" ItemsSource="{Binding TrendWindows}" DisplayMemberPath="Label" SelectedValuePath="Seconds"
                                                       SelectedValue="{Binding TrendWindowSeconds}" Margin="0,0,12,0" />
                                             
-                                            <CheckBox Content="Pausar" IsChecked="{Binding TrendPaused}" VerticalAlignment="Center" Margin="0,0,12,0" />
+                                            <CheckBox Content="{l:T Main.Pausar}" IsChecked="{Binding TrendPaused}" VerticalAlignment="Center" Margin="0,0,12,0" />
                                             
                                             
                                         </StackPanel>
@@ -662,14 +662,14 @@
                                     <DockPanel DockPanel.Dock="Top" Margin="0,0,0,6">
                                         <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
                                             <Button Style="{StaticResource ToolButton}" Command="{Binding AcknowledgeAlarmsCommand}">
-                                                <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Glyph}" Text="&#xE73E;" FontSize="12" /><TextBlock Text="Reconhecer todos" /></StackPanel>
+                                                <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Glyph}" Text="&#xE73E;" FontSize="12" /><TextBlock Text="{l:T Main.ReconhecerTodos}" /></StackPanel>
                                             </Button>
                                             <Button Style="{StaticResource ToolButton}" Command="{Binding ClearAlarmsCommand}">
-                                                <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Glyph}" Text="&#xE894;" FontSize="12" /><TextBlock Text="Limpar histórico" /></StackPanel>
+                                                <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Glyph}" Text="&#xE894;" FontSize="12" /><TextBlock Text="{l:T Main.LimparHistorico}" /></StackPanel>
                                             </Button>
                                         </StackPanel>
                                         <TextBlock Style="{StaticResource Muted}" VerticalAlignment="Center"
-                                                   Text="Configure limites alto/baixo e falha de comunicação no item (duplo clique ou F2). Eventos novos ficam em vermelho até serem reconhecidos." />
+                                                   Text="{l:T Main.ConfigureLimitesAltoBaixoE}" />
                                     </DockPanel>
                                     <DataGrid ItemsSource="{Binding Alarms}" BorderThickness="1" BorderBrush="{DynamicResource BorderBrush}">
                                         <DataGrid.RowStyle>
@@ -686,42 +686,42 @@
                                             </Style>
                                         </DataGrid.RowStyle>
                                         <DataGrid.Columns>
-                                            <DataGridTextColumn Header="Hora" Binding="{Binding Time, Mode=OneWay}" Width="110" />
-                                            <DataGridTextColumn Header="Conexão" Binding="{Binding Connection, Mode=OneWay}" Width="120" />
+                                            <DataGridTextColumn Header="{l:T Main.Hora}" Binding="{Binding Time, Mode=OneWay}" Width="110" />
+                                            <DataGridTextColumn Header="{l:T Main.Conexao2}" Binding="{Binding Connection, Mode=OneWay}" Width="120" />
                                             <DataGridTextColumn Header="Item" Binding="{Binding Item, Mode=OneWay}" Width="160" />
-                                            <DataGridTextColumn Header="Endereço" Binding="{Binding Address, Mode=OneWay}" Width="160" FontFamily="{StaticResource MonoFont}" />
-                                            <DataGridTextColumn Header="Evento" Binding="{Binding Description, Mode=OneWay}" Width="220" />
-                                            <DataGridTextColumn Header="Valor" Binding="{Binding Value, Mode=OneWay}" Width="*" FontFamily="{StaticResource MonoFont}" />
+                                            <DataGridTextColumn Header="{l:T Main.Endereco}" Binding="{Binding Address, Mode=OneWay}" Width="160" FontFamily="{StaticResource MonoFont}" />
+                                            <DataGridTextColumn Header="{l:T Main.Evento}" Binding="{Binding Description, Mode=OneWay}" Width="220" />
+                                            <DataGridTextColumn Header="{l:T Main.Valor}" Binding="{Binding Value, Mode=OneWay}" Width="*" FontFamily="{StaticResource MonoFont}" />
                                         </DataGrid.Columns>
                                     </DataGrid>
                                 </DockPanel>
                             </TabItem>
                             <TabItem>
                                 <TabItem.Header>
-                                    <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Glyph}" Text="&#xE70F;" FontSize="12" /><TextBlock Text="Escrita" /></StackPanel>
+                                    <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Glyph}" Text="&#xE70F;" FontSize="12" /><TextBlock Text="{l:T Main.Escrita}" /></StackPanel>
                                 </TabItem.Header>
                                 <StackPanel Margin="10">
                                     <TextBlock Style="{StaticResource Muted}" Margin="0,0,0,8">
-                                        <Run Text="Item selecionado:" />
+                                        <Run Text="{l:T Main.ItemSelecionado}" />
                                         <Run Text="{Binding SelectedWatchItem.ConnectionName, Mode=OneWay}" FontWeight="SemiBold" />
                                         <Run Text="{Binding SelectedWatchItem.AddressText, Mode=OneWay}" FontFamily="{StaticResource MonoFont}" />
-                                        <Run Text="· tipo" />
+                                        <Run Text="{l:T Main.Tipo2}" />
                                         <Run Text="{Binding SelectedWatchItem.DataType, Mode=OneWay}" />
-                                        <Run Text="· valor atual" />
+                                        <Run Text="{l:T Main.ValorAtual}" />
                                         <Run Text="{Binding SelectedWatchItem.ValueText, Mode=OneWay}" FontWeight="SemiBold" />
                                     </TextBlock>
                                     <StackPanel Orientation="Horizontal">
-                                        <TextBlock Text="Novo valor" VerticalAlignment="Center" Margin="0,0,8,0" />
+                                        <TextBlock Text="{l:T Main.NovoValor}" VerticalAlignment="Center" Margin="0,0,8,0" />
                                         <TextBox Width="240" Margin="0,0,8,0" FontFamily="{StaticResource MonoFont}" Text="{Binding WriteValue, UpdateSourceTrigger=PropertyChanged}">
                                             <TextBox.InputBindings>
                                                 <KeyBinding Key="Enter" Modifiers="Control" Command="{Binding WriteCommand}" />
                                             </TextBox.InputBindings>
                                         </TextBox>
-                                        <Button Style="{StaticResource PrimaryButton}" Content="Escrever" Command="{Binding WriteCommand}" ToolTip="Ctrl+Enter" />
-                                        <CheckBox Content="Confirmar antes de escrever" IsChecked="{Binding ConfirmWrites}" VerticalAlignment="Center" Margin="12,0,0,0" />
+                                        <Button Style="{StaticResource PrimaryButton}" Content="{l:T Main.Escrever}" Command="{Binding WriteCommand}" ToolTip="Ctrl+Enter" />
+                                        <CheckBox Content="{l:T Main.ConfirmarAntesDeEscrever2}" IsChecked="{Binding ConfirmWrites}" VerticalAlignment="Center" Margin="12,0,0,0" />
                                     </StackPanel>
                                     <TextBlock Style="{StaticResource Muted}" Margin="0,10,0,0"
-                                               Text="Bool aceita 1/0, true/false, on/off. Números aceitam vírgula ou ponto decimal. No OPC UA o tipo nativo do nó é detectado automaticamente; no MQTT o valor é publicado como texto no tópico." />
+                                               Text="{l:T Main.BoolAceita10True}" />
                                 </StackPanel>
                             </TabItem>
                         </TabControl>
@@ -735,22 +735,22 @@
             <Border Grid.Row="2" Style="{StaticResource Card}" Padding="0">
                 <DockPanel>
                     <DockPanel DockPanel.Dock="Top" Margin="10,6">
-                        <TextBlock Text="Log de comunicação" Style="{StaticResource SectionTitle}" Margin="0,0,16,0" VerticalAlignment="Center"
-                                   ToolTip="Duplo clique numa linha TX/RX para decodificar o pacote byte a byte" />
+                        <TextBlock Text="{l:T Main.LogDeComunicacao}" Style="{StaticResource SectionTitle}" Margin="0,0,16,0" VerticalAlignment="Center"
+                                   ToolTip="{l:T Main.DuploCliqueNumaLinhaTX}" />
                         <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
-                            <Button Style="{StaticResource ToolButton}" Command="{Binding Logs.ExportCommand}" ToolTip="Exportar o log em CSV">
-                                <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Glyph}" Text="&#xE896;" FontSize="12" /><TextBlock Text="Exportar" /></StackPanel>
+                            <Button Style="{StaticResource ToolButton}" Command="{Binding Logs.ExportCommand}" ToolTip="{l:T Main.ExportarOLogEmCSV}">
+                                <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Glyph}" Text="&#xE896;" FontSize="12" /><TextBlock Text="{l:T Main.Exportar}" /></StackPanel>
                             </Button>
                             <Button Style="{StaticResource ToolButton}" Command="{Binding Logs.ClearCommand}">
-                                <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Glyph}" Text="&#xE894;" FontSize="12" /><TextBlock Text="Limpar" /></StackPanel>
+                                <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Glyph}" Text="&#xE894;" FontSize="12" /><TextBlock Text="{l:T Main.Limpar}" /></StackPanel>
                             </Button>
                         </StackPanel>
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                             <TextBlock Text="&#xE71C;" FontFamily="Segoe MDL2 Assets" VerticalAlignment="Center" Foreground="{DynamicResource MutedBrush}" Margin="0,0,6,0" />
-                            <TextBox Width="220" Text="{Binding Logs.Filter, UpdateSourceTrigger=PropertyChanged, Delay=250}" ToolTip="Filtrar por texto, origem, tipo ou bytes" />
-                            <CheckBox Content="Capturar tráfego (TX/RX)" IsChecked="{Binding Logs.CaptureTraffic}" Margin="14,0,0,0" VerticalAlignment="Center" />
-                            <CheckBox Content="Só erros e avisos" IsChecked="{Binding Logs.OnlyErrors}" Margin="14,0,0,0" VerticalAlignment="Center" />
-                            <CheckBox Content="Rolagem automática" IsChecked="{Binding Logs.AutoScroll}" Margin="14,0,0,0" VerticalAlignment="Center" />
+                            <TextBox Width="220" Text="{Binding Logs.Filter, UpdateSourceTrigger=PropertyChanged, Delay=250}" ToolTip="{l:T Main.FiltrarPorTextoOrigemTipo}" />
+                            <CheckBox Content="{l:T Main.CapturarTrafegoTXRX}" IsChecked="{Binding Logs.CaptureTraffic}" Margin="14,0,0,0" VerticalAlignment="Center" />
+                            <CheckBox Content="{l:T Main.SoErrosEAvisos}" IsChecked="{Binding Logs.OnlyErrors}" Margin="14,0,0,0" VerticalAlignment="Center" />
+                            <CheckBox Content="{l:T Main.RolagemAutomatica}" IsChecked="{Binding Logs.AutoScroll}" Margin="14,0,0,0" VerticalAlignment="Center" />
                         </StackPanel>
                     </DockPanel>
 
@@ -775,17 +775,17 @@
                         </ListView.ItemContainerStyle>
                         <ListView.ContextMenu>
                             <ContextMenu FontFamily="Segoe UI">
-                                <MenuItem Header="Decodificar pacote..." Click="DecodePacket_Click" />
-                                <MenuItem Header="Copiar bytes (hex)" Click="CopyPacketHex_Click" />
-                                <MenuItem Header="Copiar linha" Click="CopyLogLine_Click" />
+                                <MenuItem Header="{l:T Main.DecodificarPacote}" Click="DecodePacket_Click" />
+                                <MenuItem Header="{l:T Main.CopiarBytesHex}" Click="CopyPacketHex_Click" />
+                                <MenuItem Header="{l:T Main.CopiarLinha}" Click="CopyLogLine_Click" />
                             </ContextMenu>
                         </ListView.ContextMenu>
                         <ListView.View>
                             <GridView>
-                                <GridViewColumn Header="Hora" Width="95" DisplayMemberBinding="{Binding Time}" />
-                                <GridViewColumn Header="Origem" Width="120" DisplayMemberBinding="{Binding Source}" />
-                                <GridViewColumn Header="Tipo" Width="60" DisplayMemberBinding="{Binding Kind}" />
-                                <GridViewColumn Header="Mensagem" Width="2000" DisplayMemberBinding="{Binding Text}" />
+                                <GridViewColumn Header="{l:T Main.Hora}" Width="95" DisplayMemberBinding="{Binding Time}" />
+                                <GridViewColumn Header="{l:T Main.Origem}" Width="120" DisplayMemberBinding="{Binding Source}" />
+                                <GridViewColumn Header="{l:T Main.Tipo}" Width="60" DisplayMemberBinding="{Binding Kind}" />
+                                <GridViewColumn Header="{l:T Main.Mensagem}" Width="2000" DisplayMemberBinding="{Binding Text}" />
                             </GridView>
                         </ListView.View>
                     </ListView>

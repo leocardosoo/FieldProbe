@@ -1,3 +1,4 @@
+using FieldProbe.App.Localization;
 using FieldProbe.App.Services;
 using FieldProbe.Core;
 
@@ -21,7 +22,7 @@ public sealed partial class MainViewModel
         ManualAddress = connection.Info.AddressExample;
         ManualDataType = connection.Info.DefaultDataType;
         IsDirty = true;
-        AddLog(settings.Name, "INFO", $"Conexão criada: {settings.Protocol} · {connection.Endpoint}");
+        AddLog(settings.Name, "INFO", Loc.F("Conn.Created", settings.Protocol, connection.Endpoint));
     }
 
     private void EditConnection()
@@ -43,7 +44,7 @@ public sealed partial class MainViewModel
         }
 
         IsDirty = true;
-        AddLog(settings.Name, "INFO", "Conexão editada.");
+        AddLog(settings.Name, "INFO", Loc.T("Conn.Edited"));
     }
 
     private ConnectionViewModel CreateConnection(ConnectionSettings settings)
@@ -82,9 +83,9 @@ public sealed partial class MainViewModel
     private async Task ConnectAsync()
     {
         var connection = SelectedConnection!;
-        StatusText = $"Conectando {connection.Name}...";
+        StatusText = Loc.F("Conn.Connecting", connection.Name);
         await connection.ConnectAsync();
-        StatusText = $"{connection.Name}: conectado";
+        StatusText = Loc.F("Conn.Connected", connection.Name);
         OnPropertyChanged(nameof(Summary));
     }
 
@@ -98,7 +99,7 @@ public sealed partial class MainViewModel
             }
             catch (Exception ex)
             {
-                AddLog(connection.Name, "ERRO", $"Falha ao conectar: {ex.Message}");
+                AddLog(connection.Name, "ERRO", Loc.F("Conn.ConnectFailed", ex.Message));
             }
         }
         OnPropertyChanged(nameof(Summary));
@@ -108,7 +109,7 @@ public sealed partial class MainViewModel
     {
         var connection = SelectedConnection!;
         await connection.DisconnectAsync();
-        StatusText = $"{connection.Name}: desconectado";
+        StatusText = Loc.F("Conn.Disconnected", connection.Name);
         OnPropertyChanged(nameof(Summary));
     }
 
@@ -116,7 +117,7 @@ public sealed partial class MainViewModel
     {
         var connection = SelectedConnection!;
         await connection.RefreshAsync();
-        StatusText = $"{connection.Name}: árvore atualizada";
+        StatusText = Loc.F("Conn.TreeRefreshed", connection.Name);
     }
 
     private async Task ScanAddressesAsync()
@@ -130,8 +131,8 @@ public sealed partial class MainViewModel
         scanner.ApplyScanResults(connection.Settings, selected);
         IsDirty = true;
         await connection.RefreshAsync();
-        AddLog(connection.Name, "INFO", $"{scanner.AddressScanTitle}: árvore atualizada com {selected.Count} bloco(s)");
-        StatusText = $"{connection.Name}: árvore atualizada com o resultado da busca";
+        AddLog(connection.Name, "INFO", Loc.F("Conn.TreeBlocks", scanner.AddressScanTitle, selected.Count));
+        StatusText = Loc.F("Conn.TreeSearch", connection.Name);
     }
 
     private async Task DiagnosticsAsync()
@@ -139,20 +140,20 @@ public sealed partial class MainViewModel
         var connection = SelectedConnection!;
         if (connection.Driver is not IDiagnosticsProvider provider) return;
 
-        StatusText = $"Diagnosticando {connection.Name}...";
+        StatusText = Loc.F("Conn.Diagnosing", connection.Name);
         var items = await provider.RunDiagnosticsAsync();
         foreach (var item in items)
             AddLog(connection.Name, item.Severity is DiagnosticSeverity.Critical or DiagnosticSeverity.Warning ? "AVISO" : "DIAG", $"[{item.Category}] {item.Message}");
 
-        DialogService.ShowDiagnostics($"Diagnóstico · {connection.Name} ({connection.Protocol})", items);
-        StatusText = $"Diagnóstico de {connection.Name} concluído";
+        DialogService.ShowDiagnostics(Loc.F("Conn.DiagTitle", connection.Name, connection.Protocol), items);
+        StatusText = Loc.F("Conn.DiagDone", connection.Name);
     }
 
     private async Task RemoveConnectionAsync()
     {
         var connection = SelectedConnection!;
         var items = WatchItems.Count(w => w.Connection == connection);
-        if (!DialogService.Confirm($"Remover a conexão '{connection.Name}'{(items > 0 ? $" e seus {items} itens monitorados" : string.Empty)}?"))
+        if (!DialogService.Confirm(items > 0 ? Loc.F("Conn.RemoveConfirmItems", connection.Name, items) : Loc.F("Conn.RemoveConfirm", connection.Name)))
             return;
 
         if (connection.IsOpen) await connection.DisconnectAsync();
@@ -162,6 +163,6 @@ public sealed partial class MainViewModel
         SelectedTreeItem = null;
         SelectedConnection = null;
         IsDirty = true;
-        AddLog(connection.Name, "INFO", "Conexão removida.");
+        AddLog(connection.Name, "INFO", Loc.T("Conn.Removed"));
     }
 }

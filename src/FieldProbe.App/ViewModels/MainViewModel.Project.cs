@@ -1,3 +1,4 @@
+using FieldProbe.App.Localization;
 using System.IO;
 using System.Windows;
 using FieldProbe.App.Services;
@@ -62,7 +63,7 @@ public sealed partial class MainViewModel
 
         ProjectPath = path;
         IsDirty = false;
-        AddLog("FieldProbe", "INFO", $"Projeto aberto: {Path.GetFileName(path)} · {Connections.Count} conexões, {WatchItems.Count} itens. Use 'Conectar todas'.");
+        AddLog("FieldProbe", "INFO", Loc.F("Project.Opened", Path.GetFileName(path), Connections.Count, WatchItems.Count));
     }
 
     private bool SaveProject(bool askPath)
@@ -70,7 +71,7 @@ public sealed partial class MainViewModel
         var path = ProjectPath;
         if (askPath || path is null)
         {
-            path = DialogService.SaveFile(ProjectFile.Filter, ProjectPath is null ? "projeto.fpx" : Path.GetFileName(ProjectPath));
+            path = DialogService.SaveFile(ProjectFile.Filter, ProjectPath is null ? Loc.T("Project.DefaultFile") : Path.GetFileName(ProjectPath));
             if (path is null) return false;
         }
 
@@ -98,14 +99,14 @@ public sealed partial class MainViewModel
 
         ProjectPath = path;
         IsDirty = false;
-        AddLog("FieldProbe", "INFO", $"Projeto salvo em {path}");
+        AddLog("FieldProbe", "INFO", Loc.F("Project.Saved", path));
         return true;
     }
 
     private bool ConfirmDiscard()
     {
         if (!IsDirty) return true;
-        return DialogService.AskSave("Salvar as alterações do projeto atual?") switch
+        return DialogService.AskSave(Loc.T("Project.AskSave")) switch
         {
             MessageBoxResult.Yes => SaveProject(false),
             MessageBoxResult.No => true,

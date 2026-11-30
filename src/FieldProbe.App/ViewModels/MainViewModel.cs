@@ -27,7 +27,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     private int _pollIntervalMs = 1000;
     private string _writeValue = string.Empty;
     private bool _confirmWrites = true;
-    private string _statusText = "Pronto";
+    private string _statusText = Loc.T("Status.Ready");
     private string? _projectPath;
     private bool _isDirty;
     private DateTime? _lastScanTime;
@@ -48,7 +48,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
                 OnPropertyChanged(nameof(RecordingText));
             }
         };
-        Logs.Exported += (_, path) => StatusText = $"Log exportado: {path}";
+        Logs.Exported += (_, path) => StatusText = Loc.F("Status.LogExported", path);
 
         NewConnectionCommand = new RelayCommand(NewConnection);
         EditConnectionCommand = new RelayCommand(EditConnection, () => SelectedConnection is { IsOpen: false });
@@ -85,7 +85,14 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         SetLanguageCommand = new RelayCommand<string>(code =>
             Loc.Apply(code == "en" ? AppLanguage.English : AppLanguage.Portuguese));
         // Textos montados em código (título, resumo, ajuda...) são recalculados no novo idioma
-        Loc.LanguageChanged += (_, _) => OnPropertyChanged(string.Empty);
+        Loc.LanguageChanged += (_, _) =>
+        {
+            StatusText = Loc.Retranslate(StatusText, "Status.Ready")!;
+            TrendWindows = CreateTrendWindows();
+            OnPropertyChanged(string.Empty);
+            foreach (var connection in Connections) connection.RefreshTexts();
+            foreach (var item in WatchItems) item.RefreshTexts();
+        };
         ToggleThemeCommand = new RelayCommand(() =>
         {
             ThemeManager.Toggle();
@@ -102,7 +109,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         ClearAlarmsCommand = new RelayCommand(() => Alarms.Clear(), () => Alarms.Count > 0);
         Alarms.CollectionChanged += (_, _) => RaiseAlarmCounters(); // contador da aba sempre em dia
 
-        AddLog("FieldProbe", "INFO", $"FieldProbe {AppInfo.Version} iniciado · protocolos: {string.Join(", ", DriverRegistry.Protocols)}");
+        AddLog("FieldProbe", "INFO", Loc.F("Log.Started", AppInfo.Version, string.Join(", ", DriverRegistry.Protocols)));
     }
 
     // ===================== Coleções =====================
@@ -192,7 +199,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     }
 
     public string AddressHelp => SelectedConnection is null
-        ? "Selecione ou crie uma conexão para adicionar variáveis."
+        ? Loc.T("Main.AddressHelp.NoConnection")
         : $"{SelectedConnection.Protocol}: {SelectedConnection.Info.AddressHelp}";
 
     public bool ByteOrderEnabled => SelectedConnection?.Info.SupportsByteOrder == true;
@@ -215,14 +222,14 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     public bool IsRecording => _recorder.IsRecording;
 
     public string RecordingText => _recorder.IsRecording
-        ? $"● Gravando {Path.GetFileName(_recorder.FilePath)} · {_recorder.Rows} linhas · {DateTime.Now - _recorder.StartedAt:hh\\:mm\\:ss}"
+        ? Loc.F("Main.Recording", Path.GetFileName(_recorder.FilePath), _recorder.Rows, (DateTime.Now - _recorder.StartedAt).ToString(@"hh\:mm\:ss"))
         : string.Empty;
 
-    public string RecordButtonText => _recorder.IsRecording ? "Parar gravação" : "Gravar CSV";
+    public string RecordButtonText => _recorder.IsRecording ? Loc.T("Main.StopRecording") : Loc.T("Main.RecordCsv");
 
-    public string Title => $"FieldProbe · {(ProjectPath is null ? "Novo projeto" : Path.GetFileName(ProjectPath))}{(IsDirty ? " *" : string.Empty)}";
+    public string Title => $"FieldProbe · {(ProjectPath is null ? Loc.T("Main.NewProjectTitle") : Path.GetFileName(ProjectPath))}{(IsDirty ? " *" : string.Empty)}";
 
-    public string Summary => $"{Connections.Count(c => c.IsOpen)}/{Connections.Count} conexões ativas · {WatchItems.Count} itens";
+    public string Summary => Loc.F("Main.Summary", Connections.Count(c => c.IsOpen), Connections.Count, WatchItems.Count);
 
     private string? ProjectPath
     {
@@ -286,7 +293,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
 
     public bool IsDarkTheme => ThemeManager.Current == AppTheme.Dark;
 
-    public string ThemeButtonText => IsDarkTheme ? "Mudar para o tema claro (Ctrl+Shift+T)" : "Mudar para o tema escuro (Ctrl+Shift+T)";
+    public string ThemeButtonText => IsDarkTheme ? Loc.T("Main.Theme.ToLight") : Loc.T("Main.Theme.ToDark");
     public ICommand EditWatchCommand { get; }
     public ICommand DetectTypeCommand { get; }
     public ICommand OpenScannerCommand { get; }
@@ -305,9 +312,24 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         private set => Set(ref _trendItems, value);
     }
 
-    public IReadOnlyList<TrendWindowOption> TrendWindows { get; } = new[]
+    private IReadOnlyList<TrendWindowOption> _trendWindows = CreateTrendWindows();
+
+    /// <summary>Opções de janela do gráfico (recriadas na troca de idioma para o rótulo "Tudo" acompanhar).</summary>
+    public IReadOnlyList<TrendWindowOption> TrendWindows
     {
-        new TrendWindowOption("Tudo", 0),
+        get => _trendWindows;
+        private set
+        {
+            var seconds = TrendWindowSeconds;
+            Set(ref _trendWindows, value);
+            TrendWindowSeconds = -1;      // força o ComboBox a reselecionar na lista nova
+            TrendWindowSeconds = seconds;
+        }
+    }
+
+    private static IReadOnlyList<TrendWindowOption> CreateTrendWindows() => new[]
+    {
+        new TrendWindowOption(Loc.T("Main.Trend.All"), 0),
         new TrendWindowOption("1 min", 60),
         new TrendWindowOption("5 min", 300),
         new TrendWindowOption("15 min", 900),
@@ -327,7 +349,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     private void HandleError(Exception ex)
     {
         AddLog("FieldProbe", "ERRO", ex.Message);
-        StatusText = "Erro: " + ex.Message;
+        StatusText = Loc.F("Status.Error", ex.Message);
     }
 
     public void Dispose()

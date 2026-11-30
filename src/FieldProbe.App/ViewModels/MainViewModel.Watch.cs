@@ -1,3 +1,4 @@
+using FieldProbe.App.Localization;
 using FieldProbe.App.Services;
 using FieldProbe.Core;
 using FieldProbe.Drivers.Modbus;
@@ -19,7 +20,7 @@ public sealed partial class MainViewModel
         var connection = TargetConnection;
         if (connection is null) return;
         AddWatch(connection, new TagAddress(ManualAddress.Trim(), ManualDataType, ManualByteOrder, ManualLength), PollIntervalMs);
-        StatusText = $"{ManualAddress.Trim()} adicionado em {connection.Name}{(connection.IsOpen ? string.Empty : " (conecte para começar a ler)")}";
+        StatusText = Loc.F(connection.IsOpen ? "Watch.Added" : "Watch.AddedOffline", ManualAddress.Trim(), connection.Name);
     }
 
     private void AddSelectedNode()
@@ -57,7 +58,7 @@ public sealed partial class MainViewModel
         var item = SelectedWatchItem!;
         if (!DialogService.EditWatchItem(item)) return;
         IsDirty = true;
-        AddLog(item.ConnectionName, "INFO", $"Item editado: {item.Label} ({item.AddressText}, {item.DataType}{(item.HasScaling ? $", {item.ScalingText}" : string.Empty)}{(item.Unit.Length > 0 ? $", {item.Unit}" : string.Empty)})");
+        AddLog(item.ConnectionName, "INFO", Loc.F("Watch.Edited", item.Label, $"{item.AddressText}, {item.DataType}{(item.HasScaling ? $", {item.ScalingText}" : string.Empty)}{(item.Unit.Length > 0 ? $", {item.Unit}" : string.Empty)}"));
     }
 
     /// <summary>Detectar tipo só faz sentido em registradores (HR/IR): em bits (CO/DI) o botão fica desabilitado.</summary>
@@ -85,12 +86,12 @@ public sealed partial class MainViewModel
         }
         catch (FormatException ex)
         {
-            DialogService.Error($"{ex.Message}\n\nO detector de tipo funciona com registradores Modbus, por exemplo HR:0, IR:1 ou 40001.", "Detectar tipo");
+            DialogService.Error(Loc.F("Detect.NotRegister", ex.Message), Loc.T("Main.DetectarTipo"));
             return;
         }
         if (address.IsBit)
         {
-            DialogService.Error($"{address} é um bit (Coil/Discrete Input): não há tipo para detectar. Use um registrador HR ou IR.", "Detectar tipo");
+            DialogService.Error(Loc.F("Detect.IsBit", address), Loc.T("Main.DetectarTipo"));
             return;
         }
 
@@ -99,7 +100,7 @@ public sealed partial class MainViewModel
         ManualDataType = result.Type;
         ManualByteOrder = result.Order;
         if (result.Type == DataType.String) ManualLength = result.Length;
-        StatusText = $"Tipo escolhido: {result.Type} {result.OrderText} = {result.Value}. Clique em Monitorar.";
+        StatusText = Loc.F("Detect.Chosen", result.Type, result.OrderText, result.Value);
     }
 
     private void RemoveWatch() => RemoveWatchItem(SelectedWatchItem!);
@@ -117,7 +118,7 @@ public sealed partial class MainViewModel
 
     private void ClearWatch()
     {
-        if (!DialogService.Confirm($"Remover todos os {WatchItems.Count} itens monitorados?")) return;
+        if (!DialogService.Confirm(Loc.F("Watch.ClearConfirm", WatchItems.Count))) return;
         foreach (var item in WatchItems.ToList()) RemoveWatchItem(item);
     }
 
@@ -126,23 +127,23 @@ public sealed partial class MainViewModel
         var item = SelectedWatchItem!;
         var engineering = WriteValue;
         var value = item.ToRawText(engineering);
-        var scaledNote = value != engineering ? $"\n(valor bruto enviado ao device: {value})" : string.Empty;
+        var scaledNote = value != engineering ? Loc.F("Write.RawNote", value) : string.Empty;
 
         if (ConfirmWrites && !DialogService.Confirm(
-                $"Escrever o valor\n\n    {engineering} {item.Unit}{scaledNote}\n\nem {item.Label} · {item.AddressText} ({item.ConnectionName})?\n\nConfirme que a escrita é segura para o processo/máquina.",
-                "Confirmar escrita"))
+                Loc.F("Write.Confirm", engineering, item.Unit, scaledNote, item.Label, item.AddressText, item.ConnectionName),
+                Loc.T("Write.ConfirmTitle")))
             return;
 
         try
         {
             await item.Connection.Driver.WriteAsync(item.Address, value);
             AddLog(item.ConnectionName, "WRITE", $"{item.AddressText} ← {value} ({item.DataType}): OK");
-            StatusText = $"Escrita OK em {item.AddressText}";
+            StatusText = Loc.F("Write.Ok", item.AddressText);
         }
         catch (Exception ex)
         {
-            AddLog(item.ConnectionName, "ERRO", $"Escrita em {item.AddressText} falhou: {ex.Message}");
-            StatusText = $"Escrita falhou: {ex.Message}";
+            AddLog(item.ConnectionName, "ERRO", Loc.F("Write.FailedLog", item.AddressText, ex.Message));
+            StatusText = Loc.F("Write.Failed", ex.Message);
         }
     }
 
@@ -150,7 +151,7 @@ public sealed partial class MainViewModel
     {
         foreach (var item in WatchItems) item.ResetStatistics();
         foreach (var connection in Connections) connection.Driver.Statistics.Reset();
-        AddLog("FieldProbe", "INFO", "Estatísticas e histórico zerados.");
+        AddLog("FieldProbe", "INFO", Loc.T("Watch.StatsReset"));
     }
 
     public bool CanDetectType => SelectedConnection?.Driver is IRegisterInspector;

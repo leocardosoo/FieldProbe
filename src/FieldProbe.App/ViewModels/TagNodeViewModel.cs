@@ -1,3 +1,4 @@
+using FieldProbe.App.Localization;
 using System.Collections.ObjectModel;
 using FieldProbe.App.Mvvm;
 using FieldProbe.Core;
@@ -19,7 +20,7 @@ public sealed class TagNodeViewModel : ObservableObject
             Children.Add(new TagNodeViewModel(child, connection));
 
         if (node.HasLazyChildren && node.Children.Count == 0)
-            Children.Add(Placeholder(connection, "Carregando..."));
+            Children.Add(Placeholder(connection, Loc.T("Tree.Loading")));
         else
             _loaded = true;
     }
@@ -79,12 +80,12 @@ public sealed class TagNodeViewModel : ObservableObject
             foreach (var child in children)
                 Children.Add(new TagNodeViewModel(child, Connection));
             if (Children.Count == 0)
-                Children.Add(Placeholder(Connection, "(vazio)"));
+                Children.Add(Placeholder(Connection, Loc.T("Tree.Empty")));
         }
         catch (Exception ex)
         {
             Children.Clear();
-            Children.Add(Placeholder(Connection, $"Erro ao navegar: {ex.Message}"));
+            Children.Add(Placeholder(Connection, Loc.F("Tree.BrowseError", ex.Message)));
             _loaded = false; // permite tentar de novo ao reexpandir
         }
     }

@@ -61,11 +61,13 @@ public sealed class TrendChart : FrameworkElement
         {
             _timer.Start();
             Services.ThemeManager.ThemeChanged += themeChanged;
+            Localization.Loc.LanguageChanged += themeChanged;
         };
         Unloaded += (_, _) =>
         {
             _timer.Stop();
             Services.ThemeManager.ThemeChanged -= themeChanged;
+            Localization.Loc.LanguageChanged -= themeChanged;
         };
         ClipToBounds = true;
     }
@@ -137,7 +139,7 @@ public sealed class TrendChart : FrameworkElement
         var items = CurrentItems();
         if (items.Count == 0)
         {
-            Center(dc, "Selecione um item na Data Access View para ver a tendência.", width, height);
+            Center(dc, Localization.Loc.T("Trend.SelectItem"), width, height);
             return;
         }
 
@@ -154,8 +156,8 @@ public sealed class TrendChart : FrameworkElement
         {
             var single = items.Count == 1 ? items[0] : null;
             var message = single?.Value is string
-                ? "Este item é texto: a tendência mostra apenas valores numéricos ou booleanos."
-                : "Aguardando valores numéricos...";
+                ? Localization.Loc.T("Trend.TextItem")
+                : Localization.Loc.T("Trend.Waiting");
             Center(dc, message, width, height);
             return;
         }
@@ -266,7 +268,7 @@ public sealed class TrendChart : FrameworkElement
 
         if (IsPaused)
         {
-            var paused = Text("⏸ PAUSADO", 11, StrongTextBrush, bold: true);
+            var paused = Text(Localization.Loc.T("Trend.Paused"), 11, StrongTextBrush, bold: true);
             dc.DrawText(paused, new Point(plot.Right - paused.Width - 4, plot.Top + 4));
         }
     }
@@ -280,7 +282,7 @@ public sealed class TrendChart : FrameworkElement
             var last = data[^1].Value;
             var unit = item.Unit.Length > 0 ? " " + item.Unit : string.Empty;
             var name = Text(item.Label, 11.5, StrongTextBrush, bold: true);
-            var detail = Text($" = {FormatValue(last)}{unit}   (mín {FormatValue(data.Min(p => p.Value))} · máx {FormatValue(data.Max(p => p.Value))})", 11, TextBrush);
+            var detail = Text(Localization.Loc.F("Trend.Detail", FormatValue(last), unit, FormatValue(data.Min(p => p.Value)), FormatValue(data.Max(p => p.Value))), 11, TextBrush);
             var entryWidth = 18 + name.Width + detail.Width + 20;
 
             if (x + entryWidth > width - 8 && x > 12)

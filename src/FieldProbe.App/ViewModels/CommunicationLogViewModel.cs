@@ -1,3 +1,4 @@
+using FieldProbe.App.Localization;
 using System.Collections.Concurrent;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
@@ -121,7 +122,7 @@ public sealed class CommunicationLogViewModel : ObservableObject
 
     private void Export()
     {
-        var path = DialogService.SaveFile("CSV (*.csv)|*.csv|Texto (*.txt)|*.txt", $"fieldprobe_log_{DateTime.Now:yyyyMMdd_HHmmss}.csv");
+        var path = DialogService.SaveFile(Loc.T("Log.FileFilter"), $"fieldprobe_log_{DateTime.Now:yyyyMMdd_HHmmss}.csv");
         if (path is null) return;
 
         var sb = new StringBuilder("hora;origem;tipo;mensagem;hex\n");

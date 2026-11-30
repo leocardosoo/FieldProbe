@@ -1,3 +1,4 @@
+using FieldProbe.App.Localization;
 using System.Collections.ObjectModel;
 using System.Windows;
 using FieldProbe.App.Mvvm;
@@ -8,11 +9,14 @@ namespace FieldProbe.App.ViewModels;
 /// <summary>Uma conexão do projeto (um device) e sua árvore de navegação.</summary>
 public sealed class ConnectionViewModel : ObservableObject
 {
+    /// <summary>Recalcula os textos exibidos (troca de idioma).</summary>
+    public void RefreshTexts() => OnPropertyChanged(string.Empty);
+
     private bool _isOpen;
     private bool _isBusy;
     private bool _isExpanded = true;
     private bool _isLinkUp;
-    private string _status = "Desconectado";
+    private string _status = Loc.T("Conn.State.Disconnected");
 
     public ConnectionViewModel(ConnectionSettings settings)
     {
@@ -131,11 +135,11 @@ public sealed class ConnectionViewModel : ObservableObject
 
     public string StateText => StateKind switch
     {
-        "Connecting" => "Conectando...",
-        "Connected" => "Conectado",
-        "Reconnecting" => "Reconectando...",
-        "Failed" => "Falha",
-        _ => "Desconectado"
+        "Connecting" => Loc.T("Conn.State.Connecting"),
+        "Connected" => Loc.T("Conn.State.Connected"),
+        "Reconnecting" => Loc.T("Conn.State.Reconnecting"),
+        "Failed" => Loc.T("Conn.State.Failed"),
+        _ => Loc.T("Conn.State.Disconnected")
     };
 
     /// <summary>Mensagem detalhada só quando há algo a explicar (falha ou reconexão).</summary>
@@ -156,16 +160,16 @@ public sealed class ConnectionViewModel : ObservableObject
 
     public string ItemCountText => ItemCount switch
     {
-        0 => "Nenhum item monitorado",
-        1 => "1 item monitorado",
-        var n => $"{n} itens monitorados"
+        0 => Loc.T("Conn.Items.None"),
+        1 => Loc.T("Conn.Items.One"),
+        var n => Loc.F("Conn.Items.Many", n)
     };
 
     public string Subtitle => ItemCount switch
     {
         0 => Endpoint,
-        1 => $"{Endpoint} · 1 item",
-        var n => $"{Endpoint} · {n} itens"
+        1 => Loc.F("Conn.Subtitle.One", Endpoint),
+        var n => Loc.F("Conn.Subtitle.Many", Endpoint, n)
     };
 
     private void RaiseState()
@@ -181,7 +185,7 @@ public sealed class ConnectionViewModel : ObservableObject
 
     public void UpdateSettings(ConnectionSettings settings)
     {
-        if (IsOpen) throw new InvalidOperationException("Desconecte antes de editar a conexão.");
+        if (IsOpen) throw new InvalidOperationException(Loc.T("Conn.DisconnectBeforeEdit"));
         Settings = settings;
         OnPropertyChanged(nameof(Settings));
         OnPropertyChanged(nameof(Name));
@@ -207,14 +211,14 @@ public sealed class ConnectionViewModel : ObservableObject
             catch (Exception ex)
             {
                 Nodes.Clear();
-                Nodes.Add(TagNodeViewModel.Message(this, $"Navegação indisponível: {ex.Message}"));
+                Nodes.Add(TagNodeViewModel.Message(this, Loc.F("Conn.BrowseUnavailable", ex.Message)));
             }
             Opened?.Invoke(this, EventArgs.Empty);
         }
         catch (Exception ex)
         {
             _lastAttemptFailed = true;
-            Status = $"Falha: {ex.Message}";
+            Status = Loc.F("Conn.FailedStatus", ex.Message);
             throw;
         }
         finally

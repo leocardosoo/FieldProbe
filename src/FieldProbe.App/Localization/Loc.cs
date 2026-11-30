@@ -47,6 +47,21 @@ public sealed class Loc : INotifyPropertyChanged
     public static string F(string key, params object?[] args) =>
         string.Format(CultureInfo.CurrentCulture, T(key), args);
 
+    /// <summary>
+    /// Texto guardado como valor (status, erro de um item): se for a tradução de uma destas chaves
+    /// em qualquer idioma, devolve no idioma atual; senão devolve o próprio texto.
+    /// </summary>
+    public static string? Retranslate(string? text, params string[] keys)
+    {
+        if (text is null) return null;
+        foreach (var key in keys)
+        {
+            foreach (var culture in new[] { new CultureInfo("pt-BR"), new CultureInfo("en") })
+                if (Resources.GetString(key, culture) == text) return T(key);
+        }
+        return text;
+    }
+
     private static string SettingsPath =>
         Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "FieldProbe", "language.json");
 

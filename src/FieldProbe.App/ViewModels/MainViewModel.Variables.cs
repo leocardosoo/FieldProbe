@@ -1,3 +1,4 @@
+using FieldProbe.App.Localization;
 using FieldProbe.App.Services;
 using FieldProbe.Core;
 
@@ -58,7 +59,7 @@ public sealed partial class MainViewModel
         folder.Children.Insert(index, item);
         folder.IsExpanded = true;
         SelectedTreeItem = item;
-        AddLog(connection.Name, "INFO", $"Variável criada: {tag.Name} = {tag.Summary}");
+        AddLog(connection.Name, "INFO", Loc.F("Var.Created", tag.Name, tag.Summary));
     }
 
     private async Task AddFreeVariableAsync(ConnectionViewModel connection)
@@ -93,7 +94,7 @@ public sealed partial class MainViewModel
             folder.IsExpanded = true;
             SelectedTreeItem = folder.Children.FirstOrDefault(c => c.IsCustom && c.Name == tag.Name) ?? (object)folder;
         }
-        AddLog(connection.Name, "INFO", $"Variável criada: {tag.Name} = {tag.Summary} (pasta {tag.Folder})");
+        AddLog(connection.Name, "INFO", Loc.F("Var.CreatedInFolder", tag.Name, tag.Summary, tag.Folder));
     }
 
     /// <summary>Chave da pasta (ex.: "DB37"), para pastas que não são variáveis.</summary>
@@ -107,16 +108,16 @@ public sealed partial class MainViewModel
 
         var connection = folder.Connection;
         var variables = CustomTags.Load(connection.Settings).Count(t => string.Equals(t.Folder, key, StringComparison.OrdinalIgnoreCase));
-        var message = $"Tirar o {key} da árvore de {connection.Name}?" +
-                      (variables > 0 ? $"\n\nAs {variables} variável(is) criadas nele também serão removidas." : string.Empty) +
-                      "\n\nNada é apagado no CLP: só deixa de aparecer aqui. Itens já monitorados continuam na lista.";
+        var message = Loc.F("Var.RemoveFolderConfirm", key, connection.Name) +
+                      (variables > 0 ? Loc.F("Var.RemoveFolderVars", variables) : string.Empty) +
+                      Loc.T("Var.RemoveFolderNote");
         if (!DialogService.Confirm(message)) return;
 
         removable.RemoveFolder(connection.Settings, key);
         IsDirty = true;
         await connection.RefreshAsync();
         SelectedTreeItem = connection;
-        AddLog(connection.Name, "INFO", $"{key} removido da árvore");
+        AddLog(connection.Name, "INFO", Loc.F("Var.FolderRemoved", key));
     }
 
     private void EditVariable()
@@ -142,13 +143,13 @@ public sealed partial class MainViewModel
         var item = new TagNodeViewModel(node, connection);
         folder.Children[index] = item;
         SelectedTreeItem = item;
-        AddLog(connection.Name, "INFO", $"Variável editada: {tag.Name} = {tag.Summary}");
+        AddLog(connection.Name, "INFO", Loc.F("Var.Edited", tag.Name, tag.Summary));
     }
 
     private void RemoveVariable()
     {
         if (SelectedTreeItem is not TagNodeViewModel { IsCustom: true } selected || FindParent(selected) is not { } folder) return;
-        if (!DialogService.Confirm($"Remover a variável '{selected.Name}' da árvore?\n(Itens já monitorados continuam na lista.)")) return;
+        if (!DialogService.Confirm(Loc.F("Var.RemoveConfirm", selected.Name))) return;
 
         var connection = selected.Connection;
         var old = ToTag(selected);
@@ -160,6 +161,6 @@ public sealed partial class MainViewModel
         folder.Node.Children.Remove(selected.Node);
         folder.Children.Remove(selected);
         SelectedTreeItem = folder;
-        AddLog(connection.Name, "INFO", $"Variável removida: {old.Name}");
+        AddLog(connection.Name, "INFO", Loc.F("Var.Removed", old.Name));
     }
 }

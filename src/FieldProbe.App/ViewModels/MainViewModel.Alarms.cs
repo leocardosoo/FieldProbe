@@ -1,3 +1,4 @@
+using FieldProbe.App.Localization;
 using System.Collections.ObjectModel;
 
 namespace FieldProbe.App.ViewModels;
@@ -15,13 +16,13 @@ public sealed partial class MainViewModel
     public string ActiveAlarmText => ActiveAlarmCount switch
     {
         0 => string.Empty,
-        1 => "⚠ 1 alarme ativo",
-        var n => $"⚠ {n} alarmes ativos"
+        1 => Loc.T("Main.Alarm.OneActive"),
+        var n => Loc.F("Main.Alarm.ManyActive", n)
     };
 
     public int UnacknowledgedCount => Alarms.Count(a => !a.Acknowledged);
 
-    public string AlarmsTabHeader => UnacknowledgedCount > 0 ? $"Alarmes ({UnacknowledgedCount})" : "Alarmes";
+    public string AlarmsTabHeader => UnacknowledgedCount > 0 ? Loc.F("Main.Alarm.TabCount", UnacknowledgedCount) : Loc.T("Main.Alarm.Tab");
 
     private void OnAlarmChanged(WatchItemViewModel item, AlarmState previous, AlarmState current)
     {
@@ -34,22 +35,22 @@ public sealed partial class MainViewModel
 
         var description = current switch
         {
-            AlarmState.High => $"ALARME ALTO (> {item.AlarmHigh?.ToString("G6")})",
-            AlarmState.Low => $"ALARME BAIXO (< {item.AlarmLow?.ToString("G6")})",
-            AlarmState.CommFailure => "FALHA DE COMUNICAÇÃO",
-            AlarmState.DeviceFault => $"EQUIPAMENTO EM FALHA: {item.Error}",
+            AlarmState.High => Loc.F("Alarm.High", item.AlarmHigh?.ToString("G6")),
+            AlarmState.Low => Loc.F("Alarm.Low", item.AlarmLow?.ToString("G6")),
+            AlarmState.CommFailure => Loc.T("Alarm.CommFailure"),
+            AlarmState.DeviceFault => Loc.F("Alarm.DeviceFault", item.Error),
             _ => previous switch
             {
-                AlarmState.CommFailure => "Comunicação restabelecida",
-                AlarmState.DeviceFault => "Equipamento voltou a rodar",
-                _ => "Retornou ao normal"
+                AlarmState.CommFailure => Loc.T("Alarm.CommRestored"),
+                AlarmState.DeviceFault => Loc.T("Alarm.DeviceRunning"),
+                _ => Loc.T("Alarm.ReturnedToNormal")
             }
         };
 
         Alarms.Insert(0, new AlarmEvent(DateTime.Now, item.ConnectionName, item.Label, item.AddressText, current, description, value));
         while (Alarms.Count > 2000) Alarms.RemoveAt(Alarms.Count - 1);
 
-        AddLog(item.ConnectionName, current == AlarmState.Normal ? "INFO" : "ALARME", $"{item.Label} ({item.AddressText}): {description} · valor {value}");
+        AddLog(item.ConnectionName, current == AlarmState.Normal ? "INFO" : "ALARME", Loc.F("Alarm.Log", item.Label, item.AddressText, description, value));
 
         RaiseAlarmCounters();
     }

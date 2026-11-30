@@ -1,3 +1,4 @@
+using FieldProbe.App.Localization;
 using System.Diagnostics;
 using System.IO;
 using System.Text;
@@ -17,25 +18,25 @@ public sealed partial class MainViewModel
             var path = _recorder.FilePath!;
             var duration = DateTime.Now - _recorder.StartedAt;
             _recorder.Stop();
-            AddLog("FieldProbe", "INFO", $"Gravação encerrada: {rows} linhas em {path}");
+            AddLog("FieldProbe", "INFO", Loc.F("Rec.Stopped", rows, path));
             RaiseRecording();
 
-            if (DialogService.Confirm($"Gravação concluída.\n\n{rows} leituras em {duration:hh\\:mm\\:ss}\n{path}\n\nAbrir o arquivo agora?", "Gravar CSV"))
+            if (DialogService.Confirm(Loc.F("Rec.DoneOpen", rows, duration.ToString(@"hh\:mm\:ss"), path), Loc.T("Main.RecordCsv")))
                 OpenFile(path);
             return;
         }
 
         if (WatchItems.Count == 0)
         {
-            DialogService.Error("Adicione itens à Data Access View antes de gravar: a gravação registra cada leitura desses itens.", "Gravar CSV");
+            DialogService.Error(Loc.T("Rec.NeedItems"), Loc.T("Main.RecordCsv"));
             return;
         }
 
         var file = DialogService.SaveFile("CSV (*.csv)|*.csv", $"fieldprobe_{DateTime.Now:yyyyMMdd_HHmmss}.csv");
         if (file is null) return;
         _recorder.Start(file);
-        AddLog("FieldProbe", "INFO", $"Gravação iniciada em {file}. Cada leitura dos itens monitorados vira uma linha; clique em 'Parar gravação' para finalizar.");
-        StatusText = "Gravando... clique em 'Parar gravação' para finalizar.";
+        AddLog("FieldProbe", "INFO", Loc.F("Rec.Started", file));
+        StatusText = Loc.T("Rec.Recording");
         RaiseRecording();
     }
 
@@ -68,9 +69,9 @@ public sealed partial class MainViewModel
               .Append(CsvRecorder.Escape(w.Error ?? string.Empty)).Append('\n');
         }
         File.WriteAllText(path, sb.ToString(), new UTF8Encoding(true));
-        AddLog("FieldProbe", "INFO", $"Valores atuais exportados: {WatchItems.Count} itens em {path}");
+        AddLog("FieldProbe", "INFO", Loc.F("Rec.Exported", WatchItems.Count, path));
 
-        if (DialogService.Confirm($"{WatchItems.Count} itens exportados para\n{path}\n\nAbrir o arquivo agora?", "Exportar valores"))
+        if (DialogService.Confirm(Loc.F("Rec.ExportedOpen", WatchItems.Count, path), Loc.T("Rec.ExportTitle")))
             OpenFile(path);
     }
 
@@ -82,7 +83,7 @@ public sealed partial class MainViewModel
         }
         catch (Exception ex)
         {
-            AddLog("FieldProbe", "AVISO", $"Não foi possível abrir {path}: {ex.Message}");
+            AddLog("FieldProbe", "AVISO", Loc.F("Common.CouldNotOpen", path, ex.Message));
         }
     }
 }

@@ -1,3 +1,4 @@
+using FieldProbe.App.Localization;
 using System.ComponentModel;
 using System.IO;
 using System.Text.Json;
@@ -40,6 +41,19 @@ public partial class MainWindow : Window
     /// <summary>Colunas que não podem ser escondidas.</summary>
     private static readonly string[] FixedColumns = { "Nome", "Valor" };
 
+    /// <summary>Id estável de cada coluna, na ordem do XAML (o título visível depende do idioma).</summary>
+    private static readonly string[] ColumnIds =
+    {
+        "Conexão", "Nome", "Valor", "Qualidade", "Alarme", "Timestamp", "Endereço", "Tipo", "Ordem", "Escala",
+        "Tipo nativo", "Latência (ms)", "Ciclo (ms)", "Leituras", "Erros", "Último erro / info"
+    };
+
+    private string ColumnId(DataGridColumn column)
+    {
+        var index = WatchGrid.Columns.IndexOf(column);
+        return index >= 0 && index < ColumnIds.Length ? ColumnIds[index] : column.Header?.ToString() ?? string.Empty;
+    }
+
     private static string UiSettingsPath =>
         Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "FieldProbe", "ui.json");
 
@@ -68,7 +82,7 @@ public partial class MainWindow : Window
         {
             var hidden = WatchGrid.Columns
                 .Where(c => c.Visibility != Visibility.Visible)
-                .Select(c => c.Header?.ToString() ?? string.Empty)
+                .Select(ColumnId)
                 .ToList();
             Directory.CreateDirectory(Path.GetDirectoryName(UiSettingsPath)!);
             File.WriteAllText(UiSettingsPath, JsonSerializer.Serialize(new UiSettings(hidden)));
@@ -83,7 +97,7 @@ public partial class MainWindow : Window
     {
         foreach (var column in WatchGrid.Columns)
         {
-            var header = column.Header?.ToString() ?? string.Empty;
+            var header = ColumnId(column);
             column.Visibility = hidden.Contains(header) && !FixedColumns.Contains(header) ? Visibility.Collapsed : Visibility.Visible;
         }
     }
@@ -97,13 +111,12 @@ public partial class MainWindow : Window
         if (source is not System.Windows.Controls.Primitives.DataGridColumnHeader) return;
 
         var menu = new ContextMenu();
-        menu.Items.Add(new MenuItem { Header = "Colunas visíveis", IsEnabled = false });
+        menu.Items.Add(new MenuItem { Header = Loc.T("Main.Columns.Visible"), IsEnabled = false });
         foreach (var column in WatchGrid.Columns)
         {
-            var header = column.Header?.ToString() ?? string.Empty;
-            if (FixedColumns.Contains(header)) continue;
+            if (FixedColumns.Contains(ColumnId(column))) continue;
 
-            var item = new MenuItem { Header = header, IsCheckable = true, IsChecked = column.Visibility == Visibility.Visible, StaysOpenOnClick = true };
+            var item = new MenuItem { Header = column.Header?.ToString() ?? string.Empty, IsCheckable = true, IsChecked = column.Visibility == Visibility.Visible, StaysOpenOnClick = true };
             item.Click += (_, _) =>
             {
                 column.Visibility = item.IsChecked ? Visibility.Visible : Visibility.Collapsed;
@@ -112,7 +125,7 @@ public partial class MainWindow : Window
             menu.Items.Add(item);
         }
         menu.Items.Add(new Separator());
-        var reset = new MenuItem { Header = "Restaurar padrão" };
+        var reset = new MenuItem { Header = Loc.T("Main.Columns.Reset") };
         reset.Click += (_, _) =>
         {
             ApplyColumnSettings(DefaultHiddenColumns);
@@ -133,7 +146,7 @@ public partial class MainWindow : Window
         }
         catch (Exception ex)
         {
-            _viewModel.AddLog("FieldProbe", "ERRO", $"Não foi possível abrir {path}: {ex.Message}");
+            _viewModel.AddLog("FieldProbe", "ERRO", Loc.F("Common.CouldNotOpen", path, ex.Message));
         }
     }
 
@@ -186,15 +199,15 @@ public partial class MainWindow : Window
         if (!entry.CanDecode)
         {
             DialogService.Info(entry.Data is null && entry.IsTraffic
-                ? "Esta linha não tem bytes brutos para decodificar (a biblioteca do protocolo não expõe o pacote)."
-                : "Só linhas TX/RX com bytes podem ser decodificadas.", "Decodificar pacote");
+                ? Loc.T("Decode.NoBytes")
+                : Loc.T("Decode.OnlyTxRx"), Loc.T("Decode.Title"));
             return;
         }
 
         var frame = entry.Decoder!.DecodeFrame(entry.Data!, entry.Direction);
         if (frame is null)
         {
-            DialogService.Info("O formato deste pacote não foi reconhecido pelo decodificador.", "Decodificar pacote");
+            DialogService.Info(Loc.T("Decode.Unknown"), Loc.T("Decode.Title"));
             return;
         }
         DialogService.ShowPacket(entry, frame);

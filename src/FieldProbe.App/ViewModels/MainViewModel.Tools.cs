@@ -1,3 +1,4 @@
+using FieldProbe.App.Localization;
 using System.Collections.ObjectModel;
 using System.Diagnostics;
 using System.IO;
@@ -27,7 +28,7 @@ public sealed partial class MainViewModel
         var vm = new ScannerViewModel(ScanResults, AddConnectionFromScan, () =>
         {
             _lastScanTime = DateTime.Now;
-            AddLog("Scanner", "INFO", $"Varredura concluída: {ScanResults.Count} ativos.");
+            AddLog("Scanner", "INFO", Loc.F("Scan.Finished", ScanResults.Count));
         });
         _scannerWindow = DialogService.ShowScanner(vm);
     }
@@ -42,18 +43,18 @@ public sealed partial class MainViewModel
         var connection = CreateConnection(settings);
         SelectedTreeItem = connection;
         IsDirty = true;
-        AddLog(name, "INFO", $"Conexão criada pelo scanner: {settings.Protocol} · {connection.Endpoint}");
+        AddLog(name, "INFO", Loc.F("Scan.ConnCreated", settings.Protocol, connection.Endpoint));
     }
 
     private async Task GenerateAuditAsync()
     {
         if (ScanResults.Count == 0 && Connections.Count == 0)
         {
-            DialogService.Error("Nada para auditar ainda. Rode o Scanner de rede e/ou adicione conexões ao projeto.");
+            DialogService.Error(Loc.T("Audit.NothingToAudit"));
             return;
         }
 
-        StatusText = "Executando diagnósticos para o relatório...";
+        StatusText = Loc.T("Audit.Running");
         var audits = new List<ConnectionAudit>();
         foreach (var connection in Connections)
         {
@@ -78,17 +79,17 @@ public sealed partial class MainViewModel
             }
         }
 
-        var path = DialogService.SaveFile("Relatório HTML (*.html)|*.html", $"auditoria_ot_{DateTime.Now:yyyyMMdd_HHmm}.html");
+        var path = DialogService.SaveFile(Loc.T("Audit.FileFilter"), $"auditoria_ot_{DateTime.Now:yyyyMMdd_HHmm}.html");
         if (path is null)
         {
-            StatusText = "Relatório cancelado.";
+            StatusText = Loc.T("Audit.Cancelled");
             return;
         }
 
         var projectName = ProjectPath is null ? "Projeto sem nome" : Path.GetFileNameWithoutExtension(ProjectPath);
         File.WriteAllText(path, AuditReport.Build(projectName, ScanResults.ToList(), _lastScanTime, audits), new UTF8Encoding(false));
-        AddLog("FieldProbe", "INFO", $"Relatório de auditoria gerado: {path}");
-        StatusText = "Relatório gerado. No navegador, use Ctrl+P → Salvar como PDF.";
+        AddLog("FieldProbe", "INFO", Loc.F("Audit.Generated", path));
+        StatusText = Loc.T("Audit.GeneratedStatus");
 
         try
         {
@@ -96,7 +97,7 @@ public sealed partial class MainViewModel
         }
         catch (Exception ex)
         {
-            AddLog("FieldProbe", "AVISO", $"Não foi possível abrir o navegador: {ex.Message}");
+            AddLog("FieldProbe", "AVISO", Loc.F("Audit.BrowserFailed", ex.Message));
         }
     }
 }

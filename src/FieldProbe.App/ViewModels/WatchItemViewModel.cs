@@ -1,3 +1,4 @@
+using FieldProbe.App.Localization;
 using System.Collections;
 using System.Globalization;
 using System.Windows;
@@ -19,6 +20,13 @@ public enum AlarmState
 /// <summary>Uma linha da watch list: nome amigável, escala/unidade, alarmes e histórico para a tendência.</summary>
 public sealed class WatchItemViewModel : ObservableObject
 {
+    /// <summary>Recalcula os textos exibidos (troca de idioma).</summary>
+    public void RefreshTexts()
+    {
+        _error = Loc.Retranslate(_error, "Watch.Waiting", "Watch.Stopped");
+        OnPropertyChanged(string.Empty);
+    }
+
     public const int MaxHistory = 1200;
 
     private readonly object _historyLock = new();
@@ -31,7 +39,7 @@ public sealed class WatchItemViewModel : ObservableObject
     private double _latencyMs;
     private long _readCount;
     private long _errorCount;
-    private string? _error = "Aguardando conexão";
+    private string? _error = Loc.T("Watch.Waiting");
     private string? _typeName;
     private string _displayName = string.Empty;
     private double _scale = 1;
@@ -193,11 +201,11 @@ public sealed class WatchItemViewModel : ObservableObject
 
     public string AlarmText => _alarmState switch
     {
-        AlarmState.High => "Alto",
-        AlarmState.Low => "Baixo",
-        AlarmState.CommFailure => "Sem comunicação",
-        AlarmState.DeviceFault => "Equip. em falha",
-        _ => HasAlarms ? "Normal" : string.Empty
+        AlarmState.High => Loc.T("Watch.Alarm.High"),
+        AlarmState.Low => Loc.T("Watch.Alarm.Low"),
+        AlarmState.CommFailure => Loc.T("Watch.Alarm.NoComm"),
+        AlarmState.DeviceFault => Loc.T("Watch.Alarm.Fault"),
+        _ => HasAlarms ? Loc.T("Watch.Alarm.Normal") : string.Empty
     };
 
     public string AlarmLimitsText
@@ -207,7 +215,7 @@ public sealed class WatchItemViewModel : ObservableObject
             var parts = new List<string>();
             if (_alarmLow.HasValue) parts.Add($"< {FormatLimit(_alarmLow)}");
             if (_alarmHigh.HasValue) parts.Add($"> {FormatLimit(_alarmHigh)}");
-            if (_alarmOnCommFailure) parts.Add("com.");
+            if (_alarmOnCommFailure) parts.Add(Loc.T("Watch.Alarm.CommShort"));
             return string.Join(" · ", parts);
         }
     }
@@ -395,7 +403,7 @@ public sealed class WatchItemViewModel : ObservableObject
         _subscription?.Dispose();
         _subscription = null;
         Quality = Quality.Uncertain;
-        Error = "Parado";
+        Error = Loc.T("Watch.Stopped");
         SetAlarmState(AlarmState.Normal);
     }
 
@@ -413,7 +421,7 @@ public sealed class WatchItemViewModel : ObservableObject
         TypeName = null;
         ResetStatistics();
         Quality = Quality.Uncertain;
-        Error = wasActive ? null : "Parado";
+        Error = wasActive ? null : Loc.T("Watch.Stopped");
 
         OnPropertyChanged(nameof(Address));
         OnPropertyChanged(nameof(AddressText));
@@ -474,7 +482,7 @@ public sealed class WatchItemViewModel : ObservableObject
             if (sample.Value is null)
             {
                 TypeName = "null";
-                Error = "Nó sem valor (nulo): é um nó de configuração, escolha uma variável de processo.";
+                Error = Loc.T("Watch.NullNode");
             }
         }
         else if (sample.Quality == Quality.Bad)

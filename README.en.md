@@ -5,6 +5,10 @@
 **Communication testing for industrial devices, in a single tool.**
 Connect, browse, monitor, write and diagnose PLCs, drives, gateways, OPC UA servers and MQTT brokers, with a traffic log, trends and CSV recording.
 
+![FieldProbe](docs/images/en/01-janela-principal.png)
+
+📖 **[User guide with screenshots](#user-guide)**
+
 | Protocol | Browsing | Read / write | Monitoring | Diagnostics |
 |---|---|---|---|---|
 | **Modbus TCP** | suggested tree | ✔ all types, 4 byte orders | polling | FC 43 (identification), security |
@@ -36,6 +40,146 @@ It also includes:
 - **Portuguese and English** (View → Language), switched instantly; on first run it follows the Windows language.
 - **Industrial dark theme** (default) or high-contrast light theme (View → Dark theme, Ctrl+Shift+T).
 - Shortcuts: Ctrl+N (new connection), F9/F10 (connect/disconnect), F5 (refresh), Ctrl+S, Ctrl+O, Del, Ctrl+Enter (write).
+
+---
+
+## User guide
+
+The images below were taken with the sample project `samples/demo-simuladores.fpx` and the 7 simulators from the `tools/` folder running. You can reproduce everything without any hardware.
+
+### 1. The main window
+
+![Main window](docs/images/en/01-janela-principal.png)
+
+| Area | What it is |
+|---|---|
+| **Project** (left) | The project's connections, with each one's state (Connected, Reconnecting, Failed) and the device's variable tree. Double-click a variable to monitor it. |
+| **Address** (top) | To monitor any address typed by hand: choose the type, the byte order (Modbus), the length (strings) and the cycle, then click **Monitor**. The help line below shows the formats accepted by the selected connection's protocol. |
+| **Data Access View** | The monitored variables: value with unit, quality (Good/Uncertain/Bad), alarm, timestamp and last error. Right-click the header to choose columns (latency, reads, errors, type, scale...). |
+| **Trend / Alarms / Write** | Chart of the selected item, alarm history and value writing. |
+| **Communication log** | All traffic (TX/RX in hex and decoded), state changes and errors. With a filter, "Errors and warnings only" and export. |
+| **Status bar** | Active alarms, recording in progress and how many connections are active. |
+
+**Quick start:** start the simulators (`python tools/modbus_sim.py`, etc.), open `samples/demo-simuladores.fpx` with **File → Open project** and click **Connect all**.
+
+### 2. Creating a connection
+
+![New connection](docs/images/en/02-nova-conexao.png)
+
+1. Click **New connection** (Ctrl+N).
+2. Choose the **Protocol**. The form adapts to it: IP and port, COM port (Modbus RTU), endpoint URL (OPC UA), rack/slot (S7), Path (EtherNet/IP), CPU series (Mitsubishi), transport and nodes (Omron).
+3. Use **Test network (ping + port)** to check that the device answers before saving. The test tells whether the port is open, closed (the device answered, but nothing listens on it) or not responding (firewall, route or wrong IP).
+4. Click **Save** and then **Connect** (F9).
+
+### 3. Adding variables
+
+There are three ways:
+
+- **From the tree:** expand the connection and double-click a variable. In OPC UA, MQTT and EtherNet/IP (ControlLogix/CompactLogix) the tree comes from the device itself.
+- **From the Address field:** type the address (e.g. `HR:100`, `DB1.DBD4`, `D100`, `ns=2;s=Linha1.Temperatura`), choose the type and click **Monitor**.
+- **With the "+" button on a tree folder:** creates a variable with name, type and byte order, saved in the project (useful for PLCs that do not report variable names, such as S7, Modbus, Mitsubishi and Omron).
+
+Don't know which DBs or registers exist? Use **Connection → Find addresses**. The search reads in batches, writes nothing, and the tree then shows only what exists:
+
+![Find addresses](docs/images/en/11-procurar-enderecos.png)
+
+### 4. Item scaling, unit and alarms
+
+![Edit item](docs/images/en/04-editar-item.png)
+
+Double-click a row in the Data Access View (or press F2):
+
+- **Identification:** friendly name (e.g. "Tank level" instead of `IR:1`).
+- **Reading:** type, byte order, length and cycle. The **Detect type** button helps when the value looks wrong.
+- **Scale and unit:** displayed value = raw value × scale + offset. E.g. register 724 with scale 0.1 → 72.4 °C. When writing, the value you type is converted back to raw.
+- **Alarms:** high and low limits (on the scaled value) and an alarm for communication loss or device fault (e.g. CPU in STOP).
+
+### 5. Trend and alarms
+
+![Alarms](docs/images/en/05-alarmes.png)
+
+- The **Trend** tab shows the selected item's chart, with time window, pause and the alarm limit lines.
+- An item in alarm turns red in the Data Access View, and the status bar shows how many alarms are active.
+- The **Alarms** tab keeps the history: new events stay red until acknowledged (**Acknowledge all**), and the return to normal shows in green.
+
+### 6. Writing values
+
+![Write](docs/images/en/06-escrita.png)
+
+Select the item, open the **Write** tab, type the new value and click **Write** (Ctrl+Enter). With **Confirm before writing** on (default), FieldProbe shows the value, address and connection before sending. Bool accepts 1/0, true/false, on/off and yes/no; numbers accept a decimal comma or point.
+
+### 7. Communication log and packet decoder
+
+![Packet decoder](docs/images/en/07-decodificador.png)
+
+Double-click a TX or RX line in the log. The decoder explains the packet field by field: click a field to highlight its bytes, or a byte to find its field. It works with Modbus TCP/RTU, Siemens S7, EtherNet/IP, MQTT, Mitsubishi MC 3E and Omron FINS. **Copy explanation** produces text ready to send to the vendor's support.
+
+### 8. Device diagnostics
+
+![Diagnostics](docs/images/en/08-diagnostico.png)
+
+Select an open connection and click **Diagnostics**. The result depends on the protocol: identification (model, firmware, serial number), CPU state (RUN/STOP), S7 diagnostic buffer, last error, OPC UA security policy, session, communication statistics and security alerts. **Copy report** puts everything on the clipboard.
+
+### 9. Type detector (Modbus)
+
+![Detect type](docs/images/en/10-detectar-tipo.png)
+
+With a Modbus connection open, type the register in the **Address** field (e.g. `IR:1`) and click **Detect type**. FieldProbe reads the registers and shows every possible interpretation (UInt16, Int16, Int32, Float32, Float64, text, in every byte order), flagging with ✔ the ones that give a plausible value. Compare with the expected value (machine panel, HMI, manual) and click **Use selected**.
+
+### 10. OT network scanner and audit report
+
+![OT network scanner](docs/images/en/09-scanner.png)
+
+In **Scanner**, enter the IP range (e.g. `192.168.1.0/24`, `192.168.1.10-50`) and click **Start scan**. For each device found you get the protocols, the identification (model and firmware read from the device itself) and the security findings with recommendations. **Create connection** adds the device to the project with the right protocol.
+
+> Only use on networks you are authorized to analyze. In production, prefer low parallelism.
+
+Then **Audit** generates an HTML report with an exposure score, prioritized recommendations, asset inventory, the connection diagnostics and good practices. For PDF, open it in the browser and use Ctrl+P → Save as PDF.
+
+### 11. Test screen (HMI)
+
+![HMI editor](docs/images/en/12-ihm-editor.png)
+
+Click **HMI** to build screens linked to the variables of any connection:
+
+1. Click an element in the toolbox on the left (lamp, button, display, setpoint, bar, motor, pump, valve, tank, conveyor, stack light, pipe, states, gauge, trend, panel, image) to add it.
+2. Drag to position it; the blue corner resizes it. Ctrl+Z undoes, Ctrl+C/V copies between screens, Ctrl+D duplicates.
+3. In the panel on the right, choose the **Connection** and **Address** (or link to a Data Access View item, which brings its scaling, unit and alarm), the colors, the format and the limits.
+4. In **Style**, choose Light, Industrial or High performance (ISA-101). You can use a background image (the machine's synoptic screen).
+
+Click **Run** to operate:
+
+![HMI running](docs/images/en/13-ihm-executando.png)
+
+In Run mode values update live, symbols animate, alarms blink, the alarm banner shows what is active and buttons write to the device (with confirmation if **Confirm writes** is checked). Clicking an element with a faceplate opens the variable's details. **Full screen** (F11) is meant for a TV or andon. Screens are saved with the `.fpx` project.
+
+### 12. Recording, projects and export
+
+- **Record CSV** (Ctrl+R) records every reading of the monitored items until you click **Stop recording**. The file uses `;`, so it opens directly in Excel with European locales.
+- **Monitoring → Export current values** saves one row per item, with value, quality and alarm.
+- **File → Save project** (Ctrl+S) stores connections, items, scaling, alarms and HMI screens in an `.fpx` file. Passwords are encrypted with Windows DPAPI. The `.fpx` file opens with a double-click (association made by the installer).
+
+### 13. Theme and language
+
+![Light theme](docs/images/en/14-tema-claro.png)
+
+- **View → Dark theme** (or Ctrl+Shift+T, or the ☼ button) switches between the industrial dark theme and the high-contrast light theme, which works better in sunlight.
+- **View → Language** switches between Portuguese and English instantly, including the drivers' messages. On first run, FieldProbe follows the Windows language (or the one chosen in the installer).
+
+### 14. Shortcuts
+
+| Shortcut | Action |
+|---|---|
+| Ctrl+N | New connection |
+| F9 / F10 | Connect / Disconnect |
+| F5 | Refresh the tree |
+| F2 | Edit the selected item |
+| Del | Remove the selected item |
+| Ctrl+Enter | Write the value |
+| Ctrl+R | Record CSV / stop recording |
+| Ctrl+S / Ctrl+O | Save / open project |
+| Ctrl+Shift+T | Toggle dark/light theme |
+| F11 (in the HMI) | Full screen |
 
 ---
 

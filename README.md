@@ -5,6 +5,10 @@
 **Teste de comunicação com devices industriais, numa ferramenta só.**
 Conecte, navegue, monitore, escreva e diagnostique CLPs, inversores, gateways, servidores OPC UA e brokers MQTT, com log do tráfego, tendência e gravação em CSV.
 
+![FieldProbe](docs/images/pt/01-janela-principal.png)
+
+📖 **[Manual de uso com imagens](#manual-de-uso)**
+
 | Protocolo | Navegação | Leitura / escrita | Monitoramento | Diagnóstico |
 |---|---|---|---|---|
 | **Modbus TCP** | árvore sugerida | ✔ todos os tipos, 4 ordens de byte | polling | FC 43 (identificação), segurança |
@@ -36,6 +40,146 @@ Também inclui:
 - **Português e inglês** (Exibir → Idioma), com troca na hora; na primeira execução segue o idioma do Windows.
 - **Tema escuro industrial** (padrão) ou claro de alto contraste (Exibir → Tema, Ctrl+Shift+T).
 - Atalhos: Ctrl+N (nova conexão), F9/F10 (conectar/desconectar), F5 (atualizar), Ctrl+S, Ctrl+O, Del, Ctrl+Enter (escrever).
+
+---
+
+## Manual de uso
+
+As imagens abaixo foram feitas com o projeto de exemplo `samples/demo-simuladores.fpx` e os 7 simuladores da pasta `tools/` rodando. Dá para reproduzir tudo sem nenhum equipamento.
+
+### 1. Conhecendo a janela principal
+
+![Janela principal](docs/images/pt/01-janela-principal.png)
+
+| Área | O que é |
+|---|---|
+| **Projeto** (esquerda) | As conexões do projeto, com o estado de cada uma (Conectado, Reconectando, Falha) e a árvore de variáveis do equipamento. Duplo clique numa variável para monitorá-la. |
+| **Endereço** (topo) | Para monitorar qualquer endereço digitado à mão: escolha o tipo, a ordem dos bytes (Modbus), o tamanho (strings) e o ciclo, e clique em **Monitorar**. A linha de ajuda embaixo mostra os formatos aceitos pelo protocolo da conexão selecionada. |
+| **Data Access View** | As variáveis monitoradas: valor com unidade, qualidade (Good/Uncertain/Bad), alarme, timestamp e último erro. Botão direito no cabeçalho escolhe as colunas (latência, leituras, erros, tipo, escala...). |
+| **Tendência / Alarmes / Escrita** | Gráfico do item selecionado, histórico de alarmes e escrita de valores. |
+| **Log de comunicação** | Todo o tráfego (TX/RX em hex e decodificado), mudanças de estado e erros. Tem filtro, "Só erros e avisos" e exportação. |
+| **Barra de status** | Alarmes ativos, gravação em andamento e quantas conexões estão ativas. |
+
+**Para começar rápido:** suba os simuladores (`python tools/modbus_sim.py`, etc.), abra `samples/demo-simuladores.fpx` em **Arquivo → Abrir projeto** e clique em **Conectar todas**.
+
+### 2. Criando uma conexão
+
+![Nova conexão](docs/images/pt/02-nova-conexao.png)
+
+1. Clique em **Nova conexão** (Ctrl+N).
+2. Escolha o **Protocolo**. O formulário muda conforme o protocolo: IP e porta, porta COM (Modbus RTU), URL do endpoint (OPC UA), rack/slot (S7), Path (EtherNet/IP), série da CPU (Mitsubishi), transporte e nós (Omron).
+3. Use **Testar rede (ping + porta)** para conferir se o equipamento responde antes de salvar. O teste diz se a porta está aberta, fechada (o equipamento respondeu, mas nada escuta nela) ou sem resposta (firewall, rota ou IP errado).
+4. Clique em **Salvar** e depois em **Conectar** (F9).
+
+### 3. Adicionando variáveis
+
+Há três jeitos:
+
+- **Pela árvore:** expanda a conexão e dê duplo clique numa variável. No OPC UA, no MQTT e no EtherNet/IP (ControlLogix/CompactLogix) a árvore vem do próprio equipamento.
+- **Pelo campo Endereço:** digite o endereço (ex.: `HR:100`, `DB1.DBD4`, `D100`, `ns=2;s=Linha1.Temperatura`), escolha o tipo e clique em **Monitorar**.
+- **Pelo botão "+" numa pasta da árvore:** cria uma variável com nome, tipo e ordem dos bytes, que fica salva no projeto (útil em CLPs que não informam os nomes das variáveis, como S7, Modbus, Mitsubishi e Omron).
+
+Não sabe quais DBs ou registradores existem? Use **Conexão → Procurar endereços**. A busca lê em lote, não escreve nada, e a árvore passa a mostrar só o que existe:
+
+![Procurar endereços](docs/images/pt/11-procurar-enderecos.png)
+
+### 4. Escala, unidade e alarmes de um item
+
+![Editar item](docs/images/pt/04-editar-item.png)
+
+Dê duplo clique numa linha da Data Access View (ou F2):
+
+- **Identificação:** nome amigável (ex.: "Nível do tanque" no lugar de `IR:1`).
+- **Leitura:** tipo, ordem dos bytes, tamanho e ciclo. O botão **Detectar tipo** ajuda quando o valor vem estranho.
+- **Escala e unidade:** valor exibido = valor bruto × escala + offset. Ex.: registrador 724 com escala 0,1 → 72,4 °C. Na escrita, o valor digitado é convertido de volta para o bruto.
+- **Alarmes:** limite alto e baixo (sobre o valor com escala) e alarme de falha de comunicação ou de equipamento em falha (ex.: CPU em STOP).
+
+### 5. Tendência e alarmes
+
+![Alarmes](docs/images/pt/05-alarmes.png)
+
+- A aba **Tendência** mostra o gráfico do item selecionado, com janela de tempo, pausa e as linhas dos limites de alarme.
+- Um item em alarme fica vermelho na Data Access View, e a barra de status mostra quantos alarmes estão ativos.
+- A aba **Alarmes** guarda o histórico: eventos novos ficam em vermelho até serem reconhecidos (**Reconhecer todos**), e o retorno ao normal aparece em verde.
+
+### 6. Escrevendo valores
+
+![Escrita](docs/images/pt/06-escrita.png)
+
+Selecione o item, abra a aba **Escrita**, digite o novo valor e clique em **Escrever** (Ctrl+Enter). Com **Confirmar antes de escrever** ligado (padrão), o FieldProbe mostra o valor, o endereço e a conexão antes de enviar. Bool aceita 1/0, true/false, on/off e sim/não; números aceitam vírgula ou ponto.
+
+### 7. Log de comunicação e decodificador de pacotes
+
+![Decodificador de pacotes](docs/images/pt/07-decodificador.png)
+
+Dê duplo clique numa linha TX ou RX do log. O decodificador explica o pacote campo por campo: clique num campo para destacar os bytes dele, ou num byte para achar o campo. Funciona com Modbus TCP/RTU, Siemens S7, EtherNet/IP, MQTT, Mitsubishi MC 3E e Omron FINS. **Copiar explicação** gera um texto pronto para mandar ao suporte do fabricante.
+
+### 8. Diagnóstico do equipamento
+
+![Diagnóstico](docs/images/pt/08-diagnostico.png)
+
+Selecione uma conexão aberta e clique em **Diagnóstico**. O resultado depende do protocolo: identificação (modelo, firmware, número de série), estado da CPU (RUN/STOP), buffer de diagnóstico do S7, último erro, política de segurança do OPC UA, sessão, estatísticas de comunicação e alertas de segurança. **Copiar relatório** leva tudo para a área de transferência.
+
+### 9. Detector de tipo (Modbus)
+
+![Detectar tipo](docs/images/pt/10-detectar-tipo.png)
+
+Com uma conexão Modbus aberta, digite o registrador no campo **Endereço** (ex.: `IR:1`) e clique em **Detectar tipo**. O FieldProbe lê os registradores e mostra todas as interpretações possíveis (UInt16, Int16, Int32, Float32, Float64, texto, em todas as ordens de byte), marcando com ✔ as que dão um valor plausível. Compare com o valor esperado (painel da máquina, IHM, manual) e clique em **Usar selecionado**.
+
+### 10. Scanner de rede OT e relatório de auditoria
+
+![Scanner de rede OT](docs/images/pt/09-scanner.png)
+
+Em **Scanner**, informe a faixa de IPs (ex.: `192.168.1.0/24`, `192.168.1.10-50`) e clique em **Iniciar varredura**. Para cada equipamento encontrado aparecem os protocolos, a identificação (modelo e firmware lidos do próprio equipamento) e os achados de segurança, com recomendações. **Criar conexão** adiciona o equipamento ao projeto já com o protocolo certo.
+
+> Use somente em redes que você tem autorização para analisar. Em produção, prefira paralelismo baixo.
+
+Depois, **Auditoria** gera um relatório HTML com nota de exposição, recomendações priorizadas, inventário de ativos, o diagnóstico das conexões e boas práticas. Para PDF, abra no navegador e use Ctrl+P → Salvar como PDF.
+
+### 11. Tela de teste (IHM)
+
+![Editor da IHM](docs/images/pt/12-ihm-editor.png)
+
+Clique em **IHM** para montar telas ligadas às variáveis de qualquer conexão:
+
+1. Clique num elemento da caixa à esquerda (lâmpada, botão, mostrador, setpoint, barra, motor, bomba, válvula, tanque, esteira, sinaleiro, tubulação, estados, medidor, tendência, painel, imagem) para adicioná-lo.
+2. Arraste para posicionar; o canto azul muda o tamanho. Ctrl+Z desfaz, Ctrl+C/V copia entre telas, Ctrl+D duplica.
+3. No painel da direita, escolha a **Conexão** e o **Endereço** (ou ligue a um item da Data Access View, que já traz escala, unidade e alarme), as cores, o formato e os limites.
+4. Em **Visual**, escolha Claro, Industrial ou Alto desempenho (ISA-101). Dá para usar uma imagem de fundo (a tela sinóptica da máquina).
+
+Clique em **Executar** para operar:
+
+![IHM executando](docs/images/pt/13-ihm-executando.png)
+
+No modo Executar os valores atualizam ao vivo, os símbolos se animam, os alarmes piscam, a faixa de alarmes mostra o que está ativo e os botões escrevem no equipamento (com confirmação, se **Confirmar escritas** estiver marcado). Clicar num elemento com faceplate abre os detalhes da variável. **Tela cheia** (F11) serve para TV ou andon. As telas são salvas junto com o projeto `.fpx`.
+
+### 12. Gravação, projetos e exportação
+
+- **Gravar CSV** (Ctrl+R) grava cada leitura dos itens monitorados até você clicar em **Parar gravação**. O arquivo usa `;` e abre direto no Excel em português.
+- **Monitoramento → Exportar valores atuais** salva uma linha por item, com valor, qualidade e alarme.
+- **Arquivo → Salvar projeto** (Ctrl+S) guarda conexões, itens, escalas, alarmes e telas da IHM num arquivo `.fpx`. Senhas ficam cifradas com o DPAPI do Windows. O `.fpx` pode ser aberto com duplo clique (associação feita pelo instalador).
+
+### 13. Tema e idioma
+
+![Tema claro](docs/images/pt/14-tema-claro.png)
+
+- **Exibir → Tema escuro** (ou Ctrl+Shift+T, ou o botão ☼) alterna entre o tema escuro industrial e o claro de alto contraste, que é melhor ao sol.
+- **Exibir → Idioma** troca entre português e inglês na hora, inclusive as mensagens dos drivers. Na primeira execução, o FieldProbe segue o idioma do Windows (ou o escolhido no instalador).
+
+### 14. Atalhos
+
+| Atalho | Ação |
+|---|---|
+| Ctrl+N | Nova conexão |
+| F9 / F10 | Conectar / Desconectar |
+| F5 | Atualizar a árvore |
+| F2 | Editar o item selecionado |
+| Del | Remover o item selecionado |
+| Ctrl+Enter | Escrever o valor |
+| Ctrl+R | Gravar CSV / parar gravação |
+| Ctrl+S / Ctrl+O | Salvar / abrir projeto |
+| Ctrl+Shift+T | Alternar tema escuro/claro |
+| F11 (na IHM) | Tela cheia |
 
 ---
 

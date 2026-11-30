@@ -91,7 +91,7 @@ public sealed class ModbusTcpTransport : IModbusTransport
                 Frame?.Invoke(FrameDirection.Rx, full, ModbusDescriber.Describe(FrameDirection.Rx, header[6], body, $"TID={responseTid} "));
 
                 if (responseTid != tid)
-                    throw new InvalidDataException($"Transaction ID divergente (enviado {tid}, recebido {responseTid}).");
+                    throw new InvalidDataException(R.F("Modbus2.TransactionIDDivergenteEnviadoRecebido", tid, responseTid));
 
                 return ModbusDescriber.ValidateResponse(pdu[0], body);
             }
@@ -300,14 +300,14 @@ public sealed class RtuSerialTransport : ModbusRtuTransport
 
     protected override Task WriteAsync(byte[] data, CancellationToken ct)
     {
-        var port = _port ?? throw new IOException("Porta serial fechada.");
+        var port = _port ?? throw new IOException(R.T("Modbus2.PortaSerialFechada"));
         port.Write(data, 0, data.Length);
         return Task.CompletedTask;
     }
 
     protected override Task<byte[]> ReadAsync(int count, int timeoutMs, CancellationToken ct)
     {
-        var port = _port ?? throw new IOException("Porta serial fechada.");
+        var port = _port ?? throw new IOException(R.T("Modbus2.PortaSerialFechada"));
         return Task.Run(() =>
         {
             port.ReadTimeout = timeoutMs;

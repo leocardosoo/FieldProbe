@@ -402,4 +402,100 @@ Clique em + para criar uma variável com nome, tipo e ordem dos bytes (ex.: Temp
   <data name="Modbus.Fc06Summary" xml:space="preserve">
     <value>{0} · FC06 {1} · HR:{2} = {3}</value>
   </data>
+  <data name="Modbus2.Fabricante" xml:space="preserve">
+    <value>Fabricante</value>
+  </data>
+  <data name="Modbus2.URLDoFabricante" xml:space="preserve">
+    <value>URL do fabricante</value>
+  </data>
+  <data name="Modbus2.NomeDoProduto" xml:space="preserve">
+    <value>Nome do produto</value>
+  </data>
+  <data name="Modbus2.Modelo" xml:space="preserve">
+    <value>Modelo</value>
+  </data>
+  <data name="Modbus2.Objeto0x" xml:space="preserve">
+    <value>Objeto 0x{0:X2}</value>
+  </data>
+  <data name="Modbus2.UnitVazio" xml:space="preserve">
+    <value>{0}Unit={1} (vazio)</value>
+  </data>
+  <data name="Modbus2.FunctionCodeDivergenteEnviadoRecebido" xml:space="preserve">
+    <value>Function code divergente (enviado {0:X2}, recebido {1:X2}).</value>
+  </data>
+  <data name="Modbus2.EMaisFaixaS" xml:space="preserve">
+    <value> e mais {0} faixa(s)</value>
+  </data>
+  <data name="Modbus2.Ligados" xml:space="preserve">
+    <value>{0} {1} · {2} ligados</value>
+  </data>
+  <data name="Modbus2.UnitIDEscravo" xml:space="preserve">
+    <value>Unit ID (escravo)</value>
+  </data>
+  <data name="Modbus2.ModbusTCPIPMBAPCLPs" xml:space="preserve">
+    <value>Modbus TCP/IP (MBAP). CLPs, inversores, medidores, gateways.</value>
+  </data>
+  <data name="Modbus2.ModbusRTUViaRS485" xml:space="preserve">
+    <value>Modbus RTU via RS-485/RS-232 (adaptador USB-serial).</value>
+  </data>
+  <data name="Modbus2.Paridade" xml:space="preserve">
+    <value>Paridade</value>
+  </data>
+  <data name="Modbus2.ServerDeviceFailureFalhaInterna" xml:space="preserve">
+    <value>Server Device Failure (falha interna do device)</value>
+  </data>
+  <data name="Modbus2.ServerDeviceBusyDeviceOcupado" xml:space="preserve">
+    <value>Server Device Busy (device ocupado)</value>
+  </data>
+  <data name="Modbus2.QualEquipamentoDoBarramentoRS" xml:space="preserve">
+    <value>qual equipamento do barramento RS-485 responde</value>
+  </data>
+  <data name="Modbus2.InesperadoDeveriaSer0" xml:space="preserve">
+    <value>{0} (inesperado: deveria ser 0)</value>
+  </data>
+  <data name="Modbus2.Comprimento" xml:space="preserve">
+    <value>Comprimento</value>
+  </data>
+  <data name="Modbus2.OCampoComprimentoDizBytes" xml:space="preserve">
+    <value>O campo Comprimento diz {0} bytes, mas o pacote tem {1} depois dele.</value>
+  </data>
+  <data name="Modbus2.BytesRegistradorEs" xml:space="preserve">
+    <value>{0} bytes = {1} registrador(es)</value>
+  </data>
+  <data name="Modbus2.Registrador" xml:space="preserve">
+    <value>Registrador [{0}]</value>
+  </data>
+  <data name="Modbus2.MaisRegistradorEs" xml:space="preserve">
+    <value>mais {0} registrador(es)</value>
+  </data>
+  <data name="Modbus2.TipoMEI" xml:space="preserve">
+    <value>Tipo MEI</value>
+  </data>
+  <data name="Modbus2.3Estendida" xml:space="preserve">
+    <value>3 (estendida)</value>
+  </data>
+  <data name="Modbus2.IDDoObjetoInicial" xml:space="preserve">
+    <value>ID do objeto inicial</value>
+  </data>
+  <data name="Modbus2.IDDoObjeto" xml:space="preserve">
+    <value>ID do objeto</value>
+  </data>
+  <data name="Modbus2.0Fabricante" xml:space="preserve">
+    <value>0 (Fabricante)</value>
+  </data>
+  <data name="Modbus2.4NomeDoProduto" xml:space="preserve">
+    <value>4 (Nome do produto)</value>
+  </data>
+  <data name="Modbus2.5Modelo" xml:space="preserve">
+    <value>5 (Modelo)</value>
+  </data>
+  <data name="Modbus2.Texto" xml:space="preserve">
+    <value>Texto</value>
+  </data>
+  <data name="Modbus2.TransactionIDDivergenteEnviadoRecebido" xml:space="preserve">
+    <value>Transaction ID divergente (enviado {0}, recebido {1}).</value>
+  </data>
+  <data name="Modbus2.PortaSerialFechada" xml:space="preserve">
+    <value>Porta serial fechada.</value>
+  </data>
 </root>

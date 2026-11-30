@@ -15,17 +15,17 @@ public static class ModbusFrameDecoder
             if (rtu)
             {
                 c.Layer(R.T("Modbus.ModbusRTUEndereco"));
-                unit = c.U8(R.T("Modbus.EnderecoDoEscravoUnitID"), note: "qual equipamento do barramento RS-485 responde");
+                unit = c.U8(R.T("Modbus.EnderecoDoEscravoUnitID"), note: R.T("Modbus2.QualEquipamentoDoBarramentoRS"));
                 pduEnd = c.Length - 2; // os 2 últimos bytes são o CRC
             }
             else
             {
                 c.Layer(R.T("Modbus.ModbusTCPCabecalhoMBAP"));
                 c.U16BE("Transaction ID", note: R.T("Modbus.NumeroDoPedidoAResposta"));
-                c.U16BE("Protocol ID", v => v == 0 ? "0 (Modbus)" : $"{v} (inesperado: deveria ser 0)");
-                var length = c.U16BE("Comprimento", v => $"{v} bytes", R.T("Modbus.BytesQueVemDepoisDeste"));
+                c.U16BE("Protocol ID", v => v == 0 ? "0 (Modbus)" : R.F("Modbus2.InesperadoDeveriaSer0", v));
+                var length = c.U16BE(R.T("Modbus2.Comprimento"), v => $"{v} bytes", R.T("Modbus.BytesQueVemDepoisDeste"));
                 unit = c.U8("Unit ID", note: R.T("Modbus.EmGatewayTCPserialIndicaO"));
-                if (length != c.Length - 6) c.Warn($"O campo Comprimento diz {length} bytes, mas o pacote tem {c.Length - 6} depois dele.");
+                if (length != c.Length - 6) c.Warn(R.F("Modbus2.OCampoComprimentoDizBytes", length, c.Length - 6));
             }
 
             DecodePdu(c, request, pduEnd, out var summary);
@@ -92,18 +92,18 @@ public static class ModbusFrameDecoder
             }
             case 0x03 or 0x04:
             {
-                var bytes = c.U8(R.T("Modbus.ContagemDeBytes"), b => $"{b} bytes = {b / 2} registrador(es)");
+                var bytes = c.U8(R.T("Modbus.ContagemDeBytes"), b => R.F("Modbus2.BytesRegistradorEs", b, b / 2));
                 var count = Math.Min(bytes / 2, (pduEnd - c.Position) / 2);
                 for (var i = 0; i < count; i++)
                 {
                     var shown = i < 64;
                     var v = c.PeekU16BE();
                     if (shown)
-                        c.Field(2, $"Registrador [{i}]", R.F("Modbus.0xComSinal", v, v, (short)v), i == 0 ? R.T("Modbus.16BitsBigEndianO") : string.Empty, 1);
+                        c.Field(2, R.F("Modbus2.Registrador", i), R.F("Modbus.0xComSinal", v, v, (short)v), i == 0 ? R.T("Modbus.16BitsBigEndianO") : string.Empty, 1);
                     else
                         c.Position += 2;
                 }
-                if (count > 64) c.AddAt(c.Position - (count - 64) * 2, (count - 64) * 2, "…", $"mais {count - 64} registrador(es)", level: 1);
+                if (count > 64) c.AddAt(c.Position - (count - 64) * 2, (count - 64) * 2, "…", R.F("Modbus2.MaisRegistradorEs", count - 64), level: 1);
                 summary = R.F("Modbus.RespostaFCRegistradorEs", function, name, count);
                 return;
             }
@@ -150,11 +150,11 @@ public static class ModbusFrameDecoder
             }
             case 0x2B:
             {
-                c.U8("Tipo MEI", m => m == 0x0E ? "0x0E (Read Device Identification)" : $"0x{m:X2}");
-                c.U8(R.T("Modbus.CodigoDeLeitura"), r => r switch { 1 => R.T("Modbus.1BasicaFabricanteCodigoRevisao"), 2 => "2 (normal)", 3 => "3 (estendida)", 4 => R.T("Modbus.4ObjetoEspecifico"), _ => r.ToString() });
+                c.U8(R.T("Modbus2.TipoMEI"), m => m == 0x0E ? "0x0E (Read Device Identification)" : $"0x{m:X2}");
+                c.U8(R.T("Modbus.CodigoDeLeitura"), r => r switch { 1 => R.T("Modbus.1BasicaFabricanteCodigoRevisao"), 2 => "2 (normal)", 3 => R.T("Modbus2.3Estendida"), 4 => R.T("Modbus.4ObjetoEspecifico"), _ => r.ToString() });
                 if (request)
                 {
-                    c.U8("ID do objeto inicial", o => o.ToString());
+                    c.U8(R.T("Modbus2.IDDoObjetoInicial"), o => o.ToString());
                     summary = R.T("Modbus.RequisicaoFC2BReadDeviceIdentification");
                     return;
                 }
@@ -165,9 +165,9 @@ public static class ModbusFrameDecoder
                 var parts = new List<string>();
                 for (var i = 0; i < objects && pduEnd - c.Position >= 2; i++)
                 {
-                    var id = c.U8("ID do objeto", o => o switch { 0 => "0 (Fabricante)", 1 => R.T("Modbus.1CodigoDoProduto"), 2 => R.T("Modbus.2Revisao"), 3 => "3 (URL)", 4 => "4 (Nome do produto)", 5 => "5 (Modelo)", _ => o.ToString() }, level: 1);
+                    var id = c.U8(R.T("Modbus2.IDDoObjeto"), o => o switch { 0 => R.T("Modbus2.0Fabricante"), 1 => R.T("Modbus.1CodigoDoProduto"), 2 => R.T("Modbus.2Revisao"), 3 => "3 (URL)", 4 => R.T("Modbus2.4NomeDoProduto"), 5 => R.T("Modbus2.5Modelo"), _ => o.ToString() }, level: 1);
                     var len = c.U8(R.T("Modbus.Tamanho"), l => $"{l} bytes", level: 1);
-                    var text = c.Ascii(Math.Max(0, Math.Min(len, pduEnd - c.Position)), "Texto", level: 1);
+                    var text = c.Ascii(Math.Max(0, Math.Min(len, pduEnd - c.Position)), R.T("Modbus2.Texto"), level: 1);
                     if (id <= 2) parts.Add(text);
                 }
                 summary = R.F("Modbus.RespostaFC2BIdentificacao", string.Join(" · ", parts));

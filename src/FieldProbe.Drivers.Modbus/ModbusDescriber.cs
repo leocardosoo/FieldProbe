@@ -22,7 +22,7 @@ public static class ModbusDescriber
 
     public static string Describe(FrameDirection direction, byte unit, ReadOnlySpan<byte> pdu, string prefix)
     {
-        if (pdu.Length == 0) return $"{prefix}Unit={unit} (vazio)";
+        if (pdu.Length == 0) return R.F("Modbus2.UnitVazio", prefix, unit);
 
         var function = pdu[0];
         if ((function & 0x80) != 0)
@@ -56,7 +56,7 @@ public static class ModbusDescriber
         if ((function & 0x80) != 0)
             throw new ModbusException((byte)(function & 0x7F), responsePdu.Length > 1 ? responsePdu[1] : (byte)0);
         if (function != requestFunction)
-            throw new InvalidDataException($"Function code divergente (enviado {requestFunction:X2}, recebido {function:X2}).");
+            throw new InvalidDataException(R.F("Modbus2.FunctionCodeDivergenteEnviadoRecebido", requestFunction, function));
 
         return responsePdu;
     }

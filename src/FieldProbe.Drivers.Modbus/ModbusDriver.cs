@@ -95,7 +95,7 @@ public sealed class ModbusDriver : DriverBase, IDiagnosticsProvider, IRegisterIn
                 var total = ranges.Sum(r => r.Count);
                 var prefix = ModbusAddress.Prefix(area);
                 var list = string.Join(", ", ranges.Take(12).Select(r => r.Count == 1 ? $"{prefix}:{r.Start}" : $"{prefix}:{r.Start}–{r.Start + r.Count - 1}"));
-                if (ranges.Count > 12) list += $" e mais {ranges.Count - 12} faixa(s)";
+                if (ranges.Count > 12) list += R.F("Modbus2.EMaisFaixaS", ranges.Count - 12);
                 var foundFolder = new TagNode(name)
                 {
                     Subtitle = $"{total} encontrados",
@@ -279,7 +279,7 @@ public sealed class ModbusDriver : DriverBase, IDiagnosticsProvider, IRegisterIn
             foreach (var group in MergeRanges(valid))
             {
                 var last = group.Start + group.Count - 1;
-                var detail = isBit ? $"{group.Count} {unit} · {group.NonZero} ligados" : R.F("Modbus.ComValor0", group.Count, unit, group.NonZero);
+                var detail = isBit ? R.F("Modbus2.Ligados", group.Count, unit, group.NonZero) : R.F("Modbus.ComValor0", group.Count, unit, group.NonZero);
                 onFound(new AddressBlock(prefix, group.Start, group.Count, group.Count == 1 ? $"{prefix}:{group.Start}" : $"{prefix}:{group.Start}–{last}", detail));
             }
         }
@@ -406,7 +406,7 @@ public static class ModbusDrivers
 
     private static string AddressHelp => R.T("Modbus.HR0IR10CO");
 
-    private static DriverOption UnitId => new("UnitId", "Unit ID (escravo)", OptionKind.Number, "1", Help: R.T("Modbus.EnderecoDoEscravoEmGateways"));
+    private static DriverOption UnitId => new("UnitId", R.T("Modbus2.UnitIDEscravo"), OptionKind.Number, "1", Help: R.T("Modbus.EnderecoDoEscravoEmGateways"));
     private static DriverOption AutoReconnect => new("AutoReconnect", R.T("Modbus.ReconexaoAutomatica"), OptionKind.Bool, "true");
 
     public static IEnumerable<DriverInfo> All()
@@ -415,7 +415,7 @@ public static class ModbusDrivers
         {
             Protocol = TcpName,
             Category = "Modbus",
-            Description = "Modbus TCP/IP (MBAP). CLPs, inversores, medidores, gateways.",
+            Description = R.T("Modbus2.ModbusTCPIPMBAPCLPs"),
             Factory = () => new ModbusDriver(ModbusMode.Tcp),
             DefaultPort = 502,
             AddressHelp = AddressHelp,
@@ -429,7 +429,7 @@ public static class ModbusDrivers
         {
             Protocol = RtuSerialName,
             Category = "Modbus",
-            Description = "Modbus RTU via RS-485/RS-232 (adaptador USB-serial).",
+            Description = R.T("Modbus2.ModbusRTUViaRS485"),
             Factory = () => new ModbusDriver(ModbusMode.RtuSerial),
             HostLabel = R.T("Modbus.PortaCOM"),
             DefaultHost = "COM3",
@@ -443,7 +443,7 @@ public static class ModbusDrivers
                 UnitId,
                 new DriverOption("BaudRate", "Baud rate", OptionKind.Choice, "9600",
                     new[] { "1200", "2400", "4800", "9600", "19200", "38400", "57600", "115200" }),
-                new DriverOption("Parity", "Paridade", OptionKind.Choice, "None", new[] { "None", "Even", "Odd" },
+                new DriverOption("Parity", R.T("Modbus2.Paridade"), OptionKind.Choice, "None", new[] { "None", "Even", "Odd" },
                     R.T("Modbus.OPadraoModbusEEven")),
                 new DriverOption("DataBits", "Data bits", OptionKind.Choice, "8", new[] { "8", "7" }),
                 new DriverOption("StopBits", "Stop bits", OptionKind.Choice, "1", new[] { "1", "2" }),

@@ -81,14 +81,14 @@ public sealed class ModbusClient
             pos += len;
             result.Add((id switch
             {
-                0x00 => "Fabricante",
+                0x00 => R.T("Modbus2.Fabricante"),
                 0x01 => R.T("Modbus.CodigoDoProduto"),
                 0x02 => R.T("Modbus.Revisao"),
-                0x03 => "URL do fabricante",
-                0x04 => "Nome do produto",
-                0x05 => "Modelo",
+                0x03 => R.T("Modbus2.URLDoFabricante"),
+                0x04 => R.T("Modbus2.NomeDoProduto"),
+                0x05 => R.T("Modbus2.Modelo"),
                 0x06 => R.T("Modbus.Aplicacao"),
-                _ => $"Objeto 0x{id:X2}"
+                _ => R.F("Modbus2.Objeto0x", id)
             }, value));
         }
         return result;

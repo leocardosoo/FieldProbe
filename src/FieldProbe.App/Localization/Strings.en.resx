@@ -1415,4 +1415,736 @@ Confirm that writing is safe for the process/machine.</value>
   <data name="Range.Ipv4Only" xml:space="preserve">
     <value>Only IPv4 is supported.</value>
   </data>
+  <data name="Hmi.FieldProbeTelaDeTesteIHM" xml:space="preserve">
+    <value>FieldProbe · Test screen (HMI)</value>
+  </data>
+  <data name="Hmi.TelaCheia" xml:space="preserve">
+    <value>⛶  Full screen</value>
+  </data>
+  <data name="Hmi.MostraSoATelaOcupando" xml:space="preserve">
+    <value>Shows only the screen, filling the whole monitor (for TV/andon). Esc to exit.</value>
+  </data>
+  <data name="Hmi.ConfirmarEscritas" xml:space="preserve">
+    <value>Confirm writes</value>
+  </data>
+  <data name="Hmi.PedeConfirmacaoAntesDeCada" xml:space="preserve">
+    <value>Asks for confirmation before every write. Turn it off only on a test bench, never with the machine in production.</value>
+  </data>
+  <data name="Hmi.Executar" xml:space="preserve">
+    <value>▶  Run</value>
+  </data>
+  <data name="Hmi.Tela" xml:space="preserve">
+    <value>Screen</value>
+  </data>
+  <data name="Hmi.NovaTela" xml:space="preserve">
+    <value>+ New screen</value>
+  </data>
+  <data name="Hmi.Nome" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="Hmi.ExcluirTela" xml:space="preserve">
+    <value>Delete screen</value>
+  </data>
+  <data name="Hmi.DesfazerCtrlZ" xml:space="preserve">
+    <value>Undo (Ctrl+Z)</value>
+  </data>
+  <data name="Hmi.RefazerCtrlY" xml:space="preserve">
+    <value>Redo (Ctrl+Y)</value>
+  </data>
+  <data name="Hmi.Copiar" xml:space="preserve">
+    <value>Copy</value>
+  </data>
+  <data name="Hmi.CopiarOsElementosSelecionadosCtrl" xml:space="preserve">
+    <value>Copy the selected elements (Ctrl+C)</value>
+  </data>
+  <data name="Hmi.Colar" xml:space="preserve">
+    <value>Paste</value>
+  </data>
+  <data name="Hmi.ColarNestaTelaCtrlV" xml:space="preserve">
+    <value>Paste on this screen (Ctrl+V). Works across screens</value>
+  </data>
+  <data name="Hmi.CtrlRodaDoMouseTambem" xml:space="preserve">
+    <value>Ctrl + mouse wheel also zooms</value>
+  </data>
+  <data name="Hmi.Visual" xml:space="preserve">
+    <value>Style</value>
+  </data>
+  <data name="Hmi.ImagemDeFundo" xml:space="preserve">
+    <value>Background image...</value>
+  </data>
+  <data name="Hmi.FotoOuDesenhoDaMaquina" xml:space="preserve">
+    <value>Photo or drawing of the machine/line (PNG, JPG, BMP). Stored inside the project.</value>
+  </data>
+  <data name="Hmi.RemoverImagem" xml:space="preserve">
+    <value>Remove image</value>
+  </data>
+  <data name="Hmi.Ajuste" xml:space="preserve">
+    <value>Fit</value>
+  </data>
+  <data name="Hmi.TamanhoDaTela" xml:space="preserve">
+    <value>Screen size</value>
+  </data>
+  <data name="Hmi.Aplicar" xml:space="preserve">
+    <value>Apply</value>
+  </data>
+  <data name="Hmi.Ex1280720HD19201080Full" xml:space="preserve">
+    <value>E.g. 1280×720 (HD), 1920×1080 (Full HD), 1024×600 (7" panel)</value>
+  </data>
+  <data name="Hmi.Elementos" xml:space="preserve">
+    <value>Elements</value>
+  </data>
+  <data name="Hmi.AcendeConformeUmBitSensor" xml:space="preserve">
+    <value>Lights up according to a bit (sensor, motor running, fault)</value>
+  </data>
+  <data name="Hmi.Lampada" xml:space="preserve">
+    <value>Lamp</value>
+  </data>
+  <data name="Hmi.LigaDesligaUmBitOu" xml:space="preserve">
+    <value>Turns a bit on/off or writes a fixed value</value>
+  </data>
+  <data name="Hmi.Botao" xml:space="preserve">
+    <value>Button</value>
+  </data>
+  <data name="Hmi.MostraUmValorGrandeCom" xml:space="preserve">
+    <value>Shows a large value with unit, trend and alarm</value>
+  </data>
+  <data name="Hmi.Mostrador" xml:space="preserve">
+    <value>Display</value>
+  </data>
+  <data name="Hmi.CampoParaDigitarEEnviar" xml:space="preserve">
+    <value>Field to type and send a value</value>
+  </data>
+  <data name="Hmi.BarraDeNivelComRegua" xml:space="preserve">
+    <value>Level bar with scale and alarm marks</value>
+  </data>
+  <data name="Hmi.Barra" xml:space="preserve">
+    <value>Bar</value>
+  </data>
+  <data name="Hmi.TituloNomeDeAreaObservacao" xml:space="preserve">
+    <value>Title, area name, note</value>
+  </data>
+  <data name="Hmi.Texto" xml:space="preserve">
+    <value>Text</value>
+  </data>
+  <data name="Hmi.Simbolos" xml:space="preserve">
+    <value>Symbols</value>
+  </data>
+  <data name="Hmi.GiraQuandoOBitEsta" xml:space="preserve">
+    <value>Spins when the bit is on</value>
+  </data>
+  <data name="Hmi.RotorGiraQuandoOBit" xml:space="preserve">
+    <value>Rotor spins when the bit is on</value>
+  </data>
+  <data name="Hmi.Bomba" xml:space="preserve">
+    <value>Pump</value>
+  </data>
+  <data name="Hmi.AbertaOuFechadaConformeO" xml:space="preserve">
+    <value>Open or closed according to the bit</value>
+  </data>
+  <data name="Hmi.Valvula" xml:space="preserve">
+    <value>Valve</value>
+  </data>
+  <data name="Hmi.NivelComReguaELimite" xml:space="preserve">
+    <value>Level with scale and alarm limit (min/max)</value>
+  </data>
+  <data name="Hmi.Tanque" xml:space="preserve">
+    <value>Tank</value>
+  </data>
+  <data name="Hmi.ACorreiaAndaQuandoO" xml:space="preserve">
+    <value>The belt moves when the bit is on</value>
+  </data>
+  <data name="Hmi.Esteira" xml:space="preserve">
+    <value>Conveyor</value>
+  </data>
+  <data name="Hmi.TorreDeLuzVerdeAmarelo" xml:space="preserve">
+    <value>Stack light: green, yellow and red (one bit each)</value>
+  </data>
+  <data name="Hmi.Sinaleiro" xml:space="preserve">
+    <value>Stack light</value>
+  </data>
+  <data name="Hmi.Supervisao" xml:space="preserve">
+    <value>Supervision</value>
+  </data>
+  <data name="Hmi.TrechoDeCanoOFluido" xml:space="preserve">
+    <value>Pipe section: the fluid flows when the bit is on. Join sections to make bends</value>
+  </data>
+  <data name="Hmi.Tubulacao" xml:space="preserve">
+    <value>Pipe</value>
+  </data>
+  <data name="Hmi.TraduzNumerosEmTextoE" xml:space="preserve">
+    <value>Turns numbers into text and color: 0 = Stopped, 1 = Ready, 2 = In cycle, 3 = Fault</value>
+  </data>
+  <data name="Hmi.Estados" xml:space="preserve">
+    <value>States</value>
+  </data>
+  <data name="Hmi.MostradorDePonteiroComEscala" xml:space="preserve">
+    <value>Needle gauge with scale and alarm bands</value>
+  </data>
+  <data name="Hmi.Medidor" xml:space="preserve">
+    <value>Gauge</value>
+  </data>
+  <data name="Hmi.GraficoDosUltimosValoresCom" xml:space="preserve">
+    <value>Chart of the latest values with alarm line</value>
+  </data>
+  <data name="Hmi.Tendencia" xml:space="preserve">
+    <value>Trend</value>
+  </data>
+  <data name="Hmi.RetanguloParaAgruparUmaArea" xml:space="preserve">
+    <value>Rectangle to group an area (e.g. Station 20). Use 'Send to back'</value>
+  </data>
+  <data name="Hmi.Painel" xml:space="preserve">
+    <value>Panel</value>
+  </data>
+  <data name="Hmi.LogoIconeOuFotoPNG" xml:space="preserve">
+    <value>Logo, icon or photo (PNG/JPG), stored in the project</value>
+  </data>
+  <data name="Hmi.Imagem" xml:space="preserve">
+    <value>Image</value>
+  </data>
+  <data name="Hmi.CliqueParaAdicionarArrastePara" xml:space="preserve">
+    <value>Click to add. Drag to move; drag on the background to select several; Ctrl+click adds to the selection. Blue corner = size. Ctrl+Z undo · Ctrl+C/V copy · Ctrl+D duplicate · Del delete · arrows move 1 px (Shift: 10).</value>
+  </data>
+  <data name="Hmi.SelecioneUmElementoNaTela" xml:space="preserve">
+    <value>Select an element on the screen to edit its text, linked variable and appearance.</value>
+  </data>
+  <data name="Hmi.ArrasteQualquerUmParaMover" xml:space="preserve">
+    <value>Drag any of them to move them all. Use the top bar to align and distribute, or Del / Ctrl+C / Ctrl+D.</value>
+  </data>
+  <data name="Hmi.Duplicar" xml:space="preserve">
+    <value>Duplicate</value>
+  </data>
+  <data name="Hmi.Travar" xml:space="preserve">
+    <value>Lock</value>
+  </data>
+  <data name="Hmi.Destravar" xml:space="preserve">
+    <value>Unlock</value>
+  </data>
+  <data name="Hmi.Excluir" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="Hmi.TextoTitulo" xml:space="preserve">
+    <value>Text / title</value>
+  </data>
+  <data name="Hmi.TamanhoDaFonte" xml:space="preserve">
+    <value>Font size</value>
+  </data>
+  <data name="Hmi.Variavel" xml:space="preserve">
+    <value>Variable</value>
+  </data>
+  <data name="Hmi.DesligarDoItem" xml:space="preserve">
+    <value>Unlink from item</value>
+  </data>
+  <data name="Hmi.OElementoPassaALer" xml:space="preserve">
+    <value>The element reads the variable directly and uses its own unit/alarm (without the item's scaling)</value>
+  </data>
+  <data name="Hmi.LigarAUmItemDa" xml:space="preserve">
+    <value>Link to a Data Access View item</value>
+  </data>
+  <data name="Hmi.Conexao" xml:space="preserve">
+    <value>Connection</value>
+  </data>
+  <data name="Hmi.Endereco" xml:space="preserve">
+    <value>Address</value>
+  </data>
+  <data name="Hmi.ExDB1DBX00DB1" xml:space="preserve">
+    <value>E.g. DB1.DBX0.0, DB1.DBD4, HR:100, CO:3, ns=2;s=Tag, Program.Tag</value>
+  </data>
+  <data name="Hmi.OEnderecoAcimaEA" xml:space="preserve">
+    <value>The address above is the green light. Bits for the other lights (empty = not used):</value>
+  </data>
+  <data name="Hmi.EnderecoDaLuzAmarela" xml:space="preserve">
+    <value>Yellow light address</value>
+  </data>
+  <data name="Hmi.EnderecoDaLuzVermelha" xml:space="preserve">
+    <value>Red light address</value>
+  </data>
+  <data name="Hmi.Tipo" xml:space="preserve">
+    <value>Type</value>
+  </data>
+  <data name="Hmi.Ordem" xml:space="preserve">
+    <value>Order</value>
+  </data>
+  <data name="Hmi.SoParaValoresDe32" xml:space="preserve">
+    <value>Only for 32/64-bit values in Modbus</value>
+  </data>
+  <data name="Hmi.Tam" xml:space="preserve">
+    <value>Len.</value>
+  </data>
+  <data name="Hmi.StringsCaracteresS7OuRegistradores" xml:space="preserve">
+    <value>Strings: characters (S7) or registers (Modbus)</value>
+  </data>
+  <data name="Hmi.FluxoNoSentidoContrario" xml:space="preserve">
+    <value>Reverse flow</value>
+  </data>
+  <data name="Hmi.NormalEsquerdaDireitaHorizontalOu" xml:space="preserve">
+    <value>Normal: left → right (horizontal) or top → bottom (vertical)</value>
+  </data>
+  <data name="Hmi.LigueNoBitDaBomba" xml:space="preserve">
+    <value>Link to the pump/valve bit: with the bit on, the fluid flows. For bends, join a horizontal and a vertical section.</value>
+  </data>
+  <data name="Hmi.UmaLinhaPorEstadoValor" xml:space="preserve">
+    <value>One line per state: value = text = color. Colors: Verde, Vermelho, Amarelo, Laranja, Azul, Roxo, Cinza, Preto, Branco (or Green, Red, Yellow, Orange, Blue, Purple, Gray, Black, White).</value>
+  </data>
+  <data name="Hmi.EscolherImagem" xml:space="preserve">
+    <value>Choose image...</value>
+  </data>
+  <data name="Hmi.AcaoDoBotao" xml:space="preserve">
+    <value>Button action</value>
+  </data>
+  <data name="Hmi.ValorAEscrever" xml:space="preserve">
+    <value>Value to write</value>
+  </data>
+  <data name="Hmi.TelaDeDestino" xml:space="preserve">
+    <value>Target screen</value>
+  </data>
+  <data name="Hmi.Cores" xml:space="preserve">
+    <value>Colors</value>
+  </data>
+  <data name="Hmi.Formato" xml:space="preserve">
+    <value>Format</value>
+  </data>
+  <data name="Hmi.Unidade" xml:space="preserve">
+    <value>Unit</value>
+  </data>
+  <data name="Hmi.VazioUsaAUnidadeDo" xml:space="preserve">
+    <value>Empty = uses the linked item's unit (if any)</value>
+  </data>
+  <data name="Hmi.CasasDecimais" xml:space="preserve">
+    <value>Decimal places</value>
+  </data>
+  <data name="Hmi.Minimo" xml:space="preserve">
+    <value>Minimum</value>
+  </data>
+  <data name="Hmi.Maximo" xml:space="preserve">
+    <value>Maximum</value>
+  </data>
+  <data name="Hmi.AlarmeVazioDesligado" xml:space="preserve">
+    <value>Alarm (empty = off)</value>
+  </data>
+  <data name="Hmi.Alto" xml:space="preserve">
+    <value>High (&gt;)</value>
+  </data>
+  <data name="Hmi.Baixo" xml:space="preserve">
+    <value>Low (&lt;)</value>
+  </data>
+  <data name="Hmi.Comportamento" xml:space="preserve">
+    <value>Behavior</value>
+  </data>
+  <data name="Hmi.AbrirDetalhesAoClicarFaceplate" xml:space="preserve">
+    <value>Open details on click (faceplate)</value>
+  </data>
+  <data name="Hmi.NoModoExecutarClicarAbre" xml:space="preserve">
+    <value>In Run mode, clicking opens a window with value, quality, variable and error (read-only)</value>
+  </data>
+  <data name="Hmi.Piscar" xml:space="preserve">
+    <value>Blink</value>
+  </data>
+  <data name="Hmi.Mostrar" xml:space="preserve">
+    <value>Show</value>
+  </data>
+  <data name="Hmi.NoModoExecutarOElemento" xml:space="preserve">
+    <value>In Run mode, the element only appears when the condition is met (e.g. fault message)</value>
+  </data>
+  <data name="Hmi.BitDaCondicao" xml:space="preserve">
+    <value>Condition bit</value>
+  </data>
+  <data name="Hmi.ExDB16DBX04Usa" xml:space="preserve">
+    <value>E.g. DB16.DBX0.4 · uses the same connection as the element</value>
+  </data>
+  <data name="Hmi.ConexaoDoBit" xml:space="preserve">
+    <value>Bit connection</value>
+  </data>
+  <data name="Hmi.TravarPosicaoETamanho" xml:space="preserve">
+    <value>Lock position and size</value>
+  </data>
+  <data name="Hmi.EvitaMoverSemQuererEx" xml:space="preserve">
+    <value>Prevents accidental moves (e.g. background panel, image)</value>
+  </data>
+  <data name="Hmi.PosicaoETamanho" xml:space="preserve">
+    <value>Position and size</value>
+  </data>
+  <data name="Hmi.Larg" xml:space="preserve">
+    <value>W</value>
+  </data>
+  <data name="Hmi.Alt" xml:space="preserve">
+    <value>H</value>
+  </data>
+  <data name="Hmi.TrazerAFrente" xml:space="preserve">
+    <value>Bring to front</value>
+  </data>
+  <data name="Hmi.EnviarParaTras" xml:space="preserve">
+    <value>Send to back</value>
+  </data>
+  <data name="Hmi.TendenciaSubindoOuDescendo" xml:space="preserve">
+    <value>Trend: rising (↑) or falling (↓)</value>
+  </data>
+  <data name="Hmi.Atual" xml:space="preserve">
+    <value>Current: </value>
+  </data>
+  <data name="Hmi.Enviar" xml:space="preserve">
+    <value>Send</value>
+  </data>
+  <data name="Hmi.LimiteDeAlarmeAlto" xml:space="preserve">
+    <value>High alarm limit</value>
+  </data>
+  <data name="Hmi.LimiteDeAlarmeBaixo" xml:space="preserve">
+    <value>Low alarm limit</value>
+  </data>
+  <data name="Hmi.Reconhecer" xml:space="preserve">
+    <value>Acknowledge</value>
+  </data>
+  <data name="Hmi.TelaCheiaEscParaSair" xml:space="preserve">
+    <value>Full screen · Esc to exit</value>
+  </data>
+  <data name="Hmi.Btn.Toggle" xml:space="preserve">
+    <value>Toggle (on ↔ off)</value>
+  </data>
+  <data name="Hmi.Btn.Pulse" xml:space="preserve">
+    <value>Pulse (on while pressed)</value>
+  </data>
+  <data name="Hmi.Btn.On" xml:space="preserve">
+    <value>Turn on (writes 1)</value>
+  </data>
+  <data name="Hmi.Btn.Off" xml:space="preserve">
+    <value>Turn off (writes 0)</value>
+  </data>
+  <data name="Hmi.Btn.Value" xml:space="preserve">
+    <value>Write a fixed value</value>
+  </data>
+  <data name="Hmi.Theme.Light" xml:space="preserve">
+    <value>Light (modern)</value>
+  </data>
+  <data name="Hmi.Theme.Isa" xml:space="preserve">
+    <value>High performance (ISA-101)</value>
+  </data>
+  <data name="Hmi.Blink.Never" xml:space="preserve">
+    <value>Never</value>
+  </data>
+  <data name="Hmi.Blink.Alarm" xml:space="preserve">
+    <value>When in alarm</value>
+  </data>
+  <data name="Hmi.Blink.On" xml:space="preserve">
+    <value>When on</value>
+  </data>
+  <data name="Hmi.Visible.Always" xml:space="preserve">
+    <value>Always</value>
+  </data>
+  <data name="Hmi.Visible.BitOn" xml:space="preserve">
+    <value>Only when a bit is on</value>
+  </data>
+  <data name="Hmi.Visible.BitOff" xml:space="preserve">
+    <value>Only when a bit is off</value>
+  </data>
+  <data name="Hmi.Fit.Fit" xml:space="preserve">
+    <value>Fit</value>
+  </data>
+  <data name="Hmi.Fit.Stretch" xml:space="preserve">
+    <value>Stretch</value>
+  </data>
+  <data name="Hmi.Fit.Original" xml:space="preserve">
+    <value>Original</value>
+  </data>
+  <data name="Color.Verde" xml:space="preserve">
+    <value>Green</value>
+  </data>
+  <data name="Color.Vermelho" xml:space="preserve">
+    <value>Red</value>
+  </data>
+  <data name="Color.Amarelo" xml:space="preserve">
+    <value>Yellow</value>
+  </data>
+  <data name="Color.Laranja" xml:space="preserve">
+    <value>Orange</value>
+  </data>
+  <data name="Color.Azul" xml:space="preserve">
+    <value>Blue</value>
+  </data>
+  <data name="Color.Roxo" xml:space="preserve">
+    <value>Purple</value>
+  </data>
+  <data name="Color.Cinza" xml:space="preserve">
+    <value>Gray</value>
+  </data>
+  <data name="Color.Preto" xml:space="preserve">
+    <value>Black</value>
+  </data>
+  <data name="Color.Branco" xml:space="preserve">
+    <value>White</value>
+  </data>
+  <data name="Hmi.ScreenName" xml:space="preserve">
+    <value>Screen {0}</value>
+  </data>
+  <data name="Hmi.DefaultStates" xml:space="preserve">
+    <value>0 = Stopped = Gray
+1 = Ready = Blue
+2 = In cycle = Green
+3 = Fault = Red</value>
+  </data>
+  <data name="Hmi.DeleteScreenConfirm" xml:space="preserve">
+    <value>Delete screen '{0}' and its {1} element(s)?</value>
+  </data>
+  <data name="Hmi.BackgroundTitle" xml:space="preserve">
+    <value>Screen background image</value>
+  </data>
+  <data name="Hmi.ImageFilter" xml:space="preserve">
+    <value>Images (*.png;*.jpg;*.jpeg;*.bmp)|*.png;*.jpg;*.jpeg;*.bmp|All files (*.*)|*.*</value>
+  </data>
+  <data name="Hmi.ImageTooBig" xml:space="preserve">
+    <value>The image is {0} MB. Use one up to {1} MB (it is stored inside the project).</value>
+  </data>
+  <data name="Hmi.ImageTooBigTitle" xml:space="preserve">
+    <value>Image too large</value>
+  </data>
+  <data name="Hmi.ImageOpenFailed" xml:space="preserve">
+    <value>Could not open the image: {0}</value>
+  </data>
+  <data name="Hmi.BackgroundImage" xml:space="preserve">
+    <value>Background image</value>
+  </data>
+  <data name="Hmi.ResizeToImage" xml:space="preserve">
+    <value>The image is {0}×{1} pixels.
+
+Resize the screen to {2}×{3}?</value>
+  </data>
+  <data name="Hmi.BackgroundSet" xml:space="preserve">
+    <value>Background image: {0} ({1} KB, stored in the project).</value>
+  </data>
+  <data name="Hmi.BackgroundCorrupt" xml:space="preserve">
+    <value>The background image stored in the project is corrupted: {0}</value>
+  </data>
+  <data name="Hmi.InvalidSize" xml:space="preserve">
+    <value>Invalid size: width 400 to 3840 and height 300 to 2160 pixels.</value>
+  </data>
+  <data name="Hmi.NoTargetScreen" xml:space="preserve">
+    <value>This button has no target screen: choose one in Edit mode.</value>
+  </data>
+  <data name="Hmi.ScreenGone" xml:space="preserve">
+    <value>Screen '{0}' no longer exists.</value>
+  </data>
+  <data name="Hmi.NoPreviousScreen" xml:space="preserve">
+    <value>There is no previous screen.</value>
+  </data>
+  <data name="Hmi.ModeEdit" xml:space="preserve">
+    <value>✏  Edit</value>
+  </data>
+  <data name="Hmi.ModeRunning" xml:space="preserve">
+    <value>Running: values are read from the open connections and buttons write to the device.</value>
+  </data>
+  <data name="Hmi.ModeEditing" xml:space="preserve">
+    <value>Editing: build the screen and click Run to operate.</value>
+  </data>
+  <data name="Hmi.Live.EditMode" xml:space="preserve">
+    <value>Edit mode</value>
+  </data>
+  <data name="Hmi.Live.ConnGone" xml:space="preserve">
+    <value>Connection no longer exists in the project</value>
+  </data>
+  <data name="Hmi.Live.ConnClosed" xml:space="preserve">
+    <value>Connection closed</value>
+  </data>
+  <data name="Hmi.Live.NoVariable" xml:space="preserve">
+    <value>No variable linked (Edit mode → properties)</value>
+  </data>
+  <data name="Hmi.Live.ConnMissing" xml:space="preserve">
+    <value>Connection '{0}' does not exist in the project</value>
+  </data>
+  <data name="Hmi.Live.ConnClosedHint" xml:space="preserve">
+    <value>Connection '{0}' closed: connect it in the main window</value>
+  </data>
+  <data name="Hmi.StatusEdit" xml:space="preserve">
+    <value>{0} element(s) on this screen · size {1:0}×{2:0} · the screen is saved with the project (.fpx)</value>
+  </data>
+  <data name="Hmi.StatusRun" xml:space="preserve">
+    <value>Running · {0} of {1} element(s) reading data · closed connections are linked automatically when they open</value>
+  </data>
+  <data name="Hmi.NoVariableToWrite" xml:space="preserve">
+    <value>'{0}' has no linked variable: go back to Edit and fill in connection and address.</value>
+  </data>
+  <data name="Hmi.NotConnected" xml:space="preserve">
+    <value>Connection '{0}' is not connected.</value>
+  </data>
+  <data name="Hmi.WriteConfirm" xml:space="preserve">
+    <value>Write
+
+    {0}
+
+to {1} ({2}) · {3}?
+
+Confirm that writing is safe for the process/machine.</value>
+  </data>
+  <data name="Hmi.WriteLog" xml:space="preserve">
+    <value>HMI · {0}: {1} ← {2}{3}: OK</value>
+  </data>
+  <data name="Hmi.WriteLogEng" xml:space="preserve">
+    <value> (engineering value {0})</value>
+  </data>
+  <data name="Hmi.WriteFailedLog" xml:space="preserve">
+    <value>HMI · write to {0} failed: {1}</value>
+  </data>
+  <data name="Hmi.TypeSetpoint" xml:space="preserve">
+    <value>Type the setpoint value.</value>
+  </data>
+  <data name="Hmi.OutOfRange" xml:space="preserve">
+    <value>{0} is outside the allowed range ({1} to {2}). Adjust the range in Edit mode if needed.</value>
+  </data>
+  <data name="Hmi.Default.Title" xml:space="preserve">
+    <value>Screen title</value>
+  </data>
+  <data name="Hmi.Default.Value" xml:space="preserve">
+    <value>Value</value>
+  </data>
+  <data name="Hmi.Default.Level" xml:space="preserve">
+    <value>Level</value>
+  </data>
+  <data name="Hmi.Default.State" xml:space="preserve">
+    <value>State</value>
+  </data>
+  <data name="Hmi.Default.Pressure" xml:space="preserve">
+    <value>Pressure</value>
+  </data>
+  <data name="Hmi.Default.Area" xml:space="preserve">
+    <value>Area</value>
+  </data>
+  <data name="Hmi.MultiSelected" xml:space="preserve">
+    <value>{0} elements selected</value>
+  </data>
+  <data name="Hmi.LinkedToItem" xml:space="preserve">
+    <value>'{0}' linked to item '{1}' ({2} · {3}): value, scaling, unit and alarm come from the item.</value>
+  </data>
+  <data name="Hmi.UnlinkScaleWarning" xml:space="preserve">
+    <value>Warning: item '{0}' has scaling ({1}); once unlinked, the element shows the raw value.</value>
+  </data>
+  <data name="Hmi.Undone" xml:space="preserve">
+    <value>Undone.</value>
+  </data>
+  <data name="Hmi.Redone" xml:space="preserve">
+    <value>Redone.</value>
+  </data>
+  <data name="Hmi.Copied" xml:space="preserve">
+    <value>{0} element(s) copied. Ctrl+V pastes on this or another screen.</value>
+  </data>
+  <data name="Hmi.NothingCopied" xml:space="preserve">
+    <value>Nothing copied yet: select elements and use Ctrl+C.</value>
+  </data>
+  <data name="Hmi.ElementImageTitle" xml:space="preserve">
+    <value>Element image</value>
+  </data>
+  <data name="Hmi.ElementImageFilter" xml:space="preserve">
+    <value>Images (*.png;*.jpg;*.jpeg;*.bmp;*.gif)|*.png;*.jpg;*.jpeg;*.bmp;*.gif|All files (*.*)|*.*</value>
+  </data>
+  <data name="Hmi.ElementImageTooBig" xml:space="preserve">
+    <value>Image too large ({0} MB). Use one up to {1} MB.</value>
+  </data>
+  <data name="Hmi.ElementImageSet" xml:space="preserve">
+    <value>Image: {0} ({1} KB, stored in the project).</value>
+  </data>
+  <data name="Hmi.NoActiveAlarms" xml:space="preserve">
+    <value>✔  No active alarms</value>
+  </data>
+  <data name="Hmi.AlarmLast" xml:space="preserve">
+    <value> · last: {0}  {1} ({2}): {3} · value {4}</value>
+  </data>
+  <data name="Hmi.AlarmBanner" xml:space="preserve">
+    <value>⚠  {0} active alarm(s) · {1} unacknowledged{2}</value>
+  </data>
+  <data name="Hmi.Live.WaitingRead" xml:space="preserve">
+    <value>Waiting for read</value>
+  </data>
+  <data name="Hmi.Kind.Value" xml:space="preserve">
+    <value>Value display</value>
+  </data>
+  <data name="Hmi.Kind.Setpoint" xml:space="preserve">
+    <value>Setpoint field</value>
+  </data>
+  <data name="Hmi.Kind.StackLight" xml:space="preserve">
+    <value>Stack light</value>
+  </data>
+  <data name="Hmi.Kind.States" xml:space="preserve">
+    <value>State indicator</value>
+  </data>
+  <data name="Hmi.Kind.Gauge" xml:space="preserve">
+    <value>Needle gauge</value>
+  </data>
+  <data name="Hmi.Kind.Trend" xml:space="preserve">
+    <value>Mini trend</value>
+  </data>
+  <data name="Hmi.Kind.Panel" xml:space="preserve">
+    <value>Panel / rectangle</value>
+  </data>
+  <data name="Hmi.Color.Liquid" xml:space="preserve">
+    <value>Liquid color</value>
+  </data>
+  <data name="Hmi.Color.Fluid" xml:space="preserve">
+    <value>Fluid color (when flowing)</value>
+  </data>
+  <data name="Hmi.Color.Background" xml:space="preserve">
+    <value>Background color</value>
+  </data>
+  <data name="Hmi.Color.Open" xml:space="preserve">
+    <value>Color when open</value>
+  </data>
+  <data name="Hmi.Color.ToggleOn" xml:space="preserve">
+    <value>Color when on (Toggle mode)</value>
+  </data>
+  <data name="Hmi.Color.On" xml:space="preserve">
+    <value>Color when on</value>
+  </data>
+  <data name="Hmi.Color.Closed" xml:space="preserve">
+    <value>Color when closed</value>
+  </data>
+  <data name="Hmi.Color.Off" xml:space="preserve">
+    <value>Color when off</value>
+  </data>
+  <data name="Hmi.LinkText" xml:space="preserve">
+    <value>Linked to Data Access View item "{0}": the value (scaled), unit and alarm come from the item. Change it on the item and it changes here.</value>
+  </data>
+  <data name="Hmi.Binding.Previous" xml:space="preserve">
+    <value>→ previous screen</value>
+  </data>
+  <data name="Hmi.Binding.ChooseScreen" xml:space="preserve">
+    <value>(choose the screen)</value>
+  </data>
+  <data name="Hmi.Binding.None" xml:space="preserve">
+    <value>no variable</value>
+  </data>
+  <data name="Hmi.State.NoSignal" xml:space="preserve">
+    <value>NO SIGNAL</value>
+  </data>
+  <data name="Hmi.State.Open" xml:space="preserve">
+    <value>OPEN</value>
+  </data>
+  <data name="Hmi.State.Closed" xml:space="preserve">
+    <value>CLOSED</value>
+  </data>
+  <data name="Hmi.State.On" xml:space="preserve">
+    <value>ON</value>
+  </data>
+  <data name="Hmi.State.Off" xml:space="preserve">
+    <value>OFF</value>
+  </data>
+  <data name="Hmi.AlarmBadge" xml:space="preserve">
+    <value>ALARM {0}</value>
+  </data>
+  <data name="Hmi.Tooltip.Value" xml:space="preserve">
+    <value>{0}
+value: {1} {2}</value>
+  </data>
+  <data name="Hmi.Tooltip.NoVariable" xml:space="preserve">
+    <value>Element with no linked variable</value>
+  </data>
+  <data name="Hmi.Live.NoValue" xml:space="preserve">
+    <value>no value</value>
+  </data>
+  <data name="Hmi.Alarm.High" xml:space="preserve">
+    <value>HIGH</value>
+  </data>
+  <data name="Hmi.Alarm.Low" xml:space="preserve">
+    <value>LOW</value>
+  </data>
+  <data name="Hmi.StateNumber" xml:space="preserve">
+    <value>State {0}</value>
+  </data>
+  <data name="Faceplate.Title" xml:space="preserve">
+    <value>Details · {0}</value>
+  </data>
 </root>

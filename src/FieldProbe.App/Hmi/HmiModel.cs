@@ -1,3 +1,4 @@
+using FieldProbe.App.Localization;
 using FieldProbe.Core;
 
 namespace FieldProbe.App.Hmi;
@@ -97,7 +98,7 @@ public enum HmiButtonMode
 /// <summary>Uma tela de teste salva no projeto (.fpx).</summary>
 public sealed class HmiScreenData
 {
-    public string Name { get; set; } = "Tela 1";
+    public string Name { get; set; } = Loc.F("Hmi.ScreenName", 1);
     public int Width { get; set; } = 1280;
     public int Height { get; set; } = 720;
     public HmiTheme Theme { get; set; } = HmiTheme.Claro;
@@ -159,7 +160,7 @@ public sealed class HmiElementData
     public bool FlowReverse { get; set; }
 
     /// <summary>Indicador de estados: uma linha por estado, "valor = texto = cor" (ex.: "3 = Falha = Vermelho").</summary>
-    public string States { get; set; } = "0 = Parada = Cinza\n1 = Pronta = Azul\n2 = Em ciclo = Verde\n3 = Falha = Vermelho";
+    public string States { get; set; } = Loc.T("Hmi.DefaultStates");
 
     /// <summary>Imagem do elemento "Imagem" (PNG/JPG em Base64, guardada no projeto).</summary>
     public string? ImageData { get; set; }
@@ -194,5 +195,15 @@ public static class HmiColors
         ["Branco"] = "#FFFFFF"
     };
 
-    public static string Hex(string name) => All.TryGetValue(name, out var hex) ? hex : "#AFB8C1";
+    /// <summary>Nomes em inglês aceitos no indicador de estados (o projeto salva os nomes em português).</summary>
+    private static readonly IReadOnlyDictionary<string, string> English = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
+    {
+        ["Green"] = "Verde", ["Red"] = "Vermelho", ["Yellow"] = "Amarelo", ["Orange"] = "Laranja", ["Blue"] = "Azul",
+        ["Purple"] = "Roxo", ["Gray"] = "Cinza", ["Grey"] = "Cinza", ["Black"] = "Preto", ["White"] = "Branco"
+    };
+
+    public static string Hex(string name) =>
+        All.TryGetValue(name, out var hex) ? hex
+        : English.TryGetValue(name, out var pt) && All.TryGetValue(pt, out var hexPt) ? hexPt
+        : "#AFB8C1";
 }

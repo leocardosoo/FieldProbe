@@ -1,3 +1,4 @@
+using FieldProbe.App.Localization;
 using System.Globalization;
 using System.IO;
 using System.Runtime.CompilerServices;
@@ -38,7 +39,7 @@ public sealed class HmiElementViewModel : ObservableObject
     private bool _visibilityBit;
     private double _numeric;
     private string _displayText = "—";
-    private string _errorText = "Aguardando leitura";
+    private string _errorText = Loc.T("Hmi.Live.WaitingRead");
     private string _alarmText = string.Empty;
     private string _setpointText = string.Empty;
     private string _linkedUnit = string.Empty;
@@ -75,24 +76,24 @@ public sealed class HmiElementViewModel : ObservableObject
 
     public string KindName => Kind switch
     {
-        HmiKind.Texto => "Texto",
-        HmiKind.Lampada => "Lâmpada",
-        HmiKind.Botao => "Botão",
-        HmiKind.Valor => "Mostrador de valor",
-        HmiKind.Setpoint => "Campo de setpoint",
-        HmiKind.Barra => "Barra",
+        HmiKind.Texto => Loc.T("Hmi.Texto"),
+        HmiKind.Lampada => Loc.T("Hmi.Lampada"),
+        HmiKind.Botao => Loc.T("Hmi.Botao"),
+        HmiKind.Valor => Loc.T("Hmi.Kind.Value"),
+        HmiKind.Setpoint => Loc.T("Hmi.Kind.Setpoint"),
+        HmiKind.Barra => Loc.T("Hmi.Barra"),
         HmiKind.Motor => "Motor",
-        HmiKind.Bomba => "Bomba",
-        HmiKind.Valvula => "Válvula",
-        HmiKind.Tanque => "Tanque",
-        HmiKind.Esteira => "Esteira",
-        HmiKind.Sinaleiro => "Sinaleiro (torre de luz)",
-        HmiKind.Tubo => "Tubulação",
-        HmiKind.Estados => "Indicador de estados",
-        HmiKind.Medidor => "Medidor de ponteiro",
-        HmiKind.Tendencia => "Mini tendência",
-        HmiKind.Painel => "Painel / retângulo",
-        _ => "Imagem"
+        HmiKind.Bomba => Loc.T("Hmi.Bomba"),
+        HmiKind.Valvula => Loc.T("Hmi.Valvula"),
+        HmiKind.Tanque => Loc.T("Hmi.Tanque"),
+        HmiKind.Esteira => Loc.T("Hmi.Esteira"),
+        HmiKind.Sinaleiro => Loc.T("Hmi.Kind.StackLight"),
+        HmiKind.Tubo => Loc.T("Hmi.Tubulacao"),
+        HmiKind.Estados => Loc.T("Hmi.Kind.States"),
+        HmiKind.Medidor => Loc.T("Hmi.Kind.Gauge"),
+        HmiKind.Tendencia => Loc.T("Hmi.Kind.Trend"),
+        HmiKind.Painel => Loc.T("Hmi.Kind.Panel"),
+        _ => Loc.T("Hmi.Imagem")
     };
 
     public bool IsText => Kind == HmiKind.Texto;
@@ -133,15 +134,15 @@ public sealed class HmiElementViewModel : ObservableObject
 
     public string OnColorLabel => Kind switch
     {
-        HmiKind.Tanque => "Cor do líquido",
-        HmiKind.Tubo => "Cor do fluido (quando passa)",
-        HmiKind.Painel => "Cor de fundo",
-        HmiKind.Valvula => "Cor quando aberta",
-        HmiKind.Botao => "Cor quando ligado (modo Alternar)",
-        _ => "Cor quando ligado"
+        HmiKind.Tanque => Loc.T("Hmi.Color.Liquid"),
+        HmiKind.Tubo => Loc.T("Hmi.Color.Fluid"),
+        HmiKind.Painel => Loc.T("Hmi.Color.Background"),
+        HmiKind.Valvula => Loc.T("Hmi.Color.Open"),
+        HmiKind.Botao => Loc.T("Hmi.Color.ToggleOn"),
+        _ => Loc.T("Hmi.Color.On")
     };
 
-    public string OffColorLabel => Kind == HmiKind.Valvula ? "Cor quando fechada" : "Cor quando desligado";
+    public string OffColorLabel => Kind == HmiKind.Valvula ? Loc.T("Hmi.Color.Closed") : Loc.T("Hmi.Color.Off");
     public bool ShowButtonMode => Kind == HmiKind.Botao;
     public bool ShowWriteValue => Kind == HmiKind.Botao && Data.ButtonMode == HmiButtonMode.EscreverValor;
     public bool ShowTargetScreen => Kind == HmiKind.Botao && Data.ButtonMode == HmiButtonMode.IrParaTela;
@@ -326,14 +327,14 @@ public sealed class HmiElementViewModel : ObservableObject
         set => Update(Data.LinkedItemName, value ?? string.Empty, v => Data.LinkedItemName = v, nameof(LinkedItemName), nameof(LinkText));
     }
 
-    public string LinkText => $"Ligado ao item \"{Data.LinkedItemName}\" da Data Access View: o valor (com escala), a unidade e o alarme vêm do item. Mudou no item, muda aqui.";
+    public string LinkText => Loc.F("Hmi.LinkText", Data.LinkedItemName);
 
     /// <summary>Limites de alarme próprios só quando não está ligado a um item (ligado, vale o alarme do item).</summary>
     public bool ShowOwnAlarm => ShowAlarm && !Data.LinkToItem;
 
     public string BindingText => IsNavigation
-        ? (Data.ButtonMode == HmiButtonMode.Voltar ? "→ tela anterior" : $"→ {(Data.TargetScreen.Length > 0 ? Data.TargetScreen : "(escolha a tela)")}")
-        : IsBound ? $"{(Data.LinkToItem ? "🔗 " : string.Empty)}{Data.ConnectionName} · {Data.Address}" : HasBinding ? "sem variável" : string.Empty;
+        ? (Data.ButtonMode == HmiButtonMode.Voltar ? Loc.T("Hmi.Binding.Previous") : $"→ {(Data.TargetScreen.Length > 0 ? Data.TargetScreen : Loc.T("Hmi.Binding.ChooseScreen"))}")
+        : IsBound ? $"{(Data.LinkToItem ? "🔗 " : string.Empty)}{Data.ConnectionName} · {Data.Address}" : HasBinding ? Loc.T("Hmi.Binding.None") : string.Empty;
 
     public TagAddress TagAddress => new(Data.Address, Data.DataType, Data.ByteOrder, Data.Length);
 
@@ -479,8 +480,8 @@ public sealed class HmiElementViewModel : ObservableObject
     public bool ShowStateChip => Kind is HmiKind.Motor or HmiKind.Bomba or HmiKind.Valvula or HmiKind.Esteira;
 
     public string SymbolStateText => IsBad
-        ? (IsRunMode && IsBound ? "SEM SINAL" : "—")
-        : Kind == HmiKind.Valvula ? (IsOn ? "ABERTA" : "FECHADA") : IsOn ? "LIGADO" : "DESLIGADO";
+        ? (IsRunMode && IsBound ? Loc.T("Hmi.State.NoSignal") : "—")
+        : Kind == HmiKind.Valvula ? (IsOn ? Loc.T("Hmi.State.Open") : Loc.T("Hmi.State.Closed")) : IsOn ? Loc.T("Hmi.State.On") : Loc.T("Hmi.State.Off");
 
     /// <summary>ISA-101: selo cinza escuro quando ligado; nos outros visuais, a cor de "ligado" escolhida.</summary>
     public string SymbolChipBrush => IsBad ? "#D0D7DE" : IsOn ? (_isIsa ? "#3E444A" : HmiColors.Hex(OnColor)) : _isIsa ? "#C4C7CB" : "#E6E9ED";
@@ -491,7 +492,7 @@ public sealed class HmiElementViewModel : ObservableObject
     public string SymbolChipForeground => IsBad || !IsOn ? "#3E444A" : !_isIsa && OnColor is "Branco" or "Amarelo" ? "#1F2328" : "#FFFFFF";
 
     /// <summary>Selo de alarme ("ALARME ALTO"), vazio sem alarme.</summary>
-    public string AlarmBadgeText => _alarmText.Length > 0 ? $"ALARME {_alarmText}" : string.Empty;
+    public string AlarmBadgeText => _alarmText.Length > 0 ? Loc.F("Hmi.AlarmBadge", _alarmText) : string.Empty;
 
     /// <summary>Seta de tendência do valor (↑ subindo, ↓ descendo, vazio parado).</summary>
     public string TrendArrow => _trendArrow;
@@ -505,8 +506,8 @@ public sealed class HmiElementViewModel : ObservableObject
     public string StackRed => !IsBad && _isOn3 ? "#E5534B" : "#4A1614";
 
     public string StatusTip => IsNavigation ? BindingText
-        : IsBound ? (IsBad ? $"{BindingText}\n{ErrorText}" : $"{BindingText}\nvalor: {DisplayText} {UnitText}")
-        : HasBinding ? "Elemento sem variável ligada" : Text;
+        : IsBound ? (IsBad ? $"{BindingText}\n{ErrorText}" : Loc.F("Hmi.Tooltip.Value", BindingText, DisplayText, UnitText))
+        : HasBinding ? Loc.T("Hmi.Tooltip.NoVariable") : Text;
 
     // ===================== Imagem =====================
 
@@ -576,13 +577,13 @@ public sealed class HmiElementViewModel : ObservableObject
 
         if (value.Quality != Quality.Good || value.Value is null)
         {
-            SetLive(true, value.Error ?? "sem valor", null, null, string.Empty);
+            SetLive(true, value.Error ?? Loc.T("Hmi.Live.NoValue"), null, null, string.Empty);
             return;
         }
 
         var number = ToNumber(value.Value);
         var alarm = number is double v && ShowAlarm
-            ? (Data.AlarmHigh is double high && v > high ? "ALTO" : Data.AlarmLow is double low && v < low ? "BAIXO" : string.Empty)
+            ? (Data.AlarmHigh is double high && v > high ? Loc.T("Hmi.Alarm.High") : Data.AlarmLow is double low && v < low ? Loc.T("Hmi.Alarm.Low") : string.Empty)
             : string.Empty;
         SetLive(false, string.Empty, value.Value, number, alarm);
     }
@@ -601,7 +602,7 @@ public sealed class HmiElementViewModel : ObservableObject
         var raw = item.Value;
         if (!item.IsRunning || item.Quality != Quality.Good || raw is null)
         {
-            SetLive(true, !item.IsRunning ? "Conexão fechada" : item.Error ?? "sem valor", null, null, string.Empty);
+            SetLive(true, !item.IsRunning ? Loc.T("Hmi.Live.ConnClosed") : item.Error ?? Loc.T("Hmi.Live.NoValue"), null, null, string.Empty);
             return;
         }
 
@@ -610,8 +611,8 @@ public sealed class HmiElementViewModel : ObservableObject
             : null;
         var alarm = item.AlarmState switch
         {
-            AlarmState.High => "ALTO",
-            AlarmState.Low => "BAIXO",
+            AlarmState.High => Loc.T("Hmi.Alarm.High"),
+            AlarmState.Low => Loc.T("Hmi.Alarm.Low"),
             _ => string.Empty
         };
         SetLive(false, string.Empty, raw, number, alarm);
@@ -647,7 +648,7 @@ public sealed class HmiElementViewModel : ObservableObject
             Numeric = number ?? 0;
             DisplayText = raw switch
             {
-                bool flag => flag ? "LIGADO" : "DESLIGADO",
+                bool flag => flag ? Loc.T("Hmi.State.On") : Loc.T("Hmi.State.Off"),
                 _ when number is double d => d.ToString("N" + Decimals, CultureInfo.CurrentCulture),
                 _ => Convert.ToString(raw, CultureInfo.CurrentCulture) ?? string.Empty
             };
@@ -692,8 +693,8 @@ public sealed class HmiElementViewModel : ObservableObject
             var key = parts[0].Replace(',', '.');
             if (!double.TryParse(key, NumberStyles.Float, CultureInfo.InvariantCulture, out var value))
             {
-                if (key.Equals("true", StringComparison.OrdinalIgnoreCase) || key.Equals("ligado", StringComparison.OrdinalIgnoreCase)) value = 1;
-                else if (key.Equals("false", StringComparison.OrdinalIgnoreCase) || key.Equals("desligado", StringComparison.OrdinalIgnoreCase)) value = 0;
+                if (key.Equals("true", StringComparison.OrdinalIgnoreCase) || key.Equals("ligado", StringComparison.OrdinalIgnoreCase) || key.Equals("on", StringComparison.OrdinalIgnoreCase)) value = 1;
+                else if (key.Equals("false", StringComparison.OrdinalIgnoreCase) || key.Equals("desligado", StringComparison.OrdinalIgnoreCase) || key.Equals("off", StringComparison.OrdinalIgnoreCase)) value = 0;
                 else continue;
             }
             list.Add((value, parts[1], parts.Length > 2 ? parts[2] : "Cinza"));
@@ -711,7 +712,7 @@ public sealed class HmiElementViewModel : ObservableObject
         }
         else
         {
-            _stateText = number is double v ? $"Estado {v.ToString("G6", CultureInfo.CurrentCulture)}" : DisplayText;
+            _stateText = number is double v ? Loc.F("Hmi.StateNumber", v.ToString("G6", CultureInfo.CurrentCulture)) : DisplayText;
             _stateBrush = "#8C959F";
         }
     }

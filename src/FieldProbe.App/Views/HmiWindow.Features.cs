@@ -1,3 +1,4 @@
+using FieldProbe.App.Localization;
 using System.Globalization;
 using System.IO;
 using System.Text;
@@ -83,7 +84,7 @@ public partial class HmiWindow
         if (_undo.Count == 0 || _lastState is null) return;
         _redo.Push(_lastState);
         Restore(_undo.Pop());
-        StatusText.Text = "Desfeito.";
+        StatusText.Text = Loc.T("Hmi.Undone");
     }
 
     private void Redo()
@@ -92,7 +93,7 @@ public partial class HmiWindow
         if (_redo.Count == 0 || _lastState is null) return;
         _undo.Push(_lastState);
         Restore(_redo.Pop());
-        StatusText.Text = "Refeito.";
+        StatusText.Text = Loc.T("Hmi.Redone");
     }
 
     private void Restore(string json)
@@ -138,14 +139,14 @@ public partial class HmiWindow
     {
         if (_selection.Count == 0) return;
         _clipboard = _selection.Select(x => x.Data.Clone()).ToList();
-        StatusText.Text = $"{_clipboard.Count} elemento(s) copiado(s). Ctrl+V cola nesta ou em outra tela.";
+        StatusText.Text = Loc.F("Hmi.Copied", _clipboard.Count);
     }
 
     private void PasteClipboard()
     {
         if (_clipboard.Count == 0)
         {
-            StatusText.Text = "Nada copiado ainda: selecione elementos e use Ctrl+C.";
+            StatusText.Text = Loc.T("Hmi.NothingCopied");
             return;
         }
         PasteData(_clipboard.Select(x => x.Clone()).ToList(), 20);
@@ -201,8 +202,8 @@ public partial class HmiWindow
     {
         var dialog = new Microsoft.Win32.OpenFileDialog
         {
-            Title = "Imagem do elemento",
-            Filter = "Imagens (*.png;*.jpg;*.jpeg;*.bmp;*.gif)|*.png;*.jpg;*.jpeg;*.bmp;*.gif|Todos os arquivos (*.*)|*.*"
+            Title = Loc.T("Hmi.ElementImageTitle"),
+            Filter = Loc.T("Hmi.ElementImageFilter")
         };
         if (dialog.ShowDialog(this) != true) return;
         try
@@ -210,17 +211,17 @@ public partial class HmiWindow
             var bytes = File.ReadAllBytes(dialog.FileName);
             if (bytes.Length > MaxElementImageBytes)
             {
-                StatusText.Text = $"Imagem grande demais ({bytes.Length / 1024 / 1024} MB). Use uma de até {MaxElementImageBytes / 1024 / 1024} MB.";
+                StatusText.Text = Loc.F("Hmi.ElementImageTooBig", bytes.Length / 1024 / 1024, MaxElementImageBytes / 1024 / 1024);
                 return;
             }
             LoadImage(bytes); // valida o formato antes de guardar
             vm.SetImage(Convert.ToBase64String(bytes));
             FlushUndo();
-            StatusText.Text = $"Imagem: {Path.GetFileName(dialog.FileName)} ({bytes.Length / 1024} KB, guardada no projeto).";
+            StatusText.Text = Loc.F("Hmi.ElementImageSet", Path.GetFileName(dialog.FileName), bytes.Length / 1024);
         }
         catch (Exception ex) when (ex is IOException or NotSupportedException or UnauthorizedAccessException or FormatException)
         {
-            StatusText.Text = $"Não foi possível abrir a imagem: {ex.Message}";
+            StatusText.Text = Loc.F("Hmi.ImageOpenFailed", ex.Message);
         }
     }
 
@@ -236,14 +237,14 @@ public partial class HmiWindow
         if (active == 0 && unacknowledged == 0)
         {
             AlarmBanner.Background = Brushes.SeaGreen;
-            AlarmBannerText.Text = "✔  Sem alarmes ativos";
+            AlarmBannerText.Text = Loc.T("Hmi.NoActiveAlarms");
             AckButton.Visibility = Visibility.Collapsed;
             return;
         }
 
         AlarmBanner.Background = new SolidColorBrush(unacknowledged > 0 ? Color.FromRgb(0xCF, 0x22, 0x2E) : Color.FromRgb(0x9A, 0x67, 0x00));
-        var last = latest is null ? string.Empty : $" · último: {latest.Time}  {latest.Item} ({latest.Address}): {latest.Description} · valor {latest.Value}";
-        AlarmBannerText.Text = $"⚠  {active} alarme(s) ativo(s) · {unacknowledged} não reconhecido(s){last}";
+        var last = latest is null ? string.Empty : Loc.F("Hmi.AlarmLast", latest.Time, latest.Item, latest.Address, latest.Description, latest.Value);
+        AlarmBannerText.Text = Loc.F("Hmi.AlarmBanner", active, unacknowledged, last);
         AckButton.Visibility = unacknowledged > 0 ? Visibility.Visible : Visibility.Collapsed;
     }
 

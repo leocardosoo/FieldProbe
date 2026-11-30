@@ -1,3 +1,4 @@
+using FieldProbe.App.Localization;
 using System.Collections.ObjectModel;
 using System.Globalization;
 using System.IO;
@@ -60,33 +61,38 @@ public partial class HmiWindow : Window
         OrderBox.ItemsSource = Enum.GetValues<ByteOrder>();
         ButtonModeBox.ItemsSource = new Dictionary<HmiButtonMode, string>
         {
-            [HmiButtonMode.Alternar] = "Alternar (liga ↔ desliga)",
-            [HmiButtonMode.Pulso] = "Pulso (liga enquanto pressiona)",
-            [HmiButtonMode.Ligar] = "Ligar (escreve 1)",
-            [HmiButtonMode.Desligar] = "Desligar (escreve 0)",
-            [HmiButtonMode.EscreverValor] = "Escrever um valor fixo"
+            [HmiButtonMode.Alternar] = Loc.T("Hmi.Btn.Toggle"),
+            [HmiButtonMode.Pulso] = Loc.T("Hmi.Btn.Pulse"),
+            [HmiButtonMode.Ligar] = Loc.T("Hmi.Btn.On"),
+            [HmiButtonMode.Desligar] = Loc.T("Hmi.Btn.Off"),
+            [HmiButtonMode.EscreverValor] = Loc.T("Hmi.Btn.Value")
         };
         var colors = HmiColors.All.Select(c => new ColorOption(c.Key, c.Value)).ToList();
         OnColorBox.ItemsSource = colors;
         OffColorBox.ItemsSource = colors;
         ThemeBox.ItemsSource = new Dictionary<HmiTheme, string>
         {
-            [HmiTheme.Claro] = "Claro (moderno)",
+            [HmiTheme.Claro] = Loc.T("Hmi.Theme.Light"),
             [HmiTheme.WinCC] = "Industrial",
-            [HmiTheme.AltoDesempenho] = "Alto desempenho (ISA-101)"
+            [HmiTheme.AltoDesempenho] = Loc.T("Hmi.Theme.Isa")
         };
-        ImageFitBox.ItemsSource = Enum.GetValues<HmiImageFit>();
+        ImageFitBox.ItemsSource = new Dictionary<HmiImageFit, string>
+        {
+            [HmiImageFit.Ajustar] = Loc.T("Hmi.Fit.Fit"),
+            [HmiImageFit.Esticar] = Loc.T("Hmi.Fit.Stretch"),
+            [HmiImageFit.Original] = Loc.T("Hmi.Fit.Original")
+        };
         BlinkBox.ItemsSource = new Dictionary<HmiBlink, string>
         {
-            [HmiBlink.Nunca] = "Nunca",
-            [HmiBlink.EmAlarme] = "Quando estiver em alarme",
-            [HmiBlink.QuandoLigado] = "Quando estiver ligado"
+            [HmiBlink.Nunca] = Loc.T("Hmi.Blink.Never"),
+            [HmiBlink.EmAlarme] = Loc.T("Hmi.Blink.Alarm"),
+            [HmiBlink.QuandoLigado] = Loc.T("Hmi.Blink.On")
         };
         VisibleWhenBox.ItemsSource = new Dictionary<HmiVisibleWhen, string>
         {
-            [HmiVisibleWhen.Sempre] = "Sempre",
-            [HmiVisibleWhen.BitLigado] = "Só quando um bit estiver ligado",
-            [HmiVisibleWhen.BitDesligado] = "Só quando um bit estiver desligado"
+            [HmiVisibleWhen.Sempre] = Loc.T("Hmi.Visible.Always"),
+            [HmiVisibleWhen.BitLigado] = Loc.T("Hmi.Visible.BitOn"),
+            [HmiVisibleWhen.BitDesligado] = Loc.T("Hmi.Visible.BitOff")
         };
         ZoomBox.ItemsSource = new[] { 50, 75, 100, 125, 150, 200 }.Select(z => new ZoomOption(z)).ToList();
         ZoomBox.SelectedIndex = 2;
@@ -109,13 +115,17 @@ public partial class HmiWindow : Window
         Closed += (_, _) => _main.ProjectReplaced -= OnProjectReplaced;
 
         if (_main.HmiScreens.Count == 0)
-            _main.HmiScreens.Add(new HmiScreenData { Name = "Tela 1" });
+            _main.HmiScreens.Add(new HmiScreenData { Name = Loc.F("Hmi.ScreenName", 1) });
         ScreensBox.ItemsSource = _main.HmiScreens;
         ScreensBox.SelectedIndex = 0;
         SetRunning(false);
     }
 
-    public sealed record ColorOption(string Name, string Hex);
+    public sealed record ColorOption(string Name, string Hex)
+    {
+        /// <summary>Nome exibido (o valor salvo no projeto continua sendo <see cref="Name"/>).</summary>
+        public string Label => Loc.T("Color." + Name);
+    }
 
     private void OnProjectReplaced(object? sender, EventArgs e) => Close();
 
@@ -167,7 +177,7 @@ public partial class HmiWindow : Window
         ScreenHeightBox.Text = screen.Height.ToString(CultureInfo.InvariantCulture);
         HeaderTitle.Text = screen.Name;
         ThemeBox.SelectedValue = screen.Theme;
-        ImageFitBox.SelectedItem = screen.BackgroundFit;
+        ImageFitBox.SelectedValue = screen.BackgroundFit;
         ApplyTheme();
         ApplyBackground();
         Select(null);
@@ -190,7 +200,7 @@ public partial class HmiWindow : Window
 
     private void NewScreen_Click(object sender, RoutedEventArgs e)
     {
-        var screen = new HmiScreenData { Name = $"Tela {_main.HmiScreens.Count + 1}" };
+        var screen = new HmiScreenData { Name = Loc.F("Hmi.ScreenName", _main.HmiScreens.Count + 1) };
         _main.HmiScreens.Add(screen);
         ScreensBox.Items.Refresh();
         ScreensBox.SelectedItem = screen;
@@ -220,11 +230,11 @@ public partial class HmiWindow : Window
     private void DeleteScreen_Click(object sender, RoutedEventArgs e)
     {
         if (_screen is null) return;
-        if (MessageBox.Show(this, $"Excluir a tela '{_screen.Name}' e os {_screen.Elements.Count} elemento(s) dela?", "Excluir tela",
+        if (MessageBox.Show(this, Loc.F("Hmi.DeleteScreenConfirm", _screen.Name, _screen.Elements.Count), Loc.T("Hmi.ExcluirTela"),
                 MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
 
         _main.HmiScreens.Remove(_screen);
-        if (_main.HmiScreens.Count == 0) _main.HmiScreens.Add(new HmiScreenData { Name = "Tela 1" });
+        if (_main.HmiScreens.Count == 0) _main.HmiScreens.Add(new HmiScreenData { Name = Loc.F("Hmi.ScreenName", 1) });
         ScreensBox.Items.Refresh();
         ScreensBox.SelectedIndex = 0;
         _main.MarkDirty();
@@ -264,8 +274,8 @@ public partial class HmiWindow : Window
         if (_screen is null) return;
         var dialog = new Microsoft.Win32.OpenFileDialog
         {
-            Title = "Imagem de fundo da tela",
-            Filter = "Imagens (*.png;*.jpg;*.jpeg;*.bmp)|*.png;*.jpg;*.jpeg;*.bmp|Todos os arquivos (*.*)|*.*"
+            Title = Loc.T("Hmi.BackgroundTitle"),
+            Filter = Loc.T("Hmi.ImageFilter")
         };
         if (dialog.ShowDialog(this) != true) return;
 
@@ -276,15 +286,15 @@ public partial class HmiWindow : Window
             bytes = File.ReadAllBytes(dialog.FileName);
             if (bytes.Length > MaxImageBytes)
             {
-                MessageBox.Show(this, $"A imagem tem {bytes.Length / 1024 / 1024} MB. Use uma de até {MaxImageBytes / 1024 / 1024} MB (ela fica guardada dentro do projeto).",
-                    "Imagem grande demais", MessageBoxButton.OK, MessageBoxImage.Warning);
+                MessageBox.Show(this, Loc.F("Hmi.ImageTooBig", bytes.Length / 1024 / 1024, MaxImageBytes / 1024 / 1024),
+                    Loc.T("Hmi.ImageTooBigTitle"), MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
             image = LoadImage(bytes);
         }
         catch (Exception ex) when (ex is IOException or NotSupportedException or UnauthorizedAccessException or FormatException)
         {
-            MessageBox.Show(this, $"Não foi possível abrir a imagem: {ex.Message}", "Imagem de fundo", MessageBoxButton.OK, MessageBoxImage.Warning);
+            MessageBox.Show(this, Loc.F("Hmi.ImageOpenFailed", ex.Message), Loc.T("Hmi.BackgroundImage"), MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
 
@@ -292,8 +302,8 @@ public partial class HmiWindow : Window
         var width = Math.Clamp(image.PixelWidth, 400, 3840);
         var height = Math.Clamp(image.PixelHeight, 300, 2160);
         if ((width != _screen.Width || height != _screen.Height) &&
-            MessageBox.Show(this, $"A imagem tem {image.PixelWidth}×{image.PixelHeight} pixels.\n\nAjustar o tamanho da tela para {width}×{height}?",
-                "Imagem de fundo", MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes)
+            MessageBox.Show(this, Loc.F("Hmi.ResizeToImage", image.PixelWidth, image.PixelHeight, width, height),
+                Loc.T("Hmi.BackgroundImage"), MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes)
         {
             _screen.Width = width;
             _screen.Height = height;
@@ -304,7 +314,7 @@ public partial class HmiWindow : Window
         }
         ApplyBackground();
         _main.MarkDirty();
-        StatusText.Text = $"Imagem de fundo: {Path.GetFileName(dialog.FileName)} ({bytes.Length / 1024} KB, guardada no projeto).";
+        StatusText.Text = Loc.F("Hmi.BackgroundSet", Path.GetFileName(dialog.FileName), bytes.Length / 1024);
     }
 
     private void RemoveImage_Click(object sender, RoutedEventArgs e)
@@ -317,7 +327,7 @@ public partial class HmiWindow : Window
 
     private void ImageFitBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
-        if (_screen is null || ImageFitBox.SelectedItem is not HmiImageFit fit || fit == _screen.BackgroundFit) return;
+        if (_screen is null || ImageFitBox.SelectedValue is not HmiImageFit fit || fit == _screen.BackgroundFit) return;
         _screen.BackgroundFit = fit;
         ApplyBackground();
         _main.MarkDirty();
@@ -340,7 +350,7 @@ public partial class HmiWindow : Window
         }
         catch (Exception ex) when (ex is FormatException or NotSupportedException or IOException)
         {
-            StatusText.Text = $"A imagem de fundo salva no projeto está corrompida: {ex.Message}";
+            StatusText.Text = Loc.F("Hmi.BackgroundCorrupt", ex.Message);
         }
     }
 
@@ -362,7 +372,7 @@ public partial class HmiWindow : Window
         if (!int.TryParse(ScreenWidthBox.Text.Trim(), out var width) || !int.TryParse(ScreenHeightBox.Text.Trim(), out var height) ||
             width is < 400 or > 3840 || height is < 300 or > 2160)
         {
-            StatusText.Text = "Tamanho inválido: largura de 400 a 3840 e altura de 300 a 2160 pixels.";
+            StatusText.Text = Loc.T("Hmi.InvalidSize");
             return;
         }
         _screen.Width = width;
@@ -381,8 +391,8 @@ public partial class HmiWindow : Window
         if (target is null)
         {
             StatusText.Text = name.Length == 0
-                ? "Este botão não tem tela de destino: escolha no modo Editar."
-                : $"A tela '{name}' não existe mais.";
+                ? Loc.T("Hmi.NoTargetScreen")
+                : Loc.F("Hmi.ScreenGone", name);
             return;
         }
         ScreensBox.SelectedItem = target; // ShowScreen guarda a tela atual no histórico
@@ -405,7 +415,7 @@ public partial class HmiWindow : Window
             }
             return;
         }
-        StatusText.Text = "Não há tela anterior.";
+        StatusText.Text = Loc.T("Hmi.NoPreviousScreen");
     }
 
     private void Fullscreen_Click(object sender, RoutedEventArgs e) => SetFullscreen(!_fullscreen);
@@ -495,10 +505,10 @@ public partial class HmiWindow : Window
             _history.Clear();
             if (_fullscreen) SetFullscreen(false);
         }
-        ModeButtonText.Text = running ? "✏  Editar" : "▶  Executar";
+        ModeButtonText.Text = running ? Loc.T("Hmi.ModeEdit") : Loc.T("Hmi.Executar");
         ModeText.Text = running
-            ? "Executando: os valores são lidos das conexões abertas e os botões escrevem no equipamento."
-            : "Editando: monte a tela e clique em Executar para operar.";
+            ? Loc.T("Hmi.ModeRunning")
+            : Loc.T("Hmi.ModeEditing");
 
         if (running)
         {
@@ -508,7 +518,7 @@ public partial class HmiWindow : Window
         else
         {
             StopRuntime();
-            foreach (var vm in _elements) vm.ResetLive("Modo edição");
+            foreach (var vm in _elements) vm.ResetLive(Loc.T("Hmi.Live.EditMode"));
         }
         UpdateStatus();
     }
@@ -541,25 +551,25 @@ public partial class HmiWindow : Window
             if (connection is { IsOpen: true } && _elements.Contains(vm) && !linkStale) continue;
             foreach (var subscription in subscriptions) subscription.Dispose();
             _subscriptions.Remove(vm);
-            vm.ResetLive(connection is null ? "Conexão não existe mais no projeto" : "Conexão fechada");
+            vm.ResetLive(connection is null ? Loc.T("Hmi.Live.ConnGone") : Loc.T("Hmi.Live.ConnClosed"));
         }
 
         foreach (var vm in _elements.Where(e => (e.HasBinding || e.HasVisibilityCondition) && !_subscriptions.ContainsKey(e)))
         {
             if (!vm.NeedsReading)
             {
-                if (vm.HasBinding) vm.ResetLive("Sem variável ligada (modo Editar → propriedades)");
+                if (vm.HasBinding) vm.ResetLive(Loc.T("Hmi.Live.NoVariable"));
                 continue;
             }
             var connection = FindConnection(vm);
             if (connection is null)
             {
-                vm.ResetLive($"A conexão '{vm.ConnectionName}' não existe no projeto");
+                vm.ResetLive(Loc.F("Hmi.Live.ConnMissing", vm.ConnectionName));
                 continue;
             }
             if (!connection.IsOpen)
             {
-                vm.ResetLive($"Conexão '{connection.Name}' fechada: conecte na janela principal");
+                vm.ResetLive(Loc.F("Hmi.Live.ConnClosedHint", connection.Name));
                 continue;
             }
             try
@@ -630,11 +640,11 @@ public partial class HmiWindow : Window
     {
         if (!_running)
         {
-            StatusText.Text = $"{_elements.Count} elemento(s) nesta tela · tamanho {Surface.Width:0}×{Surface.Height:0} · a tela é salva junto com o projeto (.fpx)";
+            StatusText.Text = Loc.F("Hmi.StatusEdit", _elements.Count, Surface.Width, Surface.Height);
             return;
         }
         var bound = _elements.Count(e => e.HasBinding);
-        StatusText.Text = $"Executando · {_subscriptions.Count} de {bound} elemento(s) lendo dados · conexões fechadas são ligadas automaticamente quando abrirem";
+        StatusText.Text = Loc.F("Hmi.StatusRun", _subscriptions.Count, bound);
     }
 
     // ===================== Escrita =====================
@@ -643,19 +653,19 @@ public partial class HmiWindow : Window
     {
         if (!vm.IsBound)
         {
-            StatusText.Text = $"'{Label(vm)}' não tem variável ligada: volte para Editar e preencha conexão e endereço.";
+            StatusText.Text = Loc.F("Hmi.NoVariableToWrite", Label(vm));
             return false;
         }
         var connection = FindConnection(vm);
         if (connection is not { IsOpen: true })
         {
-            StatusText.Text = $"Conexão '{vm.ConnectionName}' não está conectada.";
+            StatusText.Text = Loc.F("Hmi.NotConnected", vm.ConnectionName);
             return false;
         }
         if (askConfirm && ConfirmBox.IsChecked == true &&
             MessageBox.Show(this,
-                $"Escrever\n\n    {value}\n\nem {vm.Address} ({connection.Name}) · {Label(vm)}?\n\nConfirme que a escrita é segura para o processo/máquina.",
-                "Confirmar escrita", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes)
+                Loc.F("Hmi.WriteConfirm", value, vm.Address, connection.Name, Label(vm)),
+                Loc.T("Write.ConfirmTitle"), MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes)
             return false;
 
         // Ligado a um item com escala: o valor digitado está em unidade de engenharia, o equipamento recebe o bruto
@@ -670,14 +680,14 @@ public partial class HmiWindow : Window
         try
         {
             await connection.Driver.WriteAsync(address, raw);
-            _main.AddLog(connection.Name, "WRITE", $"IHM · {Label(vm)}: {vm.Address} ← {raw}{(raw != value ? $" (valor de engenharia {value})" : string.Empty)}: OK");
+            _main.AddLog(connection.Name, "WRITE", Loc.F("Hmi.WriteLog", Label(vm), vm.Address, raw, raw != value ? Loc.F("Hmi.WriteLogEng", value) : string.Empty));
             StatusText.Text = $"{Label(vm)}: {vm.Address} ← {value} ✔";
             return true;
         }
         catch (Exception ex)
         {
-            _main.AddLog(connection.Name, "ERRO", $"IHM · escrita em {vm.Address} falhou: {ex.Message}");
-            StatusText.Text = $"Escrita em {vm.Address} falhou: {ex.Message}";
+            _main.AddLog(connection.Name, "ERRO", Loc.F("Hmi.WriteFailedLog", vm.Address, ex.Message));
+            StatusText.Text = Loc.F("Write.FailedLog", vm.Address, ex.Message);
             return false;
         }
     }
@@ -753,13 +763,13 @@ public partial class HmiWindow : Window
         var text = vm.SetpointText.Trim();
         if (text.Length == 0)
         {
-            StatusText.Text = "Digite o valor do setpoint.";
+            StatusText.Text = Loc.T("Hmi.TypeSetpoint");
             return;
         }
         if (vm.Max > vm.Min && double.TryParse(text, NumberStyles.Float, CultureInfo.CurrentCulture, out var number) &&
             (number < vm.Min || number > vm.Max))
         {
-            StatusText.Text = $"{text} está fora da faixa permitida ({vm.Min} a {vm.Max}). Ajuste a faixa no modo Editar se precisar.";
+            StatusText.Text = Loc.F("Hmi.OutOfRange", text, vm.Min, vm.Max);
             return;
         }
         if (await WriteAsync(vm, text, askConfirm: true, engineering: true)) vm.SetpointText = string.Empty;
@@ -779,23 +789,23 @@ public partial class HmiWindow : Window
         var data = new HmiElementData { Kind = kind };
         (data.Width, data.Height, data.Text) = kind switch
         {
-            HmiKind.Texto => (240d, 40d, "Título da tela"),
-            HmiKind.Lampada => (120d, 130d, "Lâmpada"),
-            HmiKind.Botao => (150d, 60d, "Botão"),
-            HmiKind.Valor => (200d, 110d, "Valor"),
+            HmiKind.Texto => (240d, 40d, Loc.T("Hmi.Default.Title")),
+            HmiKind.Lampada => (120d, 130d, Loc.T("Hmi.Lampada")),
+            HmiKind.Botao => (150d, 60d, Loc.T("Hmi.Botao")),
+            HmiKind.Valor => (200d, 110d, Loc.T("Hmi.Default.Value")),
             HmiKind.Setpoint => (230d, 120d, "Setpoint"),
-            HmiKind.Barra => (260d, 90d, "Nível"),
+            HmiKind.Barra => (260d, 90d, Loc.T("Hmi.Default.Level")),
             HmiKind.Motor => (110d, 130d, "Motor"),
-            HmiKind.Bomba => (110d, 130d, "Bomba"),
-            HmiKind.Valvula => (110d, 130d, "Válvula"),
-            HmiKind.Tanque => (160d, 230d, "Tanque"),
-            HmiKind.Esteira => (280d, 115d, "Esteira"),
+            HmiKind.Bomba => (110d, 130d, Loc.T("Hmi.Bomba")),
+            HmiKind.Valvula => (110d, 130d, Loc.T("Hmi.Valvula")),
+            HmiKind.Tanque => (160d, 230d, Loc.T("Hmi.Tanque")),
+            HmiKind.Esteira => (280d, 115d, Loc.T("Hmi.Esteira")),
             HmiKind.Sinaleiro => (70d, 190d, string.Empty),
             HmiKind.Tubo => (200d, 22d, string.Empty),
-            HmiKind.Estados => (220d, 100d, "Estado"),
-            HmiKind.Medidor => (180d, 170d, "Pressão"),
-            HmiKind.Tendencia => (300d, 170d, "Tendência"),
-            HmiKind.Painel => (320d, 220d, "Área"),
+            HmiKind.Estados => (220d, 100d, Loc.T("Hmi.Default.State")),
+            HmiKind.Medidor => (180d, 170d, Loc.T("Hmi.Default.Pressure")),
+            HmiKind.Tendencia => (300d, 170d, Loc.T("Hmi.Tendencia")),
+            HmiKind.Painel => (320d, 220d, Loc.T("Hmi.Default.Area")),
             _ => (160d, 120d, string.Empty)
         };
 
@@ -874,7 +884,7 @@ public partial class HmiWindow : Window
 
         PropertiesPanel.Visibility = _selected is null ? Visibility.Collapsed : Visibility.Visible;
         MultiSelectPanel.Visibility = _selection.Count > 1 ? Visibility.Visible : Visibility.Collapsed;
-        MultiSelectText.Text = $"{_selection.Count} elementos selecionados";
+        MultiSelectText.Text = Loc.F("Hmi.MultiSelected", _selection.Count);
         NoSelectionText.Visibility = _selection.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
     }
 
@@ -997,10 +1007,10 @@ public partial class HmiWindow : Window
         vm.DataType = item.Address.DataType;
         vm.ByteOrder = item.Address.ByteOrder;
         vm.Length = item.Address.Length;
-        if (vm.Text is "Lâmpada" or "Botão" or "Valor" or "Setpoint" or "Nível" or "Motor" or "Bomba" or "Válvula" or "Tanque"
-            or "Esteira" or "Estado" or "Pressão" or "Tendência")
+        // Texto ainda é o nome padrão (em qualquer idioma): troca pelo nome do item
+        if (Loc.IsTranslationOf(vm.Text, "Hmi.Lampada", "Hmi.Botao", "Hmi.Default.Value", "Hmi.Setpoint", "Hmi.Default.Level", "Hmi.Motor", "Hmi.Bomba", "Hmi.Valvula", "Hmi.Tanque", "Hmi.Esteira", "Hmi.Default.State", "Hmi.Default.Pressure", "Hmi.Tendencia"))
             vm.Text = item.Label;
-        StatusText.Text = $"'{Label(vm)}' ligado ao item '{item.Label}' ({item.ConnectionName} · {item.AddressText}): valor, escala, unidade e alarme vêm do item.";
+        StatusText.Text = Loc.F("Hmi.LinkedToItem", Label(vm), item.Label, item.ConnectionName, item.AddressText);
     }
 
     private void Unlink_Click(object sender, RoutedEventArgs e)
@@ -1013,7 +1023,7 @@ public partial class HmiWindow : Window
             vm.AlarmHighText = item.AlarmHigh?.ToString(CultureInfo.CurrentCulture) ?? string.Empty;
             vm.AlarmLowText = item.AlarmLow?.ToString(CultureInfo.CurrentCulture) ?? string.Empty;
             if (item.HasScaling)
-                StatusText.Text = $"Atenção: o item '{item.Label}' tem escala ({item.ScalingText}); desligado, o elemento passa a mostrar o valor bruto.";
+                StatusText.Text = Loc.F("Hmi.UnlinkScaleWarning", item.Label, item.ScalingText);
         }
         vm.IsLinked = false;
         vm.LinkedItemName = string.Empty;

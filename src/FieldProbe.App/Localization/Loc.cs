@@ -1,3 +1,4 @@
+using FieldProbe.App.Localization;
 using System.ComponentModel;
 using System.Globalization;
 using System.IO;
@@ -61,6 +62,10 @@ public sealed class Loc : INotifyPropertyChanged
         }
         return text;
     }
+
+    /// <summary>O texto é a tradução (em qualquer idioma) de alguma destas chaves?</summary>
+    public static bool IsTranslationOf(string? text, params string[] keys) =>
+        text is not null && keys.Any(key => Retranslate(text, key) != text || T(key) == text);
 
     private static string SettingsPath =>
         Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "FieldProbe", "language.json");

@@ -4,4 +4,539 @@
   <resheader name="version"><value>2.0</value></resheader>
   <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Mc.ReleEspecialEstadoDoSistema" xml:space="preserve">
+    <value>Relé especial (estado do sistema)</value>
+  </data>
+  <data name="Mc.RegistradorEspecialEstadoDoSistema" xml:space="preserve">
+    <value>Registrador especial (estado do sistema)</value>
+  </data>
+  <data name="Mc.ReleEspecialDeLink" xml:space="preserve">
+    <value>Relé especial de link</value>
+  </data>
+  <data name="Mc.RegistradorEspecialDeLink" xml:space="preserve">
+    <value>Registrador especial de link</value>
+  </data>
+  <data name="Mc.ContatoDoTemporizador" xml:space="preserve">
+    <value>Contato do temporizador</value>
+  </data>
+  <data name="Mc.BobinaDoTemporizador" xml:space="preserve">
+    <value>Bobina do temporizador</value>
+  </data>
+  <data name="Mc.ValorAtualDoTemporizador" xml:space="preserve">
+    <value>Valor atual do temporizador</value>
+  </data>
+  <data name="Mc.ContatoDoTemporizadorRetentivo" xml:space="preserve">
+    <value>Contato do temporizador retentivo</value>
+  </data>
+  <data name="Mc.BobinaDoTemporizadorRetentivo" xml:space="preserve">
+    <value>Bobina do temporizador retentivo</value>
+  </data>
+  <data name="Mc.ValorAtualDoTemporizadorRetentivo" xml:space="preserve">
+    <value>Valor atual do temporizador retentivo</value>
+  </data>
+  <data name="Mc.ContatoDoContador" xml:space="preserve">
+    <value>Contato do contador</value>
+  </data>
+  <data name="Mc.BobinaDoContador" xml:space="preserve">
+    <value>Bobina do contador</value>
+  </data>
+  <data name="Mc.ValorAtualDoContador" xml:space="preserve">
+    <value>Valor atual do contador</value>
+  </data>
+  <data name="Mc.Entrada" xml:space="preserve">
+    <value>Entrada</value>
+  </data>
+  <data name="Mc.Saida" xml:space="preserve">
+    <value>Saída</value>
+  </data>
+  <data name="Mc.ReleInterno" xml:space="preserve">
+    <value>Relé interno</value>
+  </data>
+  <data name="Mc.ReleDeTravaLatch" xml:space="preserve">
+    <value>Relé de trava (latch)</value>
+  </data>
+  <data name="Mc.Anunciador" xml:space="preserve">
+    <value>Anunciador</value>
+  </data>
+  <data name="Mc.ReleDeBorda" xml:space="preserve">
+    <value>Relé de borda</value>
+  </data>
+  <data name="Mc.ReleDeLink" xml:space="preserve">
+    <value>Relé de link</value>
+  </data>
+  <data name="Mc.RegistradorDeDados" xml:space="preserve">
+    <value>Registrador de dados</value>
+  </data>
+  <data name="Mc.RegistradorDeLink" xml:space="preserve">
+    <value>Registrador de link</value>
+  </data>
+  <data name="Mc.RegistradorDeArquivo" xml:space="preserve">
+    <value>Registrador de arquivo</value>
+  </data>
+  <data name="Mc.RegistradorDeIndice" xml:space="preserve">
+    <value>Registrador de índice</value>
+  </data>
+  <data name="Mc.EnderecoVazio" xml:space="preserve">
+    <value>Endereço vazio.</value>
+  </data>
+  <data name="Mc.BitInvalidoEmUseDe" xml:space="preserve">
+    <value>Bit inválido em '{0}': use de 0 a F (ex.: D100.5, D100.F).</value>
+  </data>
+  <data name="Mc.NumeroForaDaFaixaEm" xml:space="preserve">
+    <value>Número fora da faixa em '{0}'.</value>
+  </data>
+  <data name="Mc.JaEUmDispositivoDe" xml:space="preserve">
+    <value>'{0}' já é um dispositivo de bit: use {1}{2} sem o '.{3:X}'.</value>
+  </data>
+  <data name="Mc.EnderecoMitsubishiInvalidoExemplosD100" xml:space="preserve">
+    <value>Endereço Mitsubishi inválido: '{0}'. Exemplos: D100, M10, X1F, Y20, W1A, R200, TN0, CN0, SM400, SD203, D100.5</value>
+  </data>
+  <data name="Mc.NoIQFXE" xml:space="preserve">
+    <value> (no iQ-F, X e Y são octais: X0 a X7, X10...).</value>
+  </data>
+  <data name="Mc.TimeoutAoConectarEmConfira" xml:space="preserve">
+    <value>Timeout ao conectar em {0}:{1}. Confira IP, rota e se a porta do MC Protocol está aberta na CPU.</value>
+  </data>
+  <data name="Mc.ConexaoRecusadaEmOCLP" xml:space="preserve">
+    <value>Conexão recusada em {0}:{1}: o CLP respondeu, mas a porta não está aberta para MC Protocol. </value>
+  </data>
+  <data name="Mc.NoGXWorksAdicioneNas" xml:space="preserve">
+    <value>No GX Works, adicione nas configurações Ethernet da CPU uma conexão 'MC Protocol' (iQ-F: 'SLMP'), TCP, código Binário, nesta porta.</value>
+  </data>
+  <data name="Mc.De1APalavrasPor" xml:space="preserve">
+    <value>De 1 a {0} palavras por leitura.</value>
+  </data>
+  <data name="Mc.LeituraPalavraS" xml:space="preserve">
+    <value>Leitura {0}, {1} palavra(s)</value>
+  </data>
+  <data name="Mc.RespostaCurtaEsperavaBytesVieram" xml:space="preserve">
+    <value>Resposta curta: esperava {0} bytes, vieram {1}.</value>
+  </data>
+  <data name="Mc.De1ABitsPor" xml:space="preserve">
+    <value>De 1 a {0} bits por leitura.</value>
+  </data>
+  <data name="Mc.LeituraBitS" xml:space="preserve">
+    <value>Leitura {0}, {1} bit(s)</value>
+  </data>
+  <data name="Mc.DadosDePalavraPrecisamTer" xml:space="preserve">
+    <value>Dados de palavra precisam ter tamanho par.</value>
+  </data>
+  <data name="Mc.EscritaPalavraS" xml:space="preserve">
+    <value>Escrita {0}, {1} palavra(s)</value>
+  </data>
+  <data name="Mc.Escrita" xml:space="preserve">
+    <value>Escrita {0} ← {1}</value>
+  </data>
+  <data name="Mc.LeituraDoModeloDaCPU" xml:space="preserve">
+    <value>Leitura do modelo da CPU</value>
+  </data>
+  <data name="Mc.RespostaDoModeloDaCPU" xml:space="preserve">
+    <value>Resposta do modelo da CPU incompleta.</value>
+  </data>
+  <data name="Mc.NaoConectado" xml:space="preserve">
+    <value>Não conectado.</value>
+  </data>
+  <data name="Mc.RespostaNaoEMC3E" xml:space="preserve">
+    <value>Resposta não é MC 3E binário (começa com {0:X2} {1:X2}). </value>
+  </data>
+  <data name="Mc.ConfiraSeAPortaEsta" xml:space="preserve">
+    <value>Confira se a porta está em MC Protocol com código Binário (não ASCII) e se não é a porta do GX Works.</value>
+  </data>
+  <data name="Mc.ComprimentoInvalidoNaResposta" xml:space="preserve">
+    <value>Comprimento inválido na resposta: {0}.</value>
+  </data>
+  <data name="Mc.RespostaOKByteSDe" xml:space="preserve">
+    <value>Resposta OK · {0} byte(s) de dados</value>
+  </data>
+  <data name="Mc.SemRespostaDoCLPEm" xml:space="preserve">
+    <value>Sem resposta do CLP em {0} ms. Confira se a porta está em MC Protocol (Binário) e a série da CPU.</value>
+  </data>
+  <data name="Mc.ConexaoPerdida" xml:space="preserve">
+    <value>Conexão perdida: {0}</value>
+  </data>
+  <data name="Mc.OCLPRecusouOPedido" xml:space="preserve">
+    <value>O CLP recusou o pedido ({0}): código 0x{1:X4} · {2}</value>
+  </data>
+  <data name="Mc.SemErro" xml:space="preserve">
+    <value>sem erro</value>
+  </data>
+  <data name="Mc.EscritaComACPUEm" xml:space="preserve">
+    <value>escrita com a CPU em RUN não permitida: no GX Works habilite a escrita em RUN nas configurações Ethernet da CPU</value>
+  </data>
+  <data name="Mc.OCLPEstaConfiguradoPara" xml:space="preserve">
+    <value>o CLP está configurado para código ASCII: mude o 'Communication Data Code' da porta para Binário</value>
+  </data>
+  <data name="Mc.QuantidadeDePontosForaDo" xml:space="preserve">
+    <value>quantidade de pontos fora do limite permitido por pedido</value>
+  </data>
+  <data name="Mc.EnderecoAlemDoFimDo" xml:space="preserve">
+    <value>endereço além do fim do dispositivo (o CLP tem menos pontos desse tipo do que o pedido)</value>
+  </data>
+  <data name="Mc.TamanhoDosDadosNaoConfere" xml:space="preserve">
+    <value>tamanho dos dados não confere com o pedido</value>
+  </data>
+  <data name="Mc.ComandoNaoSuportadoPorEsta" xml:space="preserve">
+    <value>comando não suportado por esta CPU ou módulo (confira a série escolhida na conexão)</value>
+  </data>
+  <data name="Mc.EsteDispositivoNaoPodeSer" xml:space="preserve">
+    <value>este dispositivo não pode ser lido ou escrito por MC Protocol</value>
+  </data>
+  <data name="Mc.PedidoComConteudoInvalidoPor" xml:space="preserve">
+    <value>pedido com conteúdo inválido (por exemplo, acesso em bit a um dispositivo de palavra)</value>
+  </data>
+  <data name="Mc.OPedidoNaoPodeSer" xml:space="preserve">
+    <value>o pedido não pode ser executado nesta CPU</value>
+  </data>
+  <data name="Mc.PedidoComConteudoInvalidoEspecificacao" xml:space="preserve">
+    <value>pedido com conteúdo inválido (especificação de bit)</value>
+  </data>
+  <data name="Mc.TamanhoDoPedidoNaoConfere" xml:space="preserve">
+    <value>tamanho do pedido não confere com o número de pontos</value>
+  </data>
+  <data name="Mc.ACPUNaoConsegueTratar" xml:space="preserve">
+    <value>a CPU não consegue tratar os dados pedidos</value>
+  </data>
+  <data name="Mc.PortaProtegidaPorSenhaRemota" xml:space="preserve">
+    <value>porta protegida por senha remota (remote password): desbloqueie no GX Works ou use outra porta</value>
+  </data>
+  <data name="Mc.DispositivoForaDaFaixaConfigurada" xml:space="preserve">
+    <value>dispositivo fora da faixa configurada nos parâmetros da CPU</value>
+  </data>
+  <data name="Mc.ErroNoModuloOuNa" xml:space="preserve">
+    <value>erro no módulo ou na CPU de destino (confira rede/estação)</value>
+  </data>
+  <data name="Mc.ConsulteATabelaDeCodigos" xml:space="preserve">
+    <value>consulte a tabela de códigos de erro do manual do MC Protocol (SLMP) da sua CPU</value>
+  </data>
+  <data name="Mc.MC3ECabecalhoPedido" xml:space="preserve">
+    <value>MC 3E · cabeçalho (pedido)</value>
+  </data>
+  <data name="Mc.MC3ECabecalhoResposta" xml:space="preserve">
+    <value>MC 3E · cabeçalho (resposta)</value>
+  </data>
+  <data name="Mc.Subcabecalho" xml:space="preserve">
+    <value>Subcabeçalho</value>
+  </data>
+  <data name="Mc.PedidoDoFrame3EBinario" xml:space="preserve">
+    <value>pedido do frame 3E binário</value>
+  </data>
+  <data name="Mc.RespostaDoFrame3EBinario" xml:space="preserve">
+    <value>resposta do frame 3E binário</value>
+  </data>
+  <data name="Mc.NoDaRede" xml:space="preserve">
+    <value>Nº da rede</value>
+  </data>
+  <data name="Mc.0APropriaCPUOutro" xml:space="preserve">
+    <value>0 = a própria CPU (outro valor: estação em outra rede)</value>
+  </data>
+  <data name="Mc.0xFFACPUConectada" xml:space="preserve">
+    <value>0xFF = a CPU conectada</value>
+  </data>
+  <data name="Mc.ModuloDeDestino" xml:space="preserve">
+    <value>Módulo de destino</value>
+  </data>
+  <data name="Mc.0x03FFCPUDeControle" xml:space="preserve">
+    <value>0x03FF = CPU de controle</value>
+  </data>
+  <data name="Mc.EstacaoDoModulo" xml:space="preserve">
+    <value>Estação do módulo</value>
+  </data>
+  <data name="Mc.0SemMultidrop" xml:space="preserve">
+    <value>0 = sem multidrop</value>
+  </data>
+  <data name="Mc.Comprimento" xml:space="preserve">
+    <value>Comprimento</value>
+  </data>
+  <data name="Mc.DoTimerAteOFim" xml:space="preserve">
+    <value>do timer até o fim do pedido</value>
+  </data>
+  <data name="Mc.DoCodigoDeTerminoAte" xml:space="preserve">
+    <value>do código de término até o fim</value>
+  </data>
+  <data name="Mc.OCampoComprimentoDizBytes" xml:space="preserve">
+    <value>O campo Comprimento diz {0} bytes, mas o pacote tem {1} depois dele.</value>
+  </data>
+  <data name="Mc.LeituraEmLoteBatchRead" xml:space="preserve">
+    <value>Leitura em lote (Batch Read)</value>
+  </data>
+  <data name="Mc.EscritaEmLoteBatchWrite" xml:space="preserve">
+    <value>Escrita em lote (Batch Write)</value>
+  </data>
+  <data name="Mc.LeituraAleatoriaRandomRead" xml:space="preserve">
+    <value>Leitura aleatória (Random Read)</value>
+  </data>
+  <data name="Mc.EscritaAleatoriaRandomWrite" xml:space="preserve">
+    <value>Escrita aleatória (Random Write)</value>
+  </data>
+  <data name="Mc.TesteDeLoopback" xml:space="preserve">
+    <value>Teste de loopback</value>
+  </data>
+  <data name="Mc.ComandoDesconhecido" xml:space="preserve">
+    <value>comando desconhecido</value>
+  </data>
+  <data name="Mc.TimerDeMonitoracao" xml:space="preserve">
+    <value>Timer de monitoração</value>
+  </data>
+  <data name="Mc.QuantoTempoACPUEspera" xml:space="preserve">
+    <value>quanto tempo a CPU espera para responder</value>
+  </data>
+  <data name="Mc.MCComando" xml:space="preserve">
+    <value>MC · comando</value>
+  </data>
+  <data name="Mc.Comando" xml:space="preserve">
+    <value>Comando</value>
+  </data>
+  <data name="Mc.Subcomando" xml:space="preserve">
+    <value>Subcomando</value>
+  </data>
+  <data name="Mc.0x0000EmPalavrasDe16" xml:space="preserve">
+    <value>0x0000 (em palavras de 16 bits)</value>
+  </data>
+  <data name="Mc.0x0001EmBits" xml:space="preserve">
+    <value>0x0001 (em bits)</value>
+  </data>
+  <data name="Mc.MCDispositivo" xml:space="preserve">
+    <value>MC · dispositivo</value>
+  </data>
+  <data name="Mc.Dispositivo0x" xml:space="preserve">
+    <value>dispositivo 0x{0:X2}</value>
+  </data>
+  <data name="Mc.NoDoDispositivo" xml:space="preserve">
+    <value>Nº do dispositivo</value>
+  </data>
+  <data name="Mc.CodigoDoDispositivo" xml:space="preserve">
+    <value>Código do dispositivo</value>
+  </data>
+  <data name="Mc.QuantidadeDePontos" xml:space="preserve">
+    <value>Quantidade de pontos</value>
+  </data>
+  <data name="Mc.PalavraS" xml:space="preserve">
+    <value>{0} palavra(s)</value>
+  </data>
+  <data name="Mc.Pedido" xml:space="preserve">
+    <value>Pedido · {0} {1}, {2} {3}</value>
+  </data>
+  <data name="Mc.MCDadosEscritos" xml:space="preserve">
+    <value>MC · dados escritos</value>
+  </data>
+  <data name="Mc.Pedido2" xml:space="preserve">
+    <value>Pedido · {0}</value>
+  </data>
+  <data name="Mc.MCResultado" xml:space="preserve">
+    <value>MC · resultado</value>
+  </data>
+  <data name="Mc.CodigoDeTermino" xml:space="preserve">
+    <value>Código de término</value>
+  </data>
+  <data name="Mc.OCLPRecusouOPedido2" xml:space="preserve">
+    <value>O CLP recusou o pedido: 0x{0:X4} · {1}</value>
+  </data>
+  <data name="Mc.RespostaERRO0x" xml:space="preserve">
+    <value>Resposta · ERRO 0x{0:X4}</value>
+  </data>
+  <data name="Mc.MCInformacaoDoErro" xml:space="preserve">
+    <value>MC · informação do erro</value>
+  </data>
+  <data name="Mc.ComandoQueFalhou" xml:space="preserve">
+    <value>Comando que falhou</value>
+  </data>
+  <data name="Mc.RespostaOKEscritaConfirmada" xml:space="preserve">
+    <value>Resposta · OK (escrita confirmada)</value>
+  </data>
+  <data name="Mc.RespostaOKByteSDe2" xml:space="preserve">
+    <value>Resposta · OK, {0} byte(s) de dados</value>
+  </data>
+  <data name="Mc.MCDadosLidos" xml:space="preserve">
+    <value>MC · dados lidos</value>
+  </data>
+  <data name="Mc.ModeloDaCPU" xml:space="preserve">
+    <value>Modelo da CPU</value>
+  </data>
+  <data name="Mc.CodigoDoModelo" xml:space="preserve">
+    <value>Código do modelo</value>
+  </data>
+  <data name="Mc.Dados" xml:space="preserve">
+    <value>Dados</value>
+  </data>
+  <data name="Mc.LeituraEmBitsCadaByte" xml:space="preserve">
+    <value>leitura em bits: cada byte traz 2 pontos (4 bits altos = 1º ponto)</value>
+  </data>
+  <data name="Mc.PalavrasLittleEndian" xml:space="preserve">
+    <value>palavras little-endian</value>
+  </data>
+  <data name="Mc.Palavra" xml:space="preserve">
+    <value>Palavra {0}</value>
+  </data>
+  <data name="Mc.PalavrasDe16BitsLittle" xml:space="preserve">
+    <value>palavras de 16 bits, little-endian; 32 bits = palavra baixa primeiro</value>
+  </data>
+  <data name="Mc.Pontos" xml:space="preserve">
+    <value>Pontos {0}–{1}</value>
+  </data>
+  <data name="Mc.4BitsAltos1oPonto" xml:space="preserve">
+    <value>4 bits altos = 1º ponto, 4 bits baixos = 2º</value>
+  </data>
+  <data name="Mc.Escrita2" xml:space="preserve">
+    <value>Escrita</value>
+  </data>
+  <data name="Mc.Leitura" xml:space="preserve">
+    <value>Leitura</value>
+  </data>
+  <data name="Mc.PalavraS2" xml:space="preserve">
+    <value>palavra(s)</value>
+  </data>
+  <data name="Mc.OCLPNaoInformaOs" xml:space="preserve">
+    <value>
+O CLP não informa os nomes das variáveis: clique em + para adicionar com o endereço e o tipo do projeto do GX Works.</value>
+  </data>
+  <data name="Mc.RegistradoresDeDadosD" xml:space="preserve">
+    <value>Registradores de dados (D)</value>
+  </data>
+  <data name="Mc.PalavrasDe16BitsD0" xml:space="preserve">
+    <value>Palavras de 16 bits (D0, D100...). Int32/Real ocupam 2 registradores (D100 e D101), Float64 ocupa 4. Bit de um registrador: D100.5. Também aceita Z (índice).</value>
+  </data>
+  <data name="Mc.RelesInternosM" xml:space="preserve">
+    <value>Relés internos (M)</value>
+  </data>
+  <data name="Mc.BitsInternosDoProgramaM0" xml:space="preserve">
+    <value>Bits internos do programa (M0, M100...). Também aceita L (latch), F (anunciador) e V.</value>
+  </data>
+  <data name="Mc.EntradasX" xml:space="preserve">
+    <value>Entradas (X)</value>
+  </data>
+  <data name="Mc.EntradasFisicasNoIQF" xml:space="preserve">
+    <value>Entradas físicas. No iQ-F (FX5) a numeração é octal: X0 a X7, X10 a X17...</value>
+  </data>
+  <data name="Mc.EntradasFisicasNumeracaoHexadecimalX0" xml:space="preserve">
+    <value>Entradas físicas, numeração hexadecimal (X0 a XF, X10...). Escrever em X não adianta: o CLP sobrescreve a cada ciclo.</value>
+  </data>
+  <data name="Mc.SaidasY" xml:space="preserve">
+    <value>Saídas (Y)</value>
+  </data>
+  <data name="Mc.SaidasFisicasNoIQF" xml:space="preserve">
+    <value>Saídas físicas. No iQ-F (FX5) a numeração é octal: Y0 a Y7, Y10 a Y17...</value>
+  </data>
+  <data name="Mc.SaidasFisicasNumeracaoHexadecimalY0" xml:space="preserve">
+    <value>Saídas físicas, numeração hexadecimal (Y0 a YF, Y10...). Se o programa também escreve na saída, o CLP sobrescreve a cada ciclo.</value>
+  </data>
+  <data name="Mc.RegistradoresDeLinkW" xml:space="preserve">
+    <value>Registradores de link (W)</value>
+  </data>
+  <data name="Mc.PalavrasDeLinkCCLink" xml:space="preserve">
+    <value>Palavras de link (CC-Link IE etc.), numeração hexadecimal (W0, W1A...). Também aceita SW.</value>
+  </data>
+  <data name="Mc.RelesDeLinkB" xml:space="preserve">
+    <value>Relés de link (B)</value>
+  </data>
+  <data name="Mc.BitsDeLinkNumeracaoHexadecimal" xml:space="preserve">
+    <value>Bits de link, numeração hexadecimal (B0, B1F...). Também aceita SB.</value>
+  </data>
+  <data name="Mc.RegistradoresDeArquivoR" xml:space="preserve">
+    <value>Registradores de arquivo (R)</value>
+  </data>
+  <data name="Mc.PalavrasDe16BitsNa" xml:space="preserve">
+    <value>Palavras de 16 bits na memória de arquivo (R0, R100...).</value>
+  </data>
+  <data name="Mc.TemporizadoresT" xml:space="preserve">
+    <value>Temporizadores (T)</value>
+  </data>
+  <data name="Mc.TNValorAtualPalavraTS" xml:space="preserve">
+    <value>TN = valor atual (palavra), TS = contato, TC = bobina. Retentivos: SN, SS, SC.</value>
+  </data>
+  <data name="Mc.ContadoresC" xml:space="preserve">
+    <value>Contadores (C)</value>
+  </data>
+  <data name="Mc.CNValorAtualPalavraCS" xml:space="preserve">
+    <value>CN = valor atual (palavra), CS = contato, CC = bobina.</value>
+  </data>
+  <data name="Mc.RelesEspeciaisSM" xml:space="preserve">
+    <value>Relés especiais (SM)</value>
+  </data>
+  <data name="Mc.BitsDoSistemaExSM400" xml:space="preserve">
+    <value>Bits do sistema. Ex.: SM400 = sempre ligado em RUN, SM412 = pulso de 1 s.</value>
+  </data>
+  <data name="Mc.RegistradoresEspeciaisSD" xml:space="preserve">
+    <value>Registradores especiais (SD)</value>
+  </data>
+  <data name="Mc.PalavrasDoSistemaExSD203" xml:space="preserve">
+    <value>Palavras do sistema. Ex.: SD203 = estado da CPU (0 = RUN, 2 = STOP), SD0 = código do último erro.</value>
+  </data>
+  <data name="Mc.CPUEmSTOPOPrograma" xml:space="preserve">
+    <value>CPU em STOP: o programa não está rodando (valores congelados)</value>
+  </data>
+  <data name="Mc.CPUEmPAUSEProgramaPausado" xml:space="preserve">
+    <value>CPU em PAUSE: programa pausado</value>
+  </data>
+  <data name="Mc.Desconhecido" xml:space="preserve">
+    <value>desconhecido ({0})</value>
+  </data>
+  <data name="Mc.Conexao" xml:space="preserve">
+    <value>Conexão</value>
+  </data>
+  <data name="Mc.Sessao" xml:space="preserve">
+    <value>Sessão</value>
+  </data>
+  <data name="Mc.ConectadoMCProtocolFrame3E" xml:space="preserve">
+    <value>Conectado · MC Protocol frame 3E binário</value>
+  </data>
+  <data name="Mc.ModeloCodigo0x" xml:space="preserve">
+    <value>Modelo: {0} (código 0x{1:X4})</value>
+  </data>
+  <data name="Mc.ACPUNaoInformouO" xml:space="preserve">
+    <value>A CPU não informou o modelo ({0}).</value>
+  </data>
+  <data name="Mc.ModeloIndisponivel" xml:space="preserve">
+    <value>Modelo indisponível: {0}</value>
+  </data>
+  <data name="Mc.EstadoDaCPU" xml:space="preserve">
+    <value>Estado da CPU</value>
+  </data>
+  <data name="Mc.ModoDeOperacaoSD203" xml:space="preserve">
+    <value>Modo de operação (SD203): {0}</value>
+  </data>
+  <data name="Mc.ErroDaCPU" xml:space="preserve">
+    <value>Erro da CPU</value>
+  </data>
+  <data name="Mc.SD00NenhumErroRegistrado" xml:space="preserve">
+    <value>SD0 = 0: nenhum erro registrado.</value>
+  </data>
+  <data name="Mc.SD00xCodigoDoUltimo" xml:space="preserve">
+    <value>SD0 = {0} (0x{1:X4}): código do último erro. Veja o diagnóstico da CPU no GX Works.</value>
+  </data>
+  <data name="Mc.NaoFoiPossivelLerSD203" xml:space="preserve">
+    <value>Não foi possível ler SD203/SD0: {0}</value>
+  </data>
+  <data name="Mc.Seguranca" xml:space="preserve">
+    <value>Segurança</value>
+  </data>
+  <data name="Mc.MCProtocolNaoTemAutenticacao" xml:space="preserve">
+    <value>MC Protocol não tem autenticação nem criptografia: qualquer PC da rede que alcance esta porta lê e escreve na CPU. </value>
+  </data>
+  <data name="Mc.RestrinjaOAcessoPorFirewall" xml:space="preserve">
+    <value>Restrinja o acesso por firewall/VLAN e, se possível, use a senha remota (remote password) da porta ou deixe a escrita em RUN desabilitada.</value>
+  </data>
+  <data name="Mc.Estatisticas" xml:space="preserve">
+    <value>Estatísticas</value>
+  </data>
+  <data name="Mc.MitsubishiMELSECQLIQ" xml:space="preserve">
+    <value>Mitsubishi MELSEC (Q, L, iQ-R, iQ-F/FX5) por MC Protocol / SLMP, frame 3E binário.</value>
+  </data>
+  <data name="Mc.D100Int16D200TipoFloat32" xml:space="preserve">
+    <value>D100 (Int16), D200 + tipo Float32 (usa D200 e D201), M10, X1F, Y20 (iQ-F: octal), W1A, R0, TN0, CN0, SM400, SD203, D100.5 (bit de palavra)</value>
+  </data>
+  <data name="Mc.SerieDaCPU" xml:space="preserve">
+    <value>Série da CPU</value>
+  </data>
+  <data name="Mc.MudaANumeracaoDeX" xml:space="preserve">
+    <value>Muda a numeração de X/Y: hexadecimal no Q/L/iQ-R, octal no iQ-F (FX5).</value>
+  </data>
+  <data name="Mc.0APropriaCPUSo" xml:space="preserve">
+    <value>0 = a própria CPU. Só muda para acessar outra estação pela rede (CC-Link IE).</value>
+  </data>
+  <data name="Mc.2550xFFACPUConectada" xml:space="preserve">
+    <value>255 (0xFF) = a CPU conectada.</value>
+  </data>
+  <data name="Mc.ReconexaoAutomatica" xml:space="preserve">
+    <value>Reconexão automática</value>
+  </data>
 </root>

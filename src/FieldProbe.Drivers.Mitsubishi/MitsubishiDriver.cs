@@ -88,7 +88,7 @@ public sealed class MitsubishiDriver : DriverBase, IDiagnosticsProvider, IFrameD
             {
                 CustomFolder = key,
                 AddressHint = hint,
-                Description = description + "\nO CLP não informa os nomes das variáveis: clique em + para adicionar com o endereço e o tipo do projeto do GX Works."
+                Description = description + R.T("Mc.OCLPNaoInformaOs")
             };
             CustomTags.AddTo(folder, custom);
             return folder;
@@ -96,21 +96,21 @@ public sealed class MitsubishiDriver : DriverBase, IDiagnosticsProvider, IFrameD
 
         IReadOnlyList<TagNode> roots = new[]
         {
-            Folder("Registradores de dados (D)", "D", "D0", "Palavras de 16 bits (D0, D100...). Int32/Real ocupam 2 registradores (D100 e D101), Float64 ocupa 4. Bit de um registrador: D100.5. Também aceita Z (índice)."),
-            Folder("Relés internos (M)", "M", "M0", "Bits internos do programa (M0, M100...). Também aceita L (latch), F (anunciador) e V."),
-            Folder("Entradas (X)", "X", "X0", octal
-                ? "Entradas físicas. No iQ-F (FX5) a numeração é octal: X0 a X7, X10 a X17..."
-                : "Entradas físicas, numeração hexadecimal (X0 a XF, X10...). Escrever em X não adianta: o CLP sobrescreve a cada ciclo."),
-            Folder("Saídas (Y)", "Y", "Y0", octal
-                ? "Saídas físicas. No iQ-F (FX5) a numeração é octal: Y0 a Y7, Y10 a Y17..."
-                : "Saídas físicas, numeração hexadecimal (Y0 a YF, Y10...). Se o programa também escreve na saída, o CLP sobrescreve a cada ciclo."),
-            Folder("Registradores de link (W)", "W", "W0", "Palavras de link (CC-Link IE etc.), numeração hexadecimal (W0, W1A...). Também aceita SW."),
-            Folder("Relés de link (B)", "B", "B0", "Bits de link, numeração hexadecimal (B0, B1F...). Também aceita SB."),
-            Folder("Registradores de arquivo (R)", "R", "R0", "Palavras de 16 bits na memória de arquivo (R0, R100...)."),
-            Folder("Temporizadores (T)", "T", "TN0", "TN = valor atual (palavra), TS = contato, TC = bobina. Retentivos: SN, SS, SC."),
-            Folder("Contadores (C)", "C", "CN0", "CN = valor atual (palavra), CS = contato, CC = bobina."),
-            Folder("Relés especiais (SM)", "SM", "SM400", "Bits do sistema. Ex.: SM400 = sempre ligado em RUN, SM412 = pulso de 1 s."),
-            Folder("Registradores especiais (SD)", "SD", "SD203", "Palavras do sistema. Ex.: SD203 = estado da CPU (0 = RUN, 2 = STOP), SD0 = código do último erro.")
+            Folder(R.T("Mc.RegistradoresDeDadosD"), "D", "D0", R.T("Mc.PalavrasDe16BitsD0")),
+            Folder(R.T("Mc.RelesInternosM"), "M", "M0", R.T("Mc.BitsInternosDoProgramaM0")),
+            Folder(R.T("Mc.EntradasX"), "X", "X0", octal
+                ? R.T("Mc.EntradasFisicasNoIQF")
+                : R.T("Mc.EntradasFisicasNumeracaoHexadecimalX0")),
+            Folder(R.T("Mc.SaidasY"), "Y", "Y0", octal
+                ? R.T("Mc.SaidasFisicasNoIQF")
+                : R.T("Mc.SaidasFisicasNumeracaoHexadecimalY0")),
+            Folder(R.T("Mc.RegistradoresDeLinkW"), "W", "W0", R.T("Mc.PalavrasDeLinkCCLink")),
+            Folder(R.T("Mc.RelesDeLinkB"), "B", "B0", R.T("Mc.BitsDeLinkNumeracaoHexadecimal")),
+            Folder(R.T("Mc.RegistradoresDeArquivoR"), "R", "R0", R.T("Mc.PalavrasDe16BitsNa")),
+            Folder(R.T("Mc.TemporizadoresT"), "T", "TN0", R.T("Mc.TNValorAtualPalavraTS")),
+            Folder(R.T("Mc.ContadoresC"), "C", "CN0", R.T("Mc.CNValorAtualPalavraCS")),
+            Folder(R.T("Mc.RelesEspeciaisSM"), "SM", "SM400", R.T("Mc.BitsDoSistemaExSM400")),
+            Folder(R.T("Mc.RegistradoresEspeciaisSD"), "SD", "SD203", R.T("Mc.PalavrasDoSistemaExSD203"))
         };
         return Task.FromResult(roots);
     }
@@ -136,7 +136,7 @@ public sealed class MitsubishiDriver : DriverBase, IDiagnosticsProvider, IFrameD
 
     protected override async Task<object?> ReadCoreAsync(TagAddress address, CancellationToken ct)
     {
-        var client = _client ?? throw new InvalidOperationException("Não conectado.");
+        var client = _client ?? throw new InvalidOperationException(R.T("Mc.NaoConectado"));
         var a = ParseAddress(address.Address);
         var type = Resolve(a, address.DataType);
 
@@ -155,7 +155,7 @@ public sealed class MitsubishiDriver : DriverBase, IDiagnosticsProvider, IFrameD
 
     protected override async Task WriteCoreAsync(TagAddress address, object value, CancellationToken ct)
     {
-        var client = _client ?? throw new InvalidOperationException("Não conectado.");
+        var client = _client ?? throw new InvalidOperationException(R.T("Mc.NaoConectado"));
         var a = ParseAddress(address.Address);
         var type = Resolve(a, address.DataType);
 
@@ -234,8 +234,8 @@ public sealed class MitsubishiDriver : DriverBase, IDiagnosticsProvider, IFrameD
             var data = await client.ReadWordsAsync(Device("SD"), StatusRegister, 1, ct).ConfigureAwait(false);
             return (data[0] & 0x0F) switch
             {
-                2 => "CPU em STOP: o programa não está rodando (valores congelados)",
-                3 => "CPU em PAUSE: programa pausado",
+                2 => R.T("Mc.CPUEmSTOPOPrograma"),
+                3 => R.T("Mc.CPUEmPAUSEProgramaPausado"),
                 _ => null
             };
         }
@@ -252,30 +252,30 @@ public sealed class MitsubishiDriver : DriverBase, IDiagnosticsProvider, IFrameD
         1 => "STEP-RUN",
         2 => "STOP",
         3 => "PAUSE",
-        _ => $"desconhecido ({state})"
+        _ => R.F("Mc.Desconhecido", state)
     };
 
     public async Task<IReadOnlyList<DiagnosticItem>> RunDiagnosticsAsync(CancellationToken ct = default)
     {
         var items = new List<DiagnosticItem>();
-        if (Settings is { } s) items.Add(new("Conexão", Endpoint(s)));
+        if (Settings is { } s) items.Add(new(R.T("Mc.Conexao"), Endpoint(s)));
 
         await EnsureConnectedAsync(ct).ConfigureAwait(false);
         var client = _client!;
-        items.Add(new("Sessão", "Conectado · MC Protocol frame 3E binário", DiagnosticSeverity.Ok));
+        items.Add(new(R.T("Mc.Sessao"), R.T("Mc.ConectadoMCProtocolFrame3E"), DiagnosticSeverity.Ok));
 
         try
         {
             var (model, code) = await client.ReadCpuModelAsync(ct).ConfigureAwait(false);
-            items.Add(new("CPU", $"Modelo: {model} (código 0x{code:X4})", DiagnosticSeverity.Ok));
+            items.Add(new("CPU", R.F("Mc.ModeloCodigo0x", model, code), DiagnosticSeverity.Ok));
         }
         catch (McException ex)
         {
-            items.Add(new("CPU", $"A CPU não informou o modelo ({McException.Describe(ex.EndCode)})."));
+            items.Add(new("CPU", R.F("Mc.ACPUNaoInformouO", McException.Describe(ex.EndCode))));
         }
         catch (Exception ex) when (ex is not OperationCanceledException)
         {
-            items.Add(new("CPU", $"Modelo indisponível: {ex.Message}"));
+            items.Add(new("CPU", R.F("Mc.ModeloIndisponivel", ex.Message)));
         }
 
         try
@@ -283,24 +283,24 @@ public sealed class MitsubishiDriver : DriverBase, IDiagnosticsProvider, IFrameD
             var data = await client.ReadWordsAsync(Device("SD"), StatusRegister, 1, ct).ConfigureAwait(false);
             var state = data[0] & 0x0F;
             var severity = state switch { 0 => DiagnosticSeverity.Ok, 2 => DiagnosticSeverity.Critical, _ => DiagnosticSeverity.Warning };
-            items.Add(new("Estado da CPU", $"Modo de operação (SD203): {DescribeState(state)}", severity));
+            items.Add(new(R.T("Mc.EstadoDaCPU"), R.F("Mc.ModoDeOperacaoSD203", DescribeState(state)), severity));
 
             var error = await client.ReadWordsAsync(Device("SD"), 0, 1, ct).ConfigureAwait(false);
             var errorCode = error[0] | (error[1] << 8);
             items.Add(errorCode == 0
-                ? new DiagnosticItem("Erro da CPU", "SD0 = 0: nenhum erro registrado.", DiagnosticSeverity.Ok)
-                : new DiagnosticItem("Erro da CPU", $"SD0 = {errorCode} (0x{errorCode:X4}): código do último erro. Veja o diagnóstico da CPU no GX Works.", DiagnosticSeverity.Warning));
+                ? new DiagnosticItem(R.T("Mc.ErroDaCPU"), R.T("Mc.SD00NenhumErroRegistrado"), DiagnosticSeverity.Ok)
+                : new DiagnosticItem(R.T("Mc.ErroDaCPU"), R.F("Mc.SD00xCodigoDoUltimo", errorCode, errorCode), DiagnosticSeverity.Warning));
         }
         catch (McException ex)
         {
-            items.Add(new("Estado da CPU", $"Não foi possível ler SD203/SD0: {McException.Describe(ex.EndCode)}"));
+            items.Add(new(R.T("Mc.EstadoDaCPU"), R.F("Mc.NaoFoiPossivelLerSD203", McException.Describe(ex.EndCode))));
         }
 
-        items.Add(new("Segurança",
-            "MC Protocol não tem autenticação nem criptografia: qualquer PC da rede que alcance esta porta lê e escreve na CPU. " +
-            "Restrinja o acesso por firewall/VLAN e, se possível, use a senha remota (remote password) da porta ou deixe a escrita em RUN desabilitada.",
+        items.Add(new(R.T("Mc.Seguranca"),
+            R.T("Mc.MCProtocolNaoTemAutenticacao") +
+            R.T("Mc.RestrinjaOAcessoPorFirewall"),
             DiagnosticSeverity.Warning));
-        items.Add(new("Estatísticas", Statistics.Snapshot().ToString()));
+        items.Add(new(R.T("Mc.Estatisticas"), Statistics.Snapshot().ToString()));
         return items;
     }
 }
@@ -316,19 +316,19 @@ public static class MitsubishiDrivers
     {
         Protocol = MitsubishiDriver.Protocol,
         Category = "Mitsubishi",
-        Description = "Mitsubishi MELSEC (Q, L, iQ-R, iQ-F/FX5) por MC Protocol / SLMP, frame 3E binário.",
+        Description = R.T("Mc.MitsubishiMELSECQLIQ"),
         Factory = () => new MitsubishiDriver(),
         DefaultPort = DefaultPort,
-        AddressHelp = "D100 (Int16), D200 + tipo Float32 (usa D200 e D201), M10, X1F, Y20 (iQ-F: octal), W1A, R0, TN0, CN0, SM400, SD203, D100.5 (bit de palavra)",
+        AddressHelp = R.T("Mc.D100Int16D200TipoFloat32"),
         AddressExample = "D0",
         DefaultDataType = DataType.Auto,
         Options = new[]
         {
-            new DriverOption("Series", "Série da CPU", OptionKind.Choice, SeriesQ, new[] { SeriesQ, SeriesIqR, SeriesIqF },
-                "Muda a numeração de X/Y: hexadecimal no Q/L/iQ-R, octal no iQ-F (FX5)."),
-            new DriverOption("Network", "Nº da rede", OptionKind.Number, "0", Help: "0 = a própria CPU. Só muda para acessar outra estação pela rede (CC-Link IE)."),
-            new DriverOption("PcNo", "Nº do PC", OptionKind.Number, "255", Help: "255 (0xFF) = a CPU conectada."),
-            new DriverOption("AutoReconnect", "Reconexão automática", OptionKind.Bool, "true")
+            new DriverOption("Series", R.T("Mc.SerieDaCPU"), OptionKind.Choice, SeriesQ, new[] { SeriesQ, SeriesIqR, SeriesIqF },
+                R.T("Mc.MudaANumeracaoDeX")),
+            new DriverOption("Network", R.T("Mc.NoDaRede"), OptionKind.Number, "0", Help: R.T("Mc.0APropriaCPUSo")),
+            new DriverOption("PcNo", "Nº do PC", OptionKind.Number, "255", Help: R.T("Mc.2550xFFACPUConectada")),
+            new DriverOption("AutoReconnect", R.T("Mc.ReconexaoAutomatica"), OptionKind.Bool, "true")
         }
     };
 }

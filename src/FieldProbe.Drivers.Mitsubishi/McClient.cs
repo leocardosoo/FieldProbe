@@ -59,14 +59,14 @@ public sealed class McClient : IDisposable
         catch (OperationCanceledException) when (!ct.IsCancellationRequested)
         {
             tcp.Dispose();
-            throw new TimeoutException($"Timeout ao conectar em {_host}:{_port}. Confira IP, rota e se a porta do MC Protocol está aberta na CPU.");
+            throw new TimeoutException(R.F("Mc.TimeoutAoConectarEmConfira", _host, _port));
         }
         catch (SocketException ex) when (ex.SocketErrorCode == SocketError.ConnectionRefused)
         {
             tcp.Dispose();
             throw new IOException(
-                $"Conexão recusada em {_host}:{_port}: o CLP respondeu, mas a porta não está aberta para MC Protocol. " +
-                "No GX Works, adicione nas configurações Ethernet da CPU uma conexão 'MC Protocol' (iQ-F: 'SLMP'), TCP, código Binário, nesta porta.", ex);
+                R.F("Mc.ConexaoRecusadaEmOCLP", _host, _port) +
+                R.T("Mc.NoGXWorksAdicioneNas"), ex);
         }
         catch
         {
@@ -83,20 +83,20 @@ public sealed class McClient : IDisposable
     /// <summary>Lê <paramref name="words"/> palavras de 16 bits (bytes na ordem do CLP: little-endian).</summary>
     public async Task<byte[]> ReadWordsAsync(McDevice device, int number, int words, CancellationToken ct)
     {
-        if (words is < 1 or > MaxWordPoints) throw new ArgumentOutOfRangeException(nameof(words), $"De 1 a {MaxWordPoints} palavras por leitura.");
+        if (words is < 1 or > MaxWordPoints) throw new ArgumentOutOfRangeException(nameof(words), R.F("Mc.De1APalavrasPor", MaxWordPoints));
         var body = DeviceBlock(device, number, words);
-        var data = await TransactAsync(CmdBatchRead, SubWord, body, $"Leitura {Name(device, number)}, {words} palavra(s)", ct).ConfigureAwait(false);
-        if (data.Length < words * 2) throw new InvalidDataException($"Resposta curta: esperava {words * 2} bytes, vieram {data.Length}.");
+        var data = await TransactAsync(CmdBatchRead, SubWord, body, R.F("Mc.LeituraPalavraS", Name(device, number), words), ct).ConfigureAwait(false);
+        if (data.Length < words * 2) throw new InvalidDataException(R.F("Mc.RespostaCurtaEsperavaBytesVieram", words * 2, data.Length));
         return data[..(words * 2)];
     }
 
     /// <summary>Lê <paramref name="count"/> pontos de bit (2 pontos por byte: bit alto = primeiro ponto).</summary>
     public async Task<bool[]> ReadBitsAsync(McDevice device, int number, int count, CancellationToken ct)
     {
-        if (count is < 1 or > MaxBitPoints) throw new ArgumentOutOfRangeException(nameof(count), $"De 1 a {MaxBitPoints} bits por leitura.");
+        if (count is < 1 or > MaxBitPoints) throw new ArgumentOutOfRangeException(nameof(count), R.F("Mc.De1ABitsPor", MaxBitPoints));
         var body = DeviceBlock(device, number, count);
-        var data = await TransactAsync(CmdBatchRead, SubBit, body, $"Leitura {Name(device, number)}, {count} bit(s)", ct).ConfigureAwait(false);
-        if (data.Length < (count + 1) / 2) throw new InvalidDataException($"Resposta curta: esperava {(count + 1) / 2} bytes, vieram {data.Length}.");
+        var data = await TransactAsync(CmdBatchRead, SubBit, body, R.F("Mc.LeituraBitS", Name(device, number), count), ct).ConfigureAwait(false);
+        if (data.Length < (count + 1) / 2) throw new InvalidDataException(R.F("Mc.RespostaCurtaEsperavaBytesVieram", (count + 1) / 2, data.Length));
         var bits = new bool[count];
         for (var i = 0; i < count; i++)
         {
@@ -108,13 +108,13 @@ public sealed class McClient : IDisposable
 
     public Task WriteWordsAsync(McDevice device, int number, byte[] data, CancellationToken ct)
     {
-        if (data.Length == 0 || data.Length % 2 != 0) throw new ArgumentException("Dados de palavra precisam ter tamanho par.", nameof(data));
+        if (data.Length == 0 || data.Length % 2 != 0) throw new ArgumentException(R.T("Mc.DadosDePalavraPrecisamTer"), nameof(data));
         var words = data.Length / 2;
         var block = DeviceBlock(device, number, words);
         var body = new byte[block.Length + data.Length];
         block.CopyTo(body, 0);
         data.CopyTo(body, block.Length);
-        return TransactAsync(CmdBatchWrite, SubWord, body, $"Escrita {Name(device, number)}, {words} palavra(s)", ct);
+        return TransactAsync(CmdBatchWrite, SubWord, body, R.F("Mc.EscritaPalavraS", Name(device, number), words), ct);
     }
 
     public Task WriteBitsAsync(McDevice device, int number, bool[] values, CancellationToken ct)
@@ -125,14 +125,14 @@ public sealed class McClient : IDisposable
         for (var i = 0; i < values.Length; i++)
             if (values[i]) body[block.Length + i / 2] |= (byte)(i % 2 == 0 ? 0x10 : 0x01);
         var text = values.Length == 1 ? (values[0] ? "ON" : "OFF") : $"{values.Length} bit(s)";
-        return TransactAsync(CmdBatchWrite, SubBit, body, $"Escrita {Name(device, number)} ← {text}", ct);
+        return TransactAsync(CmdBatchWrite, SubBit, body, R.F("Mc.Escrita", Name(device, number), text), ct);
     }
 
     /// <summary>Lê o nome do modelo da CPU (comando 0101). Algumas CPUs/módulos não suportam.</summary>
     public async Task<(string Model, ushort Code)> ReadCpuModelAsync(CancellationToken ct)
     {
-        var data = await TransactAsync(CmdReadCpuModel, 0x0000, Array.Empty<byte>(), "Leitura do modelo da CPU", ct).ConfigureAwait(false);
-        if (data.Length < 16) throw new InvalidDataException("Resposta do modelo da CPU incompleta.");
+        var data = await TransactAsync(CmdReadCpuModel, 0x0000, Array.Empty<byte>(), R.T("Mc.LeituraDoModeloDaCPU"), ct).ConfigureAwait(false);
+        if (data.Length < 16) throw new InvalidDataException(R.T("Mc.RespostaDoModeloDaCPU"));
         var model = Encoding.ASCII.GetString(data, 0, 16).Trim('\0', ' ');
         var code = data.Length >= 18 ? BinaryPrimitives.ReadUInt16LittleEndian(data.AsSpan(16)) : (ushort)0;
         return (model, code);
@@ -178,7 +178,7 @@ public sealed class McClient : IDisposable
         await _lock.WaitAsync(ct).ConfigureAwait(false);
         try
         {
-            var stream = _stream ?? throw new IOException("Não conectado.");
+            var stream = _stream ?? throw new IOException(R.T("Mc.NaoConectado"));
             var request = BuildRequest(command, subcommand, body);
 
             using var cts = CancellationTokenSource.CreateLinkedTokenSource(ct);
@@ -193,11 +193,11 @@ public sealed class McClient : IDisposable
                 await stream.ReadExactlyAsync(header, cts.Token).ConfigureAwait(false);
                 if (header[0] != 0xD0 || header[1] != 0x00)
                     throw new InvalidDataException(
-                        $"Resposta não é MC 3E binário (começa com {header[0]:X2} {header[1]:X2}). " +
-                        "Confira se a porta está em MC Protocol com código Binário (não ASCII) e se não é a porta do GX Works.");
+                        R.F("Mc.RespostaNaoEMC3E", header[0], header[1]) +
+                        R.T("Mc.ConfiraSeAPortaEsta"));
 
                 var length = BinaryPrimitives.ReadUInt16LittleEndian(header.AsSpan(7));
-                if (length < 2 || length > 8192) throw new InvalidDataException($"Comprimento inválido na resposta: {length}.");
+                if (length < 2 || length > 8192) throw new InvalidDataException(R.F("Mc.ComprimentoInvalidoNaResposta", length));
                 var rest = new byte[length];
                 await stream.ReadExactlyAsync(rest, cts.Token).ConfigureAwait(false);
 
@@ -207,7 +207,7 @@ public sealed class McClient : IDisposable
 
                 var endCode = BinaryPrimitives.ReadUInt16LittleEndian(rest);
                 Frame?.Invoke(FrameDirection.Rx, full, endCode == 0
-                    ? $"Resposta OK · {rest.Length - 2} byte(s) de dados"
+                    ? R.F("Mc.RespostaOKByteSDe", rest.Length - 2)
                     : $"ERRO 0x{endCode:X4} · {McException.Describe(endCode)}");
 
                 if (endCode != 0) throw new McException(endCode, description);
@@ -216,7 +216,7 @@ public sealed class McClient : IDisposable
             catch (OperationCanceledException) when (!ct.IsCancellationRequested)
             {
                 Close();
-                throw new TimeoutException($"Sem resposta do CLP em {_timeoutMs} ms. Confira se a porta está em MC Protocol (Binário) e a série da CPU.");
+                throw new TimeoutException(R.F("Mc.SemRespostaDoCLPEm", _timeoutMs));
             }
             catch (InvalidDataException)
             {
@@ -226,7 +226,7 @@ public sealed class McClient : IDisposable
             catch (Exception ex) when (ex is IOException or SocketException or ObjectDisposedException)
             {
                 Close();
-                throw new IOException($"Conexão perdida: {ex.Message}", ex);
+                throw new IOException(R.F("Mc.ConexaoPerdida", ex.Message), ex);
             }
         }
         finally

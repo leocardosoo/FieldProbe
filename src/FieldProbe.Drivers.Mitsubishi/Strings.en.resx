@@ -4,4 +4,539 @@
   <resheader name="version"><value>2.0</value></resheader>
   <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Mc.ReleEspecialEstadoDoSistema" xml:space="preserve">
+    <value>Special relay (system status)</value>
+  </data>
+  <data name="Mc.RegistradorEspecialEstadoDoSistema" xml:space="preserve">
+    <value>Special register (system status)</value>
+  </data>
+  <data name="Mc.ReleEspecialDeLink" xml:space="preserve">
+    <value>Link special relay</value>
+  </data>
+  <data name="Mc.RegistradorEspecialDeLink" xml:space="preserve">
+    <value>Link special register</value>
+  </data>
+  <data name="Mc.ContatoDoTemporizador" xml:space="preserve">
+    <value>Timer contact</value>
+  </data>
+  <data name="Mc.BobinaDoTemporizador" xml:space="preserve">
+    <value>Timer coil</value>
+  </data>
+  <data name="Mc.ValorAtualDoTemporizador" xml:space="preserve">
+    <value>Timer current value</value>
+  </data>
+  <data name="Mc.ContatoDoTemporizadorRetentivo" xml:space="preserve">
+    <value>Retentive timer contact</value>
+  </data>
+  <data name="Mc.BobinaDoTemporizadorRetentivo" xml:space="preserve">
+    <value>Retentive timer coil</value>
+  </data>
+  <data name="Mc.ValorAtualDoTemporizadorRetentivo" xml:space="preserve">
+    <value>Retentive timer current value</value>
+  </data>
+  <data name="Mc.ContatoDoContador" xml:space="preserve">
+    <value>Counter contact</value>
+  </data>
+  <data name="Mc.BobinaDoContador" xml:space="preserve">
+    <value>Counter coil</value>
+  </data>
+  <data name="Mc.ValorAtualDoContador" xml:space="preserve">
+    <value>Counter current value</value>
+  </data>
+  <data name="Mc.Entrada" xml:space="preserve">
+    <value>Input</value>
+  </data>
+  <data name="Mc.Saida" xml:space="preserve">
+    <value>Output</value>
+  </data>
+  <data name="Mc.ReleInterno" xml:space="preserve">
+    <value>Internal relay</value>
+  </data>
+  <data name="Mc.ReleDeTravaLatch" xml:space="preserve">
+    <value>Latch relay</value>
+  </data>
+  <data name="Mc.Anunciador" xml:space="preserve">
+    <value>Annunciator</value>
+  </data>
+  <data name="Mc.ReleDeBorda" xml:space="preserve">
+    <value>Edge relay</value>
+  </data>
+  <data name="Mc.ReleDeLink" xml:space="preserve">
+    <value>Link relay</value>
+  </data>
+  <data name="Mc.RegistradorDeDados" xml:space="preserve">
+    <value>Data register</value>
+  </data>
+  <data name="Mc.RegistradorDeLink" xml:space="preserve">
+    <value>Link register</value>
+  </data>
+  <data name="Mc.RegistradorDeArquivo" xml:space="preserve">
+    <value>File register</value>
+  </data>
+  <data name="Mc.RegistradorDeIndice" xml:space="preserve">
+    <value>Index register</value>
+  </data>
+  <data name="Mc.EnderecoVazio" xml:space="preserve">
+    <value>Empty address.</value>
+  </data>
+  <data name="Mc.BitInvalidoEmUseDe" xml:space="preserve">
+    <value>Invalid bit in '{0}': use 0 to F (e.g. D100.5, D100.F).</value>
+  </data>
+  <data name="Mc.NumeroForaDaFaixaEm" xml:space="preserve">
+    <value>Number out of range in '{0}'.</value>
+  </data>
+  <data name="Mc.JaEUmDispositivoDe" xml:space="preserve">
+    <value>'{0}' is already a bit device: use {1}{2} without the '.{3:X}'.</value>
+  </data>
+  <data name="Mc.EnderecoMitsubishiInvalidoExemplosD100" xml:space="preserve">
+    <value>Invalid Mitsubishi address: '{0}'. Examples: D100, M10, X1F, Y20, W1A, R200, TN0, CN0, SM400, SD203, D100.5</value>
+  </data>
+  <data name="Mc.NoIQFXE" xml:space="preserve">
+    <value> (on iQ-F, X and Y are octal: X0 to X7, X10...).</value>
+  </data>
+  <data name="Mc.TimeoutAoConectarEmConfira" xml:space="preserve">
+    <value>Timeout connecting to {0}:{1}. Check IP, route and whether the MC Protocol port is open on the CPU.</value>
+  </data>
+  <data name="Mc.ConexaoRecusadaEmOCLP" xml:space="preserve">
+    <value>Connection refused at {0}:{1}: the PLC answered, but the port is not open for MC Protocol. </value>
+  </data>
+  <data name="Mc.NoGXWorksAdicioneNas" xml:space="preserve">
+    <value>In GX Works, add an 'MC Protocol' connection (iQ-F: 'SLMP'), TCP, Binary code, on this port in the CPU Ethernet settings.</value>
+  </data>
+  <data name="Mc.De1APalavrasPor" xml:space="preserve">
+    <value>1 to {0} words per read.</value>
+  </data>
+  <data name="Mc.LeituraPalavraS" xml:space="preserve">
+    <value>Read {0}, {1} word(s)</value>
+  </data>
+  <data name="Mc.RespostaCurtaEsperavaBytesVieram" xml:space="preserve">
+    <value>Short response: expected {0} bytes, got {1}.</value>
+  </data>
+  <data name="Mc.De1ABitsPor" xml:space="preserve">
+    <value>1 to {0} bits per read.</value>
+  </data>
+  <data name="Mc.LeituraBitS" xml:space="preserve">
+    <value>Read {0}, {1} bit(s)</value>
+  </data>
+  <data name="Mc.DadosDePalavraPrecisamTer" xml:space="preserve">
+    <value>Word data must have an even length.</value>
+  </data>
+  <data name="Mc.EscritaPalavraS" xml:space="preserve">
+    <value>Write {0}, {1} word(s)</value>
+  </data>
+  <data name="Mc.Escrita" xml:space="preserve">
+    <value>Write {0} ← {1}</value>
+  </data>
+  <data name="Mc.LeituraDoModeloDaCPU" xml:space="preserve">
+    <value>CPU model read</value>
+  </data>
+  <data name="Mc.RespostaDoModeloDaCPU" xml:space="preserve">
+    <value>Incomplete CPU model response.</value>
+  </data>
+  <data name="Mc.NaoConectado" xml:space="preserve">
+    <value>Not connected.</value>
+  </data>
+  <data name="Mc.RespostaNaoEMC3E" xml:space="preserve">
+    <value>Response is not binary MC 3E (starts with {0:X2} {1:X2}). </value>
+  </data>
+  <data name="Mc.ConfiraSeAPortaEsta" xml:space="preserve">
+    <value>Check that the port uses MC Protocol with Binary code (not ASCII) and that it is not the GX Works port.</value>
+  </data>
+  <data name="Mc.ComprimentoInvalidoNaResposta" xml:space="preserve">
+    <value>Invalid length in the response: {0}.</value>
+  </data>
+  <data name="Mc.RespostaOKByteSDe" xml:space="preserve">
+    <value>Response OK · {0} data byte(s)</value>
+  </data>
+  <data name="Mc.SemRespostaDoCLPEm" xml:space="preserve">
+    <value>No response from the PLC in {0} ms. Check that the port uses MC Protocol (Binary) and the CPU series.</value>
+  </data>
+  <data name="Mc.ConexaoPerdida" xml:space="preserve">
+    <value>Connection lost: {0}</value>
+  </data>
+  <data name="Mc.OCLPRecusouOPedido" xml:space="preserve">
+    <value>The PLC refused the request ({0}): code 0x{1:X4} · {2}</value>
+  </data>
+  <data name="Mc.SemErro" xml:space="preserve">
+    <value>no error</value>
+  </data>
+  <data name="Mc.EscritaComACPUEm" xml:space="preserve">
+    <value>writing with the CPU in RUN is not allowed: enable writing in RUN in the CPU Ethernet settings in GX Works</value>
+  </data>
+  <data name="Mc.OCLPEstaConfiguradoPara" xml:space="preserve">
+    <value>the PLC is set to ASCII code: change the port's 'Communication Data Code' to Binary</value>
+  </data>
+  <data name="Mc.QuantidadeDePontosForaDo" xml:space="preserve">
+    <value>number of points outside the limit allowed per request</value>
+  </data>
+  <data name="Mc.EnderecoAlemDoFimDo" xml:space="preserve">
+    <value>address beyond the end of the device (the PLC has fewer points of this type than requested)</value>
+  </data>
+  <data name="Mc.TamanhoDosDadosNaoConfere" xml:space="preserve">
+    <value>data size does not match the request</value>
+  </data>
+  <data name="Mc.ComandoNaoSuportadoPorEsta" xml:space="preserve">
+    <value>command not supported by this CPU or module (check the series chosen in the connection)</value>
+  </data>
+  <data name="Mc.EsteDispositivoNaoPodeSer" xml:space="preserve">
+    <value>this device cannot be read or written via MC Protocol</value>
+  </data>
+  <data name="Mc.PedidoComConteudoInvalidoPor" xml:space="preserve">
+    <value>request with invalid content (e.g. bit access to a word device)</value>
+  </data>
+  <data name="Mc.OPedidoNaoPodeSer" xml:space="preserve">
+    <value>the request cannot be executed on this CPU</value>
+  </data>
+  <data name="Mc.PedidoComConteudoInvalidoEspecificacao" xml:space="preserve">
+    <value>request with invalid content (bit specification)</value>
+  </data>
+  <data name="Mc.TamanhoDoPedidoNaoConfere" xml:space="preserve">
+    <value>request size does not match the number of points</value>
+  </data>
+  <data name="Mc.ACPUNaoConsegueTratar" xml:space="preserve">
+    <value>the CPU cannot handle the requested data</value>
+  </data>
+  <data name="Mc.PortaProtegidaPorSenhaRemota" xml:space="preserve">
+    <value>port protected by a remote password: unlock it in GX Works or use another port</value>
+  </data>
+  <data name="Mc.DispositivoForaDaFaixaConfigurada" xml:space="preserve">
+    <value>device outside the range configured in the CPU parameters</value>
+  </data>
+  <data name="Mc.ErroNoModuloOuNa" xml:space="preserve">
+    <value>error in the target module or CPU (check network/station)</value>
+  </data>
+  <data name="Mc.ConsulteATabelaDeCodigos" xml:space="preserve">
+    <value>see the error code table in your CPU's MC Protocol (SLMP) manual</value>
+  </data>
+  <data name="Mc.MC3ECabecalhoPedido" xml:space="preserve">
+    <value>MC 3E · header (request)</value>
+  </data>
+  <data name="Mc.MC3ECabecalhoResposta" xml:space="preserve">
+    <value>MC 3E · header (response)</value>
+  </data>
+  <data name="Mc.Subcabecalho" xml:space="preserve">
+    <value>Subheader</value>
+  </data>
+  <data name="Mc.PedidoDoFrame3EBinario" xml:space="preserve">
+    <value>binary 3E frame request</value>
+  </data>
+  <data name="Mc.RespostaDoFrame3EBinario" xml:space="preserve">
+    <value>binary 3E frame response</value>
+  </data>
+  <data name="Mc.NoDaRede" xml:space="preserve">
+    <value>Network no.</value>
+  </data>
+  <data name="Mc.0APropriaCPUOutro" xml:space="preserve">
+    <value>0 = the CPU itself (other value: station on another network)</value>
+  </data>
+  <data name="Mc.0xFFACPUConectada" xml:space="preserve">
+    <value>0xFF = the connected CPU</value>
+  </data>
+  <data name="Mc.ModuloDeDestino" xml:space="preserve">
+    <value>Target module</value>
+  </data>
+  <data name="Mc.0x03FFCPUDeControle" xml:space="preserve">
+    <value>0x03FF = control CPU</value>
+  </data>
+  <data name="Mc.EstacaoDoModulo" xml:space="preserve">
+    <value>Module station</value>
+  </data>
+  <data name="Mc.0SemMultidrop" xml:space="preserve">
+    <value>0 = no multidrop</value>
+  </data>
+  <data name="Mc.Comprimento" xml:space="preserve">
+    <value>Length</value>
+  </data>
+  <data name="Mc.DoTimerAteOFim" xml:space="preserve">
+    <value>from the timer to the end of the request</value>
+  </data>
+  <data name="Mc.DoCodigoDeTerminoAte" xml:space="preserve">
+    <value>from the end code to the end</value>
+  </data>
+  <data name="Mc.OCampoComprimentoDizBytes" xml:space="preserve">
+    <value>The Length field says {0} bytes, but the packet has {1} after it.</value>
+  </data>
+  <data name="Mc.LeituraEmLoteBatchRead" xml:space="preserve">
+    <value>Batch Read</value>
+  </data>
+  <data name="Mc.EscritaEmLoteBatchWrite" xml:space="preserve">
+    <value>Batch Write</value>
+  </data>
+  <data name="Mc.LeituraAleatoriaRandomRead" xml:space="preserve">
+    <value>Random Read</value>
+  </data>
+  <data name="Mc.EscritaAleatoriaRandomWrite" xml:space="preserve">
+    <value>Random Write</value>
+  </data>
+  <data name="Mc.TesteDeLoopback" xml:space="preserve">
+    <value>Loopback test</value>
+  </data>
+  <data name="Mc.ComandoDesconhecido" xml:space="preserve">
+    <value>unknown command</value>
+  </data>
+  <data name="Mc.TimerDeMonitoracao" xml:space="preserve">
+    <value>Monitoring timer</value>
+  </data>
+  <data name="Mc.QuantoTempoACPUEspera" xml:space="preserve">
+    <value>how long the CPU waits before answering</value>
+  </data>
+  <data name="Mc.MCComando" xml:space="preserve">
+    <value>MC · command</value>
+  </data>
+  <data name="Mc.Comando" xml:space="preserve">
+    <value>Command</value>
+  </data>
+  <data name="Mc.Subcomando" xml:space="preserve">
+    <value>Subcommand</value>
+  </data>
+  <data name="Mc.0x0000EmPalavrasDe16" xml:space="preserve">
+    <value>0x0000 (in 16-bit words)</value>
+  </data>
+  <data name="Mc.0x0001EmBits" xml:space="preserve">
+    <value>0x0001 (in bits)</value>
+  </data>
+  <data name="Mc.MCDispositivo" xml:space="preserve">
+    <value>MC · device</value>
+  </data>
+  <data name="Mc.Dispositivo0x" xml:space="preserve">
+    <value>device 0x{0:X2}</value>
+  </data>
+  <data name="Mc.NoDoDispositivo" xml:space="preserve">
+    <value>Device no.</value>
+  </data>
+  <data name="Mc.CodigoDoDispositivo" xml:space="preserve">
+    <value>Device code</value>
+  </data>
+  <data name="Mc.QuantidadeDePontos" xml:space="preserve">
+    <value>Number of points</value>
+  </data>
+  <data name="Mc.PalavraS" xml:space="preserve">
+    <value>{0} word(s)</value>
+  </data>
+  <data name="Mc.Pedido" xml:space="preserve">
+    <value>Request · {0} {1}, {2} {3}</value>
+  </data>
+  <data name="Mc.MCDadosEscritos" xml:space="preserve">
+    <value>MC · written data</value>
+  </data>
+  <data name="Mc.Pedido2" xml:space="preserve">
+    <value>Request · {0}</value>
+  </data>
+  <data name="Mc.MCResultado" xml:space="preserve">
+    <value>MC · result</value>
+  </data>
+  <data name="Mc.CodigoDeTermino" xml:space="preserve">
+    <value>End code</value>
+  </data>
+  <data name="Mc.OCLPRecusouOPedido2" xml:space="preserve">
+    <value>The PLC refused the request: 0x{0:X4} · {1}</value>
+  </data>
+  <data name="Mc.RespostaERRO0x" xml:space="preserve">
+    <value>Response · ERROR 0x{0:X4}</value>
+  </data>
+  <data name="Mc.MCInformacaoDoErro" xml:space="preserve">
+    <value>MC · error information</value>
+  </data>
+  <data name="Mc.ComandoQueFalhou" xml:space="preserve">
+    <value>Failed command</value>
+  </data>
+  <data name="Mc.RespostaOKEscritaConfirmada" xml:space="preserve">
+    <value>Response · OK (write confirmed)</value>
+  </data>
+  <data name="Mc.RespostaOKByteSDe2" xml:space="preserve">
+    <value>Response · OK, {0} data byte(s)</value>
+  </data>
+  <data name="Mc.MCDadosLidos" xml:space="preserve">
+    <value>MC · read data</value>
+  </data>
+  <data name="Mc.ModeloDaCPU" xml:space="preserve">
+    <value>CPU model</value>
+  </data>
+  <data name="Mc.CodigoDoModelo" xml:space="preserve">
+    <value>Model code</value>
+  </data>
+  <data name="Mc.Dados" xml:space="preserve">
+    <value>Data</value>
+  </data>
+  <data name="Mc.LeituraEmBitsCadaByte" xml:space="preserve">
+    <value>bit read: each byte carries 2 points (high 4 bits = 1st point)</value>
+  </data>
+  <data name="Mc.PalavrasLittleEndian" xml:space="preserve">
+    <value>little-endian words</value>
+  </data>
+  <data name="Mc.Palavra" xml:space="preserve">
+    <value>Word {0}</value>
+  </data>
+  <data name="Mc.PalavrasDe16BitsLittle" xml:space="preserve">
+    <value>16-bit little-endian words; 32 bits = low word first</value>
+  </data>
+  <data name="Mc.Pontos" xml:space="preserve">
+    <value>Points {0}–{1}</value>
+  </data>
+  <data name="Mc.4BitsAltos1oPonto" xml:space="preserve">
+    <value>high 4 bits = 1st point, low 4 bits = 2nd</value>
+  </data>
+  <data name="Mc.Escrita2" xml:space="preserve">
+    <value>Write</value>
+  </data>
+  <data name="Mc.Leitura" xml:space="preserve">
+    <value>Read</value>
+  </data>
+  <data name="Mc.PalavraS2" xml:space="preserve">
+    <value>word(s)</value>
+  </data>
+  <data name="Mc.OCLPNaoInformaOs" xml:space="preserve">
+    <value>
+The PLC does not report variable names: click + to add them with the address and type from the GX Works project.</value>
+  </data>
+  <data name="Mc.RegistradoresDeDadosD" xml:space="preserve">
+    <value>Data registers (D)</value>
+  </data>
+  <data name="Mc.PalavrasDe16BitsD0" xml:space="preserve">
+    <value>16-bit words (D0, D100...). Int32/Real take 2 registers (D100 and D101), Float64 takes 4. Bit of a register: D100.5. Also accepts Z (index).</value>
+  </data>
+  <data name="Mc.RelesInternosM" xml:space="preserve">
+    <value>Internal relays (M)</value>
+  </data>
+  <data name="Mc.BitsInternosDoProgramaM0" xml:space="preserve">
+    <value>Internal program bits (M0, M100...). Also accepts L (latch), F (annunciator) and V.</value>
+  </data>
+  <data name="Mc.EntradasX" xml:space="preserve">
+    <value>Inputs (X)</value>
+  </data>
+  <data name="Mc.EntradasFisicasNoIQF" xml:space="preserve">
+    <value>Physical inputs. On iQ-F (FX5) numbering is octal: X0 to X7, X10 to X17...</value>
+  </data>
+  <data name="Mc.EntradasFisicasNumeracaoHexadecimalX0" xml:space="preserve">
+    <value>Physical inputs, hexadecimal numbering (X0 to XF, X10...). Writing to X does nothing: the PLC overwrites it every cycle.</value>
+  </data>
+  <data name="Mc.SaidasY" xml:space="preserve">
+    <value>Outputs (Y)</value>
+  </data>
+  <data name="Mc.SaidasFisicasNoIQF" xml:space="preserve">
+    <value>Physical outputs. On iQ-F (FX5) numbering is octal: Y0 to Y7, Y10 to Y17...</value>
+  </data>
+  <data name="Mc.SaidasFisicasNumeracaoHexadecimalY0" xml:space="preserve">
+    <value>Physical outputs, hexadecimal numbering (Y0 to YF, Y10...). If the program also writes the output, the PLC overwrites it every cycle.</value>
+  </data>
+  <data name="Mc.RegistradoresDeLinkW" xml:space="preserve">
+    <value>Link registers (W)</value>
+  </data>
+  <data name="Mc.PalavrasDeLinkCCLink" xml:space="preserve">
+    <value>Link words (CC-Link IE etc.), hexadecimal numbering (W0, W1A...). Also accepts SW.</value>
+  </data>
+  <data name="Mc.RelesDeLinkB" xml:space="preserve">
+    <value>Link relays (B)</value>
+  </data>
+  <data name="Mc.BitsDeLinkNumeracaoHexadecimal" xml:space="preserve">
+    <value>Link bits, hexadecimal numbering (B0, B1F...). Also accepts SB.</value>
+  </data>
+  <data name="Mc.RegistradoresDeArquivoR" xml:space="preserve">
+    <value>File registers (R)</value>
+  </data>
+  <data name="Mc.PalavrasDe16BitsNa" xml:space="preserve">
+    <value>16-bit words in file memory (R0, R100...).</value>
+  </data>
+  <data name="Mc.TemporizadoresT" xml:space="preserve">
+    <value>Timers (T)</value>
+  </data>
+  <data name="Mc.TNValorAtualPalavraTS" xml:space="preserve">
+    <value>TN = current value (word), TS = contact, TC = coil. Retentive: SN, SS, SC.</value>
+  </data>
+  <data name="Mc.ContadoresC" xml:space="preserve">
+    <value>Counters (C)</value>
+  </data>
+  <data name="Mc.CNValorAtualPalavraCS" xml:space="preserve">
+    <value>CN = current value (word), CS = contact, CC = coil.</value>
+  </data>
+  <data name="Mc.RelesEspeciaisSM" xml:space="preserve">
+    <value>Special relays (SM)</value>
+  </data>
+  <data name="Mc.BitsDoSistemaExSM400" xml:space="preserve">
+    <value>System bits. E.g. SM400 = always on in RUN, SM412 = 1 s pulse.</value>
+  </data>
+  <data name="Mc.RegistradoresEspeciaisSD" xml:space="preserve">
+    <value>Special registers (SD)</value>
+  </data>
+  <data name="Mc.PalavrasDoSistemaExSD203" xml:space="preserve">
+    <value>System words. E.g. SD203 = CPU state (0 = RUN, 2 = STOP), SD0 = last error code.</value>
+  </data>
+  <data name="Mc.CPUEmSTOPOPrograma" xml:space="preserve">
+    <value>CPU in STOP: the program is not running (values frozen)</value>
+  </data>
+  <data name="Mc.CPUEmPAUSEProgramaPausado" xml:space="preserve">
+    <value>CPU in PAUSE: program paused</value>
+  </data>
+  <data name="Mc.Desconhecido" xml:space="preserve">
+    <value>unknown ({0})</value>
+  </data>
+  <data name="Mc.Conexao" xml:space="preserve">
+    <value>Connection</value>
+  </data>
+  <data name="Mc.Sessao" xml:space="preserve">
+    <value>Session</value>
+  </data>
+  <data name="Mc.ConectadoMCProtocolFrame3E" xml:space="preserve">
+    <value>Connected · MC Protocol binary 3E frame</value>
+  </data>
+  <data name="Mc.ModeloCodigo0x" xml:space="preserve">
+    <value>Model: {0} (code 0x{1:X4})</value>
+  </data>
+  <data name="Mc.ACPUNaoInformouO" xml:space="preserve">
+    <value>The CPU did not report its model ({0}).</value>
+  </data>
+  <data name="Mc.ModeloIndisponivel" xml:space="preserve">
+    <value>Model unavailable: {0}</value>
+  </data>
+  <data name="Mc.EstadoDaCPU" xml:space="preserve">
+    <value>CPU state</value>
+  </data>
+  <data name="Mc.ModoDeOperacaoSD203" xml:space="preserve">
+    <value>Operating mode (SD203): {0}</value>
+  </data>
+  <data name="Mc.ErroDaCPU" xml:space="preserve">
+    <value>CPU error</value>
+  </data>
+  <data name="Mc.SD00NenhumErroRegistrado" xml:space="preserve">
+    <value>SD0 = 0: no error recorded.</value>
+  </data>
+  <data name="Mc.SD00xCodigoDoUltimo" xml:space="preserve">
+    <value>SD0 = {0} (0x{1:X4}): last error code. See the CPU diagnostics in GX Works.</value>
+  </data>
+  <data name="Mc.NaoFoiPossivelLerSD203" xml:space="preserve">
+    <value>Could not read SD203/SD0: {0}</value>
+  </data>
+  <data name="Mc.Seguranca" xml:space="preserve">
+    <value>Security</value>
+  </data>
+  <data name="Mc.MCProtocolNaoTemAutenticacao" xml:space="preserve">
+    <value>MC Protocol has no authentication or encryption: any PC on the network that reaches this port can read and write the CPU. </value>
+  </data>
+  <data name="Mc.RestrinjaOAcessoPorFirewall" xml:space="preserve">
+    <value>Restrict access with a firewall/VLAN and, if possible, use the port's remote password or keep writing in RUN disabled.</value>
+  </data>
+  <data name="Mc.Estatisticas" xml:space="preserve">
+    <value>Statistics</value>
+  </data>
+  <data name="Mc.MitsubishiMELSECQLIQ" xml:space="preserve">
+    <value>Mitsubishi MELSEC (Q, L, iQ-R, iQ-F/FX5) via MC Protocol / SLMP, binary 3E frame.</value>
+  </data>
+  <data name="Mc.D100Int16D200TipoFloat32" xml:space="preserve">
+    <value>D100 (Int16), D200 + Float32 type (uses D200 and D201), M10, X1F, Y20 (iQ-F: octal), W1A, R0, TN0, CN0, SM400, SD203, D100.5 (word bit)</value>
+  </data>
+  <data name="Mc.SerieDaCPU" xml:space="preserve">
+    <value>CPU series</value>
+  </data>
+  <data name="Mc.MudaANumeracaoDeX" xml:space="preserve">
+    <value>Changes X/Y numbering: hexadecimal on Q/L/iQ-R, octal on iQ-F (FX5).</value>
+  </data>
+  <data name="Mc.0APropriaCPUSo" xml:space="preserve">
+    <value>0 = the CPU itself. Only change it to reach another station over the network (CC-Link IE).</value>
+  </data>
+  <data name="Mc.2550xFFACPUConectada" xml:space="preserve">
+    <value>255 (0xFF) = the connected CPU.</value>
+  </data>
+  <data name="Mc.ReconexaoAutomatica" xml:space="preserve">
+    <value>Automatic reconnection</value>
+  </data>
 </root>

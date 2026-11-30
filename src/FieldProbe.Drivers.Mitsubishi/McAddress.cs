@@ -27,32 +27,32 @@ public sealed record McAddress(McDevice Device, int Number, int Bit, McSeries Se
     public const int MaxNumber = 0xFFFFFF;
 
     /// <summary>Dispositivos suportados (os de 2 letras vêm antes para o "SM" não ser lido como "S" + "M").</summary>
-    public static readonly IReadOnlyList<McDevice> Devices = new McDevice[]
+    public static IReadOnlyList<McDevice> Devices => new McDevice[]
     {
-        new("SM", 0x91, true, 10, "SM", "Relé especial (estado do sistema)"),
-        new("SD", 0xA9, false, 10, "SD", "Registrador especial (estado do sistema)"),
-        new("SB", 0xA1, true, 16, "B", "Relé especial de link"),
-        new("SW", 0xB5, false, 16, "W", "Registrador especial de link"),
-        new("TS", 0xC1, true, 10, "T", "Contato do temporizador"),
-        new("TC", 0xC0, true, 10, "T", "Bobina do temporizador"),
-        new("TN", 0xC2, false, 10, "T", "Valor atual do temporizador"),
-        new("SS", 0xC7, true, 10, "T", "Contato do temporizador retentivo"),
-        new("SC", 0xC6, true, 10, "T", "Bobina do temporizador retentivo"),
-        new("SN", 0xC8, false, 10, "T", "Valor atual do temporizador retentivo"),
-        new("CS", 0xC4, true, 10, "C", "Contato do contador"),
-        new("CC", 0xC3, true, 10, "C", "Bobina do contador"),
-        new("CN", 0xC5, false, 10, "C", "Valor atual do contador"),
-        new("X", 0x9C, true, 16, "X", "Entrada"),
-        new("Y", 0x9D, true, 16, "Y", "Saída"),
-        new("M", 0x90, true, 10, "M", "Relé interno"),
-        new("L", 0x92, true, 10, "M", "Relé de trava (latch)"),
-        new("F", 0x93, true, 10, "M", "Anunciador"),
-        new("V", 0x94, true, 10, "M", "Relé de borda"),
-        new("B", 0xA0, true, 16, "B", "Relé de link"),
-        new("D", 0xA8, false, 10, "D", "Registrador de dados"),
-        new("W", 0xB4, false, 16, "W", "Registrador de link"),
-        new("R", 0xAF, false, 10, "R", "Registrador de arquivo"),
-        new("Z", 0xCC, false, 10, "D", "Registrador de índice")
+        new("SM", 0x91, true, 10, "SM", R.T("Mc.ReleEspecialEstadoDoSistema")),
+        new("SD", 0xA9, false, 10, "SD", R.T("Mc.RegistradorEspecialEstadoDoSistema")),
+        new("SB", 0xA1, true, 16, "B", R.T("Mc.ReleEspecialDeLink")),
+        new("SW", 0xB5, false, 16, "W", R.T("Mc.RegistradorEspecialDeLink")),
+        new("TS", 0xC1, true, 10, "T", R.T("Mc.ContatoDoTemporizador")),
+        new("TC", 0xC0, true, 10, "T", R.T("Mc.BobinaDoTemporizador")),
+        new("TN", 0xC2, false, 10, "T", R.T("Mc.ValorAtualDoTemporizador")),
+        new("SS", 0xC7, true, 10, "T", R.T("Mc.ContatoDoTemporizadorRetentivo")),
+        new("SC", 0xC6, true, 10, "T", R.T("Mc.BobinaDoTemporizadorRetentivo")),
+        new("SN", 0xC8, false, 10, "T", R.T("Mc.ValorAtualDoTemporizadorRetentivo")),
+        new("CS", 0xC4, true, 10, "C", R.T("Mc.ContatoDoContador")),
+        new("CC", 0xC3, true, 10, "C", R.T("Mc.BobinaDoContador")),
+        new("CN", 0xC5, false, 10, "C", R.T("Mc.ValorAtualDoContador")),
+        new("X", 0x9C, true, 16, "X", R.T("Mc.Entrada")),
+        new("Y", 0x9D, true, 16, "Y", R.T("Mc.Saida")),
+        new("M", 0x90, true, 10, "M", R.T("Mc.ReleInterno")),
+        new("L", 0x92, true, 10, "M", R.T("Mc.ReleDeTravaLatch")),
+        new("F", 0x93, true, 10, "M", R.T("Mc.Anunciador")),
+        new("V", 0x94, true, 10, "M", R.T("Mc.ReleDeBorda")),
+        new("B", 0xA0, true, 16, "B", R.T("Mc.ReleDeLink")),
+        new("D", 0xA8, false, 10, "D", R.T("Mc.RegistradorDeDados")),
+        new("W", 0xB4, false, 16, "W", R.T("Mc.RegistradorDeLink")),
+        new("R", 0xAF, false, 10, "R", R.T("Mc.RegistradorDeArquivo")),
+        new("Z", 0xCC, false, 10, "D", R.T("Mc.RegistradorDeIndice"))
     };
 
     public bool IsWordBit => Bit >= 0;
@@ -92,7 +92,7 @@ public sealed record McAddress(McDevice Device, int Number, int Bit, McSeries Se
     public static McAddress Parse(string text, McSeries series)
     {
         var s = (text ?? string.Empty).Trim().ToUpperInvariant();
-        if (s.Length == 0) throw new FormatException("Endereço vazio.");
+        if (s.Length == 0) throw new FormatException(R.T("Mc.EnderecoVazio"));
 
         // Bit de palavra: D100.5 / W10.F
         var bit = -1;
@@ -101,7 +101,7 @@ public sealed record McAddress(McDevice Device, int Number, int Bit, McSeries Se
         {
             var bitText = s[(dot + 1)..];
             if (!int.TryParse(bitText, NumberStyles.HexNumber, CultureInfo.InvariantCulture, out bit) || bit is < 0 or > 15 || bitText.Length > 2)
-                throw new FormatException($"Bit inválido em '{text}': use de 0 a F (ex.: D100.5, D100.F).");
+                throw new FormatException(R.F("Mc.BitInvalidoEmUseDe", text));
             s = s[..dot];
         }
 
@@ -114,15 +114,15 @@ public sealed record McAddress(McDevice Device, int Number, int Bit, McSeries Se
             var radix = RadixOf(device, series);
             if (!TryParseNumber(digits, radix, out var number)) continue;
 
-            if (number > MaxNumber) throw new FormatException($"Número fora da faixa em '{text}'.");
+            if (number > MaxNumber) throw new FormatException(R.F("Mc.NumeroForaDaFaixaEm", text));
             if (bit >= 0 && device.IsBit)
-                throw new FormatException($"'{device.Symbol}' já é um dispositivo de bit: use {device.Symbol}{digits} sem o '.{bit:X}'.");
+                throw new FormatException(R.F("Mc.JaEUmDispositivoDe", device.Symbol, device.Symbol, digits, bit));
             return new McAddress(device, number, bit, series);
         }
 
         throw new FormatException(
-            $"Endereço Mitsubishi inválido: '{text}'. Exemplos: D100, M10, X1F, Y20, W1A, R200, TN0, CN0, SM400, SD203, D100.5" +
-            (series == McSeries.IqF ? " (no iQ-F, X e Y são octais: X0 a X7, X10...)." : "."));
+            R.F("Mc.EnderecoMitsubishiInvalidoExemplosD100", text) +
+            (series == McSeries.IqF ? R.T("Mc.NoIQFXE") : "."));
     }
 
     private static bool TryParseNumber(string digits, int radix, out int number)

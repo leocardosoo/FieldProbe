@@ -346,4 +346,7 @@
   <data name="Mqtt2.MensagemDoLastWill" xml:space="preserve">
     <value>Mensagem do last will</value>
   </data>
+  <data name="Mqtt.Accepted" xml:space="preserve">
+    <value>aceita</value>
+  </data>
 </root>

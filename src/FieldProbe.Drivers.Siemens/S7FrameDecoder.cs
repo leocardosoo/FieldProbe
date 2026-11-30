@@ -273,7 +273,7 @@ public static class S7FrameDecoder
             var type = (v >> 4) switch { 4 => R.T("S7.Pedido"), 8 => R.T("S7.Resposta"), 0 => "push", _ => (v >> 4).ToString() };
             var group = (v & 0x0F) switch
             {
-                1 => R.T("S7.ModoDeProgramacao"), 2 => R.T("S7.DadosCiclicos"), 3 => "blocos", 4 => R.T("S7.CPUSZLEDiagnostico"),
+                1 => R.T("S7.ModoDeProgramacao"), 2 => R.T("S7.DadosCiclicos"), 3 => R.T("S7.Blocks"), 4 => R.T("S7.CPUSZLEDiagnostico"),
                 5 => R.T("S7.Seguranca2"), 7 => R.T("S7.Relogio"), _ => (v & 0x0F).ToString()
             };
             return $"0x{v:X2} ({type} · {group})";

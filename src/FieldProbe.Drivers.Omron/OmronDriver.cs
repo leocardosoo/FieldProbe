@@ -174,7 +174,7 @@ public sealed class OmronDriver : DriverBase, IDiagnosticsProvider, IFrameDecode
         try
         {
             var (model, version) = await client.ReadModelAsync(ct).ConfigureAwait(false);
-            items.Add(new DiagnosticItem("CPU", $"Modelo: {model}{(version.Length > 0 ? R.F("Fins.Versao2", version) : string.Empty)}", DiagnosticSeverity.Ok));
+            items.Add(new DiagnosticItem("CPU", R.F("Fins.Model", model, version.Length > 0 ? R.F("Fins.Versao2", version) : string.Empty), DiagnosticSeverity.Ok));
         }
         catch (FinsException ex)
         {

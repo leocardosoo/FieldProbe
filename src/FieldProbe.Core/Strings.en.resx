@@ -115,4 +115,7 @@
   <data name="Core.NaoFoiPossivelDecodificarO" xml:space="preserve">
     <value>Could not decode the rest of the packet: </value>
   </data>
+  <data name="Core.Warning" xml:space="preserve">
+    <value>WARNING: {0}</value>
+  </data>
 </root>

@@ -27,10 +27,10 @@ public sealed record EipIdentity(
     /// <summary>Atributo State do objeto Identity.</summary>
     public string StateText => State switch
     {
-        0 => "inexistente",
+        0 => R.T("Eip.State.Nonexistent"),
         1 => R.T("Eip.EmAutoteste"),
         2 => R.T("Eip.EmEsperaStandby"),
-        3 => "operacional",
+        3 => R.T("Eip.State.Operational"),
         4 => R.T("Eip.FalhaGraveRecuperavel"),
         5 => R.T("Eip.FalhaGraveNaoRecuperavel"),
         255 => R.T("Eip.PadraoNaoInformado"),

@@ -35,7 +35,7 @@ public sealed class DecodedFrame
     {
         var sb = new StringBuilder();
         sb.AppendLine($"{Protocol} · {Summary}");
-        foreach (var warning in Warnings) sb.AppendLine($"AVISO: {warning}");
+        foreach (var warning in Warnings) sb.AppendLine(R.F("Core.Warning", warning));
         foreach (var layer in Layers)
         {
             sb.AppendLine().AppendLine($"[{layer.Name}]");

@@ -765,4 +765,7 @@ Click + to add variables.</value>
   <data name="S7.Ev.IoWrite" xml:space="preserve">
     <value>I/O access error on write (module missing or faulty)</value>
   </data>
+  <data name="S7.Blocks" xml:space="preserve">
+    <value>blocks</value>
+  </data>
 </root>

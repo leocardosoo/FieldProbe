@@ -385,7 +385,7 @@ public sealed class EtherNetIpDriver : DriverBase, IDiagnosticsProvider, IFrameD
             var id = await ListIdentity.QueryAsync(s.Host, s.Port > 0 ? s.Port : 44818, s.TimeoutMs,
                 (direction, data, description) => OnFrame(direction, data, description), ct).ConfigureAwait(false);
             _identity = id;
-            items.Add(new(R.T("Eip.Identificacao"), $"Produto: {id.ProductName}", DiagnosticSeverity.Ok));
+            items.Add(new(R.T("Eip.Identificacao"), R.F("Eip.Product", id.ProductName), DiagnosticSeverity.Ok));
             items.Add(new(R.T("Eip.Identificacao"), R.F("Eip.FabricanteTipoCodigo", id.VendorName, id.DeviceTypeName, id.ProductCode)));
             items.Add(new(R.T("Eip.Identificacao"), $"Firmware: {id.RevisionMajor}.{id.RevisionMinor:D3} · Serial: {id.SerialNumber:X8}"));
             items.Add(new(R.T("Eip.Estado"), R.F("Eip.EquipamentoStatus0xEstado", id.StateText, id.StatusText, id.Status, id.State),

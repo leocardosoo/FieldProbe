@@ -290,7 +290,7 @@ public sealed class OpcUaDriver : DriverBase, IDiagnosticsProvider
         if (message.Contains("same certificate", StringComparison.OrdinalIgnoreCase))
             return R.T("OpcUa.OServidorDevolveuUmCertificado") +
                    R.T("OpcUa.ComumEmServidoresPythonAsyncua") +
-                   $"Detalhe: {message}";
+                   R.F("OpcUa.Detail", message);
         if (message.Contains("BadIdentityToken", StringComparison.OrdinalIgnoreCase) || message.Contains("BadUserAccessDenied", StringComparison.OrdinalIgnoreCase))
             return R.F("OpcUa.LoginRecusadoPeloServidorConfira", message);
         if (message.Contains("BadSecurityChecksFailed", StringComparison.OrdinalIgnoreCase) || message.Contains("BadCertificate", StringComparison.OrdinalIgnoreCase))

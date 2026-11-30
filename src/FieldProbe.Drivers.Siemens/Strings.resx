@@ -765,4 +765,7 @@ Clique em + para adicionar variáveis.</value>
   <data name="S7.Ev.IoWrite" xml:space="preserve">
     <value>Erro de acesso à periferia na escrita (módulo ausente ou com falha)</value>
   </data>
+  <data name="S7.Blocks" xml:space="preserve">
+    <value>blocos</value>
+  </data>
 </root>

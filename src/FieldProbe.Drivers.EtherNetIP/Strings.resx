@@ -742,4 +742,13 @@
   <data name="Eip.Cip.E45" xml:space="preserve">
     <value>o tipo de dado do pedido não confere com o tipo do tag</value>
   </data>
+  <data name="Eip.State.Nonexistent" xml:space="preserve">
+    <value>inexistente</value>
+  </data>
+  <data name="Eip.State.Operational" xml:space="preserve">
+    <value>operacional</value>
+  </data>
+  <data name="Eip.Product" xml:space="preserve">
+    <value>Produto: {0}</value>
+  </data>
 </root>

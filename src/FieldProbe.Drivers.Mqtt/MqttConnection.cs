@@ -446,7 +446,7 @@ internal sealed class MqttConnection : IDisposable
 
     private static string ConnAckReason(byte code) => code switch
     {
-        0 => "aceita",
+        0 => R.T("Mqtt.Accepted"),
         1 => R.T("Mqtt.VersaoDeProtocoloNaoSuportada"),
         2 => R.T("Mqtt2.ClientIDRejeitado"),
         3 => R.T("Mqtt.BrokerIndisponivel"),

@@ -115,4 +115,7 @@
   <data name="Core.NaoFoiPossivelDecodificarO" xml:space="preserve">
     <value>Não foi possível decodificar o restante do pacote: </value>
   </data>
+  <data name="Core.Warning" xml:space="preserve">
+    <value>AVISO: {0}</value>
+  </data>
 </root>

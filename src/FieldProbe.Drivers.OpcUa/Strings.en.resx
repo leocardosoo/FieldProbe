@@ -127,4 +127,7 @@
   <data name="OpcUa.Server" xml:space="preserve">
     <value>Server</value>
   </data>
+  <data name="OpcUa.Detail" xml:space="preserve">
+    <value>Detail: {0}</value>
+  </data>
 </root>

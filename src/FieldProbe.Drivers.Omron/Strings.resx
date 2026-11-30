@@ -680,4 +680,16 @@ O CLP não informa os nomes das variáveis: clique em + para adicionar com o end
   <data name="Fins.Versao2" xml:space="preserve">
     <value> · versão {0}</value>
   </data>
+  <data name="Fins.CommandGeneric" xml:space="preserve">
+    <value>comando</value>
+  </data>
+  <data name="Fins.Model" xml:space="preserve">
+    <value>Modelo: {0}{1}</value>
+  </data>
+  <data name="Fins.ThePc" xml:space="preserve">
+    <value>o PC</value>
+  </data>
+  <data name="Fins.ThePlc" xml:space="preserve">
+    <value>o CLP</value>
+  </data>
 </root>

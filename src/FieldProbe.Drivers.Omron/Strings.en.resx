@@ -680,4 +680,16 @@ The PLC does not report variable names: click + to add them with the address and
   <data name="Fins.Versao2" xml:space="preserve">
     <value> · version {0}</value>
   </data>
+  <data name="Fins.CommandGeneric" xml:space="preserve">
+    <value>command</value>
+  </data>
+  <data name="Fins.Model" xml:space="preserve">
+    <value>Model: {0}{1}</value>
+  </data>
+  <data name="Fins.ThePc" xml:space="preserve">
+    <value>the PC</value>
+  </data>
+  <data name="Fins.ThePlc" xml:space="preserve">
+    <value>the PLC</value>
+  </data>
 </root>

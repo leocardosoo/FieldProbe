@@ -742,4 +742,13 @@
   <data name="Eip.Cip.E45" xml:space="preserve">
     <value>the request data type does not match the tag type</value>
   </data>
+  <data name="Eip.State.Nonexistent" xml:space="preserve">
+    <value>nonexistent</value>
+  </data>
+  <data name="Eip.State.Operational" xml:space="preserve">
+    <value>operational</value>
+  </data>
+  <data name="Eip.Product" xml:space="preserve">
+    <value>Product: {0}</value>
+  </data>
 </root>

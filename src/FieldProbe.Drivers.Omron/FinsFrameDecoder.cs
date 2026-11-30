@@ -65,7 +65,7 @@ public static class FinsFrameDecoder
         (0x06, 0x01) => R.T("Fins.LeituraDoEstadoDaCPU"),
         (0x07, 0x01) => R.T("Fins.LeituraDoRelogio"),
         (0x21, 0x01) => R.T("Fins.LimparErro"),
-        _ => "comando"
+        _ => R.T("Fins.CommandGeneric")
     };
 
     private static void DecodeFins(FrameCursor c)
@@ -76,10 +76,10 @@ public static class FinsFrameDecoder
         c.U8("RSV", note: R.T("Fins.Reservado0"));
         c.U8("GCT", note: R.T("Fins.QuantasPontesEntreRedesO"));
         c.U8(R.T("Fins.DNARedeDeDestino"), v => v == 0 ? R.T("Fins.0Local") : v.ToString());
-        c.U8(R.T("Fins.DA1NoDeDestino"), note: isResponse ? "o PC" : "o CLP");
+        c.U8(R.T("Fins.DA1NoDeDestino"), note: isResponse ? R.T("Fins.ThePc") : R.T("Fins.ThePlc"));
         c.U8(R.T("Fins.DA2UnidadeDeDestino"), v => v == 0 ? "0 (CPU)" : FrameCursor.Hex8(v));
         c.U8(R.T("Fins.SNARedeDeOrigem"), v => v == 0 ? R.T("Fins.0Local") : v.ToString());
-        c.U8(R.T("Fins.SA1NoDeOrigem"), note: isResponse ? "o CLP" : "o PC");
+        c.U8(R.T("Fins.SA1NoDeOrigem"), note: isResponse ? R.T("Fins.ThePlc") : R.T("Fins.ThePc"));
         c.U8(R.T("Fins.SA2UnidadeDeOrigem"));
         var sid = c.U8("SID", note: R.T("Fins.NumeroDoPedidoAResposta"));
 

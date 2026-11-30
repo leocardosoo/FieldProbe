@@ -62,12 +62,12 @@ internal sealed class MqttConnection : IDisposable
             catch (OperationCanceledException) when (!ct.IsCancellationRequested)
             {
                 tcp.Dispose();
-                throw new TimeoutException($"Timeout ao conectar no broker {options.Host}:{options.Port}.");
+                throw new TimeoutException(R.F("Mqtt.TimeoutAoConectarNoBroker", options.Host, options.Port));
             }
             catch (SocketException ex) when (ex.SocketErrorCode == SocketError.ConnectionRefused)
             {
                 tcp.Dispose();
-                throw new IOException($"Conexão recusada em {options.Host}:{options.Port}. O broker está rodando? A porta é 1883 (TCP) ou 8883 (TLS)?", ex);
+                throw new IOException(R.F("Mqtt.ConexaoRecusadaEmOBroker", options.Host, options.Port), ex);
             }
         }
 
@@ -84,10 +84,10 @@ internal sealed class MqttConnection : IDisposable
             catch (AuthenticationException ex)
             {
                 Dispose();
-                throw new IOException($"Falha no TLS: {ex.Message}. Para certificados autoassinados, habilite 'Aceitar qualquer certificado'.", ex);
+                throw new IOException(R.F("Mqtt.FalhaNoTLSParaCertificados", ex.Message), ex);
             }
             stream = ssl;
-            Frame?.Invoke(FrameDirection.Info, Array.Empty<byte>(), $"TLS estabelecido ({ssl.SslProtocol}, {ssl.CipherAlgorithm})");
+            Frame?.Invoke(FrameDirection.Info, Array.Empty<byte>(), R.F("Mqtt2.TLSEstabelecido", ssl.SslProtocol, ssl.CipherAlgorithm));
         }
 
         _stream = stream;
@@ -104,7 +104,7 @@ internal sealed class MqttConnection : IDisposable
         catch (TimeoutException)
         {
             Dispose();
-            throw new TimeoutException("O broker não respondeu ao CONNECT (CONNACK). Confira se a porta é MQTT e se TLS está correto.");
+            throw new TimeoutException(R.T("Mqtt.OBrokerNaoRespondeuAo"));
         }
         catch
         {
@@ -117,7 +117,7 @@ internal sealed class MqttConnection : IDisposable
         if (code != 0)
         {
             Dispose();
-            throw new InvalidOperationException($"Broker recusou a conexão: {ConnAckReason(code)}");
+            throw new InvalidOperationException(R.F("Mqtt.BrokerRecusouAConexao", ConnAckReason(code)));
         }
 
         _connected = true;
@@ -140,7 +140,7 @@ internal sealed class MqttConnection : IDisposable
         for (var i = 0; i < codes.Length && i < filters.Count; i++)
         {
             if (codes[i] == 0x80)
-                throw new InvalidOperationException($"Broker recusou a inscrição em '{filters[i]}' (sem permissão/ACL).");
+                throw new InvalidOperationException(R.F("Mqtt.BrokerRecusouAInscricaoEm", filters[i]));
         }
         return codes;
     }
@@ -157,7 +157,7 @@ internal sealed class MqttConnection : IDisposable
     public async Task PublishAsync(string topic, byte[] payload, int qos, bool retain, CancellationToken ct)
     {
         if (topic.Contains('+') || topic.Contains('#'))
-            throw new ArgumentException("Não é possível publicar em tópico com curinga (+ ou #).");
+            throw new ArgumentException(R.T("Mqtt.NaoEPossivelPublicarEm"));
 
         qos = Math.Clamp(qos, 0, 1);
         var body = new List<byte>();
@@ -209,7 +209,7 @@ internal sealed class MqttConnection : IDisposable
         }
         catch (TimeoutException)
         {
-            throw new TimeoutException($"Broker não confirmou o pacote {id} a tempo.");
+            throw new TimeoutException(R.F("Mqtt.BrokerNaoConfirmouOPacote", id));
         }
         finally
         {
@@ -219,7 +219,7 @@ internal sealed class MqttConnection : IDisposable
 
     private async Task SendAsync(byte[] packet, string description, CancellationToken ct)
     {
-        var stream = _stream ?? throw new IOException("Não conectado ao broker.");
+        var stream = _stream ?? throw new IOException(R.T("Mqtt.NaoConectadoAoBroker"));
         await _writeLock.WaitAsync(ct).ConfigureAwait(false);
         try
         {
@@ -229,8 +229,8 @@ internal sealed class MqttConnection : IDisposable
         }
         catch (Exception ex) when (ex is IOException or SocketException or ObjectDisposedException)
         {
-            Lost($"Falha ao enviar: {ex.Message}");
-            throw new IOException($"Conexão com o broker perdida: {ex.Message}", ex);
+            Lost(R.F("Mqtt.FalhaAoEnviar", ex.Message));
+            throw new IOException(R.F("Mqtt.ConexaoComOBrokerPerdida", ex.Message), ex);
         }
         finally
         {
@@ -260,7 +260,7 @@ internal sealed class MqttConnection : IDisposable
                     length += (one[0] & 0x7F) * multiplier;
                     if ((one[0] & 0x80) == 0) break;
                     multiplier *= 128;
-                    if (lengthBytes.Count > 4) throw new InvalidDataException("Remaining Length inválido.");
+                    if (lengthBytes.Count > 4) throw new InvalidDataException(R.T("Mqtt.RemainingLengthInvalido"));
                 }
 
                 var body = new byte[length];
@@ -279,7 +279,7 @@ internal sealed class MqttConnection : IDisposable
         }
         catch (Exception ex)
         {
-            var reason = ex is EndOfStreamException ? "O broker fechou a conexão." : ex.Message;
+            var reason = ex is EndOfStreamException ? R.T("Mqtt.OBrokerFechouAConexao") : ex.Message;
             _connAck?.TrySetException(new IOException(reason, ex));
             Lost(reason);
         }
@@ -290,7 +290,7 @@ internal sealed class MqttConnection : IDisposable
         switch (header >> 4)
         {
             case 2: // CONNACK
-                Frame?.Invoke(FrameDirection.Rx, raw, body.Length >= 2 ? $"CONNACK {ConnAckReason(body[1])}{((body[0] & 1) != 0 ? " (sessão existente)" : string.Empty)}" : "CONNACK");
+                Frame?.Invoke(FrameDirection.Rx, raw, body.Length >= 2 ? $"CONNACK {ConnAckReason(body[1])}{((body[0] & 1) != 0 ? R.T("Mqtt.SessaoExistente") : string.Empty)}" : "CONNACK");
                 _connAck?.TrySetResult(body.Length >= 2 ? body : new byte[] { 0, 0xFF });
                 break;
 
@@ -325,7 +325,7 @@ internal sealed class MqttConnection : IDisposable
             {
                 var id = body.Length >= 2 ? BinaryPrimitives.ReadUInt16BigEndian(body) : (ushort)0;
                 var name = (header >> 4) switch { 4 => "PUBACK", 9 => "SUBACK", _ => "UNSUBACK" };
-                var extra = (header >> 4) == 9 ? $" códigos=[{string.Join(",", body.Skip(2).Select(b => b == 0x80 ? "FALHA" : $"QoS{b}"))}]" : string.Empty;
+                var extra = (header >> 4) == 9 ? R.F("Mqtt.Codigos", string.Join(",", body.Skip(2).Select(b => b == 0x80 ? "FALHA" : $"QoS{b}"))) : string.Empty;
                 Frame?.Invoke(FrameDirection.Rx, raw, $"{name} id={id}{extra}");
                 if (_pending.TryGetValue(id, out var tcs)) tcs.TrySetResult(body);
                 break;
@@ -344,7 +344,7 @@ internal sealed class MqttConnection : IDisposable
                 break;
 
             default:
-                Frame?.Invoke(FrameDirection.Rx, raw, $"Pacote tipo {header >> 4}");
+                Frame?.Invoke(FrameDirection.Rx, raw, R.F("Mqtt2.PacoteTipo", header >> 4));
                 break;
         }
     }
@@ -440,19 +440,19 @@ internal sealed class MqttConnection : IDisposable
         }
         catch (DecoderFallbackException)
         {
-            return "(binário)";
+            return R.T("Mqtt.Binario");
         }
     }
 
     private static string ConnAckReason(byte code) => code switch
     {
         0 => "aceita",
-        1 => "versão de protocolo não suportada",
-        2 => "client ID rejeitado",
-        3 => "broker indisponível",
-        4 => "usuário ou senha inválidos",
-        5 => "não autorizado",
-        _ => $"código {code}"
+        1 => R.T("Mqtt.VersaoDeProtocoloNaoSuportada"),
+        2 => R.T("Mqtt2.ClientIDRejeitado"),
+        3 => R.T("Mqtt.BrokerIndisponivel"),
+        4 => R.T("Mqtt.UsuarioOuSenhaInvalidos"),
+        5 => R.T("Mqtt.NaoAutorizado"),
+        _ => R.F("Mqtt.Codigo", code)
     };
 
     public void Dispose()

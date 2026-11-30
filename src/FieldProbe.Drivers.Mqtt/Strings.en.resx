@@ -4,4 +4,346 @@
   <resheader name="version"><value>2.0</value></resheader>
   <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Mqtt.TimeoutAoConectarNoBroker" xml:space="preserve">
+    <value>Timeout connecting to broker {0}:{1}.</value>
+  </data>
+  <data name="Mqtt.ConexaoRecusadaEmOBroker" xml:space="preserve">
+    <value>Connection refused at {0}:{1}. Is the broker running? Is the port 1883 (TCP) or 8883 (TLS)?</value>
+  </data>
+  <data name="Mqtt.FalhaNoTLSParaCertificados" xml:space="preserve">
+    <value>TLS failure: {0}. For self-signed certificates, enable 'Accept any certificate'.</value>
+  </data>
+  <data name="Mqtt.OBrokerNaoRespondeuAo" xml:space="preserve">
+    <value>The broker did not answer CONNECT (CONNACK). Check that the port is MQTT and that TLS is set correctly.</value>
+  </data>
+  <data name="Mqtt.BrokerRecusouAConexao" xml:space="preserve">
+    <value>Broker refused the connection: {0}</value>
+  </data>
+  <data name="Mqtt.BrokerRecusouAInscricaoEm" xml:space="preserve">
+    <value>Broker refused the subscription to '{0}' (no permission/ACL).</value>
+  </data>
+  <data name="Mqtt.NaoEPossivelPublicarEm" xml:space="preserve">
+    <value>Cannot publish to a topic with a wildcard (+ or #).</value>
+  </data>
+  <data name="Mqtt.BrokerNaoConfirmouOPacote" xml:space="preserve">
+    <value>Broker did not acknowledge packet {0} in time.</value>
+  </data>
+  <data name="Mqtt.NaoConectadoAoBroker" xml:space="preserve">
+    <value>Not connected to the broker.</value>
+  </data>
+  <data name="Mqtt.FalhaAoEnviar" xml:space="preserve">
+    <value>Send failed: {0}</value>
+  </data>
+  <data name="Mqtt.ConexaoComOBrokerPerdida" xml:space="preserve">
+    <value>Connection to the broker lost: {0}</value>
+  </data>
+  <data name="Mqtt.RemainingLengthInvalido" xml:space="preserve">
+    <value>Invalid Remaining Length.</value>
+  </data>
+  <data name="Mqtt.OBrokerFechouAConexao" xml:space="preserve">
+    <value>The broker closed the connection.</value>
+  </data>
+  <data name="Mqtt.Codigos" xml:space="preserve">
+    <value> codes=[{0}]</value>
+  </data>
+  <data name="Mqtt.Binario" xml:space="preserve">
+    <value>(binary)</value>
+  </data>
+  <data name="Mqtt.VersaoDeProtocoloNaoSuportada" xml:space="preserve">
+    <value>protocol version not supported</value>
+  </data>
+  <data name="Mqtt.BrokerIndisponivel" xml:space="preserve">
+    <value>broker unavailable</value>
+  </data>
+  <data name="Mqtt.UsuarioOuSenhaInvalidos" xml:space="preserve">
+    <value>invalid username or password</value>
+  </data>
+  <data name="Mqtt.NaoAutorizado" xml:space="preserve">
+    <value>not authorized</value>
+  </data>
+  <data name="Mqtt.Codigo" xml:space="preserve">
+    <value>code {0}</value>
+  </data>
+  <data name="Mqtt.SessaoExistente" xml:space="preserve">
+    <value> (existing session)</value>
+  </data>
+  <data name="Mqtt.SemConexaoComOBroker" xml:space="preserve">
+    <value>No connection to the broker ({0}): value is not being updated</value>
+  </data>
+  <data name="Mqtt.NenhumaMensagemAindaEmUse" xml:space="preserve">
+    <value>(no message yet on '{0}' · use Refresh in a few seconds)</value>
+  </data>
+  <data name="Mqtt.LeituraPontualNaoAceitaCuringas" xml:space="preserve">
+    <value>A one-off read does not accept wildcards. Use monitoring (double-click) for topics with + or #.</value>
+  </data>
+  <data name="Mqtt.NenhumaMensagemRecebidaNesteTopico" xml:space="preserve">
+    <value>No message received on this topic yet.</value>
+  </data>
+  <data name="Mqtt.OTopicoNaoEstaCoberto" xml:space="preserve">
+    <value>The topic is not covered by the discovery topic '{0}'. Add it to the watch list to subscribe.</value>
+  </data>
+  <data name="Mqtt.NaoConectado" xml:space="preserve">
+    <value>Not connected.</value>
+  </data>
+  <data name="Mqtt.IndiceForaDoArray" xml:space="preserve">
+    <value>Index [{0}] outside the array.</value>
+  </data>
+  <data name="Mqtt.CampoNaoExisteNoJSON" xml:space="preserve">
+    <value>Field '{0}' does not exist in the JSON.</value>
+  </data>
+  <data name="Mqtt.Sessao" xml:space="preserve">
+    <value>Session</value>
+  </data>
+  <data name="Mqtt.ConectadoSessaoExistenteNoBroker" xml:space="preserve">
+    <value>Connected · existing session on the broker: {0}</value>
+  </data>
+  <data name="Mqtt.Trafego" xml:space="preserve">
+    <value>Traffic</value>
+  </data>
+  <data name="Mqtt.MensagensRecebidasTopicosDistintosRetidos" xml:space="preserve">
+    <value>{0} messages received · {1} distinct topics · {2} retained</value>
+  </data>
+  <data name="Mqtt.TopicoDeDescoberta" xml:space="preserve">
+    <value>Discovery topic: '{0}'</value>
+  </data>
+  <data name="Mqtt.Seguranca" xml:space="preserve">
+    <value>Security</value>
+  </data>
+  <data name="Mqtt.SemTLSUsuarioSenhaE" xml:space="preserve">
+    <value>No TLS: username, password and data travel in clear text.</value>
+  </data>
+  <data name="Mqtt.ConectadoSemUsuarioOBroker" xml:space="preserve">
+    <value>Connected without a username: the broker accepts anonymous clients.</value>
+  </data>
+  <data name="Mqtt.QualquerCertificadoDoBrokerEsta" xml:space="preserve">
+    <value>Any broker certificate is being accepted (useful for testing, insecure in production).</value>
+  </data>
+  <data name="Mqtt.TopicosRecentes" xml:space="preserve">
+    <value>Recent topics</value>
+  </data>
+  <data name="Mqtt.ClienteMQTT311" xml:space="preserve">
+    <value>MQTT 3.1.1 client (TCP/TLS): topic discovery, publish, JSON and retained.</value>
+  </data>
+  <data name="Mqtt.TopicoFabricaLinha1TemperaturaCampo" xml:space="preserve">
+    <value>Topic: factory/line1/temperature · JSON field: factory/line1|data.temp · wildcards for monitoring: factory/+/status</value>
+  </data>
+  <data name="Mqtt.Usuario" xml:space="preserve">
+    <value>Username</value>
+  </data>
+  <data name="Mqtt.ParaBrokersComCertificadoAutoassinado" xml:space="preserve">
+    <value>For brokers with a self-signed certificate.</value>
+  </data>
+  <data name="Mqtt.TopicoDeDescoberta2" xml:space="preserve">
+    <value>Discovery topic</value>
+  </data>
+  <data name="Mqtt.FiltroInscritoAoConectarPara" xml:space="preserve">
+    <value>Filter subscribed on connect to build the tree. E.g. factory/#. Empty = none.</value>
+  </data>
+  <data name="Mqtt.PublicarComRetain" xml:space="preserve">
+    <value>Publish with retain</value>
+  </data>
+  <data name="Mqtt.ReconexaoAutomatica" xml:space="preserve">
+    <value>Automatic reconnection</value>
+  </data>
+  <data name="Mqtt.Nao" xml:space="preserve">
+    <value>no</value>
+  </data>
+  <data name="Mqtt.MQTTCabecalhoFixo" xml:space="preserve">
+    <value>MQTT · fixed header</value>
+  </data>
+  <data name="Mqtt.QoS0NoMaximoUma" xml:space="preserve">
+    <value>QoS 0 = at most once · 1 = at least once · 2 = exactly once; RETAIN = broker keeps the last message</value>
+  </data>
+  <data name="Mqtt.CodificadoEm1A4" xml:space="preserve">
+    <value>encoded in 1 to 4 bytes (7 bits each)</value>
+  </data>
+  <data name="Mqtt.OCabecalhoDizBytesMas" xml:space="preserve">
+    <value>The header says {0} bytes, but the packet has {1}.</value>
+  </data>
+  <data name="Mqtt.SessaoJaExistiaNoBroker" xml:space="preserve">
+    <value>session already existed on the broker</value>
+  </data>
+  <data name="Mqtt.SessaoNova" xml:space="preserve">
+    <value>new session</value>
+  </data>
+  <data name="Mqtt.CodigoDeRetorno" xml:space="preserve">
+    <value>Return code</value>
+  </data>
+  <data name="Mqtt.0ConexaoAceita" xml:space="preserve">
+    <value>0 (connection accepted)</value>
+  </data>
+  <data name="Mqtt.1VersaoDoProtocoloNao" xml:space="preserve">
+    <value>1 (protocol version not accepted)</value>
+  </data>
+  <data name="Mqtt.3BrokerIndisponivel" xml:space="preserve">
+    <value>3 (broker unavailable)</value>
+  </data>
+  <data name="Mqtt.4UsuarioOuSenhaIncorretos" xml:space="preserve">
+    <value>4 (wrong username or password)</value>
+  </data>
+  <data name="Mqtt.5NaoAutorizado" xml:space="preserve">
+    <value>5 (not authorized)</value>
+  </data>
+  <data name="Mqtt.OBrokerRecusouAConexao" xml:space="preserve">
+    <value>The broker refused the connection.</value>
+  </data>
+  <data name="Mqtt.CONNACKConexaoAceita" xml:space="preserve">
+    <value>CONNACK · connection accepted{0}</value>
+  </data>
+  <data name="Mqtt.CONNACKRecusadaCodigo" xml:space="preserve">
+    <value>CONNACK · refused (code {0})</value>
+  </data>
+  <data name="Mqtt.TamanhoDoTopico" xml:space="preserve">
+    <value>Topic length</value>
+  </data>
+  <data name="Mqtt.Topico" xml:space="preserve">
+    <value>Topic</value>
+  </data>
+  <data name="Mqtt.UsadoParaConfirmarAEntrega" xml:space="preserve">
+    <value>used to confirm delivery (PUBACK/PUBREC)</value>
+  </data>
+  <data name="Mqtt.ConfirmaOPacoteComEste" xml:space="preserve">
+    <value>acknowledges the packet with this number</value>
+  </data>
+  <data name="Mqtt.TamanhoDoFiltro" xml:space="preserve">
+    <value>Filter length</value>
+  </data>
+  <data name="Mqtt.FiltroDeTopico" xml:space="preserve">
+    <value>Topic filter</value>
+  </data>
+  <data name="Mqtt.QoSPedido" xml:space="preserve">
+    <value>Requested QoS</value>
+  </data>
+  <data name="Mqtt.0x80InscricaoRecusada" xml:space="preserve">
+    <value>0x80 (subscription refused)</value>
+  </data>
+  <data name="Mqtt.InscricaoOesRecusadaSPelo" xml:space="preserve">
+    <value>{0} subscription(s) refused by the broker (permission/ACL).</value>
+  </data>
+  <data name="Mqtt.SUBACKInscricaoAceita" xml:space="preserve">
+    <value>SUBACK · subscription accepted</value>
+  </data>
+  <data name="Mqtt.PINGREQAindaEstouAquiMantem" xml:space="preserve">
+    <value>PINGREQ · "still here" (keeps the connection alive)</value>
+  </data>
+  <data name="Mqtt.PINGRESPOBrokerRespondeuAo" xml:space="preserve">
+    <value>PINGRESP · the broker answered the ping</value>
+  </data>
+  <data name="Mqtt.DISCONNECTDesconexaoNormal" xml:space="preserve">
+    <value>DISCONNECT · normal disconnection</value>
+  </data>
+  <data name="Mqtt.CONNECTCabecalhoVariavel" xml:space="preserve">
+    <value>CONNECT · variable header</value>
+  </data>
+  <data name="Mqtt.TamanhoDoNomeDoProtocolo" xml:space="preserve">
+    <value>Protocol name length</value>
+  </data>
+  <data name="Mqtt.NivelDoProtocolo" xml:space="preserve">
+    <value>Protocol level</value>
+  </data>
+  <data name="Mqtt.FlagsDeConexao" xml:space="preserve">
+    <value>Connect flags</value>
+  </data>
+  <data name="Mqtt.Usuario2" xml:space="preserve">
+    <value>username</value>
+  </data>
+  <data name="Mqtt.SessaoLimpa" xml:space="preserve">
+    <value>clean session</value>
+  </data>
+  <data name="Mqtt.TamanhoDoClientID" xml:space="preserve">
+    <value>Client ID length</value>
+  </data>
+  <data name="Mqtt.IdentificaOClienteNoBroker" xml:space="preserve">
+    <value>identifies the client on the broker: two clients with the same ID kick each other off</value>
+  </data>
+  <data name="Mqtt.TamanhoDoTopicoDoLast" xml:space="preserve">
+    <value>Last will topic length</value>
+  </data>
+  <data name="Mqtt.TopicoDoLastWill" xml:space="preserve">
+    <value>Last will topic</value>
+  </data>
+  <data name="Mqtt.TamanhoDaMensagemDoLast" xml:space="preserve">
+    <value>Last will message length</value>
+  </data>
+  <data name="Mqtt.TamanhoDoUsuario" xml:space="preserve">
+    <value>Username length</value>
+  </data>
+  <data name="Mqtt.TamanhoDaSenha" xml:space="preserve">
+    <value>Password length</value>
+  </data>
+  <data name="Mqtt.OMQTTSemTLSEnvia" xml:space="preserve">
+    <value>MQTT without TLS sends the password in clear text: anyone on the network can read it</value>
+  </data>
+  <data name="Mqtt.EsteCONNECTLevaUsuarioE" xml:space="preserve">
+    <value>This CONNECT carries username and password. Without TLS (port 8883), they travel in clear text.</value>
+  </data>
+  <data name="Mqtt.Usuario3" xml:space="preserve">
+    <value> · username {0}</value>
+  </data>
+  <data name="Mqtt2.TLSEstabelecido" xml:space="preserve">
+    <value>TLS established ({0}, {1})</value>
+  </data>
+  <data name="Mqtt2.PacoteTipo" xml:space="preserve">
+    <value>Packet type {0}</value>
+  </data>
+  <data name="Mqtt2.ClientIDRejeitado" xml:space="preserve">
+    <value>client ID rejected</value>
+  </data>
+  <data name="Mqtt2.AguardandoAPrimeiraMensagem" xml:space="preserve">
+    <value>Waiting for the first message</value>
+  </data>
+  <data name="Mqtt2.Desconectado" xml:space="preserve">
+    <value>Disconnected</value>
+  </data>
+  <data name="Mqtt2.Descoberta" xml:space="preserve">
+    <value>Discovery</value>
+  </data>
+  <data name="Mqtt2.TLSHabilitado" xml:space="preserve">
+    <value>TLS enabled.</value>
+  </data>
+  <data name="Mqtt2.VazioGeradoAutomaticamente" xml:space="preserve">
+    <value>Empty = generated automatically.</value>
+  </data>
+  <data name="Mqtt2.Senha" xml:space="preserve">
+    <value>Password</value>
+  </data>
+  <data name="Mqtt2.UsarTLSPorta8883" xml:space="preserve">
+    <value>Use TLS (port 8883)</value>
+  </data>
+  <data name="Mqtt2.AceitarQualquerCertificado" xml:space="preserve">
+    <value>Accept any certificate</value>
+  </data>
+  <data name="Mqtt2.TipoEFlags" xml:space="preserve">
+    <value>Type and flags</value>
+  </data>
+  <data name="Mqtt2.ComprimentoRestante" xml:space="preserve">
+    <value>Remaining length</value>
+  </data>
+  <data name="Mqtt2.2ClientIDRecusado" xml:space="preserve">
+    <value>2 (Client ID refused)</value>
+  </data>
+  <data name="Mqtt2.Pacote" xml:space="preserve">
+    <value>{0} · packet {1}</value>
+  </data>
+  <data name="Mqtt2.Resultado" xml:space="preserve">
+    <value>Result</value>
+  </data>
+  <data name="Mqtt2.QoSConcedido" xml:space="preserve">
+    <value>QoS {0} granted</value>
+  </data>
+  <data name="Mqtt2.SUBACKRecusadaS" xml:space="preserve">
+    <value>SUBACK · {0} refused</value>
+  </data>
+  <data name="Mqtt2.Dados" xml:space="preserve">
+    <value>Data</value>
+  </data>
+  <data name="Mqtt2.NomeDoProtocolo" xml:space="preserve">
+    <value>Protocol name</value>
+  </data>
+  <data name="Mqtt2.SeNadaForEnviadoNesse" xml:space="preserve">
+    <value>if nothing is sent in this time, the client sends PINGREQ</value>
+  </data>
+  <data name="Mqtt2.MensagemDoLastWill" xml:space="preserve">
+    <value>Last will message</value>
+  </data>
 </root>

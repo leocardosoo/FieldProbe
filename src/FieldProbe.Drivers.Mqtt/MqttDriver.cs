@@ -99,7 +99,7 @@ public sealed class MqttDriver : DriverBase, IDiagnosticsProvider, IFrameDecoder
 
     private void OnConnectionLost(string reason)
     {
-        OnStatus($"Conexão com o broker perdida: {reason}");
+        OnStatus(R.F("Mqtt.ConexaoComOBrokerPerdida", reason));
         NotifyConnectionLost(reason);
         if (!SessionRequested || !AutoReconnect) return;
 
@@ -135,7 +135,7 @@ public sealed class MqttDriver : DriverBase, IDiagnosticsProvider, IFrameDecoder
             try
             {
                 subscriber.Callback(new TagValue(subscriber.Address, null, Quality.Bad, DateTime.Now, TimeSpan.Zero,
-                    $"Sem conexão com o broker ({reason}): valor não está sendo atualizado"));
+                    R.F("Mqtt.SemConexaoComOBroker", reason)));
             }
             catch
             {
@@ -197,7 +197,7 @@ public sealed class MqttDriver : DriverBase, IDiagnosticsProvider, IFrameDecoder
         {
             IReadOnlyList<TagNode> empty = new[]
             {
-                new TagNode($"(nenhuma mensagem ainda em '{DiscoveryFilter}' · use Atualizar em alguns segundos)")
+                new TagNode(R.F("Mqtt.NenhumaMensagemAindaEmUse", DiscoveryFilter))
             };
             return Task.FromResult(empty);
         }
@@ -262,19 +262,19 @@ public sealed class MqttDriver : DriverBase, IDiagnosticsProvider, IFrameDecoder
     {
         var (topic, path) = ParseAddress(address.Address);
         if (IsWildcard(topic))
-            throw new InvalidOperationException("Leitura pontual não aceita curingas. Use monitoramento (duplo clique) para tópicos com + ou #.");
+            throw new InvalidOperationException(R.T("Mqtt.LeituraPontualNaoAceitaCuringas"));
 
         if (!_cache.TryGetValue(topic, out var message))
             throw new InvalidOperationException(TopicMatches(DiscoveryFilter, topic)
-                ? "Nenhuma mensagem recebida neste tópico ainda."
-                : $"O tópico não está coberto pelo tópico de descoberta '{DiscoveryFilter}'. Adicione-o à watch list para inscrever.");
+                ? R.T("Mqtt.NenhumaMensagemRecebidaNesteTopico")
+                : R.F("Mqtt.OTopicoNaoEstaCoberto", DiscoveryFilter));
 
         return Task.FromResult(Decode(message.Payload, path, address.DataType));
     }
 
     protected override async Task WriteCoreAsync(TagAddress address, object value, CancellationToken ct)
     {
-        var connection = _connection ?? throw new InvalidOperationException("Não conectado.");
+        var connection = _connection ?? throw new InvalidOperationException(R.T("Mqtt.NaoConectado"));
         var (topic, _) = ParseAddress(address.Address);
         var text = Convert.ToString(value, CultureInfo.InvariantCulture) ?? string.Empty;
         await connection.PublishAsync(topic, Encoding.UTF8.GetBytes(text), Qos, Settings?.GetBoolOption("Retain", false) ?? false, ct).ConfigureAwait(false);
@@ -313,7 +313,7 @@ public sealed class MqttDriver : DriverBase, IDiagnosticsProvider, IFrameDecoder
         if (existing.Key is not null)
             Emit(subscriber, existing.Key, existing.Value);
         else
-            onValue(new TagValue(address, null, Quality.Uncertain, DateTime.Now, TimeSpan.Zero, "Aguardando a primeira mensagem"));
+            onValue(new TagValue(address, null, Quality.Uncertain, DateTime.Now, TimeSpan.Zero, R.T("Mqtt2.AguardandoAPrimeiraMensagem")));
 
         return new Unsubscriber(this, subscriber);
     }
@@ -372,7 +372,7 @@ public sealed class MqttDriver : DriverBase, IDiagnosticsProvider, IFrameDecoder
             {
                 if (int.TryParse(segment, out var index) && element.ValueKind == JsonValueKind.Array)
                 {
-                    if (index >= element.GetArrayLength()) throw new InvalidOperationException($"Índice [{index}] fora do array.");
+                    if (index >= element.GetArrayLength()) throw new InvalidOperationException(R.F("Mqtt.IndiceForaDoArray", index));
                     element = element[index];
                 }
                 else if (element.ValueKind == JsonValueKind.Object && element.TryGetProperty(segment, out var child))
@@ -381,7 +381,7 @@ public sealed class MqttDriver : DriverBase, IDiagnosticsProvider, IFrameDecoder
                 }
                 else
                 {
-                    throw new InvalidOperationException($"Campo '{segment}' não existe no JSON.");
+                    throw new InvalidOperationException(R.F("Mqtt.CampoNaoExisteNoJSON", segment));
                 }
             }
 
@@ -462,28 +462,28 @@ public sealed class MqttDriver : DriverBase, IDiagnosticsProvider, IFrameDecoder
         var items = new List<DiagnosticItem>
         {
             new("Broker", s is null ? "-" : $"{s.Host}:{s.Port}"),
-            new("Sessão", IsConnected ? $"Conectado · sessão existente no broker: {(_connection?.SessionPresent == true ? "sim" : "não")}" : "Desconectado",
+            new(R.T("Mqtt.Sessao"), IsConnected ? R.F("Mqtt.ConectadoSessaoExistenteNoBroker", (_connection?.SessionPresent == true ? "sim" : R.T("Mqtt.Nao"))) : R.T("Mqtt2.Desconectado"),
                 IsConnected ? DiagnosticSeverity.Ok : DiagnosticSeverity.Warning),
-            new("Tráfego", $"{Interlocked.Read(ref _messagesReceived)} mensagens recebidas · {_cache.Count} tópicos distintos · {_cache.Values.Count(m => m.Retain)} retidos"),
-            new("Descoberta", $"Tópico de descoberta: '{DiscoveryFilter}'")
+            new(R.T("Mqtt.Trafego"), R.F("Mqtt.MensagensRecebidasTopicosDistintosRetidos", Interlocked.Read(ref _messagesReceived), _cache.Count, _cache.Values.Count(m => m.Retain))),
+            new(R.T("Mqtt2.Descoberta"), R.F("Mqtt.TopicoDeDescoberta", DiscoveryFilter))
         };
 
         if (s is not null)
         {
             items.Add(s.GetBoolOption("UseTls", false)
-                ? new DiagnosticItem("Segurança", "TLS habilitado.", DiagnosticSeverity.Ok)
-                : new DiagnosticItem("Segurança", "Sem TLS: usuário, senha e dados trafegam em texto aberto.", DiagnosticSeverity.Warning));
+                ? new DiagnosticItem(R.T("Mqtt.Seguranca"), R.T("Mqtt2.TLSHabilitado"), DiagnosticSeverity.Ok)
+                : new DiagnosticItem(R.T("Mqtt.Seguranca"), R.T("Mqtt.SemTLSUsuarioSenhaE"), DiagnosticSeverity.Warning));
 
             if (s.GetOption("User", string.Empty).Length == 0)
-                items.Add(new("Segurança", "Conectado sem usuário: o broker aceita clientes anônimos.", DiagnosticSeverity.Warning));
+                items.Add(new(R.T("Mqtt.Seguranca"), R.T("Mqtt.ConectadoSemUsuarioOBroker"), DiagnosticSeverity.Warning));
 
             if (s.GetBoolOption("UseTls", false) && s.GetBoolOption("AcceptAnyCertificate", true))
-                items.Add(new("Segurança", "Qualquer certificado do broker está sendo aceito (útil em teste, inseguro em produção).", DiagnosticSeverity.Warning));
+                items.Add(new(R.T("Mqtt.Seguranca"), R.T("Mqtt.QualquerCertificadoDoBrokerEsta"), DiagnosticSeverity.Warning));
         }
 
         var busiest = _cache.OrderByDescending(kv => kv.Value.Timestamp).Take(5).Select(kv => kv.Key).ToList();
         if (busiest.Count > 0)
-            items.Add(new("Tópicos recentes", string.Join(" | ", busiest)));
+            items.Add(new(R.T("Mqtt.TopicosRecentes"), string.Join(" | ", busiest)));
 
         return Task.FromResult<IReadOnlyList<DiagnosticItem>>(items);
     }
@@ -495,26 +495,26 @@ public static class MqttDrivers
     {
         Protocol = MqttDriver.Protocol,
         Category = "IIoT",
-        Description = "Cliente MQTT 3.1.1 (TCP/TLS): descoberta de tópicos, publish, JSON e retained.",
+        Description = R.T("Mqtt.ClienteMQTT311"),
         Factory = () => new MqttDriver(),
         HostLabel = "Broker (host/IP)",
         DefaultHost = "127.0.0.1",
         DefaultPort = 1883,
-        AddressHelp = "Tópico: fabrica/linha1/temperatura · campo JSON: fabrica/linha1|dados.temp · curingas no monitoramento: fabrica/+/status",
+        AddressHelp = R.T("Mqtt.TopicoFabricaLinha1TemperaturaCampo"),
         AddressExample = "fabrica/linha1/temperatura",
         DefaultDataType = DataType.Auto,
         Options = new[]
         {
-            new DriverOption("ClientId", "Client ID", OptionKind.Text, string.Empty, Help: "Vazio = gerado automaticamente."),
-            new DriverOption("User", "Usuário", OptionKind.Text, string.Empty),
-            new DriverOption("Password", "Senha", OptionKind.Password, string.Empty),
-            new DriverOption("UseTls", "Usar TLS (porta 8883)", OptionKind.Bool, "false"),
-            new DriverOption("AcceptAnyCertificate", "Aceitar qualquer certificado", OptionKind.Bool, "true", Help: "Para brokers com certificado autoassinado."),
-            new DriverOption("DiscoveryTopic", "Tópico de descoberta", OptionKind.Text, "#", Help: "Filtro inscrito ao conectar para montar a árvore. Ex.: fabrica/#. Vazio = nenhum."),
+            new DriverOption("ClientId", "Client ID", OptionKind.Text, string.Empty, Help: R.T("Mqtt2.VazioGeradoAutomaticamente")),
+            new DriverOption("User", R.T("Mqtt.Usuario"), OptionKind.Text, string.Empty),
+            new DriverOption("Password", R.T("Mqtt2.Senha"), OptionKind.Password, string.Empty),
+            new DriverOption("UseTls", R.T("Mqtt2.UsarTLSPorta8883"), OptionKind.Bool, "false"),
+            new DriverOption("AcceptAnyCertificate", R.T("Mqtt2.AceitarQualquerCertificado"), OptionKind.Bool, "true", Help: R.T("Mqtt.ParaBrokersComCertificadoAutoassinado")),
+            new DriverOption("DiscoveryTopic", R.T("Mqtt.TopicoDeDescoberta2"), OptionKind.Text, "#", Help: R.T("Mqtt.FiltroInscritoAoConectarPara")),
             new DriverOption("Qos", "QoS", OptionKind.Choice, "0", new[] { "0", "1" }),
-            new DriverOption("Retain", "Publicar com retain", OptionKind.Bool, "false"),
+            new DriverOption("Retain", R.T("Mqtt.PublicarComRetain"), OptionKind.Bool, "false"),
             new DriverOption("KeepAlive", "Keep alive (s)", OptionKind.Number, "30"),
-            new DriverOption("AutoReconnect", "Reconexão automática", OptionKind.Bool, "true")
+            new DriverOption("AutoReconnect", R.T("Mqtt.ReconexaoAutomatica"), OptionKind.Bool, "true")
         }
     };
 }

@@ -14,15 +14,15 @@ public static class MqttFrameDecoder
 
     public static DecodedFrame Decode(byte[] data) => FrameDecoding.Run("MQTT 3.1.1", data, c =>
     {
-        c.Layer("MQTT · cabeçalho fixo");
+        c.Layer(R.T("Mqtt.MQTTCabecalhoFixo"));
         var header = c.PeekU8();
         var type = header >> 4;
         var qos = (header >> 1) & 0x03;
         var flags = type == 3
             ? $"DUP={(header >> 3) & 1}, QoS={qos}, RETAIN={header & 1}"
             : $"flags 0x{header & 0x0F:X}";
-        c.Field(1, "Tipo e flags", $"0x{header:X2} = {Types[type]} · {flags}",
-            type == 3 ? "QoS 0 = no máximo uma vez · 1 = pelo menos uma vez · 2 = exatamente uma vez; RETAIN = broker guarda a última mensagem" : string.Empty);
+        c.Field(1, R.T("Mqtt2.TipoEFlags"), $"0x{header:X2} = {Types[type]} · {flags}",
+            type == 3 ? R.T("Mqtt.QoS0NoMaximoUma") : string.Empty);
 
         // Comprimento restante: inteiro de tamanho variável (1 a 4 bytes, 7 bits por byte)
         var start = c.Position;
@@ -35,8 +35,8 @@ public static class MqttFrameDecoder
             remaining += (digit & 0x7F) * multiplier;
             multiplier *= 128;
         } while ((digit & 0x80) != 0 && c.Position - start < 4);
-        c.AddAt(start, c.Position - start, "Comprimento restante", $"{remaining} bytes", "codificado em 1 a 4 bytes (7 bits cada)");
-        if (remaining != c.Length - c.Position) c.Warn($"O cabeçalho diz {remaining} bytes, mas o pacote tem {c.Length - c.Position}.");
+        c.AddAt(start, c.Position - start, R.T("Mqtt2.ComprimentoRestante"), $"{remaining} bytes", R.T("Mqtt.CodificadoEm1A4"));
+        if (remaining != c.Length - c.Position) c.Warn(R.F("Mqtt.OCabecalhoDizBytesMas", remaining, c.Length - c.Position));
 
         switch (type)
         {
@@ -46,27 +46,27 @@ public static class MqttFrameDecoder
             case 2:
             {
                 c.Layer("CONNACK");
-                var session = c.U8("Flags", f => (f & 1) != 0 ? "sessão já existia no broker" : "sessão nova");
-                var code = c.U8("Código de retorno", r => r switch
+                var session = c.U8("Flags", f => (f & 1) != 0 ? R.T("Mqtt.SessaoJaExistiaNoBroker") : R.T("Mqtt.SessaoNova"));
+                var code = c.U8(R.T("Mqtt.CodigoDeRetorno"), r => r switch
                 {
-                    0 => "0 (conexão aceita)",
-                    1 => "1 (versão do protocolo não aceita)",
-                    2 => "2 (Client ID recusado)",
-                    3 => "3 (broker indisponível)",
-                    4 => "4 (usuário ou senha incorretos)",
-                    5 => "5 (não autorizado)",
+                    0 => R.T("Mqtt.0ConexaoAceita"),
+                    1 => R.T("Mqtt.1VersaoDoProtocoloNao"),
+                    2 => R.T("Mqtt2.2ClientIDRecusado"),
+                    3 => R.T("Mqtt.3BrokerIndisponivel"),
+                    4 => R.T("Mqtt.4UsuarioOuSenhaIncorretos"),
+                    5 => R.T("Mqtt.5NaoAutorizado"),
                     _ => r.ToString()
                 });
-                if (code != 0) c.Warn("O broker recusou a conexão.");
-                c.Frame.Summary = code == 0 ? $"CONNACK · conexão aceita{((session & 1) != 0 ? " (sessão existente)" : string.Empty)}" : $"CONNACK · recusada (código {code})";
+                if (code != 0) c.Warn(R.T("Mqtt.OBrokerRecusouAConexao"));
+                c.Frame.Summary = code == 0 ? R.F("Mqtt.CONNACKConexaoAceita", ((session & 1) != 0 ? R.T("Mqtt.SessaoExistente") : string.Empty)) : R.F("Mqtt.CONNACKRecusadaCodigo", code);
                 break;
             }
             case 3:
             {
                 c.Layer("PUBLISH");
-                var topicLength = c.U16BE("Tamanho do tópico", v => $"{v} bytes");
-                var topic = Utf8(c, topicLength, "Tópico");
-                if (qos > 0) c.U16BE("Packet ID", v => v.ToString(), "usado para confirmar a entrega (PUBACK/PUBREC)");
+                var topicLength = c.U16BE(R.T("Mqtt.TamanhoDoTopico"), v => $"{v} bytes");
+                var topic = Utf8(c, topicLength, R.T("Mqtt.Topico"));
+                if (qos > 0) c.U16BE("Packet ID", v => v.ToString(), R.T("Mqtt.UsadoParaConfirmarAEntrega"));
                 var payload = c.Data.AsSpan(c.Position).ToArray();
                 if (payload.Length > 0) c.Bytes(payload.Length, "Payload", Preview(payload), $"{payload.Length} bytes");
                 c.Frame.Summary = $"PUBLISH · {topic} · QoS {qos}{((header & 1) != 0 ? " · retain" : string.Empty)} · {payload.Length} bytes";
@@ -74,8 +74,8 @@ public static class MqttFrameDecoder
             }
             case 4 or 5 or 6 or 7 or 11:
                 c.Layer(Types[type]);
-                var id = c.U16BE("Packet ID", v => v.ToString(), "confirma o pacote com este número");
-                c.Frame.Summary = $"{Types[type]} · pacote {id}";
+                var id = c.U16BE("Packet ID", v => v.ToString(), R.T("Mqtt.ConfirmaOPacoteComEste"));
+                c.Frame.Summary = R.F("Mqtt2.Pacote", Types[type], id);
                 break;
             case 8:
             {
@@ -84,9 +84,9 @@ public static class MqttFrameDecoder
                 var topics = new List<string>();
                 while (c.Remaining >= 3)
                 {
-                    var length = c.U16BE("Tamanho do filtro", v => $"{v} bytes", level: 1);
-                    var filter = Utf8(c, length, "Filtro de tópico", 1);
-                    c.U8("QoS pedido", q => q.ToString(), level: 1);
+                    var length = c.U16BE(R.T("Mqtt.TamanhoDoFiltro"), v => $"{v} bytes", level: 1);
+                    var filter = Utf8(c, length, R.T("Mqtt.FiltroDeTopico"), 1);
+                    c.U8(R.T("Mqtt.QoSPedido"), q => q.ToString(), level: 1);
                     topics.Add(filter);
                 }
                 c.Frame.Summary = $"SUBSCRIBE · {string.Join(", ", topics)}";
@@ -99,11 +99,11 @@ public static class MqttFrameDecoder
                 var refused = 0;
                 while (c.Remaining > 0)
                 {
-                    var r = c.U8("Resultado", v => v == 0x80 ? "0x80 (inscrição recusada)" : $"QoS {v} concedido", level: 1);
+                    var r = c.U8(R.T("Mqtt2.Resultado"), v => v == 0x80 ? R.T("Mqtt.0x80InscricaoRecusada") : R.F("Mqtt2.QoSConcedido", v), level: 1);
                     if (r == 0x80) refused++;
                 }
-                if (refused > 0) c.Warn($"{refused} inscrição(ões) recusada(s) pelo broker (permissão/ACL).");
-                c.Frame.Summary = refused > 0 ? $"SUBACK · {refused} recusada(s)" : "SUBACK · inscrição aceita";
+                if (refused > 0) c.Warn(R.F("Mqtt.InscricaoOesRecusadaSPelo", refused));
+                c.Frame.Summary = refused > 0 ? R.F("Mqtt2.SUBACKRecusadaS", refused) : R.T("Mqtt.SUBACKInscricaoAceita");
                 break;
             }
             case 10:
@@ -111,22 +111,22 @@ public static class MqttFrameDecoder
                 c.U16BE("Packet ID", v => v.ToString());
                 while (c.Remaining >= 2)
                 {
-                    var length = c.U16BE("Tamanho do filtro", v => $"{v} bytes", level: 1);
-                    Utf8(c, length, "Filtro de tópico", 1);
+                    var length = c.U16BE(R.T("Mqtt.TamanhoDoFiltro"), v => $"{v} bytes", level: 1);
+                    Utf8(c, length, R.T("Mqtt.FiltroDeTopico"), 1);
                 }
                 c.Frame.Summary = "UNSUBSCRIBE";
                 break;
             case 12:
-                c.Frame.Summary = "PINGREQ · \"ainda estou aqui\" (mantém a conexão viva)";
+                c.Frame.Summary = R.T("Mqtt.PINGREQAindaEstouAquiMantem");
                 break;
             case 13:
-                c.Frame.Summary = "PINGRESP · o broker respondeu ao ping";
+                c.Frame.Summary = R.T("Mqtt.PINGRESPOBrokerRespondeuAo");
                 break;
             case 14:
-                c.Frame.Summary = "DISCONNECT · desconexão normal";
+                c.Frame.Summary = R.T("Mqtt.DISCONNECTDesconexaoNormal");
                 break;
             default:
-                c.Rest("Dados");
+                c.Rest(R.T("Mqtt2.Dados"));
                 c.Frame.Summary = Types[type];
                 break;
         }
@@ -134,45 +134,45 @@ public static class MqttFrameDecoder
 
     private static void DecodeConnect(FrameCursor c)
     {
-        c.Layer("CONNECT · cabeçalho variável");
-        var nameLength = c.U16BE("Tamanho do nome do protocolo", v => $"{v} bytes");
-        Utf8(c, nameLength, "Nome do protocolo");
-        c.U8("Nível do protocolo", v => v switch { 4 => "4 (MQTT 3.1.1)", 5 => "5 (MQTT 5)", 3 => "3 (MQTT 3.1)", _ => v.ToString() });
-        var flags = c.U8("Flags de conexão", f =>
+        c.Layer(R.T("Mqtt.CONNECTCabecalhoVariavel"));
+        var nameLength = c.U16BE(R.T("Mqtt.TamanhoDoNomeDoProtocolo"), v => $"{v} bytes");
+        Utf8(c, nameLength, R.T("Mqtt2.NomeDoProtocolo"));
+        c.U8(R.T("Mqtt.NivelDoProtocolo"), v => v switch { 4 => "4 (MQTT 3.1.1)", 5 => "5 (MQTT 5)", 3 => "3 (MQTT 3.1)", _ => v.ToString() });
+        var flags = c.U8(R.T("Mqtt.FlagsDeConexao"), f =>
         {
             var parts = new List<string>();
-            if ((f & 0x80) != 0) parts.Add("usuário");
+            if ((f & 0x80) != 0) parts.Add(R.T("Mqtt.Usuario2"));
             if ((f & 0x40) != 0) parts.Add("senha");
             if ((f & 0x04) != 0) parts.Add($"last will (QoS {(f >> 3) & 3}{((f & 0x20) != 0 ? ", retain" : string.Empty)})");
-            if ((f & 0x02) != 0) parts.Add("sessão limpa");
+            if ((f & 0x02) != 0) parts.Add(R.T("Mqtt.SessaoLimpa"));
             return $"0x{f:X2} ({(parts.Count == 0 ? "nenhuma" : string.Join(", ", parts))})";
         });
-        c.U16BE("Keep alive", v => $"{v} s", "se nada for enviado nesse tempo, o cliente manda PINGREQ");
+        c.U16BE("Keep alive", v => $"{v} s", R.T("Mqtt2.SeNadaForEnviadoNesse"));
 
         c.Layer("CONNECT · payload");
-        var idLength = c.U16BE("Tamanho do Client ID", v => $"{v} bytes");
-        var clientId = Utf8(c, idLength, "Client ID", 0, "identifica o cliente no broker: dois clientes com o mesmo ID derrubam um ao outro");
+        var idLength = c.U16BE(R.T("Mqtt.TamanhoDoClientID"), v => $"{v} bytes");
+        var clientId = Utf8(c, idLength, "Client ID", 0, R.T("Mqtt.IdentificaOClienteNoBroker"));
         if ((flags & 0x04) != 0 && c.Remaining >= 2)
         {
-            var willTopic = c.U16BE("Tamanho do tópico do last will", v => $"{v} bytes");
-            Utf8(c, willTopic, "Tópico do last will");
-            var willLength = c.U16BE("Tamanho da mensagem do last will", v => $"{v} bytes");
-            c.Bytes(Math.Min(willLength, c.Remaining), "Mensagem do last will");
+            var willTopic = c.U16BE(R.T("Mqtt.TamanhoDoTopicoDoLast"), v => $"{v} bytes");
+            Utf8(c, willTopic, R.T("Mqtt.TopicoDoLastWill"));
+            var willLength = c.U16BE(R.T("Mqtt.TamanhoDaMensagemDoLast"), v => $"{v} bytes");
+            c.Bytes(Math.Min(willLength, c.Remaining), R.T("Mqtt2.MensagemDoLastWill"));
         }
         var user = string.Empty;
         if ((flags & 0x80) != 0 && c.Remaining >= 2)
         {
-            var userLength = c.U16BE("Tamanho do usuário", v => $"{v} bytes");
-            user = Utf8(c, userLength, "Usuário");
+            var userLength = c.U16BE(R.T("Mqtt.TamanhoDoUsuario"), v => $"{v} bytes");
+            user = Utf8(c, userLength, R.T("Mqtt.Usuario"));
         }
         if ((flags & 0x40) != 0 && c.Remaining >= 2)
         {
-            var passwordLength = c.U16BE("Tamanho da senha", v => $"{v} bytes");
-            c.Field(Math.Min(passwordLength, c.Remaining), "Senha", new string('•', Math.Min((int)passwordLength, 12)),
-                "o MQTT sem TLS envia a senha em texto aberto: qualquer um na rede consegue ler");
-            c.Warn("Este CONNECT leva usuário e senha. Sem TLS (porta 8883), eles trafegam em texto aberto.");
+            var passwordLength = c.U16BE(R.T("Mqtt.TamanhoDaSenha"), v => $"{v} bytes");
+            c.Field(Math.Min(passwordLength, c.Remaining), R.T("Mqtt2.Senha"), new string('•', Math.Min((int)passwordLength, 12)),
+                R.T("Mqtt.OMQTTSemTLSEnvia"));
+            c.Warn(R.T("Mqtt.EsteCONNECTLevaUsuarioE"));
         }
-        c.Frame.Summary = $"CONNECT · Client ID \"{clientId}\"{(user.Length > 0 ? $" · usuário {user}" : string.Empty)}";
+        c.Frame.Summary = $"CONNECT · Client ID \"{clientId}\"{(user.Length > 0 ? R.F("Mqtt.Usuario3", user) : string.Empty)}";
     }
 
     private static string Utf8(FrameCursor c, int length, string name, int level = 0, string note = "")

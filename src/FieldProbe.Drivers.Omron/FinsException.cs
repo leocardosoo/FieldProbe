@@ -1,6 +1,6 @@
 namespace FieldProbe.Drivers.Omron;
 
-/// <summary>O CLP respondeu com código de término (end code) FINS diferente de zero.</summary>
+/// <summary>The PLC replied with a non-zero FINS end code.</summary>
 public sealed class FinsException : Exception
 {
     public FinsException(ushort endCode, string context)
@@ -12,13 +12,13 @@ public sealed class FinsException : Exception
     public ushort EndCode { get; }
 
     /// <summary>
-    /// Separa o código real dos sinalizadores: no 1º byte o bit 7 indica erro de repasse na rede;
-    /// no 2º byte os bits 6 e 7 só avisam que a CPU tem erro (não fatal / fatal), mesmo com o pedido OK.
+    /// Separates the real code from the flags: in the 1st byte, bit 7 means a network relay error;
+    /// in the 2nd byte, bits 6 and 7 only warn that the CPU has an error (non-fatal / fatal), even with the request OK.
     /// </summary>
     public static (ushort Code, bool RelayError, bool NonFatal, bool Fatal) Split(byte mres, byte sres) =>
         ((ushort)(((mres & 0x7F) << 8) | (sres & 0x3F)), (mres & 0x80) != 0, (sres & 0x40) != 0, (sres & 0x80) != 0);
 
-    /// <summary>Explicação dos códigos de término FINS mais comuns.</summary>
+    /// <summary>Explanation of the most common FINS end codes.</summary>
     public static string Describe(ushort code) => code switch
     {
         0x0000 => R.T("Fins.SemErro"),
@@ -52,7 +52,7 @@ public sealed class FinsException : Exception
         _ => R.T("Fins.ConsulteATabelaDeCodigos")
     };
 
-    /// <summary>Erros do cabeçalho FINS/TCP (campo "error code" do handshake).</summary>
+    /// <summary>FINS/TCP header errors (the handshake "error code" field).</summary>
     public static string DescribeTcp(uint code) => code switch
     {
         0x01 => R.T("Fins.OCabecalhoNaoEFINS"),

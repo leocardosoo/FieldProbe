@@ -4,8 +4,8 @@ using FieldProbe.Core.Codec;
 namespace FieldProbe.Drivers.Omron;
 
 /// <summary>
-/// Driver Omron FINS (TCP ou UDP, porta 9600): CS1, CJ1/CJ2, CP1L-E/CP1H com Ethernet e NJ/NX pela porta FINS.
-/// Valores de 32 bits seguem o padrão Omron: palavra baixa no endereço menor (D100 = baixa, D101 = alta).
+/// Omron FINS driver (TCP or UDP, port 9600): CS1, CJ1/CJ2, CP1L-E/CP1H with Ethernet and NJ/NX through the FINS port.
+/// 32-bit values follow the Omron convention: low word at the lower address (D100 = low, D101 = high).
 /// </summary>
 public sealed class OmronDriver : DriverBase, IDiagnosticsProvider, IFrameDecoder
 {
@@ -35,12 +35,12 @@ public sealed class OmronDriver : DriverBase, IDiagnosticsProvider, IFrameDecode
         try
         {
             await client.ConnectAsync(ct).ConfigureAwait(false);
-            // No UDP não existe conexão: um pedido curto (estado da CPU) confirma que o CLP responde
+            // UDP has no connection: a short request (CPU state) confirms that the PLC answers
             if (udp) await client.ReadStatusAsync(ct).ConfigureAwait(false);
         }
         catch (FinsException)
         {
-            // O CLP respondeu em FINS (só recusou o comando de estado): a conexão vale
+            // The PLC answered in FINS (it only refused the status command): the connection is valid
         }
         catch
         {
@@ -57,7 +57,7 @@ public sealed class OmronDriver : DriverBase, IDiagnosticsProvider, IFrameDecode
         return Task.CompletedTask;
     }
 
-    // ===================== Árvore =====================
+    // ===================== Tree =====================
 
     public override Task<IReadOnlyList<TagNode>> BrowseAsync(TagNode? parent = null, CancellationToken ct = default)
     {
@@ -95,7 +95,7 @@ public sealed class OmronDriver : DriverBase, IDiagnosticsProvider, IFrameDecode
     public DecodedFrame? DecodeFrame(byte[] data, FrameDirection direction) =>
         FinsFrameDecoder.CanDecode(data) ? FinsFrameDecoder.Decode(data) : null;
 
-    // ===================== Leitura e escrita =====================
+    // ===================== Read and write =====================
 
     private static DataType Resolve(FinsAddress a, DataType requested) =>
         requested != DataType.Auto ? requested : a.IsBit ? DataType.Bool : DataType.Int16;
@@ -108,7 +108,7 @@ public sealed class OmronDriver : DriverBase, IDiagnosticsProvider, IFrameDecode
         _ => 1
     };
 
-    /// <summary>32/64 bits: palavra baixa primeiro (= ordem CDAB do Modbus); texto: 1º caractere no byte alto.</summary>
+    /// <summary>32/64 bits: low word first (= Modbus CDAB order); text: 1st character in the high byte.</summary>
     private static ByteOrder OrderFor(DataType type) => type == DataType.String ? ByteOrder.ABCD : ByteOrder.CDAB;
 
     protected override async Task<object?> ReadCoreAsync(TagAddress address, CancellationToken ct)
@@ -140,7 +140,7 @@ public sealed class OmronDriver : DriverBase, IDiagnosticsProvider, IFrameDecode
         await client.WriteWordsAsync(a.Area, a.Word, words, ct).ConfigureAwait(false);
     }
 
-    // ===================== Estado da CPU =====================
+    // ===================== CPU state =====================
 
     protected override bool SupportsHealthCheck => !_healthUnsupported;
 
@@ -156,7 +156,7 @@ public sealed class OmronDriver : DriverBase, IDiagnosticsProvider, IFrameDecode
         }
         catch (FinsException)
         {
-            _healthUnsupported = true; // CPU não responde ao 06 01: para de consultar
+            _healthUnsupported = true; // CPU does not answer 06 01: stop querying
             return null;
         }
     }

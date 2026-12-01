@@ -3,7 +3,7 @@ using FieldProbe.Core;
 
 namespace FieldProbe.Drivers.Omron;
 
-/// <summary>Explica byte a byte um pacote Omron FINS: cabeçalho FINS/TCP (se houver), cabeçalho FINS, comando e dados.</summary>
+/// <summary>Explains an Omron FINS packet byte by byte: FINS/TCP header (if any), FINS header, command and data.</summary>
 public static class FinsFrameDecoder
 {
     public static bool CanDecode(byte[] data) =>

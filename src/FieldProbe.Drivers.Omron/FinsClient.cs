@@ -6,7 +6,7 @@ using FieldProbe.Core;
 
 namespace FieldProbe.Drivers.Omron;
 
-/// <summary>Estado da CPU lido pelo comando 06 01 (Controller Status Read).</summary>
+/// <summary>CPU state read by command 06 01 (Controller Status Read).</summary>
 public sealed record FinsStatus(byte Status, byte Mode, ushort FatalFlags, ushort NonFatalFlags, string ErrorMessage)
 {
     public string ModeText => Mode switch
@@ -21,8 +21,8 @@ public sealed record FinsStatus(byte Status, byte Mode, ushort FatalFlags, ushor
 }
 
 /// <summary>
-/// Cliente Omron FINS sobre TCP (com o handshake FINS/TCP que atribui os nós) ou UDP (nós pelo IP).
-/// Atende CS1, CJ1/CJ2, CP1L-E/CP1H (com Ethernet) e NJ/NX pela porta FINS.
+/// Omron FINS client over TCP (with the FINS/TCP handshake that assigns the nodes) or UDP (nodes from the IP).
+/// Supports CS1, CJ1/CJ2, CP1L-E/CP1H (with Ethernet) and NJ/NX through the FINS port.
 /// </summary>
 public sealed class FinsClient : IDisposable
 {
@@ -32,7 +32,7 @@ public sealed class FinsClient : IDisposable
     public const byte MrcController = 0x05;
     public const byte MrcStatus = 0x06;
 
-    /// <summary>Máximo de palavras por leitura (CS/CJ aceitam 999; folga para CP).</summary>
+    /// <summary>Maximum words per read (CS/CJ accept 999; margin for CP).</summary>
     public const int MaxWords = 990;
 
     private static readonly byte[] Magic = "FINS"u8.ToArray();
@@ -59,10 +59,10 @@ public sealed class FinsClient : IDisposable
         PcNode = pcNode;
     }
 
-    /// <summary>Nó FINS do CLP (no TCP vem do handshake; no UDP é o configurado ou o último número do IP).</summary>
+    /// <summary>PLC FINS node (over TCP it comes from the handshake; over UDP it is the configured one or the last number of the IP).</summary>
     public byte PlcNode { get; private set; }
 
-    /// <summary>Nó FINS deste PC (no TCP é atribuído pelo CLP).</summary>
+    /// <summary>FINS node of this PC (over TCP it is assigned by the PLC).</summary>
     public byte PcNode { get; private set; }
 
     public bool IsUdp => _udp;
@@ -87,7 +87,7 @@ public sealed class FinsClient : IDisposable
                 throw;
             }
             _udpClient = udp;
-            // Sem configuração: nó do CLP = último número do IP do CLP; nó do PC = último número do IP deste PC
+            // Not configured: PLC node = last number of the PLC IP; PC node = last number of this PC's IP
             if (PlcNode == 0 && IPAddress.TryParse(_host, out var plcIp)) PlcNode = plcIp.GetAddressBytes()[^1];
             if (PcNode == 0 && udp.Client.LocalEndPoint is IPEndPoint local) PcNode = local.Address.GetAddressBytes()[^1];
             if (PcNode == PlcNode) PcNode = (byte)(PcNode == 254 ? 253 : PcNode + 1);
@@ -103,7 +103,7 @@ public sealed class FinsClient : IDisposable
             _tcp = tcp;
             _stream = tcp.GetStream();
 
-            // Handshake FINS/TCP: pede um nó (0 = o CLP escolhe) e recebe o nó do PC e do CLP
+            // FINS/TCP handshake: requests a node (0 = the PLC chooses) and gets the PC and PLC nodes
             var request = TcpPacket(0, BitConverterBE(PcNode));
             Frame?.Invoke(FrameDirection.Tx, request, R.F("Fins.FINSTCPPedidoDeNo", (PcNode == 0 ? R.T("Fins.Automatico") : PcNode.ToString())));
             await _stream.WriteAsync(request, cts.Token).ConfigureAwait(false);
@@ -138,7 +138,7 @@ public sealed class FinsClient : IDisposable
 
     // ===================== Comandos =====================
 
-    /// <summary>Lê palavras (cada uma big-endian, como o CLP devolve).</summary>
+    /// <summary>Reads words (each big-endian, as the PLC returns them).</summary>
     public async Task<ushort[]> ReadWordsAsync(FinsArea area, int address, int count, CancellationToken ct)
     {
         if (count is < 1 or > MaxWords) throw new ArgumentOutOfRangeException(nameof(count), R.F("Fins.De1APalavrasPor", MaxWords));
@@ -176,7 +176,7 @@ public sealed class FinsClient : IDisposable
         return SendAsync(MrcMemory, SrcWrite, body, R.F("Fins.Escrita", Name(area, address), bit, (value ? "ON" : "OFF")), ct);
     }
 
-    /// <summary>Modelo e versão da CPU (comando 05 01 · Controller Data Read).</summary>
+    /// <summary>CPU model and version (command 05 01 · Controller Data Read).</summary>
     public async Task<(string Model, string Version)> ReadModelAsync(CancellationToken ct)
     {
         var data = await SendAsync(MrcController, 0x01, Array.Empty<byte>(), R.T("Fins.LeituraDoModeloDaCPU"), ct).ConfigureAwait(false);
@@ -186,7 +186,7 @@ public sealed class FinsClient : IDisposable
         return (model, version);
     }
 
-    /// <summary>Estado de operação da CPU (comando 06 01 · Controller Status Read).</summary>
+    /// <summary>CPU operating state (command 06 01 · Controller Status Read).</summary>
     public async Task<FinsStatus> ReadStatusAsync(CancellationToken ct)
     {
         var data = await SendAsync(MrcStatus, 0x01, Array.Empty<byte>(), R.T("Fins.LeituraDoEstadoDaCPU"), ct).ConfigureAwait(false);
@@ -210,20 +210,20 @@ public sealed class FinsClient : IDisposable
 
     // ===================== Frames =====================
 
-    /// <summary>Cabeçalho FINS (10 bytes) + MRC/SRC + parâmetros.</summary>
+    /// <summary>FINS header (10 bytes) + MRC/SRC + parameters.</summary>
     public byte[] BuildFrame(byte mrc, byte src, byte[] parameters, byte sid)
     {
         var frame = new byte[12 + parameters.Length];
-        frame[0] = 0x80;          // ICF: comando, resposta obrigatória
+        frame[0] = 0x80;          // ICF: command, response required
         frame[1] = 0x00;          // RSV
-        frame[2] = 0x02;          // GCT: até 2 pontes de rede
-        frame[3] = _network;      // DNA: rede de destino (0 = local)
-        frame[4] = PlcNode;       // DA1: nó do CLP
+        frame[2] = 0x02;          // GCT: up to 2 network bridges
+        frame[3] = _network;      // DNA: destination network (0 = local)
+        frame[4] = PlcNode;       // DA1: PLC node
         frame[5] = 0x00;          // DA2: unidade (0 = CPU)
-        frame[6] = 0x00;          // SNA: rede de origem
-        frame[7] = PcNode;        // SA1: nó deste PC
+        frame[6] = 0x00;          // SNA: source network
+        frame[7] = PcNode;        // SA1: this PC's node
         frame[8] = 0x00;          // SA2
-        frame[9] = sid;           // SID: número do pedido
+        frame[9] = sid;           // SID: request number
         frame[10] = mrc;
         frame[11] = src;
         parameters.CopyTo(frame, 12);
@@ -237,7 +237,7 @@ public sealed class FinsClient : IDisposable
         return b;
     }
 
-    /// <summary>Pacote FINS/TCP: "FINS" + comprimento + comando + erro + dados.</summary>
+    /// <summary>FINS/TCP packet: "FINS" + length + command + error + data.</summary>
     private static byte[] TcpPacket(uint command, byte[] payload)
     {
         var packet = new byte[16 + payload.Length];
@@ -333,7 +333,7 @@ public sealed class FinsClient : IDisposable
         }
     }
 
-    /// <summary>Texto curto da resposta para o log (end code).</summary>
+    /// <summary>Short reply text for the log (end code).</summary>
     private static string ResponseText(byte[] frame, int offset)
     {
         if (frame.Length < offset + 14) return R.T("Fins.RespostaFINS");

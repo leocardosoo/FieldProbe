@@ -3,21 +3,21 @@ using System.Text.RegularExpressions;
 
 namespace FieldProbe.Drivers.Omron;
 
-/// <summary>Área de memória do CLP Omron (CS/CJ/CP/NJ em modo FINS) com os códigos de área de palavra e de bit.</summary>
-/// <param name="Prefix">Como aparece no CX-Programmer (D, W, H, A, T, C, E0_...; CIO sem prefixo).</param>
-/// <param name="WordCode">Código da área para acesso em palavras.</param>
-/// <param name="BitCode">Código da área para acesso em bits (0 = não existe acesso por bit).</param>
-/// <param name="Folder">Pasta da árvore.</param>
-/// <param name="AddressOffset">Somado ao endereço (contadores ficam em 0x8000 na mesma área dos temporizadores).</param>
+/// <summary>Omron PLC memory area (CS/CJ/CP/NJ in FINS mode) with the word and bit area codes.</summary>
+/// <param name="Prefix">How it appears in CX-Programmer (D, W, H, A, T, C, E0_...; CIO without a prefix).</param>
+/// <param name="WordCode">Area code for word access.</param>
+/// <param name="BitCode">Area code for bit access (0 = no bit access).</param>
+/// <param name="Folder">Tree folder.</param>
+/// <param name="AddressOffset">Added to the address (counters sit at 0x8000 in the same area as the timers).</param>
 public sealed record FinsArea(string Prefix, byte WordCode, byte BitCode, string Folder, string DescriptionKey, int AddressOffset = 0, int MaxAddress = 65535)
 {
-    /// <summary>Descrição no idioma atual (resolvida na leitura: o mesmo objeto vale nos dois idiomas).</summary>
+    /// <summary>Description in the current language (resolved on read: the same object works in both languages).</summary>
     public string Description => DescriptionKey == "Fins.MemoriaEstendidaBanco" ? R.F(DescriptionKey, WordCode - 0xA0) : R.T(DescriptionKey);
 }
 
 /// <summary>
-/// Endereço Omron no formato do CX-Programmer: D100, D100.05, CIO100 (ou 100), 0.05, W10.03, H5, A100, T0, C0, E0_100.
-/// Bit: ponto + número do bit de 0 a 15 (D100.05 = bit 5 do D100).
+/// Omron address in CX-Programmer format: D100, D100.05, CIO100 (or 100), 0.05, W10.03, H5, A100, T0, C0, E0_100.
+/// Bit: dot + bit number from 0 to 15 (D100.05 = bit 5 of D100).
 /// </summary>
 public sealed record FinsAddress(FinsArea Area, int Word, int Bit)
 {
@@ -29,7 +29,7 @@ public sealed record FinsAddress(FinsArea Area, int Word, int Bit)
     public static readonly FinsArea Timer = new("T", 0x89, 0x00, "T", "Fins.ValorAtualDoTemporizadorPV", MaxAddress: 4095);
     public static readonly FinsArea Counter = new("C", 0x89, 0x00, "C", "Fins.ValorAtualDoContadorPV", AddressOffset: 0x8000, MaxAddress: 4095);
 
-    /// <summary>Banco da memória estendida (E0_ a EC_): palavra 0xA0 + banco, bit 0x20 + banco.</summary>
+    /// <summary>Extended memory bank (E0_ to EC_): word 0xA0 + bank, bit 0x20 + bank.</summary>
     public static FinsArea Em(int bank) =>
         new($"E{bank:X}_", (byte)(0xA0 + bank), (byte)(0x20 + bank), "E", "Fins.MemoriaEstendidaBanco", MaxAddress: 32767);
 
@@ -38,7 +38,7 @@ public sealed record FinsAddress(FinsArea Area, int Word, int Bit)
 
     public bool IsBit => Bit >= 0;
 
-    /// <summary>Endereço enviado no pacote (contadores com o deslocamento 0x8000).</summary>
+    /// <summary>Address sent in the packet (counters with the 0x8000 offset).</summary>
     public int WireAddress => Word + Area.AddressOffset;
 
     public override string ToString()
@@ -122,6 +122,6 @@ public sealed record FinsAddress(FinsArea Area, int Word, int Bit)
         return new FinsAddress(area, word, bit);
     }
 
-    /// <summary>Pasta da árvore do endereço (D, CIO, W, H, A, T, C, E), ou nulo se não reconhecer.</summary>
+    /// <summary>Tree folder of the address (D, CIO, W, H, A, T, C, E), or null if not recognized.</summary>
     public static string? FolderOf(string text) => TryParse(text, out var a) ? a!.Area.Folder : null;
 }

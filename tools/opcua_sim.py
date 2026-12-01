@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Servidor OPC UA simulado para testar o FieldProbe.
+Simulated OPC UA server for testing FieldProbe.
 
 Requer:  pip install asyncua
 
@@ -8,21 +8,21 @@ Uso:
     python opcua_sim.py                 # opc.tcp://0.0.0.0:4840/fieldprobe/
     python opcua_sim.py --port 4841
 
-Endpoint sem segurança (SecurityPolicy None) e login anônimo, para facilitar o teste.
-O diagnóstico do FieldProbe vai apontar exatamente isso como risco — é o comportamento esperado.
+Endpoint without security (SecurityPolicy None) and anonymous login, to make testing easy.
+FieldProbe diagnostics will flag exactly that as a risk — that is the expected behavior.
 
-Nós criados (namespace "urn:fieldprobe:simulator", normalmente ns=2):
-    Linha1/Temperatura   Double   senoide (somente leitura)
-    Linha1/Pressao       Float    aleatório (somente leitura)
-    Linha1/Contador      UInt32   incrementa a cada 0,5 s
-    Linha1/EmOperacao    Boolean  alterna a cada 10 s
-    Linha1/Setpoint      Double   ESCREVÍVEL
-    Linha1/Receita       String   ESCREVÍVEL
-    Linha1/Habilitado    Boolean  ESCREVÍVEL
-    Linha1/Vibracao      Double[] array com 5 valores
+Nodes created (namespace "urn:fieldprobe:simulator", usually ns=2):
+    Linha1/Temperatura   Double   sine wave (read-only)
+    Linha1/Pressao       Float    random (read-only)
+    Linha1/Contador      UInt32   increments every 0.5 s
+    Linha1/EmOperacao    Boolean  toggles every 10 s
+    Linha1/Setpoint      Double   WRITABLE
+    Linha1/Receita       String   WRITABLE
+    Linha1/Habilitado    Boolean  WRITABLE
+    Linha1/Vibracao      Double[] array with 5 values
     Linha2/Motor/Rpm     Int32
     Linha2/Motor/Corrente Double
-NodeIds em texto: ns=2;s=Linha1.Temperatura, ns=2;s=Linha1.Setpoint, ...
+NodeIds as text: ns=2;s=Linha1.Temperatura, ns=2;s=Linha1.Setpoint, ...
 """
 
 import argparse
@@ -45,9 +45,9 @@ async def _maybe_await(result):
 
 async def setup_certificate(server, app_uri):
     """
-    Gera (uma vez) e carrega um certificado autoassinado.
-    Sem certificado, o asyncua devolve certificados diferentes no GetEndpoints e no CreateSession,
-    e clientes rigorosos (como o FieldProbe) recusam com
+    Generates (once) and loads a self-signed certificate.
+    Without a certificate, asyncua returns different certificates in GetEndpoints and CreateSession,
+    and strict clients (like FieldProbe) reject it with
     "Server did not return the same certificate used to create the channel".
     """
     from cryptography.x509.oid import ExtendedKeyUsageOID

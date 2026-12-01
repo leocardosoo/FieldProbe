@@ -1,34 +1,34 @@
 #!/usr/bin/env python3
 """
-Simulador Modbus TCP para testar o OT Comm Tester sem CLP físico.
-Não precisa de bibliotecas externas (só Python 3.8+).
+Modbus TCP simulator for testing the OT Comm Tester without a physical PLC.
+No external libraries needed (Python 3.8+ only).
 
 Uso:
     python modbus_sim.py                  # porta 502
     python modbus_sim.py --port 5020      # outra porta
-    python modbus_sim.py --delay 200      # atraso de 200 ms em cada resposta
-    python modbus_sim.py --drop 10        # 10% das requisições sem resposta (testa timeout)
-    python modbus_sim.py --unit 1         # só responde ao Unit ID 1 (padrão: qualquer)
-    python modbus_sim.py -v               # mostra cada requisição
-    python modbus_sim.py --mapa-real      # como um equipamento real: só algumas faixas existem
-                                          # (o resto responde "Illegal Data Address"), bom para
+    python modbus_sim.py --delay 200      # 200 ms delay on every reply
+    python modbus_sim.py --drop 10        # 10% of requests get no reply (tests timeout)
+    python modbus_sim.py --unit 1         # only answers Unit ID 1 (default: any)
+    python modbus_sim.py -v               # shows every request
+    python modbus_sim.py --mapa-real      # like a real device: only some ranges exist
+                                          # (the rest answers "Illegal Data Address"), good for
                                           # testar o "Procurar registradores"
 
-Mapa de dados (offsets 0-based, como no app: IR:0, HR:10...):
-    IR:0        contador (incrementa a cada segundo)
+Data map (0-based offsets, as in the app: IR:0, HR:10...):
+    IR:0        counter (increments every second)
     IR:1-2      Float32 senoide 0..100, ordem ABCD
-    IR:3-4      a mesma senoide em ordem CDAB (para testar word swap)
-    IR:5        valor aleatório 0..1000
+    IR:3-4      the same sine wave in CDAB order (to test word swap)
+    IR:5        random value 0..1000
     IR:6-7      Int32 = -123456 (ABCD)
-    DI:0        alterna a cada segundo
-    DI:1        aleatório
-    HR:0        1234 (leitura/escrita)
+    DI:0        toggles every second
+    DI:1        random
+    HR:0        1234 (read/write)
     HR:1-2      Float32 = 3.14159 (ABCD)
     HR:3-6      Float64 = 2.718281828 (ABCD)
     HR:10-14    String "BANCADA-01" (5 registradores)
-    HR, CO      demais endereços: memória livre para escrita
-    --mapa-real HR:0-19, HR:100-149, IR:0-9, CO:0-15, DI:0-7 (o resto não existe)
-    FC 43       responde à identificação do device (fabricante, código, revisão)
+    HR, CO      other addresses: free memory for writing
+    --mapa-real HR:0-19, HR:100-149, IR:0-9, CO:0-15, DI:0-7 (the rest does not exist)
+    FC 43       answers device identification (vendor, code, revision)
 """
 
 import argparse
@@ -96,7 +96,7 @@ def exception_pdu(function, code):
     return bytes([function | 0x80, code])
 
 
-# Faixas que existem no modo --mapa-real (como num inversor ou medidor real). None = tudo até SIZE.
+# Ranges that exist in --mapa-real mode (as in a real drive or meter). None = everything up to SIZE.
 REAL_MAP = {
     0x01: [(0, 15)],                 # CO
     0x02: [(0, 7)],                  # DI
@@ -112,7 +112,7 @@ def check_range(start, count, max_count, function=None):
     if start + count > SIZE:
         return ILLEGAL_ADDRESS
     if VALID is not None and function in VALID:
-        # o pedido inteiro precisa caber numa faixa que existe
+        # the whole request must fit in an existing range
         if not any(first <= start and start + count - 1 <= last for first, last in VALID[function]):
             return ILLEGAL_ADDRESS
     return None
@@ -177,7 +177,7 @@ def handle_pdu(store, pdu):
         store.holding[start:start + count] = list(values)
         return pdu[:5]
 
-    if function == 0x2B and len(pdu) >= 4 and pdu[1] == 0x0E:  # Read Device Identification (básica)
+    if function == 0x2B and len(pdu) >= 4 and pdu[1] == 0x0E:  # Read Device Identification (basic)
         objects = [b"FieldProbe Simulator", b"MB-SIM-01", b"1.2.0"]
         body = bytes([0x2B, 0x0E, pdu[2], 0x01, 0x00, 0x00, len(objects)])
         for obj_id, value in enumerate(objects):
@@ -202,7 +202,7 @@ async def handle_client(reader, writer, store, args):
             if proto != 0:
                 continue
             if args.unit and unit != args.unit:
-                continue  # Unit ID errado: não responde (como um gateway real costuma fazer)
+                continue  # Wrong Unit ID: no reply (as a real gateway usually does)
             if args.drop and random.uniform(0, 100) < args.drop:
                 if args.verbose:
                     print(T("    (resposta descartada de propósito)", "    (response dropped on purpose)"))

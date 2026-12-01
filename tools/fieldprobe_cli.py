@@ -1,18 +1,18 @@
 #!/usr/bin/env python3
 """
-fieldprobe_cli.py - FieldProbe em linha de comando: teste rápido de comunicação OT pelo terminal.
+fieldprobe_cli.py - FieldProbe on the command line: quick OT communication test from the terminal.
 
-  Modbus TCP  -> sem dependências
+  Modbus TCP  -> no dependencies
   OPC UA      -> pip install asyncua
-  check       -> testa ping/portas industriais de um IP
+  check       -> tests ping/industrial ports of an IP
 
 Exemplos:
   python fieldprobe_cli.py check 192.168.0.10
   python fieldprobe_cli.py modbus 192.168.0.10                       (abre o shell interativo)
-  python fieldprobe_cli.py modbus 127.0.0.1 --port 5020 r IR:1 f32   (comando único)
+  python fieldprobe_cli.py modbus 127.0.0.1 --port 5020 r IR:1 f32   (single command)
   python fieldprobe_cli.py modbus 192.168.0.10 --unit 2 watch HR:0 IR:1:f32
   python fieldprobe_cli.py opcua opc.tcp://192.168.0.20:4840         (shell interativo)
-  python fieldprobe_cli.py opcua opc.tcp://192.168.0.20:4840 info    (endpoints e segurança)
+  python fieldprobe_cli.py opcua opc.tcp://192.168.0.20:4840 info    (endpoints and security)
 """
 
 import argparse
@@ -26,10 +26,10 @@ import time
 from _lang import T
 
 # =====================================================================
-#  Conversão de tipos (registradores de 16 bits <-> valores)
+#  Type conversion (16-bit registers <-> values)
 # =====================================================================
 
-TYPES = {  # nome: (formato struct, registradores)
+TYPES = {  # name: (struct format, registers)
     "bool": (None, 1), "i16": (">h", 1), "u16": (">H", 1),
     "i32": (">i", 2), "u32": (">I", 2), "f32": (">f", 2), "f64": (">d", 4),
     "str": (None, None),
@@ -38,7 +38,7 @@ ORDERS = ("ABCD", "CDAB", "BADC", "DCBA")
 
 
 def apply_order(raw, order, is_string=False):
-    """CDAB/DCBA invertem os registradores; BADC/DCBA trocam os bytes dentro de cada registrador."""
+    """CDAB/DCBA reverse the registers; BADC/DCBA swap the bytes inside each register."""
     data = bytearray(raw)
     if order in ("BADC", "DCBA"):
         for i in range(0, len(data) - 1, 2):
@@ -85,7 +85,7 @@ def parse_bool(text):
 #  Modbus TCP (socket puro)
 # =====================================================================
 
-AREAS = {"CO": 1, "DI": 2, "IR": 4, "HR": 3}  # área -> function code de leitura
+AREAS = {"CO": 1, "DI": 2, "IR": 4, "HR": 3}  # area -> read function code
 EXCEPTIONS = {
     1: "Illegal Function", 2: "Illegal Data Address", 3: "Illegal Data Value",
     4: "Server Device Failure", 6: "Server Device Busy",
@@ -94,8 +94,8 @@ EXCEPTIONS = {
 
 
 def parse_address(text):
-    """Aceita HR:0, IR:10, CO:3, DI:7 (0-based) ou 40001, 30011, 00004, 10008 (1-based).
-    Também aceita tipo/ordem/tamanho junto: HR:1:f32, IR:3:f32:CDAB, HR:10:str:5"""
+    """Accepts HR:0, IR:10, CO:3, DI:7 (0-based) or 40001, 30011, 00004, 10008 (1-based).
+    Also accepts type/order/length together: HR:1:f32, IR:3:f32:CDAB, HR:10:str:5"""
     parts = text.strip().upper().split(":")
     dtype, order, length = None, "ABCD", 1
     if parts[0] in AREAS:
@@ -169,7 +169,7 @@ class ModbusClient:
             tid, _, length, _ = struct.unpack(">HHHB", header)
             body = self._recv(length - 1)
         except (OSError, ConnectionError) as ex:
-            self.close()  # força reconexão na próxima tentativa
+            self.close()  # forces a reconnection on the next attempt
             if isinstance(ex, socket.timeout):
                 raise ModbusError(f"Timeout: sem resposta em {self.timeout} s (Unit ID {self.unit} correto?)")
             raise ModbusError(f"Conexão perdida: {ex}")
@@ -214,16 +214,16 @@ def fmt(value):
 
 MODBUS_HELP = """
 Comandos:
-  r  <end> [tipo] [ordem] [tam]   ler          ex.: r HR:0 | r IR:1 f32 | r IR:3 f32 CDAB | r HR:10 str 5
-  w  <end> <valor> [tipo] [ordem] escrever     ex.: w HR:0 500 | w HR:1 3,14 f32 | w CO:0 1
-  watch <end>[:tipo[:ordem]] ...  monitorar    ex.: watch IR:0 IR:1:f32 DI:0   (Ctrl+C para parar)
-  scan [área] [qtd]               varre área   ex.: scan HR 20 | scan (todas as áreas, 10 cada)
+  r  <addr> [type] [order] [len]  read         e.g.: r HR:0 | r IR:1 f32 | r IR:3 f32 CDAB | r HR:10 str 5
+  w  <addr> <value> [type] [order] write       e.g.: w HR:0 500 | w HR:1 3,14 f32 | w CO:0 1
+  watch <addr>[:type[:order]] ...  monitor     e.g.: watch IR:0 IR:1:f32 DI:0   (Ctrl+C to stop)
+  scan [area] [count]             scans area   e.g.: scan HR 20 | scan (all areas, 10 each)
   unit <id>                       troca o Unit ID
-  raw                             liga/desliga o tráfego em hex
-  stats                           estatísticas da sessão
+  raw                             toggles hex traffic on/off
+  stats                           session statistics
   q                               sair
 Tipos: bool i16 u16 i32 u32 f32 f64 str  |  Ordens: ABCD CDAB BADC DCBA
-Endereços: HR:0 IR:0 CO:0 DI:0 (0-based) ou 40001 30001 00001 10001 (1-based)
+Addresses: HR:0 IR:0 CO:0 DI:0 (0-based) or 40001 30001 00001 10001 (1-based)
 """
 
 MODBUS_HELP_EN = """
@@ -391,10 +391,10 @@ def run_modbus(args):
 
 OPCUA_HELP = """
 Comandos:
-  ls [nodeid]           navegar (sem argumento = pasta Objects)   ex.: ls ns=2;i=1
-  r  <nodeid>           ler valor                                  ex.: r ns=2;s=Temperatura
-  w  <nodeid> <valor>   escrever (o tipo é lido do servidor)       ex.: w ns=2;s=Setpoint 42,5
-  sub <nodeid> ...      subscription (notificação por mudança, Ctrl+C para parar)
+  ls [nodeid]           browse (no argument = Objects folder)        e.g.: ls ns=2;i=1
+  r  <nodeid>           read value                                   e.g.: r ns=2;s=Temperatura
+  w  <nodeid> <value>   write (the type is read from the server)     e.g.: w ns=2;s=Setpoint 42,5
+  sub <nodeid> ...      subscription (notification on change, Ctrl+C to stop)
   q                     sair
 """
 
@@ -545,7 +545,7 @@ async def run_opcua_async(args):
 
 
 # =====================================================================
-#  Check de rede
+#  Network check
 # =====================================================================
 
 COMMON_PORTS = {
@@ -618,7 +618,7 @@ def main():
 
     args = parser.parse_args()
 
-    # Permite as opções depois do host também (ex.: modbus 10.0.0.5 --port 5020 r HR:0)
+    # Also allows options after the host (e.g. modbus 10.0.0.5 --port 5020 r HR:0)
     if args.mode in ("modbus", "opcua"):
         late = argparse.ArgumentParser(add_help=False)
         (add_modbus_options if args.mode == "modbus" else add_opcua_options)(late, suppress=True)

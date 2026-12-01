@@ -1,22 +1,22 @@
 #!/usr/bin/env python3
 """
-Broker MQTT 3.1.1 mínimo + devices simulados, para testar o FieldProbe sem infraestrutura.
-Não precisa de bibliotecas externas (Python 3.8+). Não use em produção.
+Minimal MQTT 3.1.1 broker + simulated devices, for testing FieldProbe without infrastructure.
+No external libraries needed (Python 3.8+). Do not use in production.
 
 Uso:
-    python mqtt_sim.py                        # porta 1883, sem autenticação
+    python mqtt_sim.py                        # port 1883, no authentication
     python mqtt_sim.py --port 1884
     python mqtt_sim.py --user teste --password 123   # exige login (testa CONNACK 4)
-    python mqtt_sim.py -v                     # mostra cada pacote
+    python mqtt_sim.py -v                     # shows every packet
 
-Tópicos publicados a cada segundo:
-    fabrica/linha1/temperatura    número (texto)        ex.: 72.4
+Topics published every second:
+    fabrica/linha1/temperatura    number (text)         e.g.: 72.4
     fabrica/linha1/contador       inteiro
     fabrica/linha1/status         RUN/STOP  (retained)
     fabrica/linha2/dados          JSON  {"temp":..,"pressao":..,"motor":{"rpm":..,"ligado":true},"alarmes":[..]}
-    fabrica/info                  JSON  (retained, publicado uma vez)
-No FieldProbe, use "fabrica/linha2/dados|motor.rpm" para extrair um campo do JSON.
-Qualquer PUBLISH recebido (ex.: escrita do FieldProbe em fabrica/linha1/setpoint) é repassado aos inscritos.
+    fabrica/info                  JSON  (retained, published once)
+In FieldProbe, use "fabrica/linha2/dados|motor.rpm" to extract a field from the JSON.
+Any PUBLISH received (e.g. a FieldProbe write to fabrica/linha1/setpoint) is forwarded to subscribers.
 """
 
 import argparse
@@ -29,8 +29,8 @@ import time
 
 from _lang import T
 
-clients = {}      # writer -> {"id": str, "subs": [(filtro, qos)]}
-retained = {}     # tópico -> payload (bytes)
+clients = {}      # writer -> {"id": str, "subs": [(filter, qos)]}
+retained = {}     # topic -> payload (bytes)
 args = None
 
 

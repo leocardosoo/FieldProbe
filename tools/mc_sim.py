@@ -1,21 +1,21 @@
 #!/usr/bin/env python3
 """
-CLP Mitsubishi simulado: MC Protocol (SLMP), frame 3E binário sobre TCP.
-Serve para testar o driver "Mitsubishi MC (SLMP)" do FieldProbe sem CLP. Só Python 3.8+.
+Simulated Mitsubishi PLC: MC Protocol (SLMP), binary 3E frame over TCP.
+For testing FieldProbe's "Mitsubishi MC (SLMP)" driver without a PLC. Python 3.8+ only.
 
 Uso:
     python mc_sim.py                    # porta 5000, CPU Q03UDE
     python mc_sim.py --port 5007        # outra porta
     python mc_sim.py --serie iqr        # CPU iQ-R (R04CPU)
-    python mc_sim.py --serie iqf        # CPU iQ-F (FX5U): no FieldProbe escolha a série iQ-F (X/Y octais)
-    python mc_sim.py --sem-escrita-run  # recusa escrita com a CPU em RUN (erro 0x0055, como na CPU real)
-    python mc_sim.py --mapa             # só mostra o mapa de variáveis e sai
-    python mc_sim.py -v                 # mostra cada pedido
+    python mc_sim.py --serie iqf        # iQ-F CPU (FX5U): in FieldProbe choose the iQ-F series (octal X/Y)
+    python mc_sim.py --sem-escrita-run  # refuses writes with the CPU in RUN (error 0x0055, as on the real CPU)
+    python mc_sim.py --mapa             # only shows the variable map and exits
+    python mc_sim.py -v                 # shows every request
 
-Comandos no terminal (Enter depois):
-    stop    -> CPU em STOP (SD203 = 2, valores congelam)
-    run     -> CPU em RUN
-    erro    -> grava um código de erro no SD0 (aparece no Diagnóstico)
+Terminal commands (Enter afterwards):
+    stop    -> CPU in STOP (SD203 = 2, values freeze)
+    run     -> CPU in RUN
+    erro    -> writes an error code to SD0 (shows up in Diagnostics)
     limpar  -> zera o SD0
     sair    -> encerra
 """
@@ -30,7 +30,7 @@ import time
 
 from _lang import T
 
-# Código do dispositivo -> (símbolo, é bit?, quantidade de pontos)
+# Device code -> (symbol, is bit?, number of points)
 DEVICES = {
     0x91: ("SM", True, 4096), 0xA9: ("SD", False, 4096),
     0x9C: ("X", True, 8192), 0x9D: ("Y", True, 8192),
@@ -68,7 +68,7 @@ class Memory:
         self.bits = {code: [False] * size for code, (_, is_bit, size) in DEVICES.items() if is_bit}
         self.running = True
 
-    # ---- palavras (bit devices lidos em palavras: 16 pontos por palavra) ----
+    # ---- words (bit devices read as words: 16 points per word) ----
     def read_words(self, code, start, count):
         sym, is_bit, size = DEVICES[code]
         if is_bit:
@@ -111,7 +111,7 @@ class Memory:
         self.bits[code][start:start + len(values)] = values
         return True
 
-    # ---- atalhos para o mapa ----
+    # ---- map shortcuts ----
     def set_float(self, code, n, value):
         lo, hi = struct.unpack("<HH", struct.pack("<f", value))
         self.words[code][n] = lo
@@ -179,7 +179,7 @@ def simulate(mem, stop_event):
 
 
 def handle_request(mem, frame, args):
-    """Recebe o pedido completo (a partir do subcabeçalho) e devolve (end_code, dados)."""
+    """Takes the full request (from the subheader on) and returns (end_code, data)."""
     command, sub = struct.unpack_from("<HH", frame, 11)
     body = frame[15:]
 
@@ -223,7 +223,7 @@ def handle_request(mem, frame, args):
                 return ERR_RANGE, b""
             return 0, struct.pack("<%dH" % points, *words)
 
-        # escrita
+        # write
         if args.sem_escrita_run and mem.running:
             return ERR_WRITE_IN_RUN, b""
         if bit_mode:
@@ -287,7 +287,7 @@ def client_thread(conn, addr, mem, args):
             if end == 0:
                 payload = struct.pack("<H", 0) + data
             else:
-                # informação do erro: rede, PC, módulo, estação, comando, subcomando
+                # error information: network, PC, module, station, command, subcommand
                 payload = struct.pack("<H", end) + frame[2:7] + frame[11:15]
             response = b"\xD0\x00" + frame[2:7] + struct.pack("<H", len(payload)) + payload
             conn.sendall(response)
@@ -367,7 +367,7 @@ def main():
                 elif command:
                     print(T("    comandos: stop, run, erro, limpar, sair", "    commands: stop, run, erro, limpar, sair"))
     except (EOFError, KeyboardInterrupt):
-        # sem terminal (rodando em segundo plano): fica no ar até ser encerrado
+        # no terminal (running in the background): stays up until terminated
         try:
             while True:
                 time.sleep(1)

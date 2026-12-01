@@ -1,36 +1,36 @@
 #!/usr/bin/env python3
 """
-CLP EtherNet/IP (CompactLogix) simulado para testar o FieldProbe (só biblioteca padrão do Python).
+Simulated EtherNet/IP PLC (CompactLogix) for testing FieldProbe (Python standard library only).
 
 Uso:
-    python eip_sim.py                    # escuta na porta 44818 (padrão EtherNet/IP), CPU no slot 0
-    python eip_sim.py --slot 2           # CPU no slot 2 (o Path no FieldProbe precisa ser 1,2)
-    python eip_sim.py -v                 # mostra cada pedido CIP no terminal
+    python eip_sim.py                    # listens on port 44818 (EtherNet/IP default), CPU in slot 0
+    python eip_sim.py --slot 2           # CPU in slot 2 (the Path in FieldProbe must be 1,2)
+    python eip_sim.py -v                 # shows every CIP request in the terminal
 
-O que ele responde:
-    - ListIdentity (scanner do FieldProbe): 1769-L33ER CompactLogix, Rockwell Automation;
+What it answers:
+    - ListIdentity (FieldProbe scanner): 1769-L33ER CompactLogix, Rockwell Automation;
     - RegisterSession, Forward Open / Large Forward Open, Forward Close;
     - Read Tag (0x4C), Read Tag Fragmented (0x52), Write Tag (0x4D), Write Tag Fragmented (0x53)
-      e Multiple Service Packet (0x0A), com ou sem conexão, direto ou via Unconnected Send (Path 1,0).
+      and Multiple Service Packet (0x0A), connected or unconnected, direct or via Unconnected Send (Path 1,0).
 
-Tags (no FieldProbe, conexão "EtherNet/IP (Allen-Bradley)", Tipo de CLP ControlLogix, Path 1,0):
-    Contador                    DINT    incrementa a cada 0,5 s
+Tags (in FieldProbe, connection "EtherNet/IP (Allen-Bradley)", PLC type ControlLogix, Path 1,0):
+    Contador                    DINT    increments every 0.5 s
     Temperatura                 REAL    senoide entre 60 e 90
-    Ligado                      BOOL    alterna a cada 10 s
-    Setpoint                    REAL    ESCREVÍVEL (começa em 75,0)
-    Valores[0] .. Valores[9]    DINT    array de 10 posições (ESCREVÍVEL)
-    Program:MainProgram.Etapa   INT     ESCREVÍVEL
+    Ligado                      BOOL    toggles every 10 s
+    Setpoint                    REAL    WRITABLE (starts at 75.0)
+    Valores[0] .. Valores[9]    DINT    10-element array (WRITABLE)
+    Program:MainProgram.Etapa   INT     WRITABLE
 
-Para ver os erros CIP traduzidos no FieldProbe, monitore de propósito:
-    Inexistente          -> CIP 0x05: o tag não existe
-    Valores[50]          -> CIP 0xFF/0x2105: índice fora da faixa
-    Path 1,3 na conexão  -> CIP 0x01/0x0312: slot inválido no Path
-A árvore de tags (navegação) também funciona, inclusive Program:MainProgram.
+To see the translated CIP errors in FieldProbe, monitor on purpose:
+    Inexistente          -> CIP 0x05: the tag does not exist
+    Valores[50]          -> CIP 0xFF/0x2105: index out of range
+    Path 1,3 on connection -> CIP 0x01/0x0312: invalid slot in the Path
+The tag tree (browsing) also works, including Program:MainProgram.
 
-Comandos no terminal (digite e tecle Enter) para ver o Estado no Diagnóstico do FieldProbe:
-    falha  -> falha grave recuperável (major fault)
-    leve   -> falha leve recuperável (minor fault)
-    ok     -> volta ao normal
+Terminal commands (type and press Enter) to see the State in FieldProbe Diagnostics:
+    falha  -> recoverable major fault
+    leve   -> recoverable minor fault
+    ok     -> back to normal
 """
 
 import argparse
@@ -46,7 +46,7 @@ from _lang import T
 TYPES = {"BOOL": (0xC1, "<B", 1), "SINT": (0xC2, "<b", 1), "INT": (0xC3, "<h", 2),
          "DINT": (0xC4, "<i", 4), "REAL": (0xCA, "<f", 4)}
 
-IDENTITY = {"status": 0x0060, "state": 3}  # conexões de I/O em RUN · operacional
+IDENTITY = {"status": 0x0060, "state": 3}  # I/O connections in RUN · operational
 
 GENERAL = {0x01: "falha de conexão", 0x04: "erro no caminho/nome", 0x05: "tag não existe",
            0x08: "serviço não suportado", 0x13: "dados insuficientes", 0xFF: "erro geral"}
@@ -98,7 +98,7 @@ def reply(service, status=0x00, extended=(), data=b""):
 
 
 def parse_symbolic(path):
-    """Segmentos simbólicos (0x91) + elementos (0x28/0x29/0x2A) -> (nome, [índices]) ou None se mal formado."""
+    """Symbolic segments (0x91) + elements (0x28/0x29/0x2A) -> (name, [indexes]) or None if malformed."""
     names, indexes, pos = [], [], 0
     while pos < len(path):
         seg = path[pos]
@@ -127,17 +127,17 @@ class CipServer:
         self.ctl = controller
         self.slot = slot
         self.verbose = verbose
-        self.connections = {}  # id O->T (escolhido aqui) -> id T->O (escolhido pelo cliente)
+        self.connections = {}  # O->T id (chosen here) -> T->O id (chosen by the client)
 
     def log(self, text):
         if self.verbose:
             print("    " + text)
 
     def route_ok(self, route):
-        # Sem segmento de porta (Micro800): mensagem direta para a CPU
+        # No port segment (Micro800): message straight to the CPU
         if len(route) == 0 or route[0] == 0x20:
             return True
-        # Path esperado: porta 1 (backplane), link = slot da CPU
+        # Expected Path: port 1 (backplane), link = CPU slot
         return len(route) >= 2 and route[0] == 0x01 and route[1] == self.slot
 
     def handle(self, msg):
@@ -159,7 +159,7 @@ class CipServer:
         if service == 0x0A and path == b"\x20\x02\x24\x01":  # Message Router: Multiple Service Packet
             return self.multiple(body)
 
-        if service == 0x55 and b"\x20\x6b" in path:  # Get Instance Attribute List (lista de tags, @tags)
+        if service == 0x55 and b"\x20\x6b" in path:  # Get Instance Attribute List (tag list, @tags)
             return self.list_tags(path, body)
 
         if service in (0x4C, 0x52, 0x4D, 0x53):
@@ -169,9 +169,9 @@ class CipServer:
         return reply(service, 0x08)
 
     def list_tags(self, path, body):
-        """Lista de símbolos (classe 0x6B) nos atributos pedidos: 1 nome, 2 tipo, 7 tamanho do elemento, 8 dimensões."""
+        """Symbol list (class 0x6B) with the requested attributes: 1 name, 2 type, 7 element size, 8 dimensions."""
         program = None
-        if path[0] == 0x91:  # Program:Nome.@tags
+        if path[0] == 0x91:  # Program:Name.@tags
             length = path[1]
             program = path[2:2 + length].decode("ascii", "replace").lower()
         start = struct.unpack("<H", path[-2:])[0] if path[-3] == 0x25 else path[-1]
@@ -272,7 +272,7 @@ class CipServer:
                 self.log(T(f"'{name}[{start}]' fora da faixa -> CIP 0xFF/0x2105", f"'{name}[{start}]' out of range -> CIP 0xFF/0x2105"))
                 return reply(service, 0xFF, (0x2105,))
 
-            if service in (0x4C, 0x52):  # leitura
+            if service in (0x4C, 0x52):  # read
                 count = max(1, struct.unpack("<H", body[0:2])[0])
                 if start + count > tag.count:
                     return reply(service, 0xFF, (0x2105,))
@@ -283,7 +283,7 @@ class CipServer:
                 self.log(T(f"Leitura '{name}{f'[{start}]' if indexes else ''}' ({tag.type_name} x{count})", f"Read '{name}{f'[{start}]' if indexes else ''}' ({tag.type_name} x{count})"))
                 return reply(service, 0x00, (), struct.pack("<H", tag.code) + data)
 
-            # escrita
+            # write
             type_code, count = struct.unpack("<HH", body[0:4])
             data = body[8:] if service == 0x53 else body[4:]
             if type_code != tag.code:
@@ -356,11 +356,11 @@ def client_thread(conn, peer, server):
                     items.append((item_type, data[pos + 4:pos + 4 + item_len]))
                     pos += 4 + item_len
 
-                if command == 0x006F:  # sem conexão
+                if command == 0x006F:  # unconnected
                     cip = next(d for t, d in items if t == 0x00B2)
                     answer = server.handle(cip)
                     payload = struct.pack("<IHH", 0, 0, 2) + struct.pack("<HH", 0, 0) + struct.pack("<HH", 0x00B2, len(answer)) + answer
-                else:  # conectado: endereço 0xA1 + dados 0xB1 (sequência + CIP)
+                else:  # connected: address 0xA1 + data 0xB1 (sequence + CIP)
                     connected = next(d for t, d in items if t == 0x00B1)
                     sequence, cip = connected[:2], connected[2:]
                     answer = server.handle(cip)
@@ -382,7 +382,7 @@ def client_thread(conn, peer, server):
 
 
 def console_commands():
-    """Comandos do terminal para mudar o estado do controlador simulado."""
+    """Terminal commands to change the state of the simulated controller."""
     while True:
         try:
             command = input().strip().lower()

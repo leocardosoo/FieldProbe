@@ -1,33 +1,33 @@
 #!/usr/bin/env python3
 """
-CLP Siemens S7 simulando uma LINHA DE MONTAGEM completa, com DB1 a DB20 e centenas de variáveis
-mudando o tempo todo. Serve para testar o FieldProbe com volume parecido com o de uma fábrica:
-"Procurar DBs", árvore, monitoramento de muitas variáveis, escrita de setpoints e alarmes.
+Siemens S7 PLC simulating a complete ASSEMBLY LINE, with DB1 to DB20 and hundreds of variables
+changing all the time. For testing FieldProbe with a volume similar to a factory's:
+"Find DBs", tree, monitoring many variables, writing setpoints and alarms.
 
-Precisa do s7_sim.py na mesma pasta (usa o mesmo protocolo). Só biblioteca padrão do Python.
+Needs s7_sim.py in the same folder (uses the same protocol). Python standard library only.
 
 Uso:
     python s7_linha_sim.py                 # porta 102, CPU 1516
     python s7_linha_sim.py --port 1102     # outra porta
-    python s7_linha_sim.py --otimizado 17  # DB17 com "Optimized block access" (recusa PUT/GET)
-    python s7_linha_sim.py --mapa          # só mostra o mapa de variáveis (endereços) e sai
-    python s7_linha_sim.py --falhas 5      # falhas sozinhas, em média 1 a cada 5 min (padrão: desligado)
-    python s7_linha_sim.py --auto-reset 30 # a falha se reconhece sozinha depois de 30 s (padrão: só com 'reset')
+    python s7_linha_sim.py --otimizado 17  # DB17 with "Optimized block access" (refuses PUT/GET)
+    python s7_linha_sim.py --mapa          # only shows the variable map (addresses) and exits
+    python s7_linha_sim.py --falhas 5      # faults on their own, on average 1 every 5 min (default: off)
+    python s7_linha_sim.py --auto-reset 30 # the fault acknowledges itself after 30 s (default: only with 'reset')
 
-A linha:
-    Esteira de entrada -> Estação 10 (alimentação) -> Estação 20 (prensa) -> Estação 30 (parafusadeira)
-    -> Estação 40 (solda) -> Estação 50 (teste de estanqueidade) -> Estação 60 (visão)
-    -> Robôs 1 e 2 -> Paletizador. Mais utilidades (ar, energia, chiller), alarmes, receita, MES.
+The line:
+    Infeed conveyor -> Station 10 (feeding) -> Station 20 (press) -> Station 30 (screwdriver)
+    -> Station 40 (welding) -> Station 50 (leak test) -> Station 60 (vision)
+    -> Robots 1 and 2 -> Palletizer. Plus utilities (air, energy, chiller), alarms, recipe, MES.
 
-Comandos no terminal (digite e tecle Enter):
-    mapa    -> mostra todos os endereços
-    falha   -> provoca a falha de uma estação (aparece no DB16 e no Estado da estação)
-    reset   -> reconhece os alarmes (o mesmo que escrever 1 em DB16.DBX0.0)
-    parar   -> para a linha (botão de parada) · partir -> volta a produzir
-    stop / run / erro -> modo da CPU, igual ao s7_sim.py
+Terminal commands (type and press Enter):
+    mapa    -> shows every address
+    falha   -> causes a station fault (shows up in DB16 and in the station State)
+    reset   -> acknowledges the alarms (same as writing 1 to DB16.DBX0.0)
+    parar   -> stops the line (stop button) · partir -> back to production
+    stop / run / erro -> CPU mode, same as s7_sim.py
 
-Escrita (variáveis marcadas com [E] no mapa): setpoints, receita, ordem do MES etc.
-Ex.: escreva 45 em DB1.DBD8 (Setpoint de velocidade) e veja a produção acelerar.
+Writing (variables marked [E] in the map): setpoints, recipe, MES order etc.
+E.g.: write 45 to DB1.DBD8 (speed setpoint) and watch production speed up.
 """
 
 import argparse
@@ -45,12 +45,12 @@ from s7_sim import CPU_STATE, CPUS, PlcMemory, RC_ACCESS_DENIED, RC_NOT_EXIST, R
 from _lang import T
 
 # ============================================================================================
-# Estrutura dos DBs (como no TIA Portal, com "Optimized block access" desmarcado)
-# Tipos: BOOL, INT, WORD, DINT, REAL, STRING[n]  ·  "E" = escrevível pelo FieldProbe
+# DB structure (as in TIA Portal, with "Optimized block access" unchecked)
+# Types: BOOL, INT, WORD, DINT, REAL, STRING[n]  ·  "E" = writable by FieldProbe
 # ============================================================================================
 
 def station(extra):
-    """Variáveis comuns a toda estação + as específicas dela."""
+    """Variables common to every station + its specific ones."""
     return [
         ("Em_Ciclo", "BOOL", "", "executando ciclo"),
         ("Pronta", "BOOL", "", "pronta para receber peça"),
@@ -280,7 +280,7 @@ class Var:
 
 
 def build_layout():
-    """Calcula os offsets como o TIA faz em DB não otimizado: BOOLs juntos em bits, o resto em byte par."""
+    """Computes the offsets as TIA does in a non-optimized DB: BOOLs packed into bits, the rest on even bytes."""
     layout, sizes = {}, {}
     for db, (_, variables) in DBS.items():
         pos, bit = 0, 0
@@ -294,7 +294,7 @@ def build_layout():
                 continue
             if bit:
                 pos, bit = pos + 1, 0
-            pos += pos % 2  # alinha em byte par
+            pos += pos % 2  # aligns to an even byte
             if kind.startswith("STRING"):
                 length = int(kind[7:-1])
                 vars_db[name] = Var(db, name, kind, flags == "E", comment, pos, length=length)
@@ -324,24 +324,24 @@ def print_map():
 
 
 # ============================================================================================
-# Memória + "programa" do CLP
+# PLC memory + "program"
 # ============================================================================================
 
 class LineMemory(PlcMemory):
     def __init__(self, optimized=(), putget=True, fault_minutes=0.0, auto_reset=0.0):
         super().__init__(dbs=(), optimized=optimized, putget=putget)
-        self.fault_minutes = fault_minutes  # 0 = sem falhas sozinhas (só pelo comando 'falha')
-        self.auto_reset = auto_reset        # 0 = a falha fica até 'reset' ou DB16.DBX0.0
+        self.fault_minutes = fault_minutes  # 0 = no faults on their own (only through the 'falha' command)
+        self.auto_reset = auto_reset        # 0 = the fault stays until 'reset' or DB16.DBX0.0
         self.db = {db: bytearray(size) for db, size in SIZES.items()}
         self.areas = {0x81: bytearray(128), 0x82: bytearray(128), 0x83: bytearray(512)}
         self.running_line = True
         self.fault_request = False
         self.reset_request = False
-        self.faults = {}  # db da estação -> (código, instante)
+        self.faults = {}  # station db -> (code, instant)
         self._t0 = time.time()
         self._init_values()
 
-    # ---------- acesso por nome ----------
+    # ---------- access by name ----------
     def set(self, db, name, value):
         v = LAYOUT[db][name]
         buf = self.db[db]
@@ -355,11 +355,11 @@ class LineMemory(PlcMemory):
         elif v.kind == "WORD":
             struct.pack_into(">H", buf, v.offset, int(value) & 0xFFFF)
         elif v.kind == "DINT":
-            value = (int(value) + 2**31) % 2**32 - 2**31  # estoura como DINT do CLP
+            value = (int(value) + 2**31) % 2**32 - 2**31  # overflows like a PLC DINT
             struct.pack_into(">i", buf, v.offset, value)
         elif v.kind == "REAL":
             struct.pack_into(">f", buf, v.offset, float(value))
-        else:  # STRING[n]: byte 0 = tamanho máximo, byte 1 = tamanho atual
+        else:  # STRING[n]: byte 0 = max length, byte 1 = current length
             text = str(value).encode("ascii", "replace")[: v.length]
             buf[v.offset] = v.length
             buf[v.offset + 1] = len(text)
@@ -429,7 +429,7 @@ class LineMemory(PlcMemory):
             with self.lock:
                 g, s, add = self.get, self.set, self.add
 
-                # --- comandos (terminal ou escrita do FieldProbe) ---
+                # --- commands (terminal or FieldProbe write) ---
                 if self.reset_request or g(16, "Reset_Alarmes"):
                     self.reset_request = False
                     s(16, "Reset_Alarmes", False)
@@ -450,7 +450,7 @@ class LineMemory(PlcMemory):
                 if g(20, "Nova_Ordem"):
                     s(20, "Nova_Ordem", False); s(20, "Ordem_Aceita", True); s(20, "Quantidade_Produzida", 0)
 
-                # --- estado da linha ---
+                # --- line state ---
                 faulted = bool(self.faults)
                 producing = self.running_line and not faulted
                 s(1, "Linha_Em_Operacao", producing)
@@ -461,7 +461,7 @@ class LineMemory(PlcMemory):
                     down_time += dt / 60
                 s(1, "Tempo_Parada_min", down_time)
 
-                # --- uma peça a cada 60/velocidade segundos ---
+                # --- one part every 60/speed seconds ---
                 if producing:
                     part_timer += dt * speed / 60
                 while part_timer >= 1:
@@ -469,7 +469,7 @@ class LineMemory(PlcMemory):
                     serial += 1
                     self._produce_part(serial, t)
 
-                # --- estações e robôs (valores "ao vivo") ---
+                # --- stations and robots ("live" values) ---
                 cycle_phase = (t * max(speed, 1) / 60) % 1
                 for db in STATION_DBS:
                     in_fault = db in self.faults
@@ -503,7 +503,7 @@ class LineMemory(PlcMemory):
                     s(db, "Posicao_Z_mm", base[2] + (180 * math.sin(phase) if moving else 0))
                     s(db, "Torque_Eixo1_pct", abs(45 * math.sin(phase)) + random.uniform(0, 5) if moving else 2.0)
 
-                # --- esteira ---
+                # --- conveyor ---
                 s(2, "Ligada", producing)
                 s(2, "Velocidade_m_min", 12 * speed / 30 if producing else 0.0)
                 s(2, "Corrente_Motor_A", random.uniform(4.6, 5.4) if producing else 0.2)
@@ -539,7 +539,7 @@ class LineMemory(PlcMemory):
                 s(15, "Temperatura_Entrada_C", chiller_sp + (5.5 if producing else 2.0) + random.uniform(-0.3, 0.3))
                 s(15, "Vazao_l_min", random.uniform(118, 124)); s(15, "Alarme_Vazao", False)
 
-                # --- alarmes / sinaleiro ---
+                # --- alarms / stack light ---
                 word = 0
                 for i, db in enumerate(STATION_DBS):
                     if db in self.faults:
@@ -552,7 +552,7 @@ class LineMemory(PlcMemory):
                 s(16, "Torre_Vermelha", faulted and blink)
                 s(16, "Buzina", faulted and any(now - since < 5 for _, since in self.faults.values()))
 
-                # --- MES / horímetros ---
+                # --- MES / hour meters ---
                 if int(now) != last_second:
                     last_second = int(now)
                     s(20, "Heartbeat", (g(20, "Heartbeat") + 1) % 32768)
@@ -568,21 +568,21 @@ class LineMemory(PlcMemory):
     def _produce_part(self, serial, t):
         g, s, add = self.get, self.set, self.add
         ok = True
-        # Estação 10: tira peça do magazine (reabastece quando acaba)
+        # Station 10: takes a part from the magazine (refills when it runs out)
         mag = g(3, "Pecas_No_Magazine") - 1
         s(3, "Pecas_No_Magazine", mag if mag > 0 else 250)
-        # Estação 20: prensa
+        # Station 20: press
         force = random.gauss(72, 3.5)
         s(4, "Forca_kN", force); add(4, "Golpes_Total")
         st_ok = force <= g(4, "Forca_Max_kN")
         ok &= self._count(4, st_ok)
-        # Estação 30: aperto
+        # Station 30: screwdriving
         torque = random.gauss(12.5, 0.35)
         s(5, "Torque_Nm", torque); s(5, "Angulo_graus", random.gauss(720, 25)); add(5, "Parafusos_Total", 4)
         st_ok = g(5, "Torque_Min_Nm") <= torque <= g(5, "Torque_Max_Nm")
         s(5, "Resultado_OK", st_ok)
         ok &= self._count(5, st_ok)
-        # Estação 40: solda
+        # Station 40: welding
         s(6, "Corrente_kA", random.gauss(9.2, 0.2)); s(6, "Tensao_V", random.gauss(2.1, 0.05))
         s(6, "Tempo_Solda_ms", int(random.gauss(240, 6)))
         points = g(6, "Pontos_Desde_Troca") + 6
@@ -590,22 +590,22 @@ class LineMemory(PlcMemory):
         if points >= 5200:
             s(6, "Pontos_Desde_Troca", 0)  # "operador trocou o eletrodo"
         ok &= self._count(6, random.random() > 0.004)
-        # Estação 50: estanqueidade
+        # Station 50: leak test
         leak = abs(random.gauss(0.18, 0.1))
         s(7, "Vazamento_mbar_s", leak)
         st_ok = leak <= g(7, "Limite_Vazamento")
         s(7, "Resultado_OK", st_ok)
         ok &= self._count(7, st_ok)
-        # Estação 60: visão
+        # Station 60: vision
         score = min(100.0, random.gauss(95, 3))
         s(8, "Score_pct", score); add(8, "Inspecoes")
         ok &= self._count(8, score >= g(8, "Score_Minimo_pct"))
         self._count(3, True)
         for db in STATION_DBS:
             s(db, "Tempo_Ciclo_s", 60 / max(g(1, "Velocidade_Real_ppm"), 1) * random.uniform(0.97, 1.03))
-        # Robôs
+        # Robots
         add(9, "Ciclos")
-        # Linha / rastreabilidade
+        # Line / traceability
         add(1, "Producao_Total"); add(1, "Producao_Turno")
         if not ok:
             add(1, "Refugo_Turno")
@@ -638,7 +638,7 @@ class LineMemory(PlcMemory):
         self.set(16, "Ultimo_Codigo", code)
         self.add(16, "Total_Alarmes_Turno")
         if db == 4 and random.random() < 0.5:
-            self.set(9, "Falha", True)  # às vezes a parada da prensa derruba o robô junto
+            self.set(9, "Falha", True)  # sometimes the press stop takes the robot down with it
         print(T(f"    ALARME: {STATION_DBS[db]} em falha (código {code}) · linha parada · 'reset' ou DB16.DBX0.0 = 1 para reconhecer", f"    ALARM: {STATION_DBS[db]} faulted (code {code}) · line stopped · 'reset' or DB16.DBX0.0 = 1 to acknowledge"))
 
     def _clear_fault(self, db):
@@ -678,7 +678,7 @@ class LineMemory(PlcMemory):
 
 
 def console(memory):
-    """Comandos da linha + os do s7_sim (stop, run, erro)."""
+    """Line commands + those of s7_sim (stop, run, erro)."""
     while True:
         try:
             command = input().strip().lower()

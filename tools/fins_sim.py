@@ -1,23 +1,23 @@
 #!/usr/bin/env python3
 """
-CLP Omron simulado: FINS sobre TCP e UDP (porta 9600), como uma CJ2M.
-Serve para testar o driver "Omron FINS" do FieldProbe sem CLP. Só Python 3.8+.
+Simulated Omron PLC: FINS over TCP and UDP (port 9600), like a CJ2M.
+For testing FieldProbe's "Omron FINS" driver without a PLC. Python 3.8+ only.
 
 Uso:
-    python fins_sim.py                 # TCP e UDP na porta 9600
+    python fins_sim.py                 # TCP and UDP on port 9600
     python fins_sim.py --port 9601     # outra porta
-    python fins_sim.py --no 10         # nó FINS do CLP (padrão 1)
-    python fins_sim.py --sem-tcp       # só FINS/UDP (como alguns CP1L-E/CP1H)
-    python fins_sim.py --mapa          # só mostra o mapa de variáveis e sai
-    python fins_sim.py -v              # mostra cada pedido
+    python fins_sim.py --no 10         # PLC FINS node (default 1)
+    python fins_sim.py --sem-tcp       # FINS/UDP only (like some CP1L-E/CP1H)
+    python fins_sim.py --mapa          # only shows the variable map and exits
+    python fins_sim.py -v              # shows every request
 
-Comandos no terminal (Enter depois):
-    program -> CPU em PROGRAM (valores congelam)
-    monitor -> CPU em MONITOR
-    run     -> CPU em RUN
-    erro    -> liga um erro não fatal (aparece no Diagnóstico)
-    fatal   -> liga um erro fatal
-    limpar  -> limpa os erros
+Terminal commands (Enter afterwards):
+    program -> CPU in PROGRAM (values freeze)
+    monitor -> CPU in MONITOR
+    run     -> CPU in RUN
+    erro    -> sets a non-fatal error (shows up in Diagnostics)
+    fatal   -> sets a fatal error
+    limpar  -> clears the errors
     sair    -> encerra
 """
 
@@ -31,7 +31,7 @@ import time
 
 from _lang import T
 
-# código de área -> (nome, é bit?, nome da memória)
+# area code -> (name, is bit?, memory name)
 AREAS = {
     0x82: ("D", False, "D"), 0x02: ("D", True, "D"),
     0xB0: ("CIO", False, "CIO"), 0x30: ("CIO", True, "CIO"),
@@ -70,7 +70,7 @@ class Memory:
         self.message = ""
 
     def set_real(self, n, value):
-        lo, hi = struct.unpack(">HH", struct.pack(">f", value))[::-1]  # palavra baixa no endereço menor
+        lo, hi = struct.unpack(">HH", struct.pack(">f", value))[::-1]  # low word at the lower address
         self.words["D"][n] = lo
         self.words["D"][n + 1] = hi
 
@@ -138,7 +138,7 @@ def simulate(mem, stop_event):
 
 
 def handle_fins(mem, frame, args):
-    """Recebe o quadro FINS (a partir do ICF) e devolve o quadro de resposta."""
+    """Takes the FINS frame (from the ICF on) and returns the reply frame."""
     if len(frame) < 12:
         return None
     header = bytearray(frame[:10])
@@ -162,7 +162,7 @@ def handle_fins(mem, frame, args):
     if args.verbose:
         print("  %s -> %s" % (describe(mrc, src, params), "OK" if end == 0 else T("ERRO 0x%04X", "ERROR 0x%04X") % end))
 
-    # resposta: ICF de resposta, troca origem e destino, mesmo SID
+    # reply: reply ICF, swaps source and destination, same SID
     response = bytearray(header)
     response[0] = 0xC0
     response[3], response[4], response[5] = header[6], header[7], header[8]

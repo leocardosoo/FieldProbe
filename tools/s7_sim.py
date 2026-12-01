@@ -1,42 +1,42 @@
 #!/usr/bin/env python3
 """
-CLP Siemens S7 simulado para testar o FieldProbe (só biblioteca padrão do Python).
+Simulated Siemens S7 PLC for testing FieldProbe (Python standard library only).
 
 Uso:
-    python s7_sim.py                    # escuta na porta 102 (padrão S7)
-    python s7_sim.py --port 1102        # outra porta (o scanner só procura na 102)
-    python s7_sim.py --cpu 1500         # simula uma S7-1500 em vez de S7-1200
-    python s7_sim.py --dbs 1,10,100     # DBs que existem no "programa" (padrão: só o DB1)
-    python s7_sim.py --otimizado 10     # DB10 existe, mas com "Optimized block access" (recusa PUT/GET)
-    python s7_sim.py --sem-putget       # CPU com PUT/GET desabilitado (recusa toda leitura/escrita)
+    python s7_sim.py                    # listens on port 102 (S7 default)
+    python s7_sim.py --port 1102        # another port (the scanner only looks at 102)
+    python s7_sim.py --cpu 1500         # simulates an S7-1500 instead of an S7-1200
+    python s7_sim.py --dbs 1,10,100     # DBs that exist in the "program" (default: only DB1)
+    python s7_sim.py --otimizado 10     # DB10 exists, but with "Optimized block access" (refuses PUT/GET)
+    python s7_sim.py --sem-putget       # CPU with PUT/GET disabled (refuses every read/write)
 
-O que ele responde:
-    - COTP (ISO-on-TCP) e Setup Communication, em qualquer rack/slot;
-    - identificação da CPU (SZL 0x0011 e 0x001C): modelo, código de pedido, firmware,
-      número de série e nome, igual ao "Accessible devices" do TIA Portal;
-    - modo de operação RUN/STOP (SZL 0x0424) e buffer de diagnóstico (SZL 0x01A0);
-    - leitura e escrita de variáveis (PUT/GET) nas áreas DB, M, I e Q.
+What it answers:
+    - COTP (ISO-on-TCP) and Setup Communication, on any rack/slot;
+    - CPU identification (SZL 0x0011 and 0x001C): model, order code, firmware,
+      serial number and name, like TIA Portal's "Accessible devices";
+    - RUN/STOP operating mode (SZL 0x0424) and diagnostic buffer (SZL 0x01A0);
+    - reading and writing variables (PUT/GET) in the DB, M, I and Q areas.
 
-Como num CLP real, só existem os DBs criados no "programa" (--dbs), cada um com o seu tamanho:
-    DB que não existe         -> erro "objeto não existe" (0x0A)
-    offset além do fim do DB  -> erro "endereço fora da faixa" (0x05)
-    DB otimizado / sem PUT/GET -> erro "acesso negado" (0x03)
+As on a real PLC, only the DBs created in the "program" exist (--dbs), each with its own size:
+    DB that does not exist    -> "object does not exist" error (0x0A)
+    offset past the end of DB -> "address out of range" error (0x05)
+    optimized DB / no PUT/GET -> "access denied" error (0x03)
 
-Comandos no terminal enquanto ele roda (digite e tecle Enter):
-    stop   -> CPU vai para STOP (os valores param de mudar)
-    run    -> CPU volta para RUN
-    erro   -> simula falha num módulo de I/O: grava o erro no buffer e a CPU vai para STOP
+Terminal commands while it runs (type and press Enter):
+    stop   -> CPU goes to STOP (values stop changing)
+    run    -> CPU goes back to RUN
+    erro   -> simulates an I/O module fault: writes the error to the buffer and the CPU goes to STOP
 
-Variáveis do DB1 (tipo de dado entre parênteses):
-    DB1.DBW0    Contador     (INT)   incrementa a cada 0,5 s
+DB1 variables (data type in parentheses):
+    DB1.DBW0    Contador     (INT)   increments every 0.5 s
     DB1.DBD2    Temperatura  (REAL)  senoide entre 60 e 90
-    DB1.DBD6    Pressao      (REAL)  aleatório entre 3 e 5
-    DB1.DBX10.0 EmOperacao   (BOOL)  alterna a cada 10 s
-    DB1.DBD12   Setpoint     (REAL)  ESCREVÍVEL (começa em 75,0)
-    DB1.DBW16   Receita      (INT)   ESCREVÍVEL
-    (o DB1 tem 18 bytes: DB1.DBW18 ou DB1.DBD16 já dão "fora da faixa")
-    Outros DBs de --dbs: 64 bytes zerados.
-    MW0..MW254, M0.0.., IW0..IW62, QW0..QW62: memórias que começam zeradas
+    DB1.DBD6    Pressao      (REAL)  random between 3 and 5
+    DB1.DBX10.0 EmOperacao   (BOOL)  toggles every 10 s
+    DB1.DBD12   Setpoint     (REAL)  WRITABLE (starts at 75.0)
+    DB1.DBW16   Receita      (INT)   WRITABLE
+    (DB1 is 18 bytes: DB1.DBW18 or DB1.DBD16 already give "out of range")
+    Other DBs from --dbs: 64 zeroed bytes.
+    MW0..MW254, M0.0.., IW0..IW62, QW0..QW62: memory that starts zeroed
 """
 
 import argparse
@@ -60,7 +60,7 @@ AREAS = {0x81: "I", 0x82: "Q", 0x83: "M", 0x84: "DB"}
 
 
 def bcd_time(moment):
-    """DATE_AND_TIME do S7 (8 bytes BCD)."""
+    """S7 DATE_AND_TIME (8 BCD bytes)."""
     def b(v):
         return ((v // 10) << 4) | (v % 10)
     ms = moment.microsecond // 1000
@@ -70,13 +70,13 @@ def bcd_time(moment):
 
 
 class CpuState:
-    """Modo de operação e buffer de diagnóstico simulados."""
+    """Simulated operating mode and diagnostic buffer."""
 
     def __init__(self):
         self.lock = threading.Lock()
         self.running = True
         now = datetime.datetime.now()
-        self.events = [(0x4302, now), (0x4301, now - datetime.timedelta(seconds=2))]  # mais recente primeiro
+        self.events = [(0x4302, now), (0x4301, now - datetime.timedelta(seconds=2))]  # most recent first
 
     def add(self, event_id):
         with self.lock:
@@ -93,11 +93,11 @@ class CpuState:
 CPU_STATE = CpuState()
 
 
-# Códigos de retorno por item (S7 Read/Write Var), iguais aos de uma CPU real
+# Per-item return codes (S7 Read/Write Var), the same as a real CPU's
 RC_OK = 0xFF
-RC_ACCESS_DENIED = 0x03   # objeto não acessível (DB otimizado, PUT/GET desabilitado)
-RC_OUT_OF_RANGE = 0x05    # endereço além do tamanho do DB/área
-RC_NOT_EXIST = 0x0A       # DB não existe
+RC_ACCESS_DENIED = 0x03   # object not accessible (optimized DB, PUT/GET disabled)
+RC_OUT_OF_RANGE = 0x05    # address beyond the DB/area size
+RC_NOT_EXIST = 0x0A       # DB does not exist
 
 
 class PlcMemory:
@@ -105,15 +105,15 @@ class PlcMemory:
         self.lock = threading.Lock()
         self.db = {}
         for number in dbs:
-            self.db[number] = bytearray(18 if number == 1 else 64)  # DB1: só as variáveis declaradas
-        self.db.setdefault(1, bytearray(18))                          # o "programa" sempre usa o DB1
+            self.db[number] = bytearray(18 if number == 1 else 64)  # DB1: only the declared variables
+        self.db.setdefault(1, bytearray(18))                          # the "program" always uses DB1
         self.optimized = set(optimized)
         self.putget = putget
         self.areas = {0x81: bytearray(64), 0x82: bytearray(64), 0x83: bytearray(256)}
         struct.pack_into(">f", self.db[1], 12, 75.0)  # Setpoint inicial
 
     def locate(self, area, db_number, byte, size):
-        """Devolve (código de retorno, buffer) como uma CPU real faria."""
+        """Returns (return code, buffer) as a real CPU would."""
         if not self.putget:
             return RC_ACCESS_DENIED, None
         if area == 0x84:
@@ -134,7 +134,7 @@ class PlcMemory:
         counter = 0
         start = time.time()
         while True:
-            if not CPU_STATE.running:  # em STOP o programa não roda: valores congelados
+            if not CPU_STATE.running:  # in STOP the program does not run: values frozen
                 time.sleep(0.5)
                 continue
             t = time.time() - start
@@ -150,7 +150,7 @@ class PlcMemory:
 
 
 def tpkt(payload):
-    """TPKT + COTP DT na frente do PDU S7."""
+    """TPKT + COTP DT in front of the S7 PDU."""
     body = b"\x02\xf0\x80" + payload
     return struct.pack(">BBH", 3, 0, len(body) + 4) + body
 
@@ -205,13 +205,13 @@ def handle_userdata(s7, cpu, name):
     data = s7[10 + param_len:]
     sequence = params[7] if len(params) > 7 else 0
     if len(params) < 7 or params[5] != 0x44 or params[6] != 0x01 or len(data) < 8:
-        return None  # só tratamos "CPU functions · Read SZL"
+        return None  # we only handle "CPU functions · Read SZL"
 
     szl_id, index = struct.unpack(">HH", data[4:8])
     record_len, records = szl_records(szl_id, cpu, name, index)
     resp_params = bytes([0x00, 0x01, 0x12, 0x08, 0x12, 0x84, 0x01, sequence, 0x00, 0x00, 0x00, 0x00])
     if record_len is None:
-        resp_data = b"\xd5\x00\x00\x00"  # SZL não existe
+        resp_data = b"\xd5\x00\x00\x00"  # SZL does not exist
     else:
         szl = struct.pack(">HHHH", szl_id, index, record_len, len(records)) + b"".join(records)
         resp_data = b"\xff\x09" + struct.pack(">H", len(szl)) + szl
@@ -257,7 +257,7 @@ def handle_job(s7, memory, verbose):
                 where = f"{AREAS.get(area, hex(area))}{db_number if area == 0x84 else ''} byte {byte}"
                 if code != RC_OK:
                     out += bytes([code, 0x00, 0x00, 0x00])
-                    # varredura (vários itens por pedido, ex.: "Procurar DBs"): só mostra o que não for "não existe"
+                    # scan (several items per request, e.g. "Find DBs"): only shows what is not "does not exist"
                     if verbose or len(items) == 1 or code != RC_NOT_EXIST:
                         print(T(f"    leitura {where} recusada: {ERRORS[code]}", f"    read {where} refused: {ERRORS[code]}"))
                 elif transport == 0x01:  # bit
@@ -350,7 +350,7 @@ def client_thread(conn, peer, memory, cpu, name, verbose):
 
 
 def console_commands():
-    """Lê comandos do terminal para mudar o estado da CPU simulada."""
+    """Reads terminal commands to change the state of the simulated CPU."""
     while True:
         try:
             command = input().strip().lower()

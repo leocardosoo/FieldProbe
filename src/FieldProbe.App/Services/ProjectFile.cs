@@ -8,7 +8,7 @@ using FieldProbe.Core;
 
 namespace FieldProbe.App.Services;
 
-/// <summary>Projeto (.fpx): conexões e itens monitorados em JSON. Senhas são cifradas com DPAPI (usuário do Windows).</summary>
+/// <summary>Project (.fpx): connections and monitored items in JSON. Passwords are encrypted with DPAPI (Windows user).</summary>
 public sealed class ProjectFile
 {
     public const string Extension = ".fpx";
@@ -27,7 +27,7 @@ public sealed class ProjectFile
     public List<ConnectionSettings> Connections { get; set; } = new();
     public List<WatchEntry> WatchItems { get; set; } = new();
 
-    /// <summary>Telas de teste (IHM) montadas pelo usuário.</summary>
+    /// <summary>Test screens (HMI) built by the user.</summary>
     public List<HmiScreenData> Screens { get; set; } = new();
 
     public static ProjectFile Load(string path)
@@ -79,7 +79,7 @@ public sealed class ProjectFile
         }
         catch (CryptographicException)
         {
-            // Projeto aberto por outro usuário/PC: a senha precisa ser digitada novamente.
+            // Project opened by another user/PC: the password must be typed again.
             return string.Empty;
         }
     }

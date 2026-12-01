@@ -5,7 +5,7 @@ using FieldProbe.Core;
 
 namespace FieldProbe.App.Services;
 
-/// <summary>Grava cada leitura/notificação da watch list em CSV (separador ";" para abrir direto no Excel pt-BR).</summary>
+/// <summary>Writes every watch list read/notification to CSV (";" separator so it opens directly in pt-BR Excel).</summary>
 public sealed class CsvRecorder : IDisposable
 {
     private readonly object _lock = new();
@@ -26,7 +26,7 @@ public sealed class CsvRecorder : IDisposable
         Stop();
         lock (_lock)
         {
-            // FileShare.ReadWrite: o Excel/Bloco de Notas consegue abrir o arquivo enquanto a gravação continua.
+            // FileShare.ReadWrite: Excel/Notepad can open the file while recording continues.
             var stream = new FileStream(path, FileMode.Create, FileAccess.Write, FileShare.ReadWrite);
             _writer = new StreamWriter(stream, new UTF8Encoding(encoderShouldEmitUTF8Identifier: true)) { AutoFlush = false };
             _writer.WriteLine("timestamp;conexao;nome;endereco;tipo;valor_bruto;valor;unidade;qualidade;latencia_ms;erro");
@@ -68,7 +68,7 @@ public sealed class CsvRecorder : IDisposable
             Rows++;
             if ((DateTime.Now - _lastFlush).TotalSeconds >= 1)
             {
-                _writer.Flush(); // grava no disco a cada segundo: nada se perde se o programa fechar
+                _writer.Flush(); // flushes to disk every second: nothing is lost if the program closes
                 _lastFlush = DateTime.Now;
             }
         }

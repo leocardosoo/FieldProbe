@@ -15,9 +15,9 @@ public enum AppLanguage
 }
 
 /// <summary>
-/// Textos da interface em português e inglês (Localization/Strings.resx e Strings.en.resx).
-/// No XAML: <c>{l:T Chave}</c> (atualiza na hora ao trocar o idioma).
-/// No C#: <c>Loc.T("Chave")</c> ou <c>Loc.F("Chave", arg0, arg1)</c> para textos com {0}, {1}...
+/// UI texts in Portuguese and English (Localization/Strings.resx and Strings.en.resx).
+/// In XAML: <c>{l:T Key}</c> (updates immediately when the language changes).
+/// In C#: <c>Loc.T("Key")</c> or <c>Loc.F("Key", arg0, arg1)</c> for texts with {0}, {1}...
 /// </summary>
 public sealed class Loc : INotifyPropertyChanged
 {
@@ -32,14 +32,14 @@ public sealed class Loc : INotifyPropertyChanged
 
     public event PropertyChangedEventHandler? PropertyChanged;
 
-    /// <summary>Disparado depois da troca (ViewModels recalculam textos montados em código).</summary>
+    /// <summary>Raised after the change (ViewModels recompute texts built in code).</summary>
     public static event EventHandler? LanguageChanged;
 
     public static AppLanguage Language { get; private set; } = AppLanguage.Portuguese;
 
     public static CultureInfo Culture => Instance._culture;
 
-    /// <summary>Usado pelos bindings do XAML: Loc.Instance["Chave"].</summary>
+    /// <summary>Used by XAML bindings: Loc.Instance["Key"].</summary>
     public string this[string key] => T(key);
 
     public static string T(string key) =>
@@ -49,8 +49,8 @@ public sealed class Loc : INotifyPropertyChanged
         string.Format(CultureInfo.CurrentCulture, T(key), args);
 
     /// <summary>
-    /// Texto guardado como valor (status, erro de um item): se for a tradução de uma destas chaves
-    /// em qualquer idioma, devolve no idioma atual; senão devolve o próprio texto.
+    /// Text stored as a value (status, an item's error): if it is the translation of one of these keys
+    /// in any language, returns it in the current language; otherwise returns the text itself.
     /// </summary>
     public static string? Retranslate(string? text, params string[] keys)
     {
@@ -63,7 +63,7 @@ public sealed class Loc : INotifyPropertyChanged
         return text;
     }
 
-    /// <summary>O texto é a tradução (em qualquer idioma) de alguma destas chaves?</summary>
+    /// <summary>Is the text the translation (in any language) of one of these keys?</summary>
     public static bool IsTranslationOf(string? text, params string[] keys) =>
         text is not null && keys.Any(key => Retranslate(text, key) != text || T(key) == text);
 
@@ -72,7 +72,7 @@ public sealed class Loc : INotifyPropertyChanged
 
     private sealed record LanguageSettings(AppLanguage Language);
 
-    /// <summary>Na inicialização: idioma salvo ou, na primeira vez, o do Windows (português ou inglês).</summary>
+    /// <summary>At startup: the saved language or, the first time, the Windows one (Portuguese or English).</summary>
     public static void Initialize()
     {
         var language = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "pt" ? AppLanguage.Portuguese : AppLanguage.English;
@@ -83,7 +83,7 @@ public sealed class Loc : INotifyPropertyChanged
         }
         catch
         {
-            // preferência corrompida: usa o idioma do Windows
+            // corrupted preference: use the Windows language
         }
         Apply(language, save: false);
     }
@@ -103,7 +103,7 @@ public sealed class Loc : INotifyPropertyChanged
         }
         catch
         {
-            // preferência: falha ao salvar não atrapalha o uso
+            // preference: a failure to save does not get in the way
         }
     }
 }

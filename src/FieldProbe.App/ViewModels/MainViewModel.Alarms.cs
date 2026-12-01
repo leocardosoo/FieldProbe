@@ -3,11 +3,11 @@ using System.Collections.ObjectModel;
 
 namespace FieldProbe.App.ViewModels;
 
-// Alarmes por item: histórico, reconhecimento e contadores.
+// Per-item alarms: history, acknowledgement and counters.
 
 public sealed partial class MainViewModel
 {
-    // ===================== Alarmes =====================
+    // ===================== Alarms =====================
 
     public ObservableCollection<AlarmEvent> Alarms { get; } = new();
 
@@ -26,7 +26,7 @@ public sealed partial class MainViewModel
 
     private void OnAlarmChanged(WatchItemViewModel item, AlarmState previous, AlarmState current)
     {
-        // Saída de alarme por desconexão/parada não gera evento (não é normalização real).
+        // Leaving an alarm due to disconnection/stop does not raise an event (it is not a real return to normal).
         if (current == AlarmState.Normal && !item.IsRunning) return;
 
         var value = item.LastNumeric.HasValue

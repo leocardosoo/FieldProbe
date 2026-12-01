@@ -8,7 +8,7 @@ using FieldProbe.Core;
 
 namespace FieldProbe.App.Views;
 
-/// <summary>"Mini Wireshark": explica, campo por campo, um pacote TX/RX do log de comunicação.</summary>
+/// <summary>"Mini Wireshark": explains, field by field, a TX/RX packet from the communication log.</summary>
 public partial class PacketDecoderWindow : Window
 {
     private const int MaxHexBytes = 4096;
@@ -55,7 +55,7 @@ public partial class PacketDecoderWindow : Window
         HexRows.ItemsSource = hexRows;
     }
 
-    /// <summary>Campo mais específico (mais interno) que cobre o byte.</summary>
+    /// <summary>Most specific (innermost) field covering the byte.</summary>
     private DecodedField? FieldAt(int offset) => _frame.Layers
         .SelectMany(l => l.Fields)
         .Where(f => f.Length > 0 && offset >= f.Offset && offset < f.Offset + f.Length)
@@ -84,7 +84,7 @@ public partial class PacketDecoderWindow : Window
     private void CopyReport_Click(object sender, RoutedEventArgs e) =>
         Clipboard.SetText($"{InfoText.Text}\n{_frame.ToReport(_data)}");
 
-    // ===================== linhas da tela =====================
+    // ===================== screen rows =====================
 
     public sealed class FieldRow
     {

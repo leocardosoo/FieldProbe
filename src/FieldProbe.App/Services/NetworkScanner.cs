@@ -17,7 +17,7 @@ namespace FieldProbe.App.Services;
 
 public sealed record PortDefinition(int Port, string Name, bool Industrial);
 
-/// <summary>Achado de segurança de um ativo.</summary>
+/// <summary>Security finding for an asset.</summary>
 public sealed record ScanFinding(DiagnosticSeverity Severity, string Category, string Message, string Recommendation)
 {
     public string SeverityText => Severity switch
@@ -29,7 +29,7 @@ public sealed record ScanFinding(DiagnosticSeverity Severity, string Category, s
     };
 }
 
-/// <summary>Um ativo encontrado na varredura.</summary>
+/// <summary>An asset found by the scan.</summary>
 public sealed class ScanResult
 {
     public required string Ip { get; init; }
@@ -43,7 +43,7 @@ public sealed class ScanResult
     public string? SuggestedProtocol { get; set; }
     public int SuggestedPort { get; set; }
 
-    /// <summary>Opções já descobertas para a conexão sugerida (ex.: série da CPU Mitsubishi).</summary>
+    /// <summary>Options already discovered for the suggested connection (e.g. Mitsubishi CPU series).</summary>
     public Dictionary<string, string> SuggestedOptions { get; } = new();
 
     public string PortsText => string.Join(", ", OpenPorts.OrderBy(p => p));
@@ -79,7 +79,7 @@ public sealed class ScanResult
         }
     }
 
-    /// <summary>Nome curto para criar conexão (produto identificado ou IP).</summary>
+    /// <summary>Short name for creating a connection (identified product or IP).</summary>
     public string ShortName
     {
         get
@@ -93,8 +93,8 @@ public sealed class ScanResult
 public sealed record ScanProgress(int Done, int Total, int Found, string Current);
 
 /// <summary>
-/// Varredura ativa de uma faixa de IPs (TCP connect) com identificação de protocolos industriais
-/// e geração de achados de segurança. Não explora vulnerabilidades: só conecta e identifica.
+/// Active scan of an IP range (TCP connect) with industrial protocol identification
+/// and security findings. Does not exploit vulnerabilities: it only connects and identifies.
 /// </summary>
 public sealed class NetworkScanner
 {
@@ -122,13 +122,13 @@ public sealed class NetworkScanner
         new(5900, "VNC", false)
     };
 
-    /// <summary>Nome do protocolo na lista do resultado quando a sonda confirma MC Protocol (seguido da porta).</summary>
+    /// <summary>Protocol name in the result list when the probe confirms MC Protocol (followed by the port).</summary>
     private const string McProtocolName = "Mitsubishi MC/SLMP";
 
-    /// <summary>Nome do protocolo quando a sonda confirma FINS/TCP.</summary>
+    /// <summary>Protocol name when the probe confirms FINS/TCP.</summary>
     private const string FinsProtocolName = "Omron FINS/TCP";
 
-    /// <summary>Máximo de conexões TCP abertas ao mesmo tempo (evita sobrecarregar o PC e a rede OT).</summary>
+    /// <summary>Maximum number of TCP connections open at the same time (avoids overloading the PC and the OT network).</summary>
     private const int MaxConcurrentSockets = 200;
 
     private SemaphoreSlim _sockets = new(MaxConcurrentSockets, MaxConcurrentSockets);
@@ -165,7 +165,7 @@ public sealed class NetworkScanner
             }
             catch
             {
-                // host com erro inesperado: segue a varredura
+                // host with an unexpected error: the scan goes on
             }
             finally
             {
@@ -181,7 +181,7 @@ public sealed class NetworkScanner
         }
         catch (OperationCanceledException)
         {
-            // interrompido pelo usuário
+            // interrupted by the user
         }
     }
 
@@ -202,7 +202,7 @@ public sealed class NetworkScanner
         foreach (var port in open.OrderBy(p => p))
             await IdentifyAsync(result, port, probeTimeout, ct).ConfigureAwait(false);
 
-        // Protocolo sugerido para "Criar conexão" (o mais rico primeiro).
+        // Suggested protocol for "Create connection" (the richest first).
         (int Port, string Protocol)[] preference =
         {
             (4840, OpcUaDriver.Protocol),
@@ -217,7 +217,7 @@ public sealed class NetworkScanner
         foreach (var (port, protocol) in preference)
         {
             if (!open.Contains(port)) continue;
-            // Porta 5000/5001 só vira conexão Mitsubishi se a sonda confirmou MC Protocol (são portas usadas por outros serviços)
+            // Port 5000/5001 only becomes a Mitsubishi connection if the probe confirmed MC Protocol (other services use these ports)
             if (protocol == MitsubishiDriver.Protocol && !result.Protocols.Contains($"{McProtocolName} ({port})")) continue;
             if (protocol == OmronDriver.Protocol && !result.Protocols.Contains(FinsProtocolName)) continue;
             result.SuggestedPort = port;
@@ -244,7 +244,7 @@ public sealed class NetworkScanner
                 }
                 catch
                 {
-                    // FC 43 é opcional no Modbus: muitos devices não respondem
+                    // FC 43 is optional in Modbus: many devices do not answer it
                 }
                 r.Findings.Add(new(DiagnosticSeverity.Warning, "Modbus TCP",
                     Loc.T("Find.Modbus"),
@@ -260,7 +260,7 @@ public sealed class NetworkScanner
                 }
                 catch
                 {
-                    // segue sem identificação
+                    // continue without identification
                 }
                 r.Findings.Add(new(DiagnosticSeverity.Warning, "EtherNet/IP",
                     Loc.T("Find.Eip"),
@@ -343,7 +343,7 @@ public sealed class NetworkScanner
                 break;
 
             case 9600:
-                // Handshake FINS/TCP + modelo da CPU (05 01): não lê nem escreve memória
+                // FINS/TCP handshake + CPU model (05 01): reads and writes no memory
                 var fins = await Probes.FinsAsync(ip, 9600, timeoutMs, ct).ConfigureAwait(false);
                 if (fins is null)
                 {
@@ -366,7 +366,7 @@ public sealed class NetworkScanner
 
             case 5000:
             case 5001:
-                // Portas comuns para MC Protocol/SLMP, mas também usadas por outros serviços: só conta se a CPU responder
+                // Common ports for MC Protocol/SLMP, but also used by other services: only counts if the CPU answers
                 var melsec = await Probes.MelsecAsync(ip, port, timeoutMs, ct).ConfigureAwait(false);
                 if (melsec is null)
                 {
@@ -494,12 +494,12 @@ public sealed class NetworkScanner
     [DllImport("iphlpapi.dll", ExactSpelling = true)]
     private static extern int SendARP(uint destIp, uint srcIp, byte[] macAddress, ref uint physicalAddressLength);
 
-    /// <summary>MAC via ARP (só funciona para hosts na mesma sub-rede).</summary>
+    /// <summary>MAC via ARP (only works for hosts on the same subnet).</summary>
     private static string ArpLookup(IPAddress host)
     {
         try
         {
-            // A API do Windows exige buffer de pelo menos 8 bytes (2 ULONGs), mesmo para MAC de 6.
+            // The Windows API requires a buffer of at least 8 bytes (2 ULONGs), even for a 6-byte MAC.
             var mac = new byte[8];
             uint length = 8;
             var destination = BitConverter.ToUInt32(host.GetAddressBytes(), 0);
@@ -508,13 +508,13 @@ public sealed class NetworkScanner
         }
         catch
         {
-            // fora do Windows ou sem permissão
+            // outside Windows or without permission
         }
         return string.Empty;
     }
 }
 
-/// <summary>Interpreta faixas de IP: 192.168.1.0/24, 192.168.1.10-50, 10.0.0.1-10.0.0.20, IPs separados por vírgula.</summary>
+/// <summary>Parses IP ranges: 192.168.1.0/24, 192.168.1.10-50, 10.0.0.1-10.0.0.20, comma-separated IPs.</summary>
 public static class IpRangeParser
 {
     public const int MaxHosts = 4096;
@@ -540,7 +540,7 @@ public static class IpRangeParser
                 }
                 else
                 {
-                    for (uint i = 1; i < count - 1; i++) result.Add(network + i); // sem rede e broadcast
+                    for (uint i = 1; i < count - 1; i++) result.Add(network + i); // without network and broadcast
                 }
             }
             else if (part.Contains('-'))
@@ -577,7 +577,7 @@ public static class IpRangeParser
         return result.Distinct().Select(FromUInt).ToList();
     }
 
-    /// <summary>Sugere a sub-rede da placa de rede ativa (limitada a /24).</summary>
+    /// <summary>Suggests the subnet of the active network adapter (limited to /24).</summary>
     public static string SuggestLocalRange()
     {
         try
@@ -597,7 +597,7 @@ public static class IpRangeParser
         }
         catch
         {
-            // sem acesso às interfaces
+            // no access to the interfaces
         }
         return "192.168.0.0/24";
     }

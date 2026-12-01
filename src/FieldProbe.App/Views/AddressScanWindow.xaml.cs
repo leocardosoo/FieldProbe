@@ -7,7 +7,7 @@ using FieldProbe.Core;
 
 namespace FieldProbe.App.Views;
 
-/// <summary>Procura, sob demanda, quais DBs (S7) ou registradores (Modbus) existem no equipamento.</summary>
+/// <summary>Searches, on demand, which DBs (S7) or registers (Modbus) exist on the device.</summary>
 public partial class AddressScanWindow : Window
 {
     private readonly IAddressScanner _scanner;
@@ -27,7 +27,7 @@ public partial class AddressScanWindow : Window
         UpdateSelection();
     }
 
-    /// <summary>Blocos marcados quando o usuário clicou em "Usar na árvore".</summary>
+    /// <summary>Blocks checked when the user clicked "Use in tree".</summary>
     public IReadOnlyList<AddressBlock>? Selected { get; private set; }
 
     private async void Start_Click(object sender, RoutedEventArgs e)
@@ -57,9 +57,9 @@ public partial class AddressScanWindow : Window
         try
         {
             var token = _cts.Token;
-            var range = RangeBox.Text; // lido aqui: controles da tela só podem ser acessados na thread da interface
+            var range = RangeBox.Text; // read here: screen controls can only be accessed on the UI thread
             await Task.Run(() => _scanner.ScanAddressesAsync(range, progress, OnFound, token), token);
-            await Dispatcher.InvokeAsync(() => { }); // garante que os últimos resultados entraram na lista
+            await Dispatcher.InvokeAsync(() => { }); // makes sure the last results made it into the list
             var seconds = (DateTime.Now - started).TotalSeconds;
             var ok = _rows.Count(r => r.Block.Accessible);
             StatusText.Text = _rows.Count == 0
@@ -106,7 +106,7 @@ public partial class AddressScanWindow : Window
         public FoundRow(AddressBlock block)
         {
             Block = block;
-            // DBs sem acesso também vão para a árvore (aparecem com o aviso); área Modbus não suportada não.
+            // DBs without access also go to the tree (shown with the warning); an unsupported Modbus area does not.
             _isSelected = block.Accessible || block.Area == "DB";
         }
 

@@ -7,7 +7,7 @@ using Microsoft.Win32;
 
 namespace FieldProbe.App.Services;
 
-/// <summary>Abre janelas e diálogos a partir dos ViewModels.</summary>
+/// <summary>Opens windows and dialogs from the ViewModels.</summary>
 public static class DialogService
 {
     private static Window? Owner => Application.Current?.MainWindow;
@@ -21,7 +21,7 @@ public static class DialogService
 
     private static HmiWindow? _hmi;
 
-    /// <summary>Abre a tela de teste (IHM). Janela própria, fora da principal, para poder ficar em outro monitor.</summary>
+    /// <summary>Opens the test screen (HMI). Its own window, separate from the main one, so it can sit on another monitor.</summary>
     public static void ShowHmi(MainViewModel main)
     {
         if (_hmi is not null)

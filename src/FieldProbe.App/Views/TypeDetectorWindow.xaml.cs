@@ -6,7 +6,7 @@ using FieldProbe.Core.Codec;
 
 namespace FieldProbe.App.Views;
 
-/// <summary>Lê os registradores brutos e mostra todas as interpretações possíveis.</summary>
+/// <summary>Reads the raw registers and shows every possible interpretation.</summary>
 public partial class TypeDetectorWindow : Window
 {
     private readonly IRegisterInspector _inspector;
@@ -41,7 +41,7 @@ public partial class TypeDetectorWindow : Window
                 }
                 catch (Exception) when (count > 1)
                 {
-                    // perto do fim da área o device pode recusar 4 registradores: tenta menos
+                    // near the end of the area the device may refuse 4 registers: try fewer
                 }
             }
 

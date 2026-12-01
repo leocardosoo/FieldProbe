@@ -12,13 +12,13 @@ using FieldProbe.App.Hmi;
 
 namespace FieldProbe.App.Views;
 
-/// <summary>Editor profissional (desfazer, copiar, zoom) e recursos de SCADA (faixa de alarmes, faceplate).</summary>
+/// <summary>Professional editor (undo, copy, zoom) and SCADA features (alarm banner, faceplate).</summary>
 public partial class HmiWindow
 {
     private const int MaxUndo = 100;
     private const int MaxElementImageBytes = 4 * 1024 * 1024;
 
-    // Área de transferência interna: copiar numa tela e colar em outra (ou em outra janela da IHM)
+    // Internal clipboard: copy on one screen and paste on another (or in another HMI window)
     private static List<HmiElementData> _clipboard = new();
 
     private static readonly JsonSerializerOptions UndoJson = new();
@@ -48,7 +48,7 @@ public partial class HmiWindow
         UpdateUndoButtons();
     }
 
-    /// <summary>Cada alteração reinicia um pequeno atraso: arrastar ou digitar vira um passo só de desfazer.</summary>
+    /// <summary>Each change restarts a short delay: dragging or typing becomes a single undo step.</summary>
     private void OnElementChanged()
     {
         _main.MarkDirty();
@@ -57,7 +57,7 @@ public partial class HmiWindow
         _undoTimer.Start();
     }
 
-    /// <summary>Fecha o passo de desfazer pendente (chamado também depois de adicionar, apagar, colar, alinhar...).</summary>
+    /// <summary>Closes the pending undo step (also called after adding, deleting, pasting, aligning...).</summary>
     private void FlushUndo()
     {
         _undoTimer.Stop();
@@ -153,7 +153,7 @@ public partial class HmiWindow
         PasteData(_clipboard.Select(x => x.Clone()).ToList(), 20);
     }
 
-    /// <summary>Insere cópias deslocadas e seleciona o que foi colado.</summary>
+    /// <summary>Inserts offset copies and selects what was pasted.</summary>
     private void PasteData(List<HmiElementData> items, double offset)
     {
         if (_screen is null || items.Count == 0) return;
@@ -197,7 +197,7 @@ public partial class HmiWindow
         e.Handled = true;
     }
 
-    // ===================== Imagem do elemento =====================
+    // ===================== Element image =====================
 
     private void PickElementImage(HmiElementViewModel vm)
     {
@@ -215,7 +215,7 @@ public partial class HmiWindow
                 StatusText.Text = Loc.F("Hmi.ElementImageTooBig", bytes.Length / 1024 / 1024, MaxElementImageBytes / 1024 / 1024);
                 return;
             }
-            LoadImage(bytes); // valida o formato antes de guardar
+            LoadImage(bytes); // validates the format before storing
             vm.SetImage(Convert.ToBase64String(bytes));
             FlushUndo();
             StatusText.Text = Loc.F("Hmi.ElementImageSet", Path.GetFileName(dialog.FileName), bytes.Length / 1024);
@@ -226,7 +226,7 @@ public partial class HmiWindow
         }
     }
 
-    // ===================== Faixa de alarmes =====================
+    // ===================== Alarm banner =====================
 
     private void UpdateAlarmBanner()
     {

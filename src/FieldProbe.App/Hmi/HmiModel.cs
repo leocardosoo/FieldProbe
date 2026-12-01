@@ -3,7 +3,7 @@ using FieldProbe.Core;
 
 namespace FieldProbe.App.Hmi;
 
-/// <summary>Tipos de elemento da tela de teste (IHM).</summary>
+/// <summary>Test screen (HMI) element types.</summary>
 public enum HmiKind
 {
     Texto,
@@ -13,7 +13,7 @@ public enum HmiKind
     Setpoint,
     Barra,
 
-    // Símbolos industriais (desenhados e animados)
+    // Industrial symbols (drawn and animated)
     Motor,
     Bomba,
     Valvula,
@@ -21,7 +21,7 @@ public enum HmiKind
     Esteira,
     Sinaleiro,
 
-    // Elementos de supervisão
+    // Supervision elements
     Tubo,
     Estados,
     Medidor,
@@ -30,7 +30,7 @@ public enum HmiKind
     Imagem
 }
 
-/// <summary>Quando o elemento pisca no modo Executar.</summary>
+/// <summary>When the element blinks in Run mode.</summary>
 public enum HmiBlink
 {
     Nunca,
@@ -38,7 +38,7 @@ public enum HmiBlink
     QuandoLigado
 }
 
-/// <summary>Condição para o elemento aparecer no modo Executar.</summary>
+/// <summary>Condition for the element to appear in Run mode.</summary>
 public enum HmiVisibleWhen
 {
     Sempre,
@@ -46,23 +46,23 @@ public enum HmiVisibleWhen
     BitDesligado
 }
 
-/// <summary>Visual da tela.</summary>
+/// <summary>Screen style.</summary>
 public enum HmiTheme
 {
-    /// <summary>Claro, moderno (cartões brancos arredondados).</summary>
+    /// <summary>Light, modern (rounded white cards).</summary>
     Claro,
 
-    /// <summary>Estilo SCADA/WinCC: fundo cinza industrial, painéis retos, campos de valor brancos e fonte Arial.</summary>
+    /// <summary>SCADA/WinCC style: industrial gray background, square panels, white value fields and Arial font.</summary>
     WinCC,
 
     /// <summary>
-    /// High Performance HMI (ISA-101): tudo em tons de cinza e cor só no que está anormal (alarme, falha),
-    /// para o operador achar o problema de relance.
+    /// High Performance HMI (ISA-101): everything in shades of gray, with color only on what is abnormal (alarm, fault),
+    /// so the operator spots the problem at a glance.
     /// </summary>
     AltoDesempenho
 }
 
-/// <summary>Como a imagem de fundo ocupa a tela.</summary>
+/// <summary>How the background image fills the screen.</summary>
 public enum HmiImageFit
 {
     Ajustar,
@@ -70,13 +70,13 @@ public enum HmiImageFit
     Original
 }
 
-/// <summary>O que o botão faz ao ser clicado.</summary>
+/// <summary>What the button does when clicked.</summary>
 public enum HmiButtonMode
 {
-    /// <summary>Inverte o bit (liga se estiver desligado e vice-versa).</summary>
+    /// <summary>Toggles the bit (turns it on if off and vice versa).</summary>
     Alternar,
 
-    /// <summary>Liga enquanto está pressionado e desliga ao soltar (botão de pulso).</summary>
+    /// <summary>On while pressed and off when released (momentary button).</summary>
     Pulso,
 
     /// <summary>Escreve 1 / true.</summary>
@@ -85,17 +85,17 @@ public enum HmiButtonMode
     /// <summary>Escreve 0 / false.</summary>
     Desligar,
 
-    /// <summary>Escreve um valor fixo (ex.: receita 3).</summary>
+    /// <summary>Writes a fixed value (e.g. recipe 3).</summary>
     EscreverValor,
 
-    /// <summary>Navega para outra tela (não escreve nada).</summary>
+    /// <summary>Navigates to another screen (writes nothing).</summary>
     IrParaTela,
 
-    /// <summary>Volta para a tela anterior (não escreve nada).</summary>
+    /// <summary>Goes back to the previous screen (writes nothing).</summary>
     Voltar
 }
 
-/// <summary>Uma tela de teste salva no projeto (.fpx).</summary>
+/// <summary>A test screen saved in the project (.fpx).</summary>
 public sealed class HmiScreenData
 {
     public string Name { get; set; } = Loc.F("Hmi.ScreenName", 1);
@@ -103,13 +103,13 @@ public sealed class HmiScreenData
     public int Height { get; set; } = 720;
     public HmiTheme Theme { get; set; } = HmiTheme.Claro;
 
-    /// <summary>Imagem de fundo (PNG/JPG) guardada dentro do projeto, em Base64, para o .fpx funcionar em outro PC.</summary>
+    /// <summary>Background image (PNG/JPG) stored inside the project as Base64, so the .fpx works on another PC.</summary>
     public string? BackgroundImage { get; set; }
     public HmiImageFit BackgroundFit { get; set; } = HmiImageFit.Ajustar;
     public List<HmiElementData> Elements { get; set; } = new();
 }
 
-/// <summary>Um elemento da tela, com posição, aparência e a variável ligada a ele.</summary>
+/// <summary>A screen element, with position, appearance and the variable bound to it.</summary>
 public sealed class HmiElementData
 {
     public HmiKind Kind { get; set; }
@@ -120,30 +120,30 @@ public sealed class HmiElementData
     public string Text { get; set; } = string.Empty;
     public double FontSize { get; set; } = 14;
 
-    // Variável ligada
+    // Bound variable
     public string ConnectionName { get; set; } = string.Empty;
     public string Address { get; set; } = string.Empty;
     public DataType DataType { get; set; } = DataType.Auto;
     public ByteOrder ByteOrder { get; set; } = ByteOrder.ABCD;
     public int Length { get; set; } = 1;
 
-    /// <summary>Sinaleiro: endereços das luzes amarela e vermelha (a verde usa <see cref="Address"/>).</summary>
+    /// <summary>Stack light: addresses of the yellow and red lights (the green one uses <see cref="Address"/>).</summary>
     public string Address2 { get; set; } = string.Empty;
     public string Address3 { get; set; } = string.Empty;
 
     /// <summary>
-    /// Ligado a um item da Data Access View (mesma conexão + endereço): usa o valor com escala, a unidade
-    /// e o alarme do item, em vez de configurações próprias.
+    /// Bound to a Data Access View item (same connection + address): uses the item's scaled value, unit
+    /// and alarm instead of its own settings.
     /// </summary>
     public bool LinkToItem { get; set; }
 
-    /// <summary>Nome do item ligado (para achar o certo quando há dois itens no mesmo endereço).</summary>
+    /// <summary>Name of the bound item (to find the right one when two items share an address).</summary>
     public string LinkedItemName { get; set; } = string.Empty;
 
-    /// <summary>Botão de navegação: nome da tela de destino.</summary>
+    /// <summary>Navigation button: name of the target screen.</summary>
     public string TargetScreen { get; set; } = string.Empty;
 
-    // Aparência e comportamento
+    // Appearance and behavior
     public string Unit { get; set; } = string.Empty;
     public int Decimals { get; set; } = 1;
     public double Min { get; set; }
@@ -155,14 +155,14 @@ public sealed class HmiElementData
     public HmiButtonMode ButtonMode { get; set; } = HmiButtonMode.Alternar;
     public string WriteValue { get; set; } = "1";
 
-    // Elementos de supervisão
-    /// <summary>Tubulação: fluxo no sentido contrário (direita→esquerda / baixo→cima).</summary>
+    // Supervision elements
+    /// <summary>Pipe: flow in the opposite direction (right→left / bottom→top).</summary>
     public bool FlowReverse { get; set; }
 
-    /// <summary>Indicador de estados: uma linha por estado, "valor = texto = cor" (ex.: "3 = Falha = Vermelho").</summary>
+    /// <summary>State indicator: one line per state, "value = text = color" (e.g. "3 = Fault = Red").</summary>
     public string States { get; set; } = Loc.T("Hmi.DefaultStates");
 
-    /// <summary>Imagem do elemento "Imagem" (PNG/JPG em Base64, guardada no projeto).</summary>
+    /// <summary>Image of the "Image" element (PNG/JPG in Base64, stored in the project).</summary>
     public string? ImageData { get; set; }
 
     // Comportamento
@@ -170,16 +170,16 @@ public sealed class HmiElementData
     public HmiBlink Blink { get; set; } = HmiBlink.Nunca;
     public HmiVisibleWhen VisibleWhen { get; set; } = HmiVisibleWhen.Sempre;
 
-    /// <summary>Bit que controla a visibilidade (na mesma conexão do elemento).</summary>
+    /// <summary>Bit that controls visibility (on the element's connection).</summary>
     public string VisibilityAddress { get; set; } = string.Empty;
 
-    /// <summary>Clique no modo Executar abre a janela de detalhes (faceplate).</summary>
+    /// <summary>Clicking in Run mode opens the details window (faceplate).</summary>
     public bool Faceplate { get; set; }
 
     public HmiElementData Clone() => (HmiElementData)MemberwiseClone();
 }
 
-/// <summary>Cores com nome (simples de escolher e salvas como texto no projeto).</summary>
+/// <summary>Named colors (easy to pick and saved as text in the project).</summary>
 public static class HmiColors
 {
     public static readonly IReadOnlyDictionary<string, string> All = new Dictionary<string, string>
@@ -195,7 +195,7 @@ public static class HmiColors
         ["Branco"] = "#FFFFFF"
     };
 
-    /// <summary>Nomes em inglês aceitos no indicador de estados (o projeto salva os nomes em português).</summary>
+    /// <summary>English names accepted in the state indicator (the project saves the Portuguese names).</summary>
     private static readonly IReadOnlyDictionary<string, string> English = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
     {
         ["Green"] = "Verde", ["Red"] = "Vermelho", ["Yellow"] = "Amarelo", ["Orange"] = "Laranja", ["Blue"] = "Azul",

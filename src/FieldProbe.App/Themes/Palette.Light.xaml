@@ -1,11 +1,11 @@
 <!--
-    Paleta clara industrial (alto contraste, para uso ao sol / em campo).
-    Fundo cinza (não branco), como as telas ISA-101. Mesmas chaves de Palette.Dark.xaml.
+    Industrial light palette (high contrast, for use in sunlight / in the field).
+    Gray background (not white), like ISA-101 screens. Same keys as Palette.Dark.xaml.
 -->
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
-    <!-- Superfícies -->
+    <!-- Surfaces -->
     <SolidColorBrush x:Key="WindowBackground" Color="#E3E6E9" />
     <SolidColorBrush x:Key="SurfaceBrush" Color="#F5F6F7" />
     <SolidColorBrush x:Key="Surface2Brush" Color="#ECEEF0" />
@@ -17,18 +17,18 @@
     <SolidColorBrush x:Key="BorderBrush" Color="#C8CDD2" />
     <SolidColorBrush x:Key="BorderStrongBrush" Color="#9EA6AE" />
 
-    <!-- Texto -->
+    <!-- Text -->
     <SolidColorBrush x:Key="TextBrush" Color="#1B1F24" />
     <SolidColorBrush x:Key="StrongTextBrush" Color="#0B0D10" />
     <SolidColorBrush x:Key="MutedBrush" Color="#56606A" />
     <SolidColorBrush x:Key="SubtleBrush" Color="#7A838C" />
 
-    <!-- Seleção e foco -->
+    <!-- Selection and focus -->
     <SolidColorBrush x:Key="AccentBrush" Color="#1F6FB5" />
     <SolidColorBrush x:Key="AccentSoftBrush" Color="#D3E4F4" />
     <SolidColorBrush x:Key="AccentInactiveBrush" Color="#DDE2E7" />
 
-    <!-- Botão principal: grafite -->
+    <!-- Primary button: graphite -->
     <SolidColorBrush x:Key="PrimaryBrush" Color="#2B3138" />
     <SolidColorBrush x:Key="PrimaryHoverBrush" Color="#161A1E" />
     <SolidColorBrush x:Key="PrimaryPressedBrush" Color="#000000" />
@@ -49,34 +49,34 @@
     <SolidColorBrush x:Key="NeutralBrush" Color="#8A939C" />
     <SolidColorBrush x:Key="NeutralSoftBrush" Color="#E1E5E9" />
 
-    <!-- Log de comunicação -->
+    <!-- Communication log -->
     <SolidColorBrush x:Key="LogTxBrush" Color="#0F5FA8" />
     <SolidColorBrush x:Key="LogRxBrush" Color="#1A7F37" />
     <SolidColorBrush x:Key="LogTraceBrush" Color="#6E40C9" />
 
-    <!-- Destaque de bytes (decodificador de pacotes) -->
+    <!-- Byte highlight (packet decoder) -->
     <SolidColorBrush x:Key="HighlightBrush" Color="#B6DBFA" />
     <SolidColorBrush x:Key="HighlightTextBrush" Color="#0B0D10" />
 
-    <!-- Barras de rolagem -->
+    <!-- Scrollbars -->
     <SolidColorBrush x:Key="ScrollThumbBrush" Color="#B9C0C7" />
     <SolidColorBrush x:Key="ScrollThumbHoverBrush" Color="#949CA5" />
 
-    <!-- Fundo dos ícones de símbolos da IHM (desenhados para fundo claro) -->
+    <!-- Background of the HMI symbol icons (drawn for a light background) -->
     <SolidColorBrush x:Key="IconWellBrush" Color="#00000000" />
 
-    <!-- Gráfico de tendência -->
+    <!-- Trend chart -->
     <SolidColorBrush x:Key="ChartBackgroundBrush" Color="#FFFFFF" />
     <SolidColorBrush x:Key="ChartGridBrush" Color="#ECEEF1" />
     <SolidColorBrush x:Key="ChartAxisBrush" Color="#C8CDD2" />
 
-    <!-- Seleção padrão do Windows (árvore etc.): segue a paleta -->
+    <!-- Default Windows selection (tree etc.): follows the palette -->
     <SolidColorBrush x:Key="{x:Static SystemColors.HighlightBrushKey}" Color="#D3E4F4" />
     <SolidColorBrush x:Key="{x:Static SystemColors.HighlightTextBrushKey}" Color="#0B0D10" />
     <SolidColorBrush x:Key="{x:Static SystemColors.InactiveSelectionHighlightBrushKey}" Color="#DDE2E7" />
     <SolidColorBrush x:Key="{x:Static SystemColors.InactiveSelectionHighlightTextBrushKey}" Color="#1B1F24" />
 
-    <!-- Cores de sistema usadas pelos modelos padrão do WPF (texto da árvore, canto das barras de rolagem...) -->
+    <!-- System colors used by the default WPF templates (tree text, scrollbar corner...) -->
     <SolidColorBrush x:Key="{x:Static SystemColors.ControlBrushKey}" Color="#F5F6F7" />
     <SolidColorBrush x:Key="{x:Static SystemColors.ControlTextBrushKey}" Color="#1B1F24" />
     <SolidColorBrush x:Key="{x:Static SystemColors.WindowBrushKey}" Color="#F5F6F7" />

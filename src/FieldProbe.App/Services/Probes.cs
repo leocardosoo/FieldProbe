@@ -9,18 +9,18 @@ using FieldProbe.Drivers.Siemens;
 
 namespace FieldProbe.App.Services;
 
-/// <summary>CPU Mitsubishi que respondeu em MC Protocol: modelo (se informado) e série sugerida para a conexão.</summary>
+/// <summary>Mitsubishi CPU that answered in MC Protocol: model (if reported) and suggested series for the connection.</summary>
 public sealed record MelsecProbe(string? Model, string? Series);
 
-/// <summary>CLP Omron que respondeu em FINS/TCP: modelo e modo (RUN, MONITOR, PROGRAM), se informados.</summary>
+/// <summary>Omron PLC that answered in FINS/TCP: model and mode (RUN, MONITOR, PROGRAM), if reported.</summary>
 public sealed record FinsProbe(string? Model, string? Mode);
 
-/// <summary>Sondas leves de identificação de protocolo (só handshake, sem ler/escrever dados de processo).</summary>
+/// <summary>Lightweight protocol identification probes (handshake only, no process data read/write).</summary>
 public static class Probes
 {
     /// <summary>
-    /// Mitsubishi MC Protocol (3E binário): pede o modelo da CPU (comando 0101). Não lê nem escreve dispositivos.
-    /// Nulo se a porta não fala MC Protocol (outro serviço, ASCII ou sem resposta).
+    /// Mitsubishi MC Protocol (3E binary): asks for the CPU model (command 0101). Reads and writes no devices.
+    /// Null if the port does not speak MC Protocol (another service, ASCII or no answer).
     /// </summary>
     public static async Task<FinsProbe?> FinsAsync(string ip, int port, int timeoutMs, CancellationToken ct)
     {
@@ -35,7 +35,7 @@ public static class Probes
         }
         catch
         {
-            return null; // não completou o handshake FINS/TCP
+            return null; // did not complete the FINS/TCP handshake
         }
 
         string? model = null;
@@ -50,7 +50,7 @@ public static class Probes
         }
         catch
         {
-            // handshake ok: é FINS, só não informou o modelo
+            // handshake ok: it is FINS, it just did not report the model
         }
         try
         {
@@ -62,7 +62,7 @@ public static class Probes
         }
         catch
         {
-            // modo indisponível
+            // mode unavailable
         }
         return new FinsProbe(string.IsNullOrWhiteSpace(model) ? null : model, mode);
     }
@@ -82,7 +82,7 @@ public static class Probes
         }
         catch (McException)
         {
-            return new MelsecProbe(null, null); // respondeu em MC Protocol, só não informou o modelo
+            return new MelsecProbe(null, null); // answered in MC Protocol, it just did not report the model
         }
         catch (OperationCanceledException) when (ct.IsCancellationRequested)
         {
@@ -94,7 +94,7 @@ public static class Probes
         }
     }
 
-    /// <summary>OPC UA: envia HEL e espera ACK (ou ERR, que também indica um stack OPC UA).</summary>
+    /// <summary>OPC UA: sends HEL and waits for ACK (or ERR, which also indicates an OPC UA stack).</summary>
     public static async Task<bool> OpcUaHelloAsync(string ip, int port, int timeoutMs, CancellationToken ct)
     {
         try
@@ -130,9 +130,9 @@ public static class Probes
     }
 
     /// <summary>
-    /// Siemens S7: tenta conectar nos slots mais comuns e, se a CPU aceitar, lê a identificação
-    /// (modelo, código de pedido, firmware, série, nome) e o modo de operação (RUN/STOP).
-    /// É a mesma leitura do "Accessible devices" do TIA Portal: não lê nem escreve dados de processo.
+    /// Siemens S7: tries to connect on the most common slots and, if the CPU accepts, reads the identification
+    /// (model, order code, firmware, serial, name) and the operating mode (RUN/STOP).
+    /// It is the same read as TIA Portal's "Accessible devices": reads and writes no process data.
     /// </summary>
     public static async Task<string?> S7CotpAsync(string ip, int timeoutMs, CancellationToken ct)
     {
@@ -149,7 +149,7 @@ public static class Probes
             }
             catch
             {
-                continue; // tenta o próximo slot
+                continue; // try the next slot
             }
 
             await using (client)
@@ -166,7 +166,7 @@ public static class Probes
                 }
                 catch
                 {
-                    // CPU aceitou a conexão, mas não respondeu à identificação
+                    // CPU accepted the connection but did not answer the identification
                 }
 
                 try
@@ -180,7 +180,7 @@ public static class Probes
                 }
                 catch
                 {
-                    // modo indisponível
+                    // mode unavailable
                 }
 
                 var text = identity ?? Loc.T("Scan.S7CpuAccepted");
@@ -190,7 +190,7 @@ public static class Probes
         return null;
     }
 
-    /// <summary>MQTT: tenta CONNECT anônimo. Retorna o código do CONNACK (0 = aceito) ou nulo se não for MQTT.</summary>
+    /// <summary>MQTT: tries an anonymous CONNECT. Returns the CONNACK code (0 = accepted) or null if it is not MQTT.</summary>
     public static async Task<int?> MqttAnonymousAsync(string ip, int port, int timeoutMs, CancellationToken ct)
     {
         try

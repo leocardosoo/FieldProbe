@@ -14,7 +14,7 @@
         <hmi:NeedleRotateConverter x:Key="NeedleRotate" />
         <hmi:FractionScaleYConverter x:Key="FractionScaleY" />
 
-        <!-- Hachura cinza de elemento sem comunicação (modo Executar), como nos SCADAs -->
+        <!-- Gray hatching for an element without communication (Run mode), as in SCADA systems -->
         <DrawingBrush x:Key="BadHatch" TileMode="Tile" Viewport="0,0,8,8" ViewportUnits="Absolute">
             <DrawingBrush.Drawing>
                 <DrawingGroup>
@@ -35,7 +35,7 @@
             </DrawingBrush.Drawing>
         </DrawingBrush>
 
-        <!-- Selo "ALARME ALTO/BAIXO" dos mostradores -->
+        <!-- "HIGH/LOW ALARM" badge of the displays -->
         <Style x:Key="AlarmBadge" TargetType="Border">
             <Setter Property="Background" Value="#CF222E" />
             <Setter Property="CornerRadius" Value="3" />
@@ -71,7 +71,7 @@
             <Setter Property="Padding" Value="10,7" />
         </Style>
 
-        <!-- Ícones da caixa de elementos (24×24, mesmo traço dos símbolos) -->
+        <!-- Toolbox icons (24×24, same stroke as the symbols) -->
         <DrawingImage x:Key="IconLampada"><DrawingImage.Drawing><DrawingGroup><GeometryDrawing Brush="Transparent" Geometry="M0,0 L24,0 L24,24 L0,24 Z" /><GeometryDrawing Brush="#2DA44E" Geometry="M12,3 A7,7 0 1 1 11.99,3 Z"><GeometryDrawing.Pen><Pen Brush="#3E444A" Thickness="1.5" StartLineCap="Round" EndLineCap="Round" LineJoin="Round" /></GeometryDrawing.Pen></GeometryDrawing><GeometryDrawing Brush="Transparent" Geometry="M9,19 L15,19 M10,22 L14,22"><GeometryDrawing.Pen><Pen Brush="#3E444A" Thickness="1.5" StartLineCap="Round" EndLineCap="Round" LineJoin="Round" /></GeometryDrawing.Pen></GeometryDrawing></DrawingGroup></DrawingImage.Drawing></DrawingImage>
         <DrawingImage x:Key="IconBotao"><DrawingImage.Drawing><DrawingGroup><GeometryDrawing Brush="Transparent" Geometry="M0,0 L24,0 L24,24 L0,24 Z" /><GeometryDrawing Brush="#E6E9ED" Geometry="M3,7 L21,7 L21,17 L3,17 Z"><GeometryDrawing.Pen><Pen Brush="#3E444A" Thickness="1.5" StartLineCap="Round" EndLineCap="Round" LineJoin="Round" /></GeometryDrawing.Pen></GeometryDrawing><GeometryDrawing Brush="#9AA0A6" Geometry="M7,10 L17,10 L17,14 L7,14 Z"></GeometryDrawing></DrawingGroup></DrawingImage.Drawing></DrawingImage>
         <DrawingImage x:Key="IconValor"><DrawingImage.Drawing><DrawingGroup><GeometryDrawing Brush="Transparent" Geometry="M0,0 L24,0 L24,24 L0,24 Z" /><GeometryDrawing Brush="#FFFFFF" Geometry="M2,6 L22,6 L22,18 L2,18 Z"><GeometryDrawing.Pen><Pen Brush="#3E444A" Thickness="1.5" StartLineCap="Round" EndLineCap="Round" LineJoin="Round" /></GeometryDrawing.Pen></GeometryDrawing><GeometryDrawing Brush="Transparent" Geometry="M6,9 L10,9 L10,15 L6,15 Z M6,12 L10,12 M13,9 L17,9 L17,15 L13,15 Z M13,12 L17,12"><GeometryDrawing.Pen><Pen Brush="#3E444A" Thickness="1.2" StartLineCap="Round" EndLineCap="Round" LineJoin="Round" /></GeometryDrawing.Pen></GeometryDrawing><GeometryDrawing Brush="Transparent" Geometry="M19,15 L19.6,15"><GeometryDrawing.Pen><Pen Brush="#3E444A" Thickness="1.6" StartLineCap="Round" EndLineCap="Round" LineJoin="Round" /></GeometryDrawing.Pen></GeometryDrawing></DrawingGroup></DrawingImage.Drawing></DrawingImage>
@@ -91,7 +91,7 @@
         <DrawingImage x:Key="IconPainel"><DrawingImage.Drawing><DrawingGroup><GeometryDrawing Brush="Transparent" Geometry="M0,0 L24,0 L24,24 L0,24 Z" /><GeometryDrawing Brush="#EEF1F5" Geometry="M3,4 L21,4 L21,20 L3,20 Z"><GeometryDrawing.Pen><Pen Brush="#3E444A" Thickness="1.5" StartLineCap="Round" EndLineCap="Round" LineJoin="Round" /></GeometryDrawing.Pen></GeometryDrawing><GeometryDrawing Brush="Transparent" Geometry="M3,8 L21,8"><GeometryDrawing.Pen><Pen Brush="#3E444A" Thickness="1.2" StartLineCap="Round" EndLineCap="Round" LineJoin="Round" /></GeometryDrawing.Pen></GeometryDrawing><GeometryDrawing Brush="Transparent" Geometry="M6,6 L11,6"><GeometryDrawing.Pen><Pen Brush="#3E444A" Thickness="1.2" StartLineCap="Round" EndLineCap="Round" LineJoin="Round" /></GeometryDrawing.Pen></GeometryDrawing></DrawingGroup></DrawingImage.Drawing></DrawingImage>
         <DrawingImage x:Key="IconImagem"><DrawingImage.Drawing><DrawingGroup><GeometryDrawing Brush="Transparent" Geometry="M0,0 L24,0 L24,24 L0,24 Z" /><GeometryDrawing Brush="#FFFFFF" Geometry="M3,5 L21,5 L21,19 L3,19 Z"><GeometryDrawing.Pen><Pen Brush="#3E444A" Thickness="1.5" StartLineCap="Round" EndLineCap="Round" LineJoin="Round" /></GeometryDrawing.Pen></GeometryDrawing><GeometryDrawing Brush="#9AA0A6" Geometry="M5,17 L10,11 L14,15 L16,13 L19,17 Z"></GeometryDrawing><GeometryDrawing Brush="#F2C744" Geometry="M16,8 A1.8,1.8 0 1 1 15.99,8 Z"></GeometryDrawing></DrawingGroup></DrawingImage.Drawing></DrawingImage>
 
-        <!-- Item de cor nos combos: amostra + nome -->
+        <!-- Color item in the combos: swatch + name -->
         <DataTemplate x:Key="ColorItem">
             <StackPanel Orientation="Horizontal">
                 <Border Width="14" Height="14" CornerRadius="3" Background="{Binding Hex}" BorderBrush="{DynamicResource BorderStrongBrush}" BorderThickness="1" Margin="0,0,8,0" />
@@ -101,7 +101,7 @@
     </Window.Resources>
 
     <DockPanel>
-        <!-- ===== Barra superior ===== -->
+        <!-- ===== Top bar ===== -->
         <Border x:Name="TopBar" DockPanel.Dock="Top" Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,0,0,1" Padding="12,8">
             <DockPanel>
                 <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
@@ -127,7 +127,7 @@
             </DockPanel>
         </Border>
 
-        <!-- ===== Configuração da tela (modo edição) ===== -->
+        <!-- ===== Screen settings (edit mode) ===== -->
         <Border x:Name="ScreenSettingsBar" DockPanel.Dock="Top" Background="{DynamicResource Surface2Brush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,0,0,1" Padding="12,4">
             <WrapPanel>
                 <!-- Desfazer / copiar / alinhar / zoom -->
@@ -156,12 +156,12 @@
             </WrapPanel>
         </Border>
 
-        <!-- ===== Barra de status ===== -->
+        <!-- ===== Status bar ===== -->
         <Border x:Name="StatusBar" DockPanel.Dock="Bottom" Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,1,0,0" Padding="12,5">
             <TextBlock x:Name="StatusText" Foreground="{DynamicResource MutedBrush}" TextTrimming="CharacterEllipsis" />
         </Border>
 
-        <!-- ===== Elementos (modo edição) ===== -->
+        <!-- ===== Elements (edit mode) ===== -->
         <Border x:Name="Toolbox" DockPanel.Dock="Left" Width="184" Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,0,1,0">
             <ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel Margin="12">
                 <TextBlock Text="{l:T Hmi.Elementos}" Style="{StaticResource SectionTitle}" Margin="0,0,0,8" />
@@ -232,7 +232,7 @@
             </StackPanel></ScrollViewer>
         </Border>
 
-        <!-- ===== Propriedades (modo edição) ===== -->
+        <!-- ===== Properties (edit mode) ===== -->
         <Border x:Name="PropertiesHost" DockPanel.Dock="Right" Width="300" Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1,0,0,0">
             <Grid>
                 <TextBlock x:Name="NoSelectionText" Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="16"
@@ -257,7 +257,7 @@
                         <TextBlock Text="{l:T Hmi.TamanhoDaFonte}" Style="{StaticResource PropLabel}" />
                         <TextBox Text="{Binding FontSize}" Width="70" HorizontalAlignment="Left" />
 
-                        <!-- Variável -->
+                        <!-- Variable -->
                         <StackPanel Visibility="{Binding HasBinding, Converter={StaticResource B2V}}">
                             <TextBlock Text="{l:T Hmi.Variavel}" Style="{StaticResource PropGroup}" />
                             <Border Visibility="{Binding IsLinked, Converter={StaticResource B2V}}" Background="{DynamicResource InfoSoftBrush}" BorderBrush="{DynamicResource InfoBrush}"
@@ -317,7 +317,7 @@
                             </Grid>
                         </StackPanel>
 
-                        <!-- Tubulação -->
+                        <!-- Pipe -->
                         <StackPanel Visibility="{Binding ShowFlowReverse, Converter={StaticResource B2V}}">
                             <TextBlock Text="{l:T Hmi.Tubulacao}" Style="{StaticResource PropGroup}" />
                             <CheckBox Content="{l:T Hmi.FluxoNoSentidoContrario}" IsChecked="{Binding FlowReverse}" Margin="0,6,0,0"
@@ -341,7 +341,7 @@
                             <Button Content="{l:T Hmi.EscolherImagem}" HorizontalAlignment="Left" Margin="0,6,0,0" Click="ElementImage_Click" />
                         </StackPanel>
 
-                        <!-- Botão -->
+                        <!-- Button -->
                         <StackPanel Visibility="{Binding ShowButtonMode, Converter={StaticResource B2V}}">
                             <TextBlock Text="{l:T Hmi.AcaoDoBotao}" Style="{StaticResource PropGroup}" />
                             <ComboBox x:Name="ButtonModeBox" Margin="0,6,0,0" DisplayMemberPath="Value" SelectedValuePath="Key" SelectedValue="{Binding ButtonMode}" />
@@ -355,7 +355,7 @@
                             </StackPanel>
                         </StackPanel>
 
-                        <!-- Cores -->
+                        <!-- Colors -->
                         <StackPanel Visibility="{Binding ShowColors, Converter={StaticResource B2V}}">
                             <TextBlock Text="{l:T Hmi.Cores}" Style="{StaticResource PropGroup}" />
                             <TextBlock Text="{Binding OnColorLabel}" Style="{StaticResource PropLabel}" />
@@ -453,7 +453,7 @@
                         <CheckBox Content="{l:T Hmi.TravarPosicaoETamanho}" IsChecked="{Binding Locked}" Margin="0,10,0,0"
                                   ToolTip="{l:T Hmi.EvitaMoverSemQuererEx}" />
 
-                        <!-- Posição -->
+                        <!-- Position -->
                         <TextBlock Text="{l:T Hmi.PosicaoETamanho}" Style="{StaticResource PropGroup}" />
                         <UniformGrid Columns="4" Margin="0,6,0,0">
                             <StackPanel Margin="0,0,4,0"><TextBlock Text="X" Foreground="{DynamicResource MutedBrush}" /><TextBox Text="{Binding X}" /></StackPanel>
@@ -473,7 +473,7 @@
             </Grid>
         </Border>
 
-        <!-- ===== Área da tela ===== -->
+        <!-- ===== Screen area ===== -->
         <Grid>
         <ScrollViewer x:Name="SurfaceScroll" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" Padding="16">
           <Viewbox x:Name="FitBox" Stretch="None" HorizontalAlignment="Left" VerticalAlignment="Top">
@@ -481,7 +481,7 @@
               <StackPanel.LayoutTransform>
                   <ScaleTransform x:Name="ZoomTransform" ScaleX="1" ScaleY="1" />
               </StackPanel.LayoutTransform>
-              <!-- Cabeçalho da tela no modo Executar (nome + relógio), como num SCADA -->
+              <!-- Screen header in Run mode (name + clock), like a SCADA -->
               <Border x:Name="RunHeader" Visibility="Collapsed" Padding="14,8" Background="#1E2D3D">
                   <DockPanel>
                       <TextBlock x:Name="ClockText" DockPanel.Dock="Right" Foreground="White" FontFamily="{StaticResource MonoFont}" FontSize="14" VerticalAlignment="Center" />
@@ -491,14 +491,14 @@
               <Border x:Name="SurfaceFrame" BorderBrush="#D0D7DE" BorderThickness="1">
                 <Grid x:Name="Surface" Background="White" ClipToBounds="True"
                       MouseLeftButtonDown="Surface_MouseLeftButtonDown" MouseMove="Surface_MouseMove" MouseLeftButtonUp="Surface_MouseLeftButtonUp">
-                    <!-- imagem de fundo (sinóptico) -->
+                    <!-- background image (synoptic) -->
                     <Image x:Name="BgImage" IsHitTestVisible="False" Stretch="Uniform" />
-                    <!-- grade de pontos (só na edição) -->
+                    <!-- dot grid (edit mode only) -->
                     <Rectangle x:Name="GridDots" IsHitTestVisible="False">
                         <Rectangle.Fill>
                             <DrawingBrush TileMode="Tile" Viewport="0,0,20,20" ViewportUnits="Absolute">
                                 <DrawingBrush.Drawing>
-                                    <!-- o quadrado transparente de 20×20 define o tamanho da célula; sem ele o ponto é esticado e pinta tudo de cinza -->
+                                    <!-- the transparent 20×20 square sets the cell size; without it the dot is stretched and paints everything gray -->
                                     <DrawingGroup>
                                         <GeometryDrawing Brush="Transparent">
                                             <GeometryDrawing.Geometry>
@@ -548,7 +548,7 @@
                                         </Style>
                                     </Grid.Style>
 
-                                    <!-- Painel / retângulo (fica atrás do resto quando enviado para trás) -->
+                                    <!-- Panel / rectangle (stays behind the rest when sent to back) -->
                                     <Border Visibility="{Binding IsPanel, Converter={StaticResource B2V}}" Background="{Binding PanelBrush}"
                                             BorderBrush="#57606A" BorderThickness="1.5" CornerRadius="4" Padding="10,6">
                                         <TextBlock Text="{Binding Text}" FontSize="{Binding FontSize}" FontWeight="SemiBold" Foreground="#24292F"
@@ -558,7 +558,7 @@
                                     <!-- Imagem -->
                                     <Image Visibility="{Binding IsImage, Converter={StaticResource B2V}}" Source="{Binding ImageSource}" Stretch="Uniform" />
 
-                                    <!-- Tubulação: trecho horizontal ou vertical, fluido animado -->
+                                    <!-- Pipe: horizontal or vertical segment, animated fluid -->
                                     <Border Visibility="{Binding IsPipe, Converter={StaticResource B2V}}" Background="#C9CED4" BorderBrush="#57606A"
                                             BorderThickness="1.5" CornerRadius="3" ClipToBounds="True">
                                         <Grid>
@@ -571,7 +571,7 @@
                                         </Grid>
                                     </Border>
 
-                                    <!-- Cartão (lâmpada, mostrador, setpoint, barra) -->
+                                    <!-- Card (lamp, display, setpoint, bar) -->
                                     <Border Visibility="{Binding HasCard, Converter={StaticResource B2V}}" BorderThickness="1" Padding="10,8">
                                         <Border.Style>
                                             <Style TargetType="Border">
@@ -593,7 +593,7 @@
                                             </Style>
                                         </Border.Style>
                                         <Grid>
-                                            <!-- Lâmpada -->
+                                            <!-- Lamp -->
                                             <DockPanel Visibility="{Binding IsLamp, Converter={StaticResource B2V}}">
                                                 <TextBlock DockPanel.Dock="Bottom" Text="{Binding Text}" FontSize="{Binding FontSize}" HorizontalAlignment="Center"
                                                            TextTrimming="CharacterEllipsis" Margin="0,4,0,0" />
@@ -616,7 +616,7 @@
                                                     <Border.Style>
                                                         <Style TargetType="Border">
                                                             <Style.Triggers>
-                                                                <!-- campo de E/S branco, como no WinCC -->
+                                                                <!-- white I/O field, as in WinCC -->
                                                                 <DataTrigger Binding="{Binding IsWinCC}" Value="True">
                                                                     <Setter Property="Background" Value="White" />
                                                                     <Setter Property="BorderBrush" Value="#7A848E" />
@@ -650,7 +650,7 @@
                                                 </DockPanel>
                                             </DockPanel>
 
-                                            <!-- Barra: régua com mínimo/meio/máximo e marcas dos limites de alarme -->
+                                            <!-- Bar: ruler with min/mid/max and alarm limit marks -->
                                             <DockPanel Visibility="{Binding IsBar, Converter={StaticResource B2V}}">
                                                 <DockPanel DockPanel.Dock="Top">
                                                     <TextBlock DockPanel.Dock="Right" Foreground="{Binding ValueForeground}" FontWeight="SemiBold">
@@ -722,7 +722,7 @@
                                                 </Grid>
                                             </DockPanel>
 
-                                            <!-- Indicador de estados -->
+                                            <!-- State indicator -->
                                             <DockPanel Visibility="{Binding IsStates, Converter={StaticResource B2V}}">
                                                 <TextBlock DockPanel.Dock="Top" Text="{Binding Text}" FontSize="{Binding FontSize}" Foreground="#57606A" TextTrimming="CharacterEllipsis" />
                                                 <Border Background="{Binding StateBrush}" CornerRadius="4" Margin="0,6,0,0" Padding="8,4">
@@ -732,13 +732,13 @@
                                                 </Border>
                                             </DockPanel>
 
-                                            <!-- Medidor de ponteiro -->
+                                            <!-- Needle gauge -->
                                             <DockPanel Visibility="{Binding IsGauge, Converter={StaticResource B2V}}">
                                                 <TextBlock DockPanel.Dock="Top" Text="{Binding Text}" FontSize="{Binding FontSize}" Foreground="#57606A"
                                                            TextTrimming="CharacterEllipsis" HorizontalAlignment="Center" />
                                                 <Viewbox>
                                                     <Canvas Width="120" Height="118">
-                                                        <!-- arco, faixas de atenção/alarme e marcas da escala -->
+                                                        <!-- arc, warning/alarm bands and scale ticks -->
                                                         <Path Data="M 24.6,95.4 A 50,50 0 1 1 95.4,95.4" Stroke="{Binding GaugeTrackBrush}" StrokeThickness="10" />
                                                         <Path Data="{Binding GaugeLowWarn}" Stroke="#E0B53A" StrokeThickness="10" />
                                                         <Path Data="{Binding GaugeLowBand}" Stroke="#CF222E" StrokeThickness="10" />
@@ -752,7 +752,7 @@
                                                         <Line X1="60" Y1="60" X2="60" Y2="22" Stroke="{Binding BarBrush}" StrokeThickness="3.5" StrokeStartLineCap="Round" StrokeEndLineCap="Triangle"
                                                               RenderTransform="{Binding NeedleAngle, Converter={StaticResource NeedleRotate}}" />
                                                         <Ellipse Canvas.Left="54" Canvas.Top="54" Width="12" Height="12" Fill="#24292F" />
-                                                        <!-- valor -->
+                                                        <!-- value -->
                                                         <TextBlock Canvas.Left="0" Canvas.Top="74" Width="120" TextAlignment="Center" Foreground="{Binding ValueForeground}">
                                                             <Run Text="{Binding DisplayText, Mode=OneWay}" FontWeight="Bold" FontSize="15" /><Run Text=" " /><Run Text="{Binding UnitText, Mode=OneWay}" FontSize="9" Foreground="#6E7781" />
                                                         </TextBlock>
@@ -765,7 +765,7 @@
                                                 </Viewbox>
                                             </DockPanel>
 
-                                            <!-- Mini tendência -->
+                                            <!-- Mini trend -->
                                             <DockPanel Visibility="{Binding IsTrend, Converter={StaticResource B2V}}">
                                                 <DockPanel DockPanel.Dock="Top">
                                                     <TextBlock DockPanel.Dock="Right" FontWeight="Bold" Foreground="{Binding ValueForeground}">
@@ -774,7 +774,7 @@
                                                     <TextBlock Text="{Binding Text}" FontSize="{Binding FontSize}" Foreground="#57606A" TextTrimming="CharacterEllipsis" />
                                                 </DockPanel>
                                                 <Grid Margin="0,6,0,0" ClipToBounds="True">
-                                                    <!-- grade -->
+                                                    <!-- grid -->
                                                     <UniformGrid Rows="4" IsHitTestVisible="False">
                                                         <Border BorderBrush="#E1E4E8" BorderThickness="0,1,0,0" />
                                                         <Border BorderBrush="#E1E4E8" BorderThickness="0,1,0,0" />
@@ -788,7 +788,7 @@
                                                               StrokeDashArray="5 3" Visibility="{Binding HasTrendLow, Converter={StaticResource B2V}}" />
                                                         <Polyline Points="{Binding TrendPoints}" Stroke="{Binding TrendBrush}" StrokeThickness="2" StrokeLineJoin="Round" />
                                                     </Canvas>
-                                                    <!-- escala -->
+                                                    <!-- scale -->
                                                     <TextBlock Text="{Binding TrendTopText}" FontSize="8.5" Foreground="#6E7781" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,1,2,0" />
                                                     <TextBlock Text="{Binding TrendBottomText}" FontSize="8.5" Foreground="#6E7781" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,2,1" />
                                                 </Grid>
@@ -796,7 +796,7 @@
                                         </Grid>
                                     </Border>
 
-                                    <!-- Símbolos industriais (traço de P&ID; cor pelo estado, selo de estado embaixo) -->
+                                    <!-- Industrial symbols (P&ID stroke; color by state, state badge underneath) -->
                                     <DockPanel Visibility="{Binding IsSymbol, Converter={StaticResource B2V}}">
                                         <Border DockPanel.Dock="Bottom" HorizontalAlignment="Center" Margin="0,3,0,0" Padding="7,1" CornerRadius="3"
                                                 Background="{Binding SymbolChipBrush}" Visibility="{Binding ShowStateChip, Converter={StaticResource B2V}}">
@@ -806,7 +806,7 @@
                                                    HorizontalAlignment="Center" TextTrimming="CharacterEllipsis" Margin="0,2,0,0"
                                                    Visibility="{Binding HasCaption, Converter={StaticResource B2V}}" />
                                         <Grid>
-                                            <!-- Motor: carcaça aletada, caixa de ligação, eixo e base; o rotor gira ligado -->
+                                            <!-- Motor: finned housing, terminal box, shaft and base; the rotor spins when on -->
                                             <Viewbox Visibility="{Binding IsMotor, Converter={StaticResource B2V}}">
                                                 <Canvas Width="100" Height="86">
                                                     <Rectangle Canvas.Left="34" Canvas.Top="4" Width="26" Height="12" RadiusX="2" RadiusY="2" Fill="#9AA0A6" Stroke="#3E444A" StrokeThickness="1.5" />
@@ -824,7 +824,7 @@
                                                 </Canvas>
                                             </Viewbox>
 
-                                            <!-- Bomba centrífuga (P&ID): sucção à esquerda, recalque tangente em cima; o rotor gira ligado -->
+                                            <!-- Centrifugal pump (P&ID): suction on the left, tangential discharge on top; the rotor spins when on -->
                                             <Viewbox Visibility="{Binding IsPump, Converter={StaticResource B2V}}">
                                                 <Canvas Width="100" Height="94">
                                                     <Rectangle Canvas.Left="4" Canvas.Top="44" Width="22" Height="14" Fill="#9AA0A6" Stroke="#3E444A" StrokeThickness="1.5" />
@@ -843,7 +843,7 @@
                                                 </Canvas>
                                             </Viewbox>
 
-                                            <!-- Válvula gaveta com atuador pneumático -->
+                                            <!-- Gate valve with pneumatic actuator -->
                                             <Viewbox Visibility="{Binding IsValve, Converter={StaticResource B2V}}">
                                                 <Canvas Width="100" Height="82">
                                                     <Path Data="M26,26 A24,18 0 0 1 74,26 Z" Fill="#9AA0A6" Stroke="#3E444A" StrokeThickness="1.5" StrokeLineJoin="Round" />
@@ -857,7 +857,7 @@
                                                 </Canvas>
                                             </Viewbox>
 
-                                            <!-- Tanque: vaso com régua, marca do limite de alarme e valor -->
+                                            <!-- Tank: vessel with ruler, alarm limit mark and value -->
                                             <Grid Visibility="{Binding IsTank, Converter={StaticResource B2V}}" Margin="4,2">
                                                 <Grid.ColumnDefinitions>
                                                     <ColumnDefinition Width="*" />
@@ -869,14 +869,14 @@
                                                     <Grid ClipToBounds="True">
                                                         <Rectangle Fill="{Binding LiquidBrush}" Opacity="0.85" RenderTransformOrigin="0.5,1"
                                                                    RenderTransform="{Binding TankFraction, Converter={StaticResource FractionScaleY}}" />
-                                                        <!-- marcas de 25, 50 e 75% -->
+                                                        <!-- 25, 50 and 75% marks -->
                                                         <UniformGrid Rows="4" IsHitTestVisible="False">
                                                             <Border />
                                                             <Border Width="12" HorizontalAlignment="Right" BorderBrush="#57606A" BorderThickness="0,1,0,0" />
                                                             <Border Width="18" HorizontalAlignment="Right" BorderBrush="#57606A" BorderThickness="0,1,0,0" />
                                                             <Border Width="12" HorizontalAlignment="Right" BorderBrush="#57606A" BorderThickness="0,1,0,0" />
                                                         </UniformGrid>
-                                                        <!-- limite de alarme alto -->
+                                                        <!-- high alarm limit -->
                                                         <Grid IsHitTestVisible="False" Visibility="{Binding HasHighMarker, Converter={StaticResource B2V}}">
                                                             <Grid.RowDefinitions>
                                                                 <RowDefinition Height="{Binding HighAfter}" />
@@ -899,7 +899,7 @@
                                                 </Grid>
                                             </Grid>
 
-                                            <!-- Esteira: correia, tambores, roletes e pés; a correia anda ligada -->
+                                            <!-- Conveyor: belt, drums, rollers and legs; the belt moves when on -->
                                             <Grid Visibility="{Binding IsConveyor, Converter={StaticResource B2V}}" Margin="2,4">
                                                 <Grid.RowDefinitions>
                                                     <RowDefinition Height="*" />
@@ -934,7 +934,7 @@
                                                 </Grid>
                                             </Grid>
 
-                                            <!-- Sinaleiro (torre de luz): tampa, 3 lentes com brilho, haste e base -->
+                                            <!-- Stack light (light tower): cap, 3 glowing lenses, pole and base -->
                                             <Viewbox Visibility="{Binding IsStackLight, Converter={StaticResource B2V}}">
                                                 <StackPanel Width="40">
                                                     <Border Width="30" Height="6" CornerRadius="4,4,0,0" Background="#3E444A" />
@@ -955,17 +955,17 @@
                                         </Grid>
                                     </DockPanel>
 
-                                    <!-- Texto -->
+                                    <!-- Text -->
                                     <TextBlock Visibility="{Binding IsText, Converter={StaticResource B2V}}" Text="{Binding Text}" FontSize="{Binding FontSize}"
                                                FontWeight="SemiBold" Foreground="#1F2328" TextWrapping="Wrap" VerticalAlignment="Center" />
 
-                                    <!-- Botão -->
+                                    <!-- Button -->
                                     <Button Visibility="{Binding IsButton, Converter={StaticResource B2V}}" Content="{Binding Text}" FontSize="{Binding FontSize}"
                                             FontWeight="SemiBold" Background="{Binding ButtonBrush}" Foreground="{Binding ButtonForeground}"
                                             BorderBrush="#8C959F" Click="HmiButton_Click"
                                             PreviewMouseLeftButtonDown="HmiButton_Down" PreviewMouseLeftButtonUp="HmiButton_Up" />
 
-                                    <!-- Sem comunicação (modo Executar): hachura + aviso, o valor antigo não fica parecendo bom -->
+                                    <!-- No communication (Run mode): hatching + warning, so the old value does not look good -->
                                     <Grid Visibility="{Binding ShowBadOverlay, Converter={StaticResource B2V}}" ToolTip="{Binding StatusTip}">
                                         <Rectangle RadiusX="6" RadiusY="6" Fill="{StaticResource BadHatch}" />
                                         <Border HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,-7,-7,0" Width="18" Height="18" CornerRadius="9"
@@ -974,7 +974,7 @@
                                         </Border>
                                     </Grid>
 
-                                    <!-- Camada de edição: mover, selecionar, redimensionar -->
+                                    <!-- Edit layer: move, select, resize -->
                                     <Grid Visibility="{Binding IsEditMode, Converter={StaticResource B2V}}" Background="Transparent" Cursor="SizeAll"
                                           MouseLeftButtonDown="Element_MouseDown" MouseMove="Element_MouseMove" MouseLeftButtonUp="Element_MouseUp">
                                         <Rectangle RadiusX="8" RadiusY="8" StrokeThickness="1" Stroke="#AFB8C1" StrokeDashArray="3 3">
@@ -1006,7 +1006,7 @@
                                     </Grid>
                                 </Grid>
                                 <DataTemplate.Triggers>
-                                    <!-- Piscar (em alarme ou ligado) -->
+                                    <!-- Blink (in alarm or on) -->
                                     <DataTrigger Binding="{Binding IsBlinking}" Value="True">
                                         <DataTrigger.EnterActions>
                                             <BeginStoryboard Name="BlinkAnimation">
@@ -1020,7 +1020,7 @@
                                             <StopStoryboard BeginStoryboardName="BlinkAnimation" />
                                         </DataTrigger.ExitActions>
                                     </DataTrigger>
-                                    <!-- Fluido andando no tubo -->
+                                    <!-- Fluid moving in the pipe -->
                                     <DataTrigger Binding="{Binding IsFlowingForward}" Value="True">
                                         <DataTrigger.EnterActions>
                                             <BeginStoryboard Name="FlowForward">
@@ -1047,7 +1047,7 @@
                                             <StopStoryboard BeginStoryboardName="FlowReverse" />
                                         </DataTrigger.ExitActions>
                                     </DataTrigger>
-                                    <!-- Motor/bomba giram e a esteira anda quando ligados (modo Executar) -->
+                                    <!-- Motor/pump spin and the conveyor moves when on (Run mode) -->
                                     <DataTrigger Binding="{Binding IsAnimating}" Value="True">
                                         <DataTrigger.EnterActions>
                                             <BeginStoryboard Name="RunAnimation">
@@ -1069,13 +1069,13 @@
                             </DataTemplate>
                         </ItemsControl.ItemTemplate>
                     </ItemsControl>
-                    <!-- retângulo de seleção (arrastar no fundo) -->
+                    <!-- selection rectangle (drag on the background) -->
                     <Canvas IsHitTestVisible="False">
                         <Rectangle x:Name="SelectionRect" Visibility="Collapsed" Stroke="#0F6CBD" StrokeThickness="1" StrokeDashArray="4 2" Fill="#220F6CBD" />
                     </Canvas>
                 </Grid>
               </Border>
-              <!-- Faixa de alarmes (modo Executar) -->
+              <!-- Alarm banner (Run mode) -->
               <Border x:Name="AlarmBanner" Visibility="Collapsed" Padding="12,6" Background="#1A7F37">
                   <DockPanel>
                       <Button x:Name="AckButton" DockPanel.Dock="Right" Content="{l:T Hmi.Reconhecer}" Padding="10,2" Click="Acknowledge_Click" />

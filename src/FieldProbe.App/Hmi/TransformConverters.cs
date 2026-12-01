@@ -5,8 +5,8 @@ using System.Windows.Media;
 namespace FieldProbe.App.Hmi;
 
 /// <summary>
-/// Ângulo (graus) → RotateTransform em volta do ponto 60,60 (ponteiro do medidor).
-/// Ligar o RenderTransform inteiro evita o aviso "FrameworkElement de governança" de binding dentro de transforms.
+/// Angle (degrees) → RotateTransform around point 60,60 (gauge needle).
+/// Binding the whole RenderTransform avoids the "governing FrameworkElement" warning for bindings inside transforms.
 /// </summary>
 public sealed class NeedleRotateConverter : IValueConverter
 {
@@ -17,7 +17,7 @@ public sealed class NeedleRotateConverter : IValueConverter
         throw new NotSupportedException();
 }
 
-/// <summary>Fração 0..1 → ScaleTransform vertical (nível do tanque).</summary>
+/// <summary>Fraction 0..1 → vertical ScaleTransform (tank level).</summary>
 public sealed class FractionScaleYConverter : IValueConverter
 {
     public object Convert(object value, Type targetType, object parameter, CultureInfo culture) =>

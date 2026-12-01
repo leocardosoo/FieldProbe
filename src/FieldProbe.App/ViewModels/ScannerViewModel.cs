@@ -28,7 +28,7 @@ public sealed class PortOption : ObservableObject
     public bool IsSelected { get => _isSelected; set => Set(ref _isSelected, value); }
 }
 
-/// <summary>Janela do scanner de rede OT.</summary>
+/// <summary>OT network scanner window.</summary>
 public sealed class ScannerViewModel : ObservableObject
 {
     private readonly Action<ConnectionSettings> _createConnection;
@@ -161,7 +161,7 @@ public sealed class ScannerViewModel : ObservableObject
 
         try
         {
-            // Roda em segundo plano: a interface continua respondendo e os resultados aparecem conforme chegam.
+            // Runs in the background: the UI stays responsive and results show up as they arrive.
             var token = _cts.Token;
             var timeout = TimeoutMs;
             var parallelism = Parallelism;

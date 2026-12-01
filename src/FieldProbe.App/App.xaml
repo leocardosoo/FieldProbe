@@ -4,8 +4,8 @@
              ShutdownMode="OnMainWindowClose">
     <Application.Resources>
         <!--
-            Tema: a paleta (primeiro dicionário) é trocada em tempo real pelo ThemeManager.
-            Use sempre {DynamicResource ...} para cores da paleta, nunca hex fixo.
+            Theme: the palette (first dictionary) is swapped at runtime by ThemeManager.
+            Always use {DynamicResource ...} for palette colors, never a hard-coded hex.
         -->
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>

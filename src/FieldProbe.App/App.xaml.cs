@@ -29,12 +29,12 @@ public partial class App : Application
         MainWindow = window;
         window.Show();
 
-        // Abrir projeto passado por linha de comando (associação de arquivo .fpx)
+        // Open a project passed on the command line (.fpx file association)
         if (e.Args.Length > 0 && File.Exists(e.Args[0]))
             window.OpenProjectOnStartup(e.Args[0]);
     }
 
-    /// <summary>Para adicionar um protocolo: crie o projeto do driver e registre aqui.</summary>
+    /// <summary>To add a protocol: create the driver project and register it here.</summary>
     private static void RegisterDrivers()
     {
         DriverRegistry.Register(ModbusDrivers.All);

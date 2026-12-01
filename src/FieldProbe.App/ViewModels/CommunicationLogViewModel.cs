@@ -13,8 +13,8 @@ using FieldProbe.App.Services;
 namespace FieldProbe.App.ViewModels;
 
 /// <summary>
-/// Log de comunicação: fila thread-safe descarregada em lote na thread da interface, filtro, exportação.
-/// Os drivers escrevem de qualquer thread via <see cref="Enqueue"/>; a interface só vê <see cref="View"/>.
+/// Communication log: thread-safe queue flushed in batches on the UI thread, filter, export.
+/// Drivers write from any thread via <see cref="Enqueue"/>; the UI only sees <see cref="View"/>.
 /// </summary>
 public sealed class CommunicationLogViewModel : ObservableObject
 {
@@ -61,7 +61,7 @@ public sealed class CommunicationLogViewModel : ObservableObject
         }
     }
 
-    /// <summary>Registra TX/RX/TRACE dos drivers. Desligado, só mensagens de status e erros entram.</summary>
+    /// <summary>Records the drivers' TX/RX/TRACE. When off, only status messages and errors get in.</summary>
     public bool CaptureTraffic { get => _captureTraffic; set => Set(ref _captureTraffic, value); }
 
     public bool OnlyErrors
@@ -75,24 +75,24 @@ public sealed class CommunicationLogViewModel : ObservableObject
 
     public bool AutoScroll { get; set; } = true;
 
-    /// <summary>Disparado após cada lote (a janela usa para rolar até o fim).</summary>
+    /// <summary>Raised after each batch (the window uses it to scroll to the end).</summary>
     public event EventHandler? Flushed;
 
-    /// <summary>Disparado a cada ciclo do timer (200 ms), haja ou não entradas novas.</summary>
+    /// <summary>Raised on every timer cycle (200 ms), whether or not there are new entries.</summary>
     public event EventHandler? Tick;
 
-    /// <summary>Resultado da última exportação (para a barra de status).</summary>
+    /// <summary>Result of the last export (for the status bar).</summary>
     public event EventHandler<string>? Exported;
 
     public void Add(string source, string kind, string message) =>
         Enqueue(new LogEntry(DateTime.Now, source, kind, message));
 
-    /// <summary>Pode ser chamado de qualquer thread.</summary>
+    /// <summary>Can be called from any thread.</summary>
     public void Enqueue(LogEntry entry) => _pending.Enqueue(entry);
 
     public void Stop() => _timer.Stop();
 
-    /// <summary>Descarrega o log em lote (evita travar a interface com tráfego intenso).</summary>
+    /// <summary>Flushes the log in batches (avoids freezing the UI under heavy traffic).</summary>
     private void Flush()
     {
         if (_pending.IsEmpty) return;

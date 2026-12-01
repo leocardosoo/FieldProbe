@@ -5,7 +5,7 @@ using FieldProbe.Core;
 
 namespace FieldProbe.App.ViewModels;
 
-/// <summary>Nó da árvore, com carregamento sob demanda dos filhos (OPC UA, tags de programa Logix...).</summary>
+/// <summary>Tree node, with on-demand loading of children (OPC UA, Logix program tags...).</summary>
 public sealed class TagNodeViewModel : ObservableObject
 {
     private bool _isExpanded;
@@ -45,17 +45,17 @@ public sealed class TagNodeViewModel : ObservableObject
 
     public bool IsVariable => Node.Address is not null;
 
-    /// <summary>Pasta onde o usuário pode criar variáveis (DB de S7, área Modbus): mostra o botão "+".</summary>
+    /// <summary>Folder where the user can create variables (S7 DB, Modbus area): shows the "+" button.</summary>
     public bool CanAddVariable => !IsPlaceholder && Node.CustomFolder is not null;
 
-    /// <summary>Variável criada pelo usuário (pode ser editada ou removida).</summary>
+    /// <summary>Variable created by the user (can be edited or removed).</summary>
     public bool IsCustom => Node.IsCustom;
 
     public string? Subtitle => Node.Subtitle;
 
     public bool HasSubtitle => !string.IsNullOrEmpty(Node.Subtitle);
 
-    /// <summary>Glifo Segoe MDL2: pasta, variável ou informação.</summary>
+    /// <summary>Segoe MDL2 glyph: folder, variable or information.</summary>
     public string Glyph => IsPlaceholder ? "" : IsVariable ? "" : "";
 
     public ObservableCollection<TagNodeViewModel> Children { get; } = new();
@@ -86,12 +86,12 @@ public sealed class TagNodeViewModel : ObservableObject
         {
             Children.Clear();
             Children.Add(Placeholder(Connection, Loc.F("Tree.BrowseError", ErrorText.Of(ex))));
-            _loaded = false; // permite tentar de novo ao reexpandir
+            _loaded = false; // allows retrying when expanding again
         }
     }
 
     private static TagNodeViewModel Placeholder(ConnectionViewModel connection, string text) => new(text, connection);
 
-    /// <summary>Nó apenas informativo (erros, avisos).</summary>
+    /// <summary>Informational-only node (errors, warnings).</summary>
     public static TagNodeViewModel Message(ConnectionViewModel connection, string text) => new(text, connection);
 }

@@ -9,9 +9,9 @@ using FieldProbe.Core;
 namespace FieldProbe.App.ViewModels;
 
 /// <summary>
-/// ViewModel da janela principal. Dividido em arquivos parciais por área:
+/// Main window ViewModel. Split into partial files by area:
 /// Connections, Variables, Watch, Recording, Alarms, Tools e Project.
-/// O log de comunicação fica em <see cref="CommunicationLogViewModel"/>.
+/// The communication log lives in <see cref="CommunicationLogViewModel"/>.
 /// </summary>
 public sealed partial class MainViewModel : ObservableObject, IDisposable
 {
@@ -84,14 +84,14 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         AboutCommand = new RelayCommand(DialogService.ShowAbout);
         SetLanguageCommand = new RelayCommand<string>(code =>
             Loc.Apply(code == "en" ? AppLanguage.English : AppLanguage.Portuguese));
-        // Textos montados em código (título, resumo, ajuda...) são recalculados no novo idioma
+        // Texts built in code (title, summary, help...) are recomputed in the new language
         Loc.LanguageChanged += (_, _) =>
         {
             StatusText = Loc.Retranslate(StatusText, "Status.Ready")!;
             TrendWindows = CreateTrendWindows();
             OnPropertyChanged(string.Empty);
             foreach (var connection in Connections) connection.RefreshTexts();
-            // Pastas e nomes da árvore vêm do driver no idioma atual: recarrega as conexões abertas
+            // Tree folders and names come from the driver in the current language: reload the open connections
             foreach (var connection in Connections.Where(c => c.IsOpen).ToList()) _ = ReloadTreeAsync(connection);
             foreach (var item in WatchItems) item.RefreshTexts();
         };
@@ -109,34 +109,34 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         AuditReportCommand = new AsyncRelayCommand(GenerateAuditAsync, HandleError);
         AcknowledgeAlarmsCommand = new RelayCommand(AcknowledgeAlarms, () => Alarms.Any(a => !a.Acknowledged));
         ClearAlarmsCommand = new RelayCommand(() => Alarms.Clear(), () => Alarms.Count > 0);
-        Alarms.CollectionChanged += (_, _) => RaiseAlarmCounters(); // contador da aba sempre em dia
+        Alarms.CollectionChanged += (_, _) => RaiseAlarmCounters(); // tab counter always up to date
 
         AddLog("FieldProbe", "INFO", Loc.F("Log.Started", AppInfo.Version, string.Join(", ", DriverRegistry.Protocols)));
     }
 
-    // ===================== Coleções =====================
+    // ===================== Collections =====================
 
     public ObservableCollection<ConnectionViewModel> Connections { get; } = new();
 
     public ObservableCollection<WatchItemViewModel> WatchItems { get; } = new();
 
-    /// <summary>Telas de teste (IHM) do projeto.</summary>
+    /// <summary>The project's test screens (HMI).</summary>
     public List<FieldProbe.App.Hmi.HmiScreenData> HmiScreens { get; private set; } = new();
 
-    /// <summary>O projeto foi trocado (novo/aberto): janelas ligadas ao projeto antigo se fecham.</summary>
+    /// <summary>The project was replaced (new/opened): windows bound to the old project close.</summary>
     public event EventHandler? ProjectReplaced;
 
-    /// <summary>Marca o projeto como alterado (ex.: edição na tela de teste).</summary>
+    /// <summary>Marks the project as changed (e.g. an edit on the test screen).</summary>
     public void MarkDirty() => IsDirty = true;
 
-    /// <summary>Log de comunicação (tráfego, status, erros).</summary>
+    /// <summary>Communication log (traffic, status, errors).</summary>
     public CommunicationLogViewModel Logs { get; } = new();
 
     public DataType[] DataTypes { get; } = Enum.GetValues<DataType>();
 
     public ByteOrder[] ByteOrders { get; } = Enum.GetValues<ByteOrder>();
 
-    // ===================== Seleção =====================
+    // ===================== Selection =====================
 
     public object? SelectedTreeItem
     {
@@ -162,7 +162,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
             }
             else if (value is TagNodeViewModel { Node.AddressHint: { } hint } folder)
             {
-                // Pasta (DB, área Modbus): o campo de endereço acompanha a seleção, já no formato da pasta
+                // Folder (DB, Modbus area): the address field follows the selection, already in the folder's format
                 _addressProtocol = folder.Connection.Protocol;
                 ManualAddress = hint;
                 ManualDataType = DataType.Auto;
@@ -206,7 +206,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
 
     public bool ByteOrderEnabled => SelectedConnection?.Info.SupportsByteOrder == true;
 
-    // ===================== Formulário de item =====================
+    // ===================== Item form =====================
 
     public string ManualAddress { get => _manualAddress; set => Set(ref _manualAddress, value ?? string.Empty); }
     public DataType ManualDataType { get => _manualDataType; set => Set(ref _manualDataType, value); }
@@ -215,7 +215,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     public int PollIntervalMs { get => _pollIntervalMs; set => Set(ref _pollIntervalMs, Math.Clamp(value, 20, 3600000)); }
     public string WriteValue { get => _writeValue; set => Set(ref _writeValue, value ?? string.Empty); }
 
-    // ===================== Opções =====================
+    // ===================== Options =====================
 
     public bool ConfirmWrites { get => _confirmWrites; set => Set(ref _confirmWrites, value); }
 
@@ -305,9 +305,9 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     public ICommand AcknowledgeAlarmsCommand { get; }
     public ICommand ClearAlarmsCommand { get; }
 
-    // ===================== Tendência =====================
+    // ===================== Trend =====================
 
-    /// <summary>Item exibido no gráfico (o selecionado na Data Access View).</summary>
+    /// <summary>Item shown in the chart (the one selected in the Data Access View).</summary>
     public IReadOnlyList<WatchItemViewModel> TrendItems
     {
         get => _trendItems;
@@ -316,7 +316,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
 
     private IReadOnlyList<TrendWindowOption> _trendWindows = CreateTrendWindows();
 
-    /// <summary>Opções de janela do gráfico (recriadas na troca de idioma para o rótulo "Tudo" acompanhar).</summary>
+    /// <summary>Chart window options (rebuilt on language change so the "All" label follows).</summary>
     public IReadOnlyList<TrendWindowOption> TrendWindows
     {
         get => _trendWindows;
@@ -324,7 +324,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         {
             var seconds = TrendWindowSeconds;
             Set(ref _trendWindows, value);
-            TrendWindowSeconds = -1;      // força o ComboBox a reselecionar na lista nova
+            TrendWindowSeconds = -1;      // forces the ComboBox to reselect in the new list
             TrendWindowSeconds = seconds;
         }
     }
@@ -344,7 +344,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     private void RefreshTrendItems() =>
         TrendItems = SelectedWatchItem is null ? Array.Empty<WatchItemViewModel>() : new[] { SelectedWatchItem };
 
-    /// <summary>Recarrega a árvore de uma conexão aberta mantendo-a expandida ou recolhida como estava.</summary>
+    /// <summary>Reloads the tree of an open connection, keeping it expanded or collapsed as it was.</summary>
     private async Task ReloadTreeAsync(ConnectionViewModel connection)
     {
         var expanded = connection.IsExpanded;

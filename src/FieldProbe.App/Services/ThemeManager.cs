@@ -14,8 +14,8 @@ public enum AppTheme
 }
 
 /// <summary>
-/// Tema da aplicação: troca a paleta (Themes/Palette.*.xaml) em tempo real, lembra a escolha do usuário
-/// e acompanha a barra de título do Windows (escura no tema escuro).
+/// Application theme: swaps the palette (Themes/Palette.*.xaml) at runtime, remembers the user's choice
+/// and follows the Windows title bar (dark in the dark theme).
 /// </summary>
 public static class ThemeManager
 {
@@ -23,7 +23,7 @@ public static class ThemeManager
 
     public static AppTheme Current { get; private set; } = AppTheme.Dark;
 
-    /// <summary>Disparado depois da troca (controles desenhados em código, como o gráfico, se redesenham).</summary>
+    /// <summary>Raised after the change (controls drawn in code, such as the chart, redraw themselves).</summary>
     public static event EventHandler? ThemeChanged;
 
     private static string SettingsPath =>
@@ -33,10 +33,10 @@ public static class ThemeManager
 
     private static readonly JsonSerializerOptions JsonOptions = new() { Converters = { new JsonStringEnumConverter() } };
 
-    /// <summary>Chamado uma vez na inicialização, antes de abrir a primeira janela.</summary>
+    /// <summary>Called once at startup, before the first window opens.</summary>
     public static void Initialize(Application app)
     {
-        // Toda janela que abrir recebe a barra de título no tema atual
+        // Every window that opens gets the title bar in the current theme
         EventManager.RegisterClassHandler(typeof(Window), FrameworkElement.LoadedEvent,
             new RoutedEventHandler((sender, _) => ApplyTitleBar((Window)sender)));
 
@@ -77,7 +77,7 @@ public static class ThemeManager
         }
         catch
         {
-            // preferência corrompida: volta ao padrão
+            // corrupted preference: back to the default
         }
         return AppTheme.Dark;
     }
@@ -91,11 +91,11 @@ public static class ThemeManager
         }
         catch
         {
-            // preferência visual: falha ao salvar não atrapalha o uso
+            // visual preference: a failure to save does not get in the way
         }
     }
 
-    // ===================== Barra de título (Windows 10 20H1+ / Windows 11) =====================
+    // ===================== Title bar (Windows 10 20H1+ / Windows 11) =====================
 
     private const int DwmUseImmersiveDarkMode = 20;
 
@@ -113,7 +113,7 @@ public static class ThemeManager
         }
         catch
         {
-            // Windows antigo: barra de título padrão
+            // Older Windows: default title bar
         }
     }
 }

@@ -6,10 +6,10 @@ using FieldProbe.Core;
 
 namespace FieldProbe.App.ViewModels;
 
-/// <summary>Uma conexão do projeto (um device) e sua árvore de navegação.</summary>
+/// <summary>A project connection (one device) and its browse tree.</summary>
 public sealed class ConnectionViewModel : ObservableObject
 {
-    /// <summary>Recalcula os textos exibidos (troca de idioma).</summary>
+    /// <summary>Recomputes the displayed texts (language change).</summary>
     public void RefreshTexts() => OnPropertyChanged(string.Empty);
 
     private bool _isOpen;
@@ -31,7 +31,7 @@ public sealed class ConnectionViewModel : ObservableObject
 
     public ConnectionSettings Settings { get; private set; }
 
-    /// <summary>Metadados do protocolo, no idioma atual (o registro é recriado na troca de idioma).</summary>
+    /// <summary>Protocol metadata in the current language (the registry is rebuilt when the language changes).</summary>
     public DriverInfo Info => DriverRegistry.Get(Settings.Protocol);
 
     public IProtocolDriver Driver { get; }
@@ -46,12 +46,12 @@ public sealed class ConnectionViewModel : ObservableObject
 
     public bool SupportsAddressScan => Driver is IAddressScanner;
 
-    /// <summary>Aceita variável com endereço livre (a pasta sai do endereço): S7, Modbus, Mitsubishi e Omron.</summary>
+    /// <summary>Accepts a variable with a free address (the folder comes from the address): S7, Modbus, Mitsubishi and Omron.</summary>
     public bool SupportsFreeVariables => Driver is IAddressScanner or FieldProbe.Drivers.Mitsubishi.MitsubishiDriver or FieldProbe.Drivers.Omron.OmronDriver;
 
     public ObservableCollection<TagNodeViewModel> Nodes { get; } = new();
 
-    /// <summary>Sessão aberta pelo usuário (pode estar momentaneamente caída e reconectando).</summary>
+    /// <summary>Session opened by the user (may be momentarily down and reconnecting).</summary>
     public bool IsOpen
     {
         get => _isOpen;
@@ -61,7 +61,7 @@ public sealed class ConnectionViewModel : ObservableObject
         }
     }
 
-    /// <summary>Link de comunicação ativo neste instante.</summary>
+    /// <summary>Communication link active right now.</summary>
     public bool IsLinkUp
     {
         get => _isLinkUp;
@@ -98,7 +98,7 @@ public sealed class ConnectionViewModel : ObservableObject
     private int _itemCount;
     private bool _lastAttemptFailed;
 
-    /// <summary>Nome curto do protocolo para o selo colorido da árvore.</summary>
+    /// <summary>Short protocol name for the colored badge in the tree.</summary>
     public string ProtocolBadge => Settings.Protocol switch
     {
         var p when p.StartsWith("Modbus RTU", StringComparison.OrdinalIgnoreCase) => "RTU",
@@ -112,7 +112,7 @@ public sealed class ConnectionViewModel : ObservableObject
         var p => p.Length > 6 ? p[..6].ToUpperInvariant() : p.ToUpperInvariant()
     };
 
-    /// <summary>Família do protocolo (usada nas cores): Modbus, OpcUa, Mqtt, S7, Eip, Melsec, Fins.</summary>
+    /// <summary>Protocol family (used for colors): Modbus, OpcUa, Mqtt, S7, Eip, Melsec, Fins.</summary>
     public string ProtocolFamily => ProtocolBadge switch
     {
         "MODBUS" or "RTU" => "Modbus",
@@ -125,7 +125,7 @@ public sealed class ConnectionViewModel : ObservableObject
         _ => "Other"
     };
 
-    /// <summary>Estado resumido: Connected, Connecting, Reconnecting, Failed, Disconnected.</summary>
+    /// <summary>Summary state: Connected, Connecting, Reconnecting, Failed, Disconnected.</summary>
     public string StateKind =>
         IsBusy ? "Connecting"
         : IsOpen && IsLinkUp ? "Connected"
@@ -142,7 +142,7 @@ public sealed class ConnectionViewModel : ObservableObject
         _ => Loc.T("Conn.State.Disconnected")
     };
 
-    /// <summary>Mensagem detalhada só quando há algo a explicar (falha ou reconexão).</summary>
+    /// <summary>Detailed message only when there is something to explain (failure or reconnection).</summary>
     public bool ShowDetail => StateKind is "Failed" or "Reconnecting";
 
     public int ItemCount

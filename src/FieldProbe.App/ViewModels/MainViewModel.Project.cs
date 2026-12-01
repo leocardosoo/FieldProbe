@@ -6,7 +6,7 @@ using FieldProbe.Core;
 
 namespace FieldProbe.App.ViewModels;
 
-// Projeto .fpx: novo, abrir, salvar.
+// .fpx project: new, open, save.
 
 public sealed partial class MainViewModel
 {
@@ -114,7 +114,7 @@ public sealed partial class MainViewModel
         };
     }
 
-    /// <summary>Chamado ao fechar a janela. Retorna falso se o usuário cancelar.</summary>
+    /// <summary>Called when the window closes. Returns false if the user cancels.</summary>
     public bool CanClose() => ConfirmDiscard();
 
     private async Task ClearAllAsync()

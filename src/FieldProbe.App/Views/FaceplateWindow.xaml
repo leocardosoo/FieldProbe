@@ -18,7 +18,7 @@
     </Window.Resources>
 
     <StackPanel>
-        <!-- Cabeçalho escuro, como num faceplate de SCADA -->
+        <!-- Dark header, like a SCADA faceplate -->
         <Border Background="#1E2D3D" Padding="14,10">
             <DockPanel>
                 <Border DockPanel.Dock="Right" CornerRadius="9" Padding="10,2" VerticalAlignment="Center">
@@ -42,7 +42,7 @@
         </Border>
 
         <StackPanel Margin="16,12,16,16">
-            <!-- Valor grande -->
+            <!-- Large value -->
             <Border Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="6" Padding="12,8">
                 <DockPanel>
                     <TextBlock DockPanel.Dock="Right" Text="{Binding AlarmText}" Foreground="{DynamicResource BadBrush}" FontWeight="Bold" VerticalAlignment="Center" />

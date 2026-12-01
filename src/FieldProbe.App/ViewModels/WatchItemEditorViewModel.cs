@@ -7,7 +7,7 @@ using FieldProbe.Core;
 
 namespace FieldProbe.App.ViewModels;
 
-/// <summary>Diálogo "Editar item": nome, endereço, tipo, ordem, ciclo, escala e unidade.</summary>
+/// <summary>"Edit item" dialog: name, address, type, order, cycle, scale and unit.</summary>
 public sealed class WatchItemEditorViewModel : ObservableObject
 {
     private readonly IRegisterInspector? _inspector;
@@ -100,7 +100,7 @@ public sealed class WatchItemEditorViewModel : ObservableObject
         if (result.Type == DataType.String) Length = result.Length;
     }
 
-    /// <summary>Valida e aplica no item. Retorna falso e preenche <see cref="Error"/> se algo estiver inválido.</summary>
+    /// <summary>Validates and applies to the item. Returns false and fills <see cref="Error"/> if something is invalid.</summary>
     public bool TryApply()
     {
         if (Address.Trim().Length == 0)
@@ -164,7 +164,7 @@ public sealed class WatchItemEditorViewModel : ObservableObject
         return true;
     }
 
-    /// <summary>Aceita "72.4", "72,4" e "1.234,5" (formato brasileiro com milhar).</summary>
+    /// <summary>Accepts "72.4", "72,4" and "1.234,5" (Brazilian format with thousands separator).</summary>
     private static bool TryParse(string text, out double value)
     {
         var t = text.Trim().Replace(" ", string.Empty);

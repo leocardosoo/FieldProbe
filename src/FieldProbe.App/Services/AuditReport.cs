@@ -5,12 +5,12 @@ using FieldProbe.Core;
 
 namespace FieldProbe.App.Services;
 
-/// <summary>Diagnóstico de uma conexão do projeto para o relatório.</summary>
+/// <summary>Diagnostics of a project connection for the report.</summary>
 public sealed record ConnectionAudit(string Name, string Protocol, string Endpoint, IReadOnlyList<DiagnosticItem> Items, string? Note);
 
 /// <summary>
-/// Relatório de auditoria de segurança OT em HTML autocontido (abre em qualquer navegador e
-/// vira PDF com Ctrl+P → "Salvar como PDF").
+/// OT security audit report as self-contained HTML (opens in any browser and
+/// becomes a PDF with Ctrl+P → "Save as PDF").
 /// </summary>
 public static class AuditReport
 {
@@ -32,7 +32,7 @@ public static class AuditReport
         sb.Append("<title>").Append(E(Loc.T("Audit.HtmlTitle"))).Append(E(projectName)).Append("</title>");
         sb.Append("<style>").Append(Css).Append("</style></head><body>");
 
-        // Cabeçalho
+        // Header
         sb.Append("<header><div><div class=\"brand\">FieldProbe</div><h1>").Append(E(Loc.T("Audit.H1"))).Append("</h1>");
         sb.Append("<div class=\"meta\">").Append(E(Loc.T("Audit.Project"))).Append("<b>").Append(E(projectName)).Append("</b>").Append(E(Loc.T("Audit.GeneratedOn")))
           .Append(now.ToString(Loc.T("Audit.DateFmt"))).Append(E(Loc.T("Audit.Analyst"))).Append(E(Environment.UserName))
@@ -49,7 +49,7 @@ public static class AuditReport
         sb.Append("</div>");
         sb.Append("<p>").Append(Summary(scan, critical, warning)).Append("</p></section>");
 
-        // Principais recomendações
+        // Top recommendations
         var recommendations = scanFindings
             .Where(x => x.Finding.Severity is DiagnosticSeverity.Critical or DiagnosticSeverity.Warning && x.Finding.Recommendation.Length > 0)
             .GroupBy(x => x.Finding.Recommendation)
@@ -74,7 +74,7 @@ public static class AuditReport
         }
         sb.Append("</section>");
 
-        // Inventário
+        // Inventory
         sb.Append("<section><h2>").Append(E(Loc.T("Audit.S3"))).Append("</h2>");
         if (scan.Count == 0)
         {
@@ -98,7 +98,7 @@ public static class AuditReport
         }
         sb.Append("</section>");
 
-        // Achados da varredura
+        // Scan findings
         sb.Append("<section><h2>").Append(E(Loc.T("Audit.S4"))).Append("</h2>");
         var relevant = scanFindings.Where(x => x.Finding.Severity != DiagnosticSeverity.Ok)
             .OrderByDescending(x => x.Finding.Severity).ThenBy(x => x.Asset.Ip, StringComparer.Ordinal).ToList();
@@ -121,7 +121,7 @@ public static class AuditReport
         }
         sb.Append("</section>");
 
-        // Diagnóstico das conexões
+        // Connection diagnostics
         sb.Append("<section><h2>").Append(E(Loc.T("Audit.S5"))).Append("</h2>");
         if (connections.Count == 0)
         {
@@ -144,7 +144,7 @@ public static class AuditReport
         }
         sb.Append("</section>");
 
-        // Boas práticas
+        // Good practices
         sb.Append("<section><h2>").Append(E(Loc.T("Audit.S6"))).Append("</h2><ul>");
         foreach (var practice in GoodPractices) sb.Append("<li>").Append(E(practice)).Append("</li>");
         sb.Append("</ul></section>");

@@ -4,11 +4,11 @@ using FieldProbe.Core;
 
 namespace FieldProbe.App.ViewModels;
 
-// Conexões: criar, editar, conectar, diagnosticar e remover.
+// Connections: create, edit, connect, diagnose and remove.
 
 public sealed partial class MainViewModel
 {
-    // ===================== Conexões =====================
+    // ===================== Connections =====================
 
     private bool NameInUse(string name) => Connections.Any(c => c.Name.Equals(name, StringComparison.OrdinalIgnoreCase));
 
@@ -33,7 +33,7 @@ public sealed partial class MainViewModel
 
         if (!settings.Protocol.Equals(connection.Protocol, StringComparison.OrdinalIgnoreCase))
         {
-            // Protocolo mudou: recria a conexão (o driver é outro); itens monitorados são descartados.
+            // Protocol changed: recreates the connection (it is a different driver); monitored items are discarded.
             foreach (var item in WatchItems.Where(w => w.Connection == connection).ToList()) RemoveWatchItem(item);
             Connections.Remove(connection);
             SelectedTreeItem = CreateConnection(settings);

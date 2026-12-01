@@ -6,7 +6,7 @@ using System.Net.Sockets;
 
 namespace FieldProbe.App.Services;
 
-/// <summary>Diagnóstico rápido de rede: ping e teste de porta TCP.</summary>
+/// <summary>Quick network diagnostics: ping and TCP port test.</summary>
 public static class NetworkCheck
 {
     public static async Task<string> PingAsync(string host, int timeoutMs)
@@ -49,7 +49,7 @@ public static class NetworkCheck
         }
     }
 
-    /// <summary>Extrai host e porta de entradas como "opc.tcp://10.0.0.5:4840/path" ou "10.0.0.5".</summary>
+    /// <summary>Extracts host and port from inputs such as "opc.tcp://10.0.0.5:4840/path" or "10.0.0.5".</summary>
     public static (string Host, int Port) ParseEndpoint(string hostOrUrl, int defaultPort)
     {
         var text = hostOrUrl.Trim();

@@ -7,7 +7,7 @@ using FieldProbe.App.Services;
 
 namespace FieldProbe.App.ViewModels;
 
-// Gravação contínua em CSV e exportação dos valores atuais.
+// Continuous CSV recording and export of the current values.
 
 public sealed partial class MainViewModel
 {
@@ -48,7 +48,7 @@ public sealed partial class MainViewModel
         OnPropertyChanged(nameof(RecordButtonText));
     }
 
-    /// <summary>Exporta os valores atuais da Data Access View (uma linha por item).</summary>
+    /// <summary>Exports the current Data Access View values (one row per item).</summary>
     private void ExportSnapshot()
     {
         var path = DialogService.SaveFile("CSV (*.csv)|*.csv", $"fieldprobe_valores_{DateTime.Now:yyyyMMdd_HHmmss}.csv");

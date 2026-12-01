@@ -24,7 +24,7 @@ public sealed class RelayCommand : ICommand
     public void Execute(object? parameter) => _execute();
 }
 
-/// <summary>Comando com parâmetro (CommandParameter do XAML).</summary>
+/// <summary>Command with a parameter (XAML CommandParameter).</summary>
 public sealed class RelayCommand<T> : ICommand
 {
     private readonly Action<T?> _execute;
@@ -42,7 +42,7 @@ public sealed class RelayCommand<T> : ICommand
     public void Execute(object? parameter) => _execute(parameter is T value ? value : default);
 }
 
-/// <summary>Comando assíncrono: bloqueia reentrada e envia exceções para um handler.</summary>
+/// <summary>Async command: blocks re-entry and sends exceptions to a handler.</summary>
 public sealed class AsyncRelayCommand : ICommand
 {
     private readonly Func<Task> _execute;

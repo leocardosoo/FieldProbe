@@ -82,7 +82,7 @@
             </MenuItem>
         </Menu>
 
-        <!-- ===================== Barra de ferramentas ===================== -->
+        <!-- ===================== Toolbar ===================== -->
         <Border DockPanel.Dock="Top" Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,1,0,1" Padding="6,4">
             <WrapPanel>
                 <Button Style="{StaticResource ToolButton}" Command="{Binding NewConnectionCommand}" ToolTip="{l:T Main.NovaConexaoCtrlN}">
@@ -155,7 +155,7 @@
             </WrapPanel>
         </Border>
 
-        <!-- ===================== Barra de status ===================== -->
+        <!-- ===================== Status bar ===================== -->
         <Border DockPanel.Dock="Bottom" Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,1,0,0" Padding="10,4">
             <DockPanel>
                 <TextBlock DockPanel.Dock="Right" Text="{Binding Summary}" Foreground="{DynamicResource MutedBrush}" />
@@ -165,7 +165,7 @@
             </DockPanel>
         </Border>
 
-        <!-- ===================== Conteúdo ===================== -->
+        <!-- ===================== Content ===================== -->
         <Grid Margin="8">
             <Grid.RowDefinitions>
                 <RowDefinition Height="*" MinHeight="300" />
@@ -180,7 +180,7 @@
                     <ColumnDefinition Width="*" />
                 </Grid.ColumnDefinitions>
 
-                <!-- ===== Projeto (árvore) ===== -->
+                <!-- ===== Project (tree) ===== -->
                 <Border Grid.Column="0" Style="{StaticResource Card}" Padding="6">
                     <DockPanel>
                         <StackPanel DockPanel.Dock="Top" Margin="4,2,4,8">
@@ -243,7 +243,7 @@
                                                 <RowDefinition Height="Auto" />
                                             </Grid.RowDefinitions>
 
-                                            <!-- Selo do protocolo -->
+                                            <!-- Protocol badge -->
                                             <Border Grid.RowSpan="2" CornerRadius="5" Width="52" Height="34" Margin="0,0,10,0" VerticalAlignment="Top">
                                                 <Border.Style>
                                                     <Style TargetType="Border">
@@ -263,11 +263,11 @@
                                                            HorizontalAlignment="Center" VerticalAlignment="Center" TextAlignment="Center" />
                                             </Border>
 
-                                            <!-- Nome -->
+                                            <!-- Name -->
                                             <TextBlock Grid.Column="1" Text="{Binding Name}" FontWeight="SemiBold" FontSize="13"
                                                        TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
 
-                                            <!-- Etiqueta de estado -->
+                                            <!-- State label -->
                                             <Border Grid.Column="2" CornerRadius="9" Padding="7,1,8,1" VerticalAlignment="Center">
                                                 <Border.Style>
                                                     <Style TargetType="Border">
@@ -310,11 +310,11 @@
                                                 </StackPanel>
                                             </Border>
 
-                                            <!-- Endpoint + nº de itens -->
+                                            <!-- Endpoint + item count -->
                                             <TextBlock Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" Text="{Binding Subtitle}" FontFamily="{StaticResource MonoFont}"
                                                        FontSize="11" Foreground="{DynamicResource MutedBrush}" Margin="0,3,0,0" TextTrimming="CharacterEllipsis" />
 
-                                            <!-- Detalhe só em falha/reconexão -->
+                                            <!-- Details only on failure/reconnection -->
                                             <TextBlock Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2" Text="{Binding Status}" FontSize="11"
                                                        Margin="0,3,0,0" TextWrapping="Wrap" MaxHeight="44" TextTrimming="CharacterEllipsis"
                                                        Visibility="{Binding ShowDetail, Converter={StaticResource BoolToVis}}">
@@ -335,7 +335,7 @@
                                             <TextBlock Text="{Binding Name}" VerticalAlignment="Center" />
                                             <TextBlock Text="{Binding Subtitle}" Visibility="{Binding HasSubtitle, Converter={StaticResource BoolToVis}}"
                                                        FontFamily="{StaticResource MonoFont}" FontSize="10.5" Foreground="{DynamicResource SubtleBrush}" Margin="8,0,0,0" VerticalAlignment="Center" />
-                                            <!-- "+": cria uma variável nesta pasta (DB de S7, área Modbus) -->
+                                            <!-- "+": creates a variable in this folder (S7 DB, Modbus area) -->
                                             <Button Visibility="{Binding CanAddVariable, Converter={StaticResource BoolToVis}}"
                                                     Click="AddVariableButton_Click" ToolTip="{l:T Main.AdicionarVariavelNestaPasta}"
                                                     Margin="8,0,0,0" Padding="0" Width="18" Height="18" Cursor="Hand" Focusable="False">
@@ -359,7 +359,7 @@
                                 </TreeView.Resources>
                             </TreeView>
 
-                            <!-- Estado vazio -->
+                            <!-- Empty state -->
                             <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Margin="20">
                                 <StackPanel.Style>
                                     <Style TargetType="StackPanel">
@@ -382,7 +382,7 @@
 
                 <GridSplitter Grid.Column="1" HorizontalAlignment="Stretch" Background="Transparent" />
 
-                <!-- ===== Área central ===== -->
+                <!-- ===== Central area ===== -->
                 <Grid Grid.Column="2">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto" />
@@ -471,7 +471,7 @@
                                 <DataGrid.Columns>
                                     <DataGridTextColumn Header="{l:T Main.Conexao2}" MinWidth="90" Binding="{Binding ConnectionName, Mode=OneWay}" />
 
-                                    <!-- Nome em destaque + endereço embaixo, em cinza -->
+                                    <!-- Name highlighted + address below, in gray -->
                                     <DataGridTemplateColumn Header="{l:T Main.Nome}" MinWidth="170" Width="220" SortMemberPath="Label">
                                         <DataGridTemplateColumn.CellTemplate>
                                             <DataTemplate>
@@ -485,7 +485,7 @@
                                         </DataGridTemplateColumn.CellTemplate>
                                     </DataGridTemplateColumn>
 
-                                    <!-- Valor alinhado à direita (números) com a unidade em cinza -->
+                                    <!-- Value right-aligned (numbers) with the unit in gray -->
                                     <DataGridTemplateColumn Header="{l:T Main.Valor}" MinWidth="120" Width="150" SortMemberPath="ValueText">
                                         <DataGridTemplateColumn.HeaderStyle>
                                             <Style TargetType="DataGridColumnHeader" BasedOn="{StaticResource {x:Type DataGridColumnHeader}}">
@@ -512,7 +512,7 @@
                                         </DataGridTemplateColumn.CellTemplate>
                                     </DataGridTemplateColumn>
 
-                                    <!-- Qualidade como etiqueta colorida -->
+                                    <!-- Quality as a colored label -->
                                     <DataGridTemplateColumn Header="{l:T Main.Qualidade}" MinWidth="95" SortMemberPath="Quality">
                                         <DataGridTemplateColumn.CellTemplate>
                                             <DataTemplate>
@@ -576,7 +576,7 @@
 
                                     <DataGridTextColumn Header="Timestamp" MinWidth="100" Binding="{Binding Timestamp, Mode=OneWay, StringFormat=HH:mm:ss.fff}" FontFamily="{StaticResource MonoFont}" Foreground="{DynamicResource MutedBrush}" />
 
-                                    <!-- Colunas técnicas: escondidas por padrão (botão direito no cabeçalho para mostrar) -->
+                                    <!-- Technical columns: hidden by default (right-click the header to show them) -->
                                     <DataGridTextColumn Header="{l:T Main.Endereco}" MinWidth="170" Binding="{Binding AddressText, Mode=OneWay}" FontFamily="{StaticResource MonoFont}">
                                         <DataGridTextColumn.ElementStyle>
                                             <Style TargetType="TextBlock">
@@ -611,7 +611,7 @@
 
                     <GridSplitter Grid.Row="2" HorizontalAlignment="Stretch" Background="Transparent" />
 
-                    <!-- Tendência / Escrita -->
+                    <!-- Trend / Write -->
                     <Border Grid.Row="3" Style="{StaticResource Card}" Padding="4">
                         <TabControl BorderThickness="0" Background="Transparent">
                             <TabItem>

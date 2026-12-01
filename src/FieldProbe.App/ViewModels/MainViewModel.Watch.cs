@@ -5,13 +5,13 @@ using FieldProbe.Drivers.Modbus;
 
 namespace FieldProbe.App.ViewModels;
 
-// Data Access View: itens monitorados, escrita e detector de tipo.
+// Data Access View: monitored items, writing and type detector.
 
 public sealed partial class MainViewModel
 {
     // ===================== Watch list =====================
 
-    /// <summary>Conexão que recebe o item: a selecionada ou, se houver só uma no projeto, ela.</summary>
+    /// <summary>Connection that receives the item: the selected one or, if the project has only one, that one.</summary>
     private ConnectionViewModel? TargetConnection =>
         SelectedConnection ?? (Connections.Count == 1 ? Connections[0] : null);
 
@@ -27,7 +27,7 @@ public sealed partial class MainViewModel
     {
         if (SelectedTreeItem is not TagNodeViewModel { Node.Address: { } address } node) return;
 
-        // Variável criada pelo usuário: já tem tipo, ordem dos bytes e nome definidos
+        // Variable created by the user: type, byte order and name are already set
         if (node.IsCustom)
         {
             AddWatch(node.Connection, address, PollIntervalMs).DisplayName = node.Name;
@@ -61,7 +61,7 @@ public sealed partial class MainViewModel
         AddLog(item.ConnectionName, "INFO", Loc.F("Watch.Edited", item.Label, $"{item.AddressText}, {item.DataType}{(item.HasScaling ? $", {item.ScalingText}" : string.Empty)}{(item.Unit.Length > 0 ? $", {item.Unit}" : string.Empty)}"));
     }
 
-    /// <summary>Detectar tipo só faz sentido em registradores (HR/IR): em bits (CO/DI) o botão fica desabilitado.</summary>
+    /// <summary>Detect type only makes sense on registers (HR/IR): on bits (CO/DI) the button is disabled.</summary>
     private static bool IsRegisterAddress(string text)
     {
         if (text.Trim().Length == 0) return false;
@@ -71,7 +71,7 @@ public sealed partial class MainViewModel
         }
         catch (FormatException)
         {
-            return true; // deixa clicar: o próprio Detectar tipo explica o formato certo
+            return true; // let the click through: Detect type itself explains the right format
         }
     }
 

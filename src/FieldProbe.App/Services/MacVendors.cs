@@ -1,8 +1,8 @@
 namespace FieldProbe.App.Services;
 
 /// <summary>
-/// Identifica o fabricante pelo prefixo do MAC (OUI, os 3 primeiros bytes).
-/// Tabela embutida só com fabricantes de automação: funciona offline.
+/// Identifies the vendor from the MAC prefix (OUI, the first 3 bytes).
+/// Built-in table with automation vendors only: works offline.
 /// Fonte: registro IEEE (consultado via maclookup.app).
 /// </summary>
 public static class MacVendors
@@ -27,7 +27,7 @@ public static class MacVendors
         ["00:00:6C"] = "Schneider Electric", ["00:11:00"] = "Schneider Electric", ["00:0C:81"] = "Schneider Electric",
         ["9C:0E:51"] = "Schneider Electric", ["E4:F5:8E"] = "Schneider Electric",
 
-        // Outros fabricantes de automação
+        // Other automation vendors
         ["00:A0:45"] = "Phoenix Contact", ["A8:74:1D"] = "Phoenix Contact", ["CC:CC:EA"] = "Phoenix Contact",
         ["00:30:DE"] = "WAGO",
         ["00:01:05"] = "Beckhoff",
@@ -39,7 +39,7 @@ public static class MacVendors
         ["00:00:68"] = "Rosemount (Emerson)",
     };
 
-    /// <summary>Retorna o fabricante ou null se o prefixo não estiver na tabela.</summary>
+    /// <summary>Returns the vendor, or null if the prefix is not in the table.</summary>
     public static string? Lookup(string? mac)
     {
         if (string.IsNullOrWhiteSpace(mac)) return null;

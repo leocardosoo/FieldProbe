@@ -10,11 +10,11 @@ using FieldProbe.Drivers.Omron;
 
 namespace FieldProbe.App.Views;
 
-/// <summary>Cria ou edita uma variável do usuário numa pasta da árvore (DB de S7, área Modbus, dispositivo Mitsubishi, área Omron).</summary>
+/// <summary>Creates or edits a user variable in a tree folder (S7 DB, Modbus area, Mitsubishi device, Omron area).</summary>
 public partial class VariableDialog : Window
 {
     private readonly ConnectionViewModel _connection;
-    private readonly string _folderKey;   // vazio = endereço livre (a pasta sai do endereço)
+    private readonly string _folderKey;   // empty = free address (the folder comes from the address)
     private readonly Func<string, bool> _nameInUse;
     private readonly bool _isModbus;
     private readonly bool _isMelsec;
@@ -74,7 +74,7 @@ public partial class VariableDialog : Window
 
     public CustomTag? Result { get; private set; }
 
-    /// <summary>Tipo provável pelo formato do endereço (DBX = Bool, DBW = Int16, DBD = Float32...).</summary>
+    /// <summary>Likely type from the address format (DBX = Bool, DBW = Int16, DBD = Float32...).</summary>
     private static DataType GuessType(string address)
     {
         var a = address.ToUpperInvariant();
@@ -87,11 +87,11 @@ public partial class VariableDialog : Window
         return DataType.Float32;
     }
 
-    /// <summary>Mitsubishi: bit para M/X/Y/B... e para D100.5; Int16 (padrão do GX Works) para D/W/R/TN/CN/SD.</summary>
+    /// <summary>Mitsubishi: bit for M/X/Y/B... and for D100.5; Int16 (GX Works default) for D/W/R/TN/CN/SD.</summary>
     private DataType GuessMelsecType(string address) =>
         McAddress.TryParse(address, _series, out var a) && (a!.Device.IsBit || a.IsWordBit) ? DataType.Bool : DataType.Int16;
 
-    /// <summary>Omron: bit para endereços com ".bit" (D100.05, 0.00); Int16 para palavras.</summary>
+    /// <summary>Omron: bit for addresses with ".bit" (D100.05, 0.00); Int16 for words.</summary>
     private static DataType GuessFinsType(string address) =>
         FinsAddress.TryParse(address, out var a) && a!.IsBit ? DataType.Bool : DataType.Int16;
 
@@ -103,7 +103,7 @@ public partial class VariableDialog : Window
         LengthLabel.Visibility = LengthBox.Visibility = isString ? Visibility.Visible : Visibility.Collapsed;
     }
 
-    /// <summary>Monta a variável a partir dos campos; devolve nulo e mostra o erro se algo estiver inválido.</summary>
+    /// <summary>Builds the variable from the fields; returns null and shows the error if something is invalid.</summary>
     private CustomTag? BuildTag(bool checkName)
     {
         ErrorText.Text = string.Empty;
@@ -114,7 +114,7 @@ public partial class VariableDialog : Window
         if (checkName && name.Length == 0) return Fail(Loc.T("VarDlg.NameRequired"));
         if (address.Length == 0) return Fail(Loc.T("ItemDlg.AddressRequired"));
 
-        // Endereço livre: a pasta é descoberta pelo endereço (DB12.DBD0 -> DB12, M10.0 -> M, HR:100 -> HR)
+        // Free address: the folder is found from the address (DB12.DBD0 -> DB12, M10.0 -> M, HR:100 -> HR)
         var folder = _folderKey.Length > 0 ? _folderKey : FolderFromAddress(address);
         if (folder is null)
             return Fail(_isModbus
@@ -127,7 +127,7 @@ public partial class VariableDialog : Window
                         : Loc.T("VarDlg.Invalid.S7"));
         if (checkName && _nameInUse(name)) return Fail(Loc.F("VarDlg.NameInUse", name, folder));
 
-        // Mitsubishi: o endereço precisa ser válido e da mesma pasta (D100 na pasta D, M10 na pasta M...)
+        // Mitsubishi: the address must be valid and in the same folder (D100 in folder D, M10 in folder M...)
         if (_isMelsec && _folderKey.Length > 0)
         {
             var addressFolder = FolderFromAddress(address);
@@ -138,7 +138,7 @@ public partial class VariableDialog : Window
                 return Fail(Loc.T("VarDlg.StringWordsMelsec"));
         }
 
-        // Omron: o endereço precisa ser válido e da mesma pasta (D100 na pasta D, 0.00 na pasta CIO...)
+        // Omron: the address must be valid and in the same folder (D100 in folder D, 0.00 in folder CIO...)
         if (_isFins && _folderKey.Length > 0)
         {
             var addressFolder = FolderFromAddress(address);
@@ -149,7 +149,7 @@ public partial class VariableDialog : Window
                 return Fail(Loc.T("VarDlg.StringWordsFins"));
         }
 
-        // Variável de um DB precisa estar nesse DB
+        // A DB variable must be in that DB
         if (_folderKey.StartsWith("DB", StringComparison.OrdinalIgnoreCase) &&
             !address.StartsWith(_folderKey + ".", StringComparison.OrdinalIgnoreCase))
             return Fail(Loc.F("VarDlg.MustBeInDb", _folderKey));
@@ -158,7 +158,7 @@ public partial class VariableDialog : Window
         if (type == DataType.String && (!int.TryParse(LengthBox.Text.Trim(), out length) || length is < 1 or > 254))
             return Fail(Loc.T("VarDlg.StringLength") + (_isMelsec || _isFins ? Loc.T("VarDlg.StringPerWord") : string.Empty));
 
-        // Tamanho do DB conhecido (Procurar DBs): avisa antes de ler se o endereço passa do fim
+        // Known DB size (Find DBs): warns before reading if the address goes past the end
         if (_dbSize is int dbSize && DbRange(address, type, length) is { } range && range.Start + range.Bytes > dbSize)
             return Fail(Loc.F("VarDlg.PastDbEnd1", _folderKey, dbSize, dbSize - 1) +
                         Loc.F("VarDlg.PastDbEnd2", address, type, range.Start, range.Start + range.Bytes - 1) +
@@ -174,7 +174,7 @@ public partial class VariableDialog : Window
         }
     }
 
-    /// <summary>Pasta da árvore em que o endereço se encaixa, ou nulo se o endereço não for reconhecido.</summary>
+    /// <summary>Tree folder the address fits in, or null if the address is not recognized.</summary>
     private string? FolderFromAddress(string address)
     {
         if (_isMelsec) return McAddress.FolderOf(address, _series);
@@ -201,7 +201,7 @@ public partial class VariableDialog : Window
         return null;
     }
 
-    /// <summary>Tamanho do DB guardado pelo "Procurar DBs" (opção DbSizes = "1:48,2:20"), se houver.</summary>
+    /// <summary>DB size stored by "Find DBs" (DbSizes option = "1:48,2:20"), if any.</summary>
     private static int? FindDbSize(ConnectionSettings settings, string folderKey)
     {
         if (!folderKey.StartsWith("DB", StringComparison.OrdinalIgnoreCase) || !int.TryParse(folderKey[2..], out var db)) return null;
@@ -215,7 +215,7 @@ public partial class VariableDialog : Window
         return null;
     }
 
-    /// <summary>Primeiro byte e quantidade de bytes de um endereço de DB (DBX/DBB/DBW/DBD). Nulo se não reconhecer.</summary>
+    /// <summary>First byte and byte count of a DB address (DBX/DBB/DBW/DBD). Null if not recognized.</summary>
     private static (int Start, int Bytes)? DbRange(string address, DataType type, int length)
     {
         var dot = address.IndexOf('.');

@@ -8,7 +8,7 @@ using FieldProbe.Drivers.Modbus;
 
 namespace FieldProbe.App.ViewModels;
 
-/// <summary>Um campo do formulário de conexão gerado a partir de <see cref="DriverOption"/>.</summary>
+/// <summary>A connection form field generated from a <see cref="DriverOption"/>.</summary>
 public sealed class OptionFieldViewModel : ObservableObject
 {
     private string _value;
@@ -47,7 +47,7 @@ public sealed class OptionFieldViewModel : ObservableObject
     }
 }
 
-/// <summary>ViewModel do diálogo "Nova conexão / Editar conexão".</summary>
+/// <summary>ViewModel of the "New connection / Edit connection" dialog.</summary>
 public sealed class ConnectionEditorViewModel : ObservableObject
 {
     private readonly Func<string, bool> _nameInUse;
@@ -145,7 +145,7 @@ public sealed class ConnectionEditorViewModel : ObservableObject
         TestResult = $"{ping}\n{portMessage}";
     }
 
-    /// <summary>Valida e devolve as configurações; retorna nulo e preenche <see cref="Error"/> se algo estiver errado.</summary>
+    /// <summary>Validates and returns the settings; returns null and fills <see cref="Error"/> if something is wrong.</summary>
     public ConnectionSettings? Build()
     {
         var name = Name.Trim();
@@ -172,7 +172,7 @@ public sealed class ConnectionEditorViewModel : ObservableObject
 
         var options = Options.ToDictionary(o => o.Key, o => o.Value.Trim());
 
-        // Mantém dados internos da conexão (ex.: resultado de "Procurar DBs/registradores") se o protocolo e o endereço não mudaram.
+        // Keeps the connection's internal data (e.g. the result of "Find DBs/registers") if the protocol and address did not change.
         if (_original is not null && _original.Protocol == SelectedDriver.Protocol && _original.Host == Host.Trim())
         {
             foreach (var (key, value) in _original.Options)

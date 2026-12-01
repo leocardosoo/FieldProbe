@@ -10,8 +10,8 @@ using FieldProbe.App.ViewModels;
 namespace FieldProbe.App.Controls;
 
 /// <summary>
-/// Gráfico de tendência leve (desenho direto, sem bibliotecas) com várias séries, janela de tempo,
-/// escala compartilhada ou independente, pausa, linhas de alarme e exportação em PNG.
+/// Lightweight trend chart (drawn directly, no libraries) with multiple series, time window,
+/// shared or independent scale, pause, alarm lines and PNG export.
 /// </summary>
 public sealed class TrendChart : FrameworkElement
 {
@@ -19,12 +19,12 @@ public sealed class TrendChart : FrameworkElement
         nameof(Items), typeof(IEnumerable), typeof(TrendChart),
         new FrameworkPropertyMetadata(null, FrameworkPropertyMetadataOptions.AffectsRender));
 
-    /// <summary>Janela de tempo em segundos (0 = todo o histórico).</summary>
+    /// <summary>Time window in seconds (0 = whole history).</summary>
     public static readonly DependencyProperty WindowSecondsProperty = DependencyProperty.Register(
         nameof(WindowSeconds), typeof(int), typeof(TrendChart),
         new FrameworkPropertyMetadata(0, FrameworkPropertyMetadataOptions.AffectsRender));
 
-    /// <summary>Cada série usa a própria escala (0–100% do seu mínimo/máximo).</summary>
+    /// <summary>Each series uses its own scale (0–100% of its own min/max).</summary>
     public static readonly DependencyProperty IndependentScaleProperty = DependencyProperty.Register(
         nameof(IndependentScale), typeof(bool), typeof(TrendChart),
         new FrameworkPropertyMetadata(false, FrameworkPropertyMetadataOptions.AffectsRender));
@@ -33,7 +33,7 @@ public sealed class TrendChart : FrameworkElement
         nameof(IsPaused), typeof(bool), typeof(TrendChart),
         new FrameworkPropertyMetadata(false, FrameworkPropertyMetadataOptions.AffectsRender, OnPausedChanged));
 
-    // Cores do tema ativo (Themes/Palette.*.xaml), relidas a cada desenho: a troca de tema vale na hora.
+    // Active theme colors (Themes/Palette.*.xaml), re-read on every draw: a theme change applies immediately.
     private Brush BackgroundBrush => Resource("ChartBackgroundBrush", Brushes.White);
     private Brush TextBrush => Resource("MutedBrush", Brushes.DimGray);
     private Brush StrongTextBrush => Resource("StrongTextBrush", Brushes.Black);
@@ -110,7 +110,7 @@ public sealed class TrendChart : FrameworkElement
         }
     }
 
-    /// <summary>Salva o gráfico atual como PNG.</summary>
+    /// <summary>Saves the current chart as PNG.</summary>
     public void SaveAsPng(string path)
     {
         var dpi = VisualTreeHelper.GetDpi(this);
@@ -143,7 +143,7 @@ public sealed class TrendChart : FrameworkElement
             return;
         }
 
-        // Dados (congelados se pausado) e janela de tempo
+        // Data (frozen when paused) and time window
         var reference = _frozen is not null ? _frozenAt : DateTime.Now;
         var cutoff = WindowSeconds > 0 ? reference.AddSeconds(-WindowSeconds) : DateTime.MinValue;
         var series = items
@@ -162,12 +162,12 @@ public sealed class TrendChart : FrameworkElement
             return;
         }
 
-        // Eixo de tempo comum
+        // Common time axis
         var t0 = WindowSeconds > 0 ? cutoff : drawable.Min(s => s.Data[0].Time);
         var t1 = WindowSeconds > 0 ? reference : drawable.Max(s => s.Data[^1].Time);
         var span = Math.Max(1, (t1 - t0).TotalMilliseconds);
 
-        // Legenda (uma linha por série no topo)
+        // Legend (one line per series at the top)
         var legendHeight = DrawLegend(dc, drawable, width);
         var plot = new Rect(64, 8 + legendHeight, Math.Max(10, width - 64 - 14), Math.Max(10, height - 8 - legendHeight - 24));
 
@@ -189,7 +189,7 @@ public sealed class TrendChart : FrameworkElement
 
         double X(DateTime t) => plot.Left + (t - t0).TotalMilliseconds / span * plot.Width;
 
-        // Grade e eixo Y
+        // Grid and Y axis
         for (var i = 0; i <= 4; i++)
         {
             var y = plot.Top + i * plot.Height / 4;
@@ -202,7 +202,7 @@ public sealed class TrendChart : FrameworkElement
         }
         dc.DrawLine(AxisPen, new Point(plot.Left, plot.Bottom), new Point(plot.Right, plot.Bottom));
 
-        // Eixo X
+        // X axis
         foreach (var fraction in new[] { 0.0, 0.5, 1.0 })
         {
             var t = t0.AddMilliseconds(span * fraction);
@@ -212,7 +212,7 @@ public sealed class TrendChart : FrameworkElement
 
         dc.PushClip(new RectangleGeometry(plot));
 
-        // Linhas de alarme (apenas com uma série em escala compartilhada)
+        // Alarm lines (only with a single series on a shared scale)
         if (!independent && drawable.Count == 1)
         {
             var item = drawable[0].Item;
@@ -224,7 +224,7 @@ public sealed class TrendChart : FrameworkElement
             }
         }
 
-        // Séries
+        // Series
         foreach (var (item, data) in drawable)
         {
             double min = globalMin, max = globalMax;
@@ -246,7 +246,7 @@ public sealed class TrendChart : FrameworkElement
 
             if (drawable.Count == 1)
             {
-                // Área preenchida só com uma série (com várias poluiria o gráfico)
+                // Filled area only with a single series (with several it would clutter the chart)
                 var area = new StreamGeometry();
                 using (var ctx = area.Open())
                 {
@@ -273,7 +273,7 @@ public sealed class TrendChart : FrameworkElement
         }
     }
 
-    /// <summary>Desenha a legenda (cor, nome, último valor, mín/máx) e devolve a altura usada.</summary>
+    /// <summary>Draws the legend (color, name, last value, min/max) and returns the height used.</summary>
     private double DrawLegend(DrawingContext dc, List<(WatchItemViewModel Item, List<(DateTime Time, double Value)> Data)> series, double width)
     {
         double x = 12, y = 4, rowHeight = 18;

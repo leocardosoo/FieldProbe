@@ -17,10 +17,10 @@ public enum AlarmState
     DeviceFault
 }
 
-/// <summary>Uma linha da watch list: nome amigável, escala/unidade, alarmes e histórico para a tendência.</summary>
+/// <summary>A watch list row: friendly name, scale/unit, alarms and history for the trend.</summary>
 public sealed class WatchItemViewModel : ObservableObject
 {
-    /// <summary>Recalcula os textos exibidos (troca de idioma).</summary>
+    /// <summary>Recomputes the displayed texts (language change).</summary>
     public void RefreshTexts()
     {
         _error = Loc.Retranslate(_error, "Watch.Waiting", "Watch.Stopped");
@@ -74,10 +74,10 @@ public sealed class WatchItemViewModel : ObservableObject
 
     public string ByteOrderText => Connection.Info.SupportsByteOrder ? Address.ByteOrder.ToString() : "-";
 
-    /// <summary>Disparado (fora da thread de UI) a cada nova amostra.</summary>
+    /// <summary>Raised (off the UI thread) on every new sample.</summary>
     public event Action<WatchItemViewModel, TagValue>? Sampled;
 
-    // ===================== Nome, escala e unidade =====================
+    // ===================== Name, scale and unit =====================
 
     public string DisplayName
     {
@@ -93,11 +93,11 @@ public sealed class WatchItemViewModel : ObservableObject
         }
     }
 
-    /// <summary>Nome amigável ou, se vazio, o endereço.</summary>
-    /// <summary>Nome exibido. Sem nome definido, usa o endereço (OPC UA: só o identificador, sem "ns=2;s=").</summary>
+    /// <summary>Friendly name or, if empty, the address.</summary>
+    /// <summary>Displayed name. With no name set, uses the address (OPC UA: just the identifier, without "ns=2;s=").</summary>
     public string Label => _displayName.Length > 0 ? _displayName : ShortAddress(AddressText);
 
-    /// <summary>Texto do tooltip das colunas Nome/Endereço.</summary>
+    /// <summary>Tooltip text of the Name/Address columns.</summary>
     public string LabelToolTip => _displayName.Length > 0 ? $"{_displayName}\n{AddressText}" : AddressText;
 
     private static string ShortAddress(string address)
@@ -109,7 +109,7 @@ public sealed class WatchItemViewModel : ObservableObject
             : address;
     }
 
-    /// <summary>Valor exibido = valor bruto × Escala + Offset.</summary>
+    /// <summary>Displayed value = raw value × Scale + Offset.</summary>
     public double Scale
     {
         get => _scale;
@@ -161,9 +161,9 @@ public sealed class WatchItemViewModel : ObservableObject
         ReevaluateAlarm();
     }
 
-    // ===================== Alarmes =====================
+    // ===================== Alarms =====================
 
-    /// <summary>Disparado (na thread de UI) quando o estado de alarme muda: item, estado anterior, novo estado.</summary>
+    /// <summary>Raised (on the UI thread) when the alarm state changes: item, previous state, new state.</summary>
     public event Action<WatchItemViewModel, AlarmState, AlarmState>? AlarmChanged;
 
     public double? AlarmHigh
@@ -220,7 +220,7 @@ public sealed class WatchItemViewModel : ObservableObject
         }
     }
 
-    /// <summary>Último valor numérico (com escala), usado nas mensagens de alarme.</summary>
+    /// <summary>Last numeric value (scaled), used in alarm messages.</summary>
     public double? LastNumeric => _lastNumeric;
 
     private static string FormatLimit(double? value) => value?.ToString("G6", CultureInfo.CurrentCulture) ?? "-";
@@ -234,7 +234,7 @@ public sealed class WatchItemViewModel : ObservableObject
         OnPropertyChanged(nameof(AlarmText));
     }
 
-    /// <summary>Reavalia o alarme com o valor atual (ao mudar limites/escala, sem esperar a próxima leitura).</summary>
+    /// <summary>Re-evaluates the alarm with the current value (when limits/scale change, without waiting for the next read).</summary>
     private void ReevaluateAlarm()
     {
         if (!HasAlarms || !_active || Quality != Quality.Good || _value is null) return;
@@ -258,7 +258,7 @@ public sealed class WatchItemViewModel : ObservableObject
         }
         else if (sample.Quality == Quality.Good && _alarmState is AlarmState.CommFailure or AlarmState.DeviceFault)
         {
-            next = AlarmState.Normal; // voltou a comunicar com valor não numérico
+            next = AlarmState.Normal; // communicating again with a non-numeric value
         }
 
         SetAlarmState(next);
@@ -275,9 +275,9 @@ public sealed class WatchItemViewModel : ObservableObject
         AlarmChanged?.Invoke(this, previous, next);
     }
 
-    // ===================== Tendência =====================
+    // ===================== Trend =====================
 
-    /// <summary>Disparado quando o item entra ou sai do gráfico.</summary>
+    /// <summary>Raised when the item enters or leaves the chart.</summary>
     public event Action<WatchItemViewModel>? TrendedChanged;
 
     public bool IsTrended
@@ -308,7 +308,7 @@ public sealed class WatchItemViewModel : ObservableObject
         }
     }
 
-    // ===================== Valor e estado =====================
+    // ===================== Value and state =====================
 
     public object? Value
     {
@@ -323,19 +323,19 @@ public sealed class WatchItemViewModel : ObservableObject
         }
     }
 
-    /// <summary>Valor de engenharia (com escala e unidade).</summary>
+    /// <summary>Engineering value (with scale and unit).</summary>
     public string ValueText => DisplayValue(_value);
 
-    /// <summary>Só o número/texto (com escala), sem a unidade: a tabela mostra a unidade separada, em cinza.</summary>
+    /// <summary>Just the number/text (scaled), without the unit: the table shows the unit separately, in gray.</summary>
     public string ValueNumberText => _value is null ? "-" : TryScale(_value, out var scaled) ? Format(scaled) : Format(_value);
 
-    /// <summary>Valores numéricos ficam alinhados à direita na tabela.</summary>
+    /// <summary>Numeric values are right-aligned in the table.</summary>
     public bool IsNumericValue => _value is not null and not bool and not string && TryNumeric(_value, out _);
 
-    /// <summary>Mostrar o endereço embaixo do nome (só quando o nome é diferente do endereço).</summary>
+    /// <summary>Show the address below the name (only when the name differs from the address).</summary>
     public bool ShowAddressUnderName => !string.Equals(Label, AddressText, StringComparison.Ordinal);
 
-    /// <summary>Valor bruto, como veio do device.</summary>
+    /// <summary>Raw value, as it came from the device.</summary>
     public string RawValueText => Format(_value);
 
     public string? TypeName { get => _typeName; private set => Set(ref _typeName, value); }
@@ -354,7 +354,7 @@ public sealed class WatchItemViewModel : ObservableObject
 
     public bool IsRunning => _active;
 
-    /// <summary>Aplica escala e unidade a um valor bruto (seguro fora da thread de UI).</summary>
+    /// <summary>Applies scale and unit to a raw value (safe off the UI thread).</summary>
     public string DisplayValue(object? raw)
     {
         if (raw is null) return "-";
@@ -370,7 +370,7 @@ public sealed class WatchItemViewModel : ObservableObject
         return true;
     }
 
-    /// <summary>Converte um valor de engenharia digitado para o valor bruto a escrever (inverso da escala).</summary>
+    /// <summary>Converts a typed engineering value into the raw value to write (inverse of the scale).</summary>
     public string ToRawText(string engineeringValue)
     {
         if (!HasScaling) return engineeringValue;
@@ -385,14 +385,14 @@ public sealed class WatchItemViewModel : ObservableObject
             : raw.ToString("R", CultureInfo.InvariantCulture);
     }
 
-    // ===================== Ciclo de vida =====================
+    // ===================== Lifecycle =====================
 
     public void Start()
     {
         if (_subscription is not null) return;
         Error = null;
-        // _active antes do Subscribe: alguns drivers (MQTT) entregam o valor atual/retido
-        // de forma síncrona, ainda dentro da chamada, antes de _subscription ser atribuído.
+        // _active before Subscribe: some drivers (MQTT) deliver the current/retained value
+        // synchronously, still inside the call, before _subscription is assigned.
         _active = true;
         _subscription = Connection.Driver.Subscribe(Address, IntervalMs, OnSample);
     }
@@ -407,7 +407,7 @@ public sealed class WatchItemViewModel : ObservableObject
         SetAlarmState(AlarmState.Normal);
     }
 
-    /// <summary>Troca endereço/tipo/ordem/ciclo sem remover o item; reinicia a leitura se estava ativa.</summary>
+    /// <summary>Changes address/type/order/cycle without removing the item; restarts reading if it was active.</summary>
     public void Reconfigure(TagAddress address, int intervalMs)
     {
         var wasActive = _active;
@@ -487,7 +487,7 @@ public sealed class WatchItemViewModel : ObservableObject
         }
         else if (sample.Quality == Quality.Bad)
         {
-            // Falha do equipamento (CPU em STOP): a comunicação funciona, então o valor é mostrado e não conta como erro.
+            // Device fault (CPU in STOP): communication works, so the value is shown and does not count as an error.
             if (sample.DeviceFault) Value = sample.Value;
             else ErrorCount++;
         }
@@ -495,7 +495,7 @@ public sealed class WatchItemViewModel : ObservableObject
         if (HasAlarms) EvaluateAlarm(sample);
     }
 
-    // ===================== Utilitários =====================
+    // ===================== Utilities =====================
 
     public static bool TryNumeric(object? value, out double result)
     {

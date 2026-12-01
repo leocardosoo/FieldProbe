@@ -17,8 +17,8 @@ using FieldProbe.Core;
 namespace FieldProbe.App.Views;
 
 /// <summary>
-/// Tela de teste (IHM): o usuário monta um painel livre com lâmpadas, botões, mostradores, setpoints e barras
-/// ligados às variáveis das conexões, e opera a máquina por ele no modo "Executar".
+/// Test screen (HMI): the user builds a free-form panel with lamps, buttons, displays, setpoints and bars
+/// bound to the connections' variables, and operates the machine through it in "Run" mode.
 /// </summary>
 public partial class HmiWindow : Window
 {
@@ -47,13 +47,13 @@ public partial class HmiWindow : Window
     private double _dragOriginX;
     private double _dragOriginY;
 
-    // botão de pulso pressionado
+    // momentary button pressed
     private HmiElementViewModel? _pulseActive;
 
     public HmiWindow(MainViewModel main)
     {
         InitializeComponent();
-        Language = XmlLanguage.GetLanguage(CultureInfo.CurrentCulture.IetfLanguageTag); // números com vírgula
+        Language = XmlLanguage.GetLanguage(CultureInfo.CurrentCulture.IetfLanguageTag); // numbers with a decimal comma
         _main = main;
         ElementsHost.ItemsSource = _elements;
 
@@ -123,23 +123,23 @@ public partial class HmiWindow : Window
 
     public sealed record ColorOption(string Name, string Hex)
     {
-        /// <summary>Nome exibido (o valor salvo no projeto continua sendo <see cref="Name"/>).</summary>
+        /// <summary>Displayed name (the value saved in the project is still <see cref="Name"/>).</summary>
         public string Label => Loc.T("Color." + Name);
     }
 
     private void OnProjectReplaced(object? sender, EventArgs e) => Close();
 
-    /// <summary>Conexões e itens podem mudar na janela principal: atualiza as listas ao voltar para cá.</summary>
+    /// <summary>Connections and items may change in the main window: refreshes the lists when coming back here.</summary>
     private void RefreshSources()
     {
-        // As listas são trocadas com o painel desligado do elemento: trocar o ItemsSource de um ComboBox
-        // ligado ao elemento apagaria a conexão/tela escolhida.
+        // The lists are swapped with the panel unbound from the element: changing the ItemsSource of a ComboBox
+        // bound to the element would wipe the chosen connection/screen.
         var context = PropertiesPanel.DataContext;
         PropertiesPanel.DataContext = null;
 
         var names = _main.Connections.Select(c => c.Name).ToList();
         foreach (var name in _elements.Select(x => x.ConnectionName).Where(n => n.Length > 0 && !names.Contains(n)).Distinct().ToList())
-            names.Add(name); // conexão renomeada/removida: o elemento não perde o vínculo
+            names.Add(name); // connection renamed/removed: the element does not lose its link
         if (ConnectionBox.ItemsSource is not List<string> current || !current.SequenceEqual(names))
         {
             ConnectionBox.ItemsSource = names;
@@ -156,7 +156,7 @@ public partial class HmiWindow : Window
         PropertiesPanel.DataContext = context;
     }
 
-    // ===================== Telas =====================
+    // ===================== Screens =====================
 
     private void ScreensBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
@@ -218,7 +218,7 @@ public partial class HmiWindow : Window
     {
         var name = ScreenNameBox.Text.Trim();
         if (_screen is null || name.Length == 0 || name == _screen.Name) return;
-        // botões que navegam para esta tela acompanham o novo nome
+        // buttons that navigate to this screen follow the new name
         foreach (var element in _main.HmiScreens.SelectMany(s => s.Elements).Where(e => e.TargetScreen == _screen.Name))
             element.TargetScreen = name;
         _screen.Name = name;
@@ -240,7 +240,7 @@ public partial class HmiWindow : Window
         _main.MarkDirty();
     }
 
-    // ===================== Visual da tela: tema, imagem de fundo, tamanho =====================
+    // ===================== Screen style: theme, background image, size =====================
 
     private void ThemeBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
@@ -260,7 +260,7 @@ public partial class HmiWindow : Window
             vm.IsWinCC = industrial;
             vm.IsIsa = isa;
         }
-        // ISA-101: fundo cinza neutro (nem branco nem escuro) para a cor do alarme saltar aos olhos
+        // ISA-101: neutral gray background (neither white nor dark) so the alarm color stands out
         Surface.Background = ToBrush(isa ? "#D9DBDE" : industrial ? "#C9D0D7" : "#FFFFFF");
         SurfaceFrame.BorderBrush = ToBrush(isa ? "#9AA0A6" : industrial ? "#5C6670" : "#D0D7DE");
         RunHeader.Background = ToBrush(isa ? "#4A5056" : industrial ? "#1E2D3D" : "#24292F");
@@ -383,7 +383,7 @@ public partial class HmiWindow : Window
         UpdateStatus();
     }
 
-    // ===================== Navegação e tela cheia =====================
+    // ===================== Navigation and full screen =====================
 
     private void GoToScreen(string name)
     {
@@ -395,7 +395,7 @@ public partial class HmiWindow : Window
                 : Loc.F("Hmi.ScreenGone", name);
             return;
         }
-        ScreensBox.SelectedItem = target; // ShowScreen guarda a tela atual no histórico
+        ScreensBox.SelectedItem = target; // ShowScreen stores the current screen in the history
     }
 
     private void GoBack()
@@ -427,7 +427,7 @@ public partial class HmiWindow : Window
         if (on)
         {
             _previousState = WindowState;
-            WindowState = WindowState.Normal; // necessário para cobrir a barra de tarefas ao maximizar sem borda
+            WindowState = WindowState.Normal; // needed to cover the taskbar when maximizing borderless
             WindowStyle = WindowStyle.None;
             WindowState = WindowState.Maximized;
             TopBar.Visibility = Visibility.Collapsed;
@@ -470,7 +470,7 @@ public partial class HmiWindow : Window
         FullscreenHint.Visibility = Visibility.Collapsed;
     }
 
-    // ===================== Modo editar / executar =====================
+    // ===================== Edit / run mode =====================
 
     private void ModeButton_Changed(object sender, RoutedEventArgs e)
     {
@@ -523,7 +523,7 @@ public partial class HmiWindow : Window
         UpdateStatus();
     }
 
-    // ===================== Leitura ao vivo =====================
+    // ===================== Live reading =====================
 
     private void StartRuntime()
     {
@@ -539,7 +539,7 @@ public partial class HmiWindow : Window
         _pulseActive = null;
     }
 
-    /// <summary>Liga cada elemento à sua variável (só em conexões abertas) e solta os de conexões que fecharam.</summary>
+    /// <summary>Binds each element to its variable (only on open connections) and releases those of connections that closed.</summary>
     private void AttachSubscriptions()
     {
         if (!_running) return;
@@ -576,7 +576,7 @@ public partial class HmiWindow : Window
             {
                 var target = vm;
                 var list = new List<IDisposable>();
-                // Ligado a um item: usa a leitura do próprio item (sem tráfego extra), com escala, unidade e alarme dele
+                // Bound to an item: uses the item's own reading (no extra traffic), with its scale, unit and alarm
                 var linkedItem = vm.IsLinked ? FindItem(vm) : null;
                 if (linkedItem is not null) list.Add(new ItemLink(linkedItem, vm));
                 foreach (var (index, address) in vm.ReadAddresses(includeMain: linkedItem is null))
@@ -597,7 +597,7 @@ public partial class HmiWindow : Window
     private ConnectionViewModel? FindConnection(HmiElementViewModel vm) =>
         _main.Connections.FirstOrDefault(c => c.Name == vm.ConnectionName);
 
-    /// <summary>Item da Data Access View com a mesma conexão e endereço (de preferência com o mesmo nome).</summary>
+    /// <summary>Data Access View item with the same connection and address (preferably with the same name).</summary>
     private WatchItemViewModel? FindItem(HmiElementViewModel vm)
     {
         var candidates = _main.WatchItems
@@ -606,7 +606,7 @@ public partial class HmiWindow : Window
         return candidates.FirstOrDefault(w => w.Label == vm.LinkedItemName) ?? candidates.FirstOrDefault();
     }
 
-    /// <summary>Acompanha um item da Data Access View: cada leitura/alteração do item atualiza o elemento.</summary>
+    /// <summary>Follows a Data Access View item: every read/change of the item updates the element.</summary>
     private sealed class ItemLink : IDisposable
     {
         private static readonly HashSet<string> Watched = new()
@@ -647,7 +647,7 @@ public partial class HmiWindow : Window
         StatusText.Text = Loc.F("Hmi.StatusRun", _subscriptions.Count, bound);
     }
 
-    // ===================== Escrita =====================
+    // ===================== Writing =====================
 
     private async Task<bool> WriteAsync(HmiElementViewModel vm, string value, bool askConfirm, bool engineering = false)
     {
@@ -668,7 +668,7 @@ public partial class HmiWindow : Window
                 Loc.T("Write.ConfirmTitle"), MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes)
             return false;
 
-        // Ligado a um item com escala: o valor digitado está em unidade de engenharia, o equipamento recebe o bruto
+        // Bound to a scaled item: the typed value is in engineering units, the device receives the raw value
         var address = vm.TagAddress;
         var raw = value;
         if (vm.IsLinked && FindItem(vm) is { } item)
@@ -717,7 +717,7 @@ public partial class HmiWindow : Window
             HmiButtonMode.Ligar => "1",
             HmiButtonMode.Desligar => "0",
             HmiButtonMode.EscreverValor => vm.WriteValue,
-            _ => null // pulso é tratado no pressionar/soltar
+            _ => null // the pulse is handled on press/release
         };
         if (value is not null) await WriteAsync(vm, value, askConfirm: true, engineering: vm.ButtonMode == HmiButtonMode.EscreverValor);
     }
@@ -728,7 +728,7 @@ public partial class HmiWindow : Window
 
         if (ConfirmBox.IsChecked == true)
         {
-            // Com confirmação não dá para segurar o botão: envia um pulso de 0,5 s.
+            // With confirmation the button cannot be held: sends a 0.5 s pulse.
             e.Handled = true;
             if (!await WriteAsync(vm, "1", askConfirm: true)) return;
             await Task.Delay(500);
@@ -775,7 +775,7 @@ public partial class HmiWindow : Window
         if (await WriteAsync(vm, text, askConfirm: true, engineering: true)) vm.SetpointText = string.Empty;
     }
 
-    // ===================== Edição =====================
+    // ===================== Editing =====================
 
     private readonly List<HmiElementViewModel> _selection = new();
     private readonly Dictionary<HmiElementViewModel, Point> _dragOrigins = new();
@@ -826,7 +826,7 @@ public partial class HmiWindow : Window
                 data.DataType = DataType.Int16;
                 break;
             case HmiKind.Tendencia:
-                data.Max = 0; // 0 = escala automática
+                data.Max = 0; // 0 = auto scale
                 break;
             case HmiKind.Texto:
                 data.FontSize = 20;
@@ -838,7 +838,7 @@ public partial class HmiWindow : Window
         data.Faceplate = kind is HmiKind.Motor or HmiKind.Bomba or HmiKind.Valvula or HmiKind.Tanque or HmiKind.Esteira
             or HmiKind.Valor or HmiKind.Medidor or HmiKind.Estados or HmiKind.Lampada;
 
-        // Nova peça já ligada à conexão selecionada na janela principal (se houver)
+        // New piece already bound to the connection selected in the main window (if any)
         if (kind is not (HmiKind.Texto or HmiKind.Painel or HmiKind.Imagem) && _main.SelectedConnection is { } connection)
             data.ConnectionName = connection.Name;
 
@@ -846,7 +846,7 @@ public partial class HmiWindow : Window
         data.X = 40 + step * 30;
         data.Y = 40 + step * 30;
 
-        // painel e imagem nascem atrás dos outros elementos
+        // panel and image are created behind the other elements
         var vm = Wrap(data);
         if (kind is HmiKind.Painel)
         {
@@ -888,7 +888,7 @@ public partial class HmiWindow : Window
         NoSelectionText.Visibility = _selection.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
     }
 
-    // ----- seleção por retângulo (arrastar no fundo) -----
+    // ----- rectangle selection (drag on the background) -----
 
     private void Surface_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
     {
@@ -924,7 +924,7 @@ public partial class HmiWindow : Window
         SelectionRect.Visibility = Visibility.Collapsed;
 
         var band = new Rect(Canvas.GetLeft(SelectionRect), Canvas.GetTop(SelectionRect), SelectionRect.Width, SelectionRect.Height);
-        if (band.Width < 3 && band.Height < 3) return; // foi só um clique no fundo
+        if (band.Width < 3 && band.Height < 3) return; // it was just a click on the background
         var hit = _elements.Where(x => band.IntersectsWith(new Rect(x.X, x.Y, x.Width, x.Height)));
         SetSelection(Keyboard.Modifiers.HasFlag(ModifierKeys.Control) ? _selection.Concat(hit) : hit);
     }
@@ -936,7 +936,7 @@ public partial class HmiWindow : Window
     private void Element_MouseDown(object sender, MouseButtonEventArgs e)
     {
         if (_running || ElementOf(sender) is not { } vm) return;
-        if (e.OriginalSource is Thumb) return; // o canto azul é o redimensionar
+        if (e.OriginalSource is Thumb) return; // the blue corner is the resize handle
         e.Handled = true;
 
         if (Keyboard.Modifiers.HasFlag(ModifierKeys.Control))
@@ -958,7 +958,7 @@ public partial class HmiWindow : Window
     {
         if (_dragging is null || e.LeftButton != MouseButtonState.Pressed || !_dragOrigins.TryGetValue(_dragging, out var origin)) return;
         var p = e.GetPosition(Surface);
-        // o elemento agarrado encaixa na grade; os outros andam o mesmo tanto
+        // the grabbed element snaps to the grid; the others move by the same amount
         var dx = Snap(origin.X + p.X - _dragStart.X) - origin.X;
         var dy = Snap(origin.Y + p.Y - _dragStart.Y) - origin.Y;
         foreach (var (item, start) in _dragOrigins)
@@ -986,7 +986,7 @@ public partial class HmiWindow : Window
         vm.Height = Math.Round(Math.Min(vm.Height + e.VerticalChange, Surface.Height - vm.Y));
     }
 
-    // ----- clique no modo Executar: faceplate -----
+    // ----- click in Run mode: faceplate -----
 
     private void Element_RunClick(object sender, MouseButtonEventArgs e)
     {
@@ -1007,7 +1007,7 @@ public partial class HmiWindow : Window
         vm.DataType = item.Address.DataType;
         vm.ByteOrder = item.Address.ByteOrder;
         vm.Length = item.Address.Length;
-        // Texto ainda é o nome padrão (em qualquer idioma): troca pelo nome do item
+        // Text is still the default name (in any language): replace it with the item's name
         if (Loc.IsTranslationOf(vm.Text, "Hmi.Lampada", "Hmi.Botao", "Hmi.Default.Value", "Hmi.Setpoint", "Hmi.Default.Level", "Hmi.Motor", "Hmi.Bomba", "Hmi.Valvula", "Hmi.Tanque", "Hmi.Esteira", "Hmi.Default.State", "Hmi.Default.Pressure", "Hmi.Tendencia"))
             vm.Text = item.Label;
         StatusText.Text = Loc.F("Hmi.LinkedToItem", Label(vm), item.Label, item.ConnectionName, item.AddressText);
@@ -1016,7 +1016,7 @@ public partial class HmiWindow : Window
     private void Unlink_Click(object sender, RoutedEventArgs e)
     {
         if (_selected is not { } vm) return;
-        // Leva para o elemento a unidade e os limites atuais do item, para a tela continuar igual
+        // Carries the item's current unit and limits over to the element, so the screen stays the same
         if (FindItem(vm) is { } item)
         {
             if (vm.Unit.Length == 0) vm.Unit = item.Unit;
@@ -1051,7 +1051,7 @@ public partial class HmiWindow : Window
     private void Reorder(bool front)
     {
         if (_screen is null || _selection.Count == 0) return;
-        var moving = _elements.Where(x => _selection.Contains(x)).ToList(); // mantém a ordem relativa
+        var moving = _elements.Where(x => _selection.Contains(x)).ToList(); // keeps the relative order
         foreach (var vm in moving)
         {
             _screen.Elements.Remove(vm.Data);

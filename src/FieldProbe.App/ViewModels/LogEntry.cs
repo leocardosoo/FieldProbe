@@ -8,8 +8,8 @@ public sealed record LogEntry(DateTime Timestamp, string Source, string Kind, st
     public string Time => Timestamp.ToString("HH:mm:ss.fff");
 
     /// <summary>
-    /// Tipo para exibir, no idioma atual. <see cref="Kind"/> continua sendo o código interno
-    /// (ERRO, AVISO, ALARME...) usado pelo filtro e pelas cores.
+    /// Type to display, in the current language. <see cref="Kind"/> remains the internal code
+    /// (ERRO, AVISO, ALARME...) used by the filter and the colors.
     /// </summary>
     public string KindText => Kind switch
     {
@@ -23,7 +23,7 @@ public sealed record LogEntry(DateTime Timestamp, string Source, string Kind, st
 
     public string Text => Hex.Length == 0 ? Message : $"{Message}    [{Hex}]";
 
-    /// <summary>Pacote TX/RX com bytes e um driver que sabe explicá-lo (duplo clique abre o decodificador).</summary>
+    /// <summary>TX/RX packet with bytes and a driver that can explain it (double-click opens the decoder).</summary>
     public bool CanDecode => Data is { Length: > 0 } && Decoder is not null && Kind is "TX" or "RX";
 
     public FrameDirection Direction => Kind == "TX" ? FrameDirection.Tx : FrameDirection.Rx;

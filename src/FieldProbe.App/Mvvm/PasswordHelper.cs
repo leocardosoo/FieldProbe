@@ -3,12 +3,12 @@ using System.Windows.Controls;
 
 namespace FieldProbe.App.Mvvm;
 
-/// <summary>Permite binding no PasswordBox (a propriedade Password não é DependencyProperty).</summary>
+/// <summary>Enables binding on PasswordBox (the Password property is not a DependencyProperty).</summary>
 public static class PasswordHelper
 {
     public static readonly DependencyProperty BoundPasswordProperty = DependencyProperty.RegisterAttached(
         "BoundPassword", typeof(string), typeof(PasswordHelper),
-        new FrameworkPropertyMetadata(null, FrameworkPropertyMetadataOptions.BindsTwoWayByDefault, OnBoundPasswordChanged)); // padrão nulo: garante o callback inicial mesmo com senha vazia
+        new FrameworkPropertyMetadata(null, FrameworkPropertyMetadataOptions.BindsTwoWayByDefault, OnBoundPasswordChanged)); // null default: guarantees the initial callback even with an empty password
 
     private static readonly DependencyProperty IsUpdatingProperty = DependencyProperty.RegisterAttached(
         "IsUpdating", typeof(bool), typeof(PasswordHelper));

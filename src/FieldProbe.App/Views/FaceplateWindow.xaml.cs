@@ -4,7 +4,7 @@ using FieldProbe.App.Hmi;
 
 namespace FieldProbe.App.Views;
 
-/// <summary>Janela de detalhes de um elemento da IHM (valor, qualidade, variável e erro), como um faceplate de SCADA. Só leitura.</summary>
+/// <summary>Details window of an HMI element (value, quality, variable and error), like a SCADA faceplate. Read-only.</summary>
 public partial class FaceplateWindow : Window
 {
     public FaceplateWindow(HmiElementViewModel element)

@@ -4,8 +4,8 @@ using System.Windows.Markup;
 namespace FieldProbe.App.Localization;
 
 /// <summary>
-/// Texto traduzido no XAML: <c>Text="{l:T Main.Menu.File}"</c>.
-/// Vira um binding para <see cref="Loc.Instance"/>, então o texto muda na hora quando o idioma é trocado.
+/// Translated text in XAML: <c>Text="{l:T Main.Menu.File}"</c>.
+/// Becomes a binding to <see cref="Loc.Instance"/>, so the text changes immediately when the language is switched.
 /// </summary>
 [MarkupExtensionReturnType(typeof(object))]
 public sealed class T : MarkupExtension

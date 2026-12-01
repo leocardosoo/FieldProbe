@@ -33,16 +33,16 @@ public partial class MainWindow : Window
         ApplyColumnSettings(LoadHiddenColumns());
     }
 
-    // ===================== Colunas da Data Access View =====================
+    // ===================== Data Access View columns =====================
 
-    /// <summary>Colunas técnicas, escondidas na primeira vez (o usuário liga pelo botão direito no cabeçalho).</summary>
+    /// <summary>Technical columns, hidden the first time (the user turns them on by right-clicking the header).</summary>
     private static readonly string[] DefaultHiddenColumns =
         { "Endereço", "Tipo", "Ordem", "Escala", "Tipo nativo", "Latência (ms)", "Ciclo (ms)", "Leituras", "Erros" };
 
-    /// <summary>Colunas que não podem ser escondidas.</summary>
+    /// <summary>Columns that cannot be hidden.</summary>
     private static readonly string[] FixedColumns = { "Nome", "Valor" };
 
-    /// <summary>Id estável de cada coluna, na ordem do XAML (o título visível depende do idioma).</summary>
+    /// <summary>Stable id of each column, in XAML order (the visible title depends on the language).</summary>
     private static readonly string[] ColumnIds =
     {
         "Conexão", "Nome", "Valor", "Qualidade", "Alarme", "Timestamp", "Endereço", "Tipo", "Ordem", "Escala",
@@ -72,7 +72,7 @@ public partial class MainWindow : Window
         }
         catch
         {
-            // arquivo corrompido: volta ao padrão
+            // corrupted file: back to the default
         }
         return DefaultHiddenColumns;
     }
@@ -90,7 +90,7 @@ public partial class MainWindow : Window
         }
         catch
         {
-            // preferência visual: falha ao salvar não atrapalha o uso
+            // visual preference: a failure to save does not get in the way
         }
     }
 
@@ -103,7 +103,7 @@ public partial class MainWindow : Window
         }
     }
 
-    /// <summary>Botão direito no cabeçalho da tabela: menu para escolher as colunas visíveis.</summary>
+    /// <summary>Right-click on the table header: menu to choose the visible columns.</summary>
     private void WatchGrid_PreviewMouseRightButtonUp(object sender, MouseButtonEventArgs e)
     {
         var source = e.OriginalSource as DependencyObject;
@@ -156,7 +156,7 @@ public partial class MainWindow : Window
         if (!_viewModel.CanClose()) e.Cancel = true;
     }
 
-    // TreeView.SelectedItem não aceita binding: repassamos pelo code-behind.
+    // TreeView.SelectedItem does not accept a binding: we pass it through the code-behind.
     private void ProjectTree_SelectedItemChanged(object sender, RoutedPropertyChangedEventArgs<object> e) =>
         _viewModel.SelectedTreeItem = e.NewValue;
 
@@ -169,7 +169,7 @@ public partial class MainWindow : Window
         }
     }
 
-    // ===================== Decodificador de pacotes (log) =====================
+    // ===================== Packet decoder (log) =====================
 
     private void LogList_MouseDoubleClick(object sender, MouseButtonEventArgs e)
     {
@@ -214,7 +214,7 @@ public partial class MainWindow : Window
         DialogService.ShowPacket(entry, frame);
     }
 
-    /// <summary>Botão "+" de uma pasta da árvore: cria uma variável nela.</summary>
+    /// <summary>"+" button on a tree folder: creates a variable in it.</summary>
     private void AddVariableButton_Click(object sender, RoutedEventArgs e)
     {
         e.Handled = true;
@@ -224,7 +224,7 @@ public partial class MainWindow : Window
             _viewModel.AddVariableCommand.Execute(null);
     }
 
-    /// <summary>Seleciona o item sob o cursor no clique direito (para o menu de contexto agir nele).</summary>
+    /// <summary>Selects the item under the cursor on right-click (so the context menu acts on it).</summary>
     private void ProjectTree_PreviewMouseRightButtonDown(object sender, MouseButtonEventArgs e)
     {
         var source = e.OriginalSource as DependencyObject;
@@ -238,7 +238,7 @@ public partial class MainWindow : Window
         }
     }
 
-    /// <summary>Duplo clique numa linha da watch list abre a edição do item.</summary>
+    /// <summary>Double-clicking a watch list row opens the item editor.</summary>
     private void WatchGrid_MouseDoubleClick(object sender, MouseButtonEventArgs e)
     {
         var source = e.OriginalSource as DependencyObject;

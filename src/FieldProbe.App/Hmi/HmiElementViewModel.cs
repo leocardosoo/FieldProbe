@@ -11,7 +11,7 @@ using FieldProbe.Core;
 
 namespace FieldProbe.App.Hmi;
 
-/// <summary>Elemento da tela de teste: posição/aparência (salvas em <see cref="Data"/>) e estado ao vivo (valor lido).</summary>
+/// <summary>Test screen element: position/appearance (saved in <see cref="Data"/>) and live state (value read).</summary>
 public sealed class HmiElementViewModel : ObservableObject
 {
     private const int TrendCapacity = 150;
@@ -58,7 +58,7 @@ public sealed class HmiElementViewModel : ObservableObject
 
     public HmiElementData Data { get; }
 
-    /// <summary>Disparado a cada alteração de configuração (o projeto fica com '*' e entra no desfazer).</summary>
+    /// <summary>Raised on every configuration change (the project gets a '*' and the change goes into undo).</summary>
     public event EventHandler? Changed;
 
     private void Update<T>(T current, T value, Action<T> assign, [CallerMemberName] string? name = null, params string[] also)
@@ -70,7 +70,7 @@ public sealed class HmiElementViewModel : ObservableObject
         Changed?.Invoke(this, EventArgs.Empty);
     }
 
-    // ===================== Tipo =====================
+    // ===================== Type =====================
 
     public HmiKind Kind => Data.Kind;
 
@@ -115,10 +115,10 @@ public sealed class HmiElementViewModel : ObservableObject
     public bool IsPanel => Kind == HmiKind.Painel;
     public bool IsImage => Kind == HmiKind.Imagem;
 
-    /// <summary>Símbolos desenhados (motor até sinaleiro), sem cartão em volta.</summary>
+    /// <summary>Drawn symbols (motor through stack light), without a card around them.</summary>
     public bool IsSymbol => Kind is >= HmiKind.Motor and <= HmiKind.Sinaleiro;
 
-    /// <summary>Elementos ligados a uma variável (não: texto, painel, imagem e botões de navegação).</summary>
+    /// <summary>Elements bound to a variable (not: text, panel, image and navigation buttons).</summary>
     public bool HasBinding => Kind is not (HmiKind.Texto or HmiKind.Painel or HmiKind.Imagem) && !IsNavigation;
     public bool IsNavigation => Kind == HmiKind.Botao && Data.ButtonMode is HmiButtonMode.IrParaTela or HmiButtonMode.Voltar;
     public bool ShowUnit => Kind is HmiKind.Valor or HmiKind.Setpoint or HmiKind.Barra or HmiKind.Tanque or HmiKind.Medidor or HmiKind.Tendencia;
@@ -152,7 +152,7 @@ public sealed class HmiElementViewModel : ObservableObject
     public bool IsVerticalBar => Width < Height;
     public bool HasCaption => Text.Length > 0;
 
-    // ===================== Posição e tamanho =====================
+    // ===================== Position and size =====================
 
     public double X { get => Data.X; set => Update(Data.X, Math.Max(0, value), v => Data.X = v); }
     public double Y { get => Data.Y; set => Update(Data.Y, Math.Max(0, value), v => Data.Y = v); }
@@ -177,10 +177,10 @@ public sealed class HmiElementViewModel : ObservableObject
         }
     }
 
-    /// <summary>Espessura do fluido dentro do tubo (40% da menor dimensão).</summary>
+    /// <summary>Thickness of the fluid inside the pipe (40% of the smaller dimension).</summary>
     public double PipeThickness => Math.Max(2, Math.Min(Width, Height) * 0.4);
 
-    // ===================== Aparência =====================
+    // ===================== Appearance =====================
 
     public string Text { get => Data.Text; set => Update(Data.Text, value ?? string.Empty, v => Data.Text = v, nameof(Text), nameof(HasCaption), nameof(Label)); }
     public string Label => Data.Text.Length > 0 ? Data.Text : KindName;
@@ -188,7 +188,7 @@ public sealed class HmiElementViewModel : ObservableObject
     public double BigFontSize => FontSize * 2;
     public string Unit { get => Data.Unit; set => Update(Data.Unit, value ?? string.Empty, v => Data.Unit = v, nameof(Unit), nameof(UnitText)); }
 
-    /// <summary>Unidade mostrada: a do elemento ou, se vazia, a do item ligado.</summary>
+    /// <summary>Unit shown: the element's own or, if empty, the bound item's.</summary>
     public string UnitText => Data.Unit.Length > 0 ? Data.Unit : _linkedUnit;
 
     public int Decimals { get => Data.Decimals; set => Update(Data.Decimals, Math.Clamp(value, 0, 6), v => Data.Decimals = v); }
@@ -291,7 +291,7 @@ public sealed class HmiElementViewModel : ObservableObject
 
     public bool Faceplate { get => Data.Faceplate; set => Update(Data.Faceplate, value, v => Data.Faceplate = v); }
 
-    // ===================== Variável =====================
+    // ===================== Variable =====================
 
     public string ConnectionName { get => Data.ConnectionName; set => Update(Data.ConnectionName, value ?? string.Empty, v => Data.ConnectionName = v, nameof(ConnectionName), nameof(BindingText)); }
     public string Address { get => Data.Address; set => Update(Data.Address, value?.Trim() ?? string.Empty, v => Data.Address = v, nameof(Address), nameof(BindingText)); }
@@ -303,10 +303,10 @@ public sealed class HmiElementViewModel : ObservableObject
 
     public bool IsBound => HasBinding && Data.ConnectionName.Length > 0 && Data.Address.Length > 0;
 
-    /// <summary>Precisa ler algo do equipamento (variável principal ou condição de visibilidade).</summary>
+    /// <summary>Needs to read something from the device (main variable or visibility condition).</summary>
     public bool NeedsReading => Data.ConnectionName.Length > 0 && (IsBound || HasVisibilityCondition);
 
-    // ===================== Ligação com o item da Data Access View =====================
+    // ===================== Binding to the Data Access View item =====================
 
     public bool IsLinked
     {
@@ -329,7 +329,7 @@ public sealed class HmiElementViewModel : ObservableObject
 
     public string LinkText => Loc.F("Hmi.LinkText", Data.LinkedItemName);
 
-    /// <summary>Limites de alarme próprios só quando não está ligado a um item (ligado, vale o alarme do item).</summary>
+    /// <summary>Own alarm limits only when not bound to an item (when bound, the item's alarm applies).</summary>
     public bool ShowOwnAlarm => ShowAlarm && !Data.LinkToItem;
 
     public string BindingText => IsNavigation
@@ -339,8 +339,8 @@ public sealed class HmiElementViewModel : ObservableObject
     public TagAddress TagAddress => new(Data.Address, Data.DataType, Data.ByteOrder, Data.Length);
 
     /// <summary>
-    /// Leituras do elemento: (índice, endereço). 0 = variável principal · 1 e 2 = luzes amarela e vermelha do sinaleiro
-    /// · 3 = bit de visibilidade.
+    /// Element reads: (index, address). 0 = main variable · 1 and 2 = stack light's yellow and red lights
+    /// · 3 = visibility bit.
     /// </summary>
     public IEnumerable<(int Index, TagAddress Address)> ReadAddresses(bool includeMain = true)
     {
@@ -356,7 +356,7 @@ public sealed class HmiElementViewModel : ObservableObject
         if (HasVisibilityCondition) yield return (3, new TagAddress(Data.VisibilityAddress, DataType.Bool));
     }
 
-    // ===================== Estado da tela =====================
+    // ===================== Screen state =====================
 
     public bool IsSelected
     {
@@ -380,10 +380,10 @@ public sealed class HmiElementViewModel : ObservableObject
 
     public bool IsRunMode => !_isEditMode;
 
-    /// <summary>No modo Executar, clicar abre o faceplate.</summary>
+    /// <summary>In Run mode, clicking opens the faceplate.</summary>
     public bool IsClickable => IsRunMode && Data.Faceplate && ShowFaceplateOption;
 
-    /// <summary>Visual industrial (definido pela tela).</summary>
+    /// <summary>Industrial style (set by the screen).</summary>
     public bool IsWinCC
     {
         get => _isWinCC;
@@ -396,7 +396,7 @@ public sealed class HmiElementViewModel : ObservableObject
     }
 
     /// <summary>
-    /// Visual de alto desempenho (ISA-101): equipamentos e mostradores em cinza; cor só em alarme ou falha.
+    /// High performance style (ISA-101): equipment and displays in gray; color only for alarm or fault.
     /// </summary>
     public bool IsIsa
     {
@@ -414,7 +414,7 @@ public sealed class HmiElementViewModel : ObservableObject
         }
     }
 
-    // ===================== Valor ao vivo =====================
+    // ===================== Live value =====================
 
     public bool IsBad { get => _isBad; private set => Set(ref _isBad, value); }
     public bool IsOn { get => _isOn; private set => Set(ref _isOn, value); }
@@ -427,13 +427,13 @@ public sealed class HmiElementViewModel : ObservableObject
     public string StateText => _stateText;
     public string QualityText => IsBad ? "Bad" : "Good";
 
-    /// <summary>Elementos de liga/desliga (no faceplate mostram Ligar/Desligar em vez de campo de valor).</summary>
+    /// <summary>On/off elements (the faceplate shows On/Off instead of a value field).</summary>
     public bool IsBoolKind => Data.DataType == DataType.Bool || Kind is HmiKind.Lampada or HmiKind.Motor or HmiKind.Bomba
         or HmiKind.Valvula or HmiKind.Esteira or HmiKind.Tubo or HmiKind.Sinaleiro;
     public string StateBrush => _stateBrush;
     public PointCollection TrendPoints => _trendPoints;
 
-    /// <summary>Motor, bomba e esteira giram/andam quando ligados (só no modo Executar).</summary>
+    /// <summary>Motor, pump and conveyor spin/move when on (only in Run mode).</summary>
     public bool IsAnimating => IsRunMode && !IsBad && IsOn && Kind is HmiKind.Motor or HmiKind.Bomba or HmiKind.Esteira;
     public bool IsFlowingForward => IsRunMode && !IsBad && IsOn && IsPipe && !Data.FlowReverse;
     public bool IsFlowingReverse => IsRunMode && !IsBad && IsOn && IsPipe && Data.FlowReverse;
@@ -445,19 +445,19 @@ public sealed class HmiElementViewModel : ObservableObject
         _ => false
     };
 
-    /// <summary>No modo Executar, some quando a condição de visibilidade não é atendida (ou ainda não foi lida).</summary>
+    /// <summary>In Run mode, hidden when the visibility condition is not met (or not read yet).</summary>
     public bool IsHiddenByCondition => IsRunMode && HasVisibilityCondition &&
         (!_visibilityKnown || (Data.VisibleWhen == HmiVisibleWhen.BitLigado ? !_visibilityBit : _visibilityBit));
 
-    /// <summary>Posição do valor entre mínimo e máximo, de 0 a 1.</summary>
+    /// <summary>Position of the value between minimum and maximum, from 0 to 1.</summary>
     public double Fraction => IsBad || Max <= Min ? 0 : Math.Clamp((Numeric - Min) / (Max - Min), 0, 1);
     public double TankFraction => Fraction;
 
-    /// <summary>Ponteiro do medidor: -135° (mínimo) a +135° (máximo).</summary>
+    /// <summary>Gauge needle: -135° (minimum) to +135° (maximum).</summary>
     public double NeedleAngle => -135 + 270 * Fraction;
 
     public string ValueForeground => IsBad ? "#8C959F" : HasAlarm ? "#CF222E" : "#1F2328";
-    // ISA-101: ligado = cinza escuro, desligado = cinza claro, alarme = vermelho; as cores escolhidas valem nos outros visuais
+    // ISA-101: on = dark gray, off = light gray, alarm = red; the chosen colors apply in the other styles
     public string LampBrush => IsBad ? "#D0D7DE" : _isIsa ? (IsOn ? "#3E444A" : "#E8E9EB") : HmiColors.Hex(IsOn ? OnColor : OffColor);
     public string SymbolBrush => IsBad ? "#C9CED4" : _isIsa ? (IsOn ? "#5F656B" : "#E8E9EB") : HmiColors.Hex(IsOn ? OnColor : OffColor);
     public string LiquidBrush => HasAlarm ? "#CF222E" : _isIsa ? "#9AA0A6" : HmiColors.Hex(OnColor);
@@ -474,33 +474,33 @@ public sealed class HmiElementViewModel : ObservableObject
 
     public string ButtonForeground => ButtonMode == HmiButtonMode.Alternar && !IsBad && IsOn && (_isIsa || OnColor != "Branco" && OnColor != "Amarelo") ? "#FFFFFF" : "#1F2328";
 
-    // ===================== Selo de estado dos símbolos =====================
+    // ===================== Symbol state badge =====================
 
-    /// <summary>Motor, bomba, válvula e esteira mostram um selo de estado embaixo (LIGADO, DESLIGADO, ABERTA...).</summary>
+    /// <summary>Motor, pump, valve and conveyor show a state badge underneath (ON, OFF, OPEN...).</summary>
     public bool ShowStateChip => Kind is HmiKind.Motor or HmiKind.Bomba or HmiKind.Valvula or HmiKind.Esteira;
 
     public string SymbolStateText => IsBad
         ? (IsRunMode && IsBound ? Loc.T("Hmi.State.NoSignal") : "—")
         : Kind == HmiKind.Valvula ? (IsOn ? Loc.T("Hmi.State.Open") : Loc.T("Hmi.State.Closed")) : IsOn ? Loc.T("Hmi.State.On") : Loc.T("Hmi.State.Off");
 
-    /// <summary>ISA-101: selo cinza escuro quando ligado; nos outros visuais, a cor de "ligado" escolhida.</summary>
+    /// <summary>ISA-101: dark gray badge when on; in the other styles, the chosen "on" color.</summary>
     public string SymbolChipBrush => IsBad ? "#D0D7DE" : IsOn ? (_isIsa ? "#3E444A" : HmiColors.Hex(OnColor)) : _isIsa ? "#C4C7CB" : "#E6E9ED";
 
-    /// <summary>Correia da esteira: tracejado claro andando quando ligada, cinza parada.</summary>
+    /// <summary>Conveyor belt: light dashes moving when on, gray when stopped.</summary>
     public string BeltBrush => IsBad || !IsOn ? "#8C959F" : _isIsa ? "#F2F3F5" : HmiColors.Hex(OnColor);
 
     public string SymbolChipForeground => IsBad || !IsOn ? "#3E444A" : !_isIsa && OnColor is "Branco" or "Amarelo" ? "#1F2328" : "#FFFFFF";
 
-    /// <summary>Selo de alarme ("ALARME ALTO"), vazio sem alarme.</summary>
+    /// <summary>Alarm badge ("HIGH ALARM"), empty when there is no alarm.</summary>
     public string AlarmBadgeText => _alarmText.Length > 0 ? Loc.F("Hmi.AlarmBadge", _alarmText) : string.Empty;
 
-    /// <summary>Seta de tendência do valor (↑ subindo, ↓ descendo, vazio parado).</summary>
+    /// <summary>Value trend arrow (↑ rising, ↓ falling, empty when steady).</summary>
     public string TrendArrow => _trendArrow;
 
-    /// <summary>No modo Executar, elemento com variável mas sem leitura boa: hachura cinza + aviso, como nos SCADAs.</summary>
+    /// <summary>In Run mode, an element with a variable but no good reading: gray hatching + warning, as in SCADA systems.</summary>
     public bool ShowBadOverlay => IsRunMode && IsBad && (IsBound || Data.LinkToItem) && !IsHiddenByCondition;
 
-    // Sinaleiro: verde (endereço 1), amarelo (2), vermelho (3)
+    // Stack light: green (address 1), yellow (2), red (3)
     public string StackGreen => !IsBad && _isOn ? "#2DA44E" : "#1B3A24";
     public string StackYellow => !IsBad && _isOn2 ? "#F2C744" : "#4A3D12";
     public string StackRed => !IsBad && _isOn3 ? "#E5534B" : "#4A1614";
@@ -550,7 +550,7 @@ public sealed class HmiElementViewModel : ObservableObject
 
     // ===================== Aplicar leituras =====================
 
-    /// <summary>Aplica uma leitura (índices em <see cref="ReadAddresses"/>).</summary>
+    /// <summary>Applies a reading (indexes in <see cref="ReadAddresses"/>).</summary>
     public void Apply(TagValue value, int index = 0)
     {
         if (index > 0)
@@ -588,7 +588,7 @@ public sealed class HmiElementViewModel : ObservableObject
         SetLive(false, string.Empty, value.Value, number, alarm);
     }
 
-    /// <summary>Aplica o estado do item da Data Access View ligado (valor com escala, unidade e alarme do item).</summary>
+    /// <summary>Applies the state of the bound Data Access View item (scaled value, unit and the item's alarm).</summary>
     public void ApplyFromItem(WatchItemViewModel item)
     {
         _linkedUnit = item.Unit;
@@ -637,7 +637,7 @@ public sealed class HmiElementViewModel : ObservableObject
             IsOn = raw is bool b ? b : number is double n && n != 0;
             if (number is double current && raw is not bool)
             {
-                // seta só quando muda de verdade (ignora ruído abaixo de 0,1% da faixa)
+                // arrow only on a real change (ignores noise below 0.1% of the range)
                 var span = Max > Min ? Max - Min : Math.Max(1, Math.Abs(current));
                 if (_previous is double last && Math.Abs(current - last) > span * 0.001)
                     _trendArrow = current > last ? "↑" : "↓";
@@ -670,7 +670,7 @@ public sealed class HmiElementViewModel : ObservableObject
             OnPropertyChanged(name);
     }
 
-    /// <summary>Volta ao estado "sem leitura" (modo edição ou conexão fechada).</summary>
+    /// <summary>Goes back to the "no reading" state (edit mode or connection closed).</summary>
     public void ResetLive(string reason)
     {
         _isOn2 = false;
@@ -682,7 +682,7 @@ public sealed class HmiElementViewModel : ObservableObject
 
     // ===================== Estados =====================
 
-    /// <summary>Lê as linhas "valor = texto = cor" do indicador de estados.</summary>
+    /// <summary>Reads the "value = text = color" lines of the state indicator.</summary>
     public IReadOnlyList<(double Value, string Text, string Color)> ParseStates()
     {
         var list = new List<(double, string, string)>();
@@ -717,7 +717,7 @@ public sealed class HmiElementViewModel : ObservableObject
         }
     }
 
-    // ===================== Tendência =====================
+    // ===================== Trend =====================
 
     private void AddTrendSample(double value)
     {
@@ -726,7 +726,7 @@ public sealed class HmiElementViewModel : ObservableObject
         RebuildTrend();
     }
 
-    /// <summary>Limite de alarme em vigor: o do item ligado ou o do próprio elemento.</summary>
+    /// <summary>Alarm limit in effect: the bound item's or the element's own.</summary>
     private double? EffectiveHigh => Data.LinkToItem ? _linkedHigh : Data.AlarmHigh;
     private double? EffectiveLow => Data.LinkToItem ? _linkedLow : Data.AlarmLow;
 
@@ -742,7 +742,7 @@ public sealed class HmiElementViewModel : ObservableObject
     private double TrendY(double value) =>
         TrendHeight - TrendHeight * Math.Clamp((value - _trendLow) / Math.Max(1e-9, _trendHigh - _trendLow), 0, 1);
 
-    /// <summary>Recalcula a linha da mini tendência no tamanho atual do elemento.</summary>
+    /// <summary>Recomputes the mini trend line at the element's current size.</summary>
     private void RebuildTrend()
     {
         if (!IsTrend) return;
@@ -753,7 +753,7 @@ public sealed class HmiElementViewModel : ObservableObject
         double low = Min, high = Max;
         if (high <= low)
         {
-            // escala automática: inclui os limites de alarme para a linha tracejada aparecer
+            // auto scale: includes the alarm limits so the dashed line shows up
             var all = values.Concat(new[] { EffectiveHigh, EffectiveLow }.OfType<double>()).ToList();
             low = all.Count > 0 ? all.Min() : 0;
             high = all.Count > 0 ? all.Max() : 1;
@@ -783,18 +783,18 @@ public sealed class HmiElementViewModel : ObservableObject
             OnPropertyChanged(name);
     }
 
-    // ===================== Escala: medidor e barra =====================
+    // ===================== Scale: gauge and bar =====================
 
-    /// <summary>Marcas da escala do medidor (11 traços, os de 0%, 50% e 100% maiores).</summary>
+    /// <summary>Gauge scale ticks (11 ticks, the 0%, 50% and 100% ones longer).</summary>
     public Geometry? GaugeTicks => _gaugeTicks;
 
-    /// <summary>Faixas coloridas no arco: alarme (vermelho) e atenção (amarelo, os 10% antes do alarme).</summary>
+    /// <summary>Colored bands on the arc: alarm (red) and warning (yellow, the 10% before the alarm).</summary>
     public Geometry? GaugeHighBand => _gaugeHighBand;
     public Geometry? GaugeHighWarn => _gaugeHighWarn;
     public Geometry? GaugeLowBand => _gaugeLowBand;
     public Geometry? GaugeLowWarn => _gaugeLowWarn;
 
-    /// <summary>Posição (0 a 1) da marca de alarme alto/baixo na barra; nulo se não há limite dentro da faixa.</summary>
+    /// <summary>Position (0 to 1) of the high/low alarm mark on the bar; null if there is no limit within the range.</summary>
     private double? HighFraction => EffectiveHigh is double h && Max > Min && h > Min && h < Max ? (h - Min) / (Max - Min) : null;
     private double? LowFraction => EffectiveLow is double l && Max > Min && l > Min && l < Max ? (l - Min) / (Max - Min) : null;
 
@@ -827,7 +827,7 @@ public sealed class HmiElementViewModel : ObservableObject
         return geometry;
     }
 
-    /// <summary>Recalcula as marcas e as faixas do medidor e as marcas de alarme da barra.</summary>
+    /// <summary>Recomputes the gauge ticks and bands and the bar's alarm marks.</summary>
     private void RebuildScale()
     {
         var ticks = new System.Text.StringBuilder();
@@ -864,7 +864,7 @@ public sealed class HmiElementViewModel : ObservableObject
             OnPropertyChanged(name);
     }
 
-    // ===================== Utilitários =====================
+    // ===================== Utilities =====================
 
     private static double? ToNumber(object value) => value switch
     {

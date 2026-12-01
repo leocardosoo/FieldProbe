@@ -4,11 +4,11 @@ using FieldProbe.Core;
 
 namespace FieldProbe.App.ViewModels;
 
-// Variáveis criadas pelo usuário na árvore (botão "+").
+// Variables created by the user in the tree ("+" button).
 
 public sealed partial class MainViewModel
 {
-    // ===================== Variáveis do usuário (botão "+" na árvore) =====================
+    // ===================== User variables ("+" button in the tree) =====================
 
     private static TagNodeViewModel? FindParent(TagNodeViewModel target)
     {
@@ -29,7 +29,7 @@ public sealed partial class MainViewModel
 
     private async Task AddVariableAsync()
     {
-        // Clicou na conexão: endereço livre, a pasta sai do próprio endereço (cria o DB na árvore se faltar)
+        // Clicked the connection: free address, the folder comes from the address itself (creates the DB in the tree if missing)
         if (SelectedTreeItem is ConnectionViewModel { SupportsFreeVariables: true } target)
         {
             await AddFreeVariableAsync(target);
@@ -51,7 +51,7 @@ public sealed partial class MainViewModel
         CustomTags.Save(connection.Settings, tags);
         IsDirty = true;
 
-        // Insere depois das outras variáveis do usuário (antes dos endereços automáticos, no Modbus)
+        // Inserts after the other user variables (before the automatic addresses, in Modbus)
         var index = folder.Children.Count(c => c.IsCustom);
         var node = CustomTags.ToNode(tag);
         folder.Node.Children.Insert(index, node);
@@ -72,7 +72,7 @@ public sealed partial class MainViewModel
         tags.Add(tag);
         CustomTags.Save(connection.Settings, tags);
 
-        // DB que ainda não aparece na árvore: entra na lista de DBs da conexão
+        // DB not shown in the tree yet: goes into the connection's DB list
         if (tag.Folder.StartsWith("DB", StringComparison.OrdinalIgnoreCase) && int.TryParse(tag.Folder[2..], out var db))
         {
             var list = connection.Settings.Options.TryGetValue("DbList", out var text) ? text : string.Empty;
@@ -88,7 +88,7 @@ public sealed partial class MainViewModel
         IsDirty = true;
         await connection.RefreshAsync();
 
-        // Abre a pasta e seleciona a variável nova
+        // Opens the folder and selects the new variable
         foreach (var folder in connection.Nodes.Where(n => string.Equals(n.Node.CustomFolder, tag.Folder, StringComparison.OrdinalIgnoreCase)))
         {
             folder.IsExpanded = true;
@@ -97,7 +97,7 @@ public sealed partial class MainViewModel
         AddLog(connection.Name, "INFO", Loc.F("Var.CreatedInFolder", tag.Name, tag.Summary, tag.Folder));
     }
 
-    /// <summary>Chave da pasta (ex.: "DB37"), para pastas que não são variáveis.</summary>
+    /// <summary>Folder key (e.g. "DB37"), for folders that are not variables.</summary>
     private static string? FolderKey(TagNodeViewModel node) =>
         node.IsVariable || node.IsPlaceholder ? null : node.Node.CustomFolder ?? node.Node.Key;
 

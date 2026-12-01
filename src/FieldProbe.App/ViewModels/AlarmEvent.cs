@@ -2,7 +2,7 @@ using FieldProbe.App.Mvvm;
 
 namespace FieldProbe.App.ViewModels;
 
-/// <summary>Evento do histórico de alarmes.</summary>
+/// <summary>Alarm history event.</summary>
 public sealed class AlarmEvent : ObservableObject
 {
     private bool _acknowledged;

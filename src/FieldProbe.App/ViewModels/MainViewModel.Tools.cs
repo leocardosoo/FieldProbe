@@ -8,11 +8,11 @@ using FieldProbe.Core;
 
 namespace FieldProbe.App.ViewModels;
 
-// Scanner de rede OT e relatório de auditoria.
+// OT network scanner and audit report.
 
 public sealed partial class MainViewModel
 {
-    /// <summary>Resultados da última varredura de rede (usados no relatório de auditoria).</summary>
+    /// <summary>Results of the last network scan (used in the audit report).</summary>
     public ObservableCollection<ScanResult> ScanResults { get; } = new();
 
     // ===================== Scanner e auditoria =====================

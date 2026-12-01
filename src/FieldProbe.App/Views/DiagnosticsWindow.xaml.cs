@@ -17,7 +17,7 @@ public partial class DiagnosticsWindow : Window
         _items = items;
         Title = title;
         HeaderText.Text = title;
-        ResultsGrid.RowHeight = double.NaN; // permite quebra de linha nas mensagens
+        ResultsGrid.RowHeight = double.NaN; // allows line breaks in messages
         ResultsGrid.ItemsSource = items;
     }
 

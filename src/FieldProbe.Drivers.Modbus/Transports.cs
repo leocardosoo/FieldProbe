@@ -5,22 +5,22 @@ using FieldProbe.Core;
 
 namespace FieldProbe.Drivers.Modbus;
 
-/// <summary>Camada de transporte Modbus: recebe uma PDU e devolve a PDU da resposta.</summary>
+/// <summary>Modbus transport layer: takes a PDU and returns the reply PDU.</summary>
 public interface IModbusTransport : IDisposable
 {
     bool IsConnected { get; }
 
     Task ConnectAsync(CancellationToken ct);
 
-    /// <summary>Envia a PDU (function code + dados) e retorna a PDU da resposta. Lança <see cref="ModbusException"/>.</summary>
+    /// <summary>Sends the PDU (function code + data) and returns the reply PDU. Throws <see cref="ModbusException"/>.</summary>
     Task<byte[]> TransactAsync(byte unitId, byte[] pdu, CancellationToken ct);
 
-    /// <summary>Frame bruto + descrição decodificada.</summary>
+    /// <summary>Raw frame + decoded description.</summary>
     event Action<FrameDirection, byte[], string>? Frame;
 }
 
 // =====================================================================================
-//  Modbus TCP (cabeçalho MBAP)
+//  Modbus TCP (MBAP header)
 // =====================================================================================
 
 public sealed class ModbusTcpTransport : IModbusTransport
@@ -129,7 +129,7 @@ public sealed class ModbusTcpTransport : IModbusTransport
 }
 
 // =====================================================================================
-//  Modbus RTU (endereço + PDU + CRC16) sobre serial ou TCP
+//  Modbus RTU (address + PDU + CRC16) over serial or TCP
 // =====================================================================================
 
 public abstract class ModbusRtuTransport : IModbusTransport
@@ -152,14 +152,14 @@ public abstract class ModbusRtuTransport : IModbusTransport
 
     protected abstract Task WriteAsync(byte[] data, CancellationToken ct);
 
-    /// <summary>Lê exatamente <paramref name="count"/> bytes ou lança <see cref="TimeoutException"/>.</summary>
+    /// <summary>Reads exactly <paramref name="count"/> bytes or throws <see cref="TimeoutException"/>.</summary>
     protected abstract Task<byte[]> ReadAsync(int count, int timeoutMs, CancellationToken ct);
 
     protected abstract void DiscardInput();
 
     protected abstract void Close();
 
-    /// <summary>Lê até haver silêncio na linha (respostas de tamanho variável, ex.: FC 43).</summary>
+    /// <summary>Reads until the line goes silent (variable-length replies, e.g. FC 43).</summary>
     protected virtual async Task<byte[]> ReadUntilSilenceAsync(CancellationToken ct)
     {
         var data = new List<byte>();
@@ -196,7 +196,7 @@ public abstract class ModbusRtuTransport : IModbusTransport
             await WriteAsync(frame, ct).ConfigureAwait(false);
 
             if (unitId == 0)
-                return pdu; // broadcast: escravos não respondem
+                return pdu; // broadcast: slaves do not reply
 
             byte[] response;
             try
@@ -316,7 +316,7 @@ public sealed class RtuSerialTransport : ModbusRtuTransport
             while (read < count)
             {
                 ct.ThrowIfCancellationRequested();
-                read += port.Read(buffer, read, count - read); // lança TimeoutException
+                read += port.Read(buffer, read, count - read); // throws TimeoutException
             }
             return buffer;
         }, ct);
@@ -342,7 +342,7 @@ public sealed class RtuSerialTransport : ModbusRtuTransport
     }
 }
 
-/// <summary>Modbus RTU encapsulado em TCP (conversores serial/Ethernet em modo "transparente").</summary>
+/// <summary>Modbus RTU encapsulated in TCP (serial/Ethernet converters in "transparent" mode).</summary>
 public sealed class RtuTcpTransport : ModbusRtuTransport
 {
     private readonly string _host;
@@ -378,7 +378,7 @@ public sealed class RtuTcpTransport : ModbusRtuTransport
         var read = 0;
         var deadline = DateTime.UtcNow.AddMilliseconds(timeoutMs);
 
-        // Polling com DataAvailable evita cancelar leituras pendentes no socket.
+        // Polling with DataAvailable avoids cancelling pending reads on the socket.
         while (read < count)
         {
             ct.ThrowIfCancellationRequested();

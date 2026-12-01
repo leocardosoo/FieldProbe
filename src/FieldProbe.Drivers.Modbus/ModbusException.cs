@@ -1,6 +1,6 @@
 namespace FieldProbe.Drivers.Modbus;
 
-/// <summary>Resposta de exceção do escravo Modbus (function code com bit 0x80).</summary>
+/// <summary>Exception reply from the Modbus slave (function code with bit 0x80).</summary>
 public sealed class ModbusException : Exception
 {
     public ModbusException(byte functionCode, byte exceptionCode)

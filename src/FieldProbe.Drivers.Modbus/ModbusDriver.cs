@@ -11,7 +11,7 @@ public enum ModbusMode
     RtuOverTcp
 }
 
-/// <summary>Driver Modbus (TCP, RTU serial e RTU sobre TCP), com identificação do device (FC 43).</summary>
+/// <summary>Modbus driver (TCP, serial RTU and RTU over TCP), with device identification (FC 43).</summary>
 public sealed class ModbusDriver : DriverBase, IDiagnosticsProvider, IRegisterInspector, IAddressScanner, IFrameDecoder
 {
     private readonly ModbusMode _mode;
@@ -74,8 +74,8 @@ public sealed class ModbusDriver : DriverBase, IDiagnosticsProvider, IRegisterIn
         if (parent is not null)
             return Task.FromResult<IReadOnlyList<TagNode>>(parent.Children);
 
-        // Modbus não tem browse: cada área mostra as variáveis criadas pelo usuário
-        // e, depois de R.T("Modbus.ProcurarRegistradores"), os endereços que o equipamento aceitou.
+        // Modbus has no browsing: each area shows the variables created by the user
+        // and, after R.T("Modbus.ProcurarRegistradores"), the addresses the device accepted.
         var found = ParseScanRanges(Settings?.GetOption("ScanRanges", string.Empty) ?? string.Empty);
         var custom = CustomTags.Load(Settings);
 
@@ -87,8 +87,8 @@ public sealed class ModbusDriver : DriverBase, IDiagnosticsProvider, IRegisterIn
                 ? R.T("Modbus.CadaRegistradorTem16Bits")
                 : string.Empty;
 
-            // Depois de R.T("Modbus.ProcurarRegistradores"): a pasta mostra quantos endereços existem (faixas no tooltip),
-            // mas só as variáveis criadas pelo usuário aparecem dentro dela.
+            // After R.T("Modbus.ProcurarRegistradores"): the folder shows how many addresses exist (ranges in the tooltip),
+            // but only the variables created by the user appear inside it.
             var ranges = found?.Where(r => r.Area == area).ToList();
             if (ranges is { Count: > 0 })
             {
@@ -107,7 +107,7 @@ public sealed class ModbusDriver : DriverBase, IDiagnosticsProvider, IRegisterIn
                 return foundFolder;
             }
 
-            // Sem busca: a pasta começa vazia, só com o "+" (o usuário cria as variáveis com nome e tipo).
+            // No search: the folder starts empty, with just the "+" (the user creates the variables with name and type).
             var folder = new TagNode(name)
             {
                 CustomFolder = ModbusAddress.Prefix(area),
@@ -129,7 +129,7 @@ public sealed class ModbusDriver : DriverBase, IDiagnosticsProvider, IRegisterIn
         return Task.FromResult(roots);
     }
 
-    /// <summary>Explica os bytes de um pacote do log (TCP: MBAP + PDU · RTU: unit + PDU + CRC).</summary>
+    /// <summary>Explains the bytes of a log packet (TCP: MBAP + PDU · RTU: unit + PDU + CRC).</summary>
     public DecodedFrame? DecodeFrame(byte[] data, FrameDirection direction) =>
         data.Length < 2 ? null : ModbusFrameDecoder.Decode(data, direction, rtu: _mode != ModbusMode.Tcp);
 
@@ -174,7 +174,7 @@ public sealed class ModbusDriver : DriverBase, IDiagnosticsProvider, IRegisterIn
         var client = _client ?? throw new InvalidOperationException(R.T("Modbus.NaoConectado"));
         var ranges = AddressRangeParser.Parse(range, 0, 65535, 4 * 65536);
 
-        // Sem prefixo: procura nas 4 áreas
+        // No prefix: searches the 4 areas
         var jobs = new List<(ModbusArea Area, int Start, int End)>();
         foreach (var r in ranges)
         {
@@ -207,7 +207,7 @@ public sealed class ModbusDriver : DriverBase, IDiagnosticsProvider, IRegisterIn
             var valid = new List<(int Start, int Count, int NonZero)>();
             var unsupported = false;
 
-            // Lê "count" endereços a partir de "first"; devolve nulo se o equipamento disser que o endereço não existe.
+            // Reads "count" addresses starting at "first"; returns null if the device says the address does not exist.
             async Task<int?> TryReadAsync(int first, int count)
             {
                 ct.ThrowIfCancellationRequested();
@@ -223,8 +223,8 @@ public sealed class ModbusDriver : DriverBase, IDiagnosticsProvider, IRegisterIn
                 }
             }
 
-            // Anda endereço por endereço; ao achar um que existe, dobra o tamanho da leitura até falhar
-            // e faz busca binária do fim da faixa. Custo: ~1 pedido por endereço inexistente + poucos por faixa.
+            // Walks address by address; on finding one that exists, doubles the read size until it fails
+            // and binary-searches the end of the range. Cost: ~1 request per missing address + a few per range.
             try
             {
                 var a = start;
@@ -261,7 +261,7 @@ public sealed class ModbusDriver : DriverBase, IDiagnosticsProvider, IRegisterIn
             }
             catch (ModbusException ex) when (ex.ExceptionCode == 0x01)
             {
-                unsupported = true; // área (função) não suportada pelo equipamento
+                unsupported = true; // area (function) not supported by the device
             }
 
             covered += end - start + 1;
@@ -275,7 +275,7 @@ public sealed class ModbusDriver : DriverBase, IDiagnosticsProvider, IRegisterIn
                 continue;
             }
 
-            // Junta blocos vizinhos em faixas contínuas
+            // Merges neighboring blocks into contiguous ranges
             foreach (var group in MergeRanges(valid))
             {
                 var last = group.Start + group.Count - 1;
@@ -397,7 +397,7 @@ public sealed class ModbusDriver : DriverBase, IDiagnosticsProvider, IRegisterIn
     }
 }
 
-/// <summary>Registro dos três modos Modbus.</summary>
+/// <summary>Registration of the three Modbus modes.</summary>
 public static class ModbusDrivers
 {
     public const string TcpName = "Modbus TCP";
@@ -466,7 +466,7 @@ public static class ModbusDrivers
         };
     }
 
-    /// <summary>Portas COM disponíveis no PC (para sugestões na interface).</summary>
+    /// <summary>COM ports available on the PC (for suggestions in the UI).</summary>
     public static string[] SerialPorts()
     {
         try

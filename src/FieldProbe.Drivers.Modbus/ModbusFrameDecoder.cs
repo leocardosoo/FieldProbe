@@ -2,7 +2,7 @@ using FieldProbe.Core;
 
 namespace FieldProbe.Drivers.Modbus;
 
-/// <summary>Explica byte a byte um pacote Modbus TCP (MBAP + PDU) ou RTU (unit + PDU + CRC).</summary>
+/// <summary>Explains a Modbus TCP (MBAP + PDU) or RTU (unit + PDU + CRC) packet byte by byte.</summary>
 public static class ModbusFrameDecoder
 {
     public static DecodedFrame Decode(byte[] data, FrameDirection direction, bool rtu)
@@ -16,7 +16,7 @@ public static class ModbusFrameDecoder
             {
                 c.Layer(R.T("Modbus.ModbusRTUEndereco"));
                 unit = c.U8(R.T("Modbus.EnderecoDoEscravoUnitID"), note: R.T("Modbus2.QualEquipamentoDoBarramentoRS"));
-                pduEnd = c.Length - 2; // os 2 últimos bytes são o CRC
+                pduEnd = c.Length - 2; // the last 2 bytes are the CRC
             }
             else
             {
@@ -180,7 +180,7 @@ public static class ModbusFrameDecoder
         }
     }
 
-    /// <summary>CRC-16/MODBUS (polinômio 0xA001, valor inicial 0xFFFF).</summary>
+    /// <summary>CRC-16/MODBUS (polynomial 0xA001, initial value 0xFFFF).</summary>
     public static ushort Crc16(ReadOnlySpan<byte> data)
     {
         ushort crc = 0xFFFF;

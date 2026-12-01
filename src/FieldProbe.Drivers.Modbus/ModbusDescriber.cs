@@ -3,7 +3,7 @@ using FieldProbe.Core;
 
 namespace FieldProbe.Drivers.Modbus;
 
-/// <summary>Decodificação legível de PDUs Modbus para o log de tráfego.</summary>
+/// <summary>Readable decoding of Modbus PDUs for the traffic log.</summary>
 public static class ModbusDescriber
 {
     public static string FunctionName(byte function) => function switch
@@ -46,7 +46,7 @@ public static class ModbusDescriber
         return $"{prefix}Unit={unit} FC{function:X2} {FunctionName(function)}{detail}";
     }
 
-    /// <summary>Lança <see cref="ModbusException"/> para respostas de exceção e valida o function code.</summary>
+    /// <summary>Throws <see cref="ModbusException"/> for exception replies and validates the function code.</summary>
     public static byte[] ValidateResponse(byte requestFunction, byte[] responsePdu)
     {
         if (responsePdu.Length == 0)

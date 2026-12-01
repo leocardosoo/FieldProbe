@@ -3,7 +3,7 @@ using System.Text;
 
 namespace FieldProbe.Drivers.Modbus;
 
-/// <summary>Funções Modbus sobre qualquer transporte (TCP, RTU serial, RTU sobre TCP).</summary>
+/// <summary>Modbus functions over any transport (TCP, serial RTU, RTU over TCP).</summary>
 public sealed class ModbusClient
 {
     private readonly IModbusTransport _transport;
@@ -62,7 +62,7 @@ public sealed class ModbusClient
         return _transport.TransactAsync(unit, pdu, ct);
     }
 
-    /// <summary>FC 43 / MEI 14: identificação básica do device (fabricante, código, revisão).</summary>
+    /// <summary>FC 43 / MEI 14: basic device identification (vendor, product code, revision).</summary>
     public async Task<IReadOnlyList<(string Name, string Value)>> ReadDeviceIdentificationAsync(byte unit, CancellationToken ct)
     {
         var response = await _transport.TransactAsync(unit, new byte[] { 0x2B, 0x0E, 0x01, 0x00 }, ct).ConfigureAwait(false);

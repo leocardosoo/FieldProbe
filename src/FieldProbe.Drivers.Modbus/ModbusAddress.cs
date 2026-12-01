@@ -11,9 +11,9 @@ public enum ModbusArea
 }
 
 /// <summary>
-/// Endereço Modbus. Formatos aceitos:
+/// Modbus address. Accepted formats:
 ///  - Prefixado, offset 0-based: "CO:0", "DI:5", "IR:10", "HR:100"
-///  - Clássico, 1-based: 00001 (coil), 10001 (DI), 30001 (IR), 40001 (HR) e 6 dígitos (400001)
+///  - Classic, 1-based: 00001 (coil), 10001 (DI), 30001 (IR), 40001 (HR) and 6 digits (400001)
 /// </summary>
 public readonly record struct ModbusAddress(ModbusArea Area, ushort Offset)
 {

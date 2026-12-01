@@ -2,7 +2,7 @@ using FieldProbe.Core;
 
 namespace FieldProbe.Drivers.Modbus;
 
-/// <summary>Textos deste projeto (Strings.resx / Strings.en.resx) no idioma atual.</summary>
+/// <summary>This project's texts (Strings.resx / Strings.en.resx) in the current language.</summary>
 internal static class R
 {
     private static readonly TextSource Source = new("FieldProbe.Drivers.Modbus.Strings", typeof(R).Assembly);

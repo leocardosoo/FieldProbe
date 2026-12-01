@@ -2,7 +2,7 @@ using System.Globalization;
 
 namespace FieldProbe.Drivers.Mitsubishi;
 
-/// <summary>Série da CPU: muda a numeração de X/Y (hexadecimal no Q/L/iQ-R, octal no iQ-F/FX5).</summary>
+/// <summary>CPU series: changes X/Y numbering (hexadecimal on Q/L/iQ-R, octal on iQ-F/FX5).</summary>
 public enum McSeries
 {
     QL,
@@ -10,23 +10,23 @@ public enum McSeries
     IqF
 }
 
-/// <summary>Dispositivo (área de memória) do CLP Mitsubishi e seu código no MC Protocol binário.</summary>
-/// <param name="Symbol">Como aparece no GX Works (D, M, X...).</param>
-/// <param name="Code">Código do dispositivo no frame binário.</param>
-/// <param name="IsBit">Dispositivo de bit (M, X, Y...) ou de palavra de 16 bits (D, W, R...).</param>
-/// <param name="Radix">Base da numeração: 10 (D100), 16 (X1F, W1A) ou 8 (X17 no iQ-F).</param>
-/// <param name="Folder">Pasta da árvore onde as variáveis deste dispositivo ficam.</param>
+/// <summary>Mitsubishi PLC device (memory area) and its code in binary MC Protocol.</summary>
+/// <param name="Symbol">How it appears in GX Works (D, M, X...).</param>
+/// <param name="Code">Device code in the binary frame.</param>
+/// <param name="IsBit">Bit device (M, X, Y...) or 16-bit word device (D, W, R...).</param>
+/// <param name="Radix">Numbering base: 10 (D100), 16 (X1F, W1A) or 8 (X17 on iQ-F).</param>
+/// <param name="Folder">Tree folder where this device's variables go.</param>
 public sealed record McDevice(string Symbol, byte Code, bool IsBit, int Radix, string Folder, string Description);
 
 /// <summary>
-/// Endereço Mitsubishi no formato do GX Works: D100, M10, X1F, Y20, W1A, B0, R200, TN0, CN0, SM400, SD203.
-/// Bit de uma palavra: D100.5 (bit 0 a F).
+/// Mitsubishi address in GX Works format: D100, M10, X1F, Y20, W1A, B0, R200, TN0, CN0, SM400, SD203.
+/// Bit of a word: D100.5 (bit 0 to F).
 /// </summary>
 public sealed record McAddress(McDevice Device, int Number, int Bit, McSeries Series)
 {
     public const int MaxNumber = 0xFFFFFF;
 
-    /// <summary>Dispositivos suportados (os de 2 letras vêm antes para o "SM" não ser lido como "S" + "M").</summary>
+    /// <summary>Supported devices (the 2-letter ones come first so "SM" is not read as "S" + "M").</summary>
     public static IReadOnlyList<McDevice> Devices => new McDevice[]
     {
         new("SM", 0x91, true, 10, "SM", R.T("Mc.ReleEspecialEstadoDoSistema")),
@@ -57,7 +57,7 @@ public sealed record McAddress(McDevice Device, int Number, int Bit, McSeries Se
 
     public bool IsWordBit => Bit >= 0;
 
-    /// <summary>Base efetiva da numeração (X/Y são octais no iQ-F).</summary>
+    /// <summary>Effective numbering base (X/Y are octal on iQ-F).</summary>
     public int Radix => RadixOf(Device, Series);
 
     public static int RadixOf(McDevice device, McSeries series) =>
@@ -94,7 +94,7 @@ public sealed record McAddress(McDevice Device, int Number, int Bit, McSeries Se
         var s = (text ?? string.Empty).Trim().ToUpperInvariant();
         if (s.Length == 0) throw new FormatException(R.T("Mc.EnderecoVazio"));
 
-        // Bit de palavra: D100.5 / W10.F
+        // Bit of a word: D100.5 / W10.F
         var bit = -1;
         var dot = s.IndexOf('.');
         if (dot > 0)
@@ -138,12 +138,12 @@ public sealed record McAddress(McDevice Device, int Number, int Bit, McSeries Se
             };
             if (value >= radix) return false;
             number = number * radix + value;
-            if (number > MaxNumber) return true; // o chamador acusa "fora da faixa"
+            if (number > MaxNumber) return true; // the caller reports "out of range"
         }
         return true;
     }
 
-    /// <summary>Pasta da árvore do endereço (D, M, X, Y, W, B, R, T, C, SM, SD), ou nulo se não reconhecer.</summary>
+    /// <summary>Tree folder of the address (D, M, X, Y, W, B, R, T, C, SM, SD), or null if not recognized.</summary>
     public static string? FolderOf(string text, McSeries series) =>
         TryParse(text, series, out var address) ? address!.Device.Folder : null;
 }

@@ -5,14 +5,14 @@ using FieldProbe.Core.Codec;
 namespace FieldProbe.Drivers.Mitsubishi;
 
 /// <summary>
-/// Driver Mitsubishi MELSEC por MC Protocol (SLMP), frame 3E binário: Q/L, iQ-R e iQ-F (FX5).
-/// Na CPU é preciso abrir uma porta "MC Protocol" (iQ-F: "SLMP"), TCP, código Binário.
+/// Mitsubishi MELSEC driver over MC Protocol (SLMP), binary 3E frame: Q/L, iQ-R and iQ-F (FX5).
+/// The CPU needs an open "MC Protocol" port (iQ-F: "SLMP"), TCP, Binary code.
 /// </summary>
 public sealed class MitsubishiDriver : DriverBase, IDiagnosticsProvider, IFrameDecoder
 {
     public const string Protocol = "Mitsubishi MC (SLMP)";
 
-    /// <summary>SD203: estado de operação da CPU (bits 0 a 3: 0 = RUN, 2 = STOP, 3 = PAUSE).</summary>
+    /// <summary>SD203: CPU operating state (bits 0 to 3: 0 = RUN, 2 = STOP, 3 = PAUSE).</summary>
     private const int StatusRegister = 203;
 
     private McClient? _client;
@@ -45,12 +45,12 @@ public sealed class MitsubishiDriver : DriverBase, IDiagnosticsProvider, IFrameD
         try
         {
             await client.ConnectAsync(ct).ConfigureAwait(false);
-            // O TCP abrir não garante que é MC Protocol: um pedido curto confirma (lê SD203)
+            // An open TCP port does not guarantee MC Protocol: a short request confirms it (reads SD203)
             await client.ReadWordsAsync(Device("SD"), StatusRegister, 1, ct).ConfigureAwait(false);
         }
         catch (McException)
         {
-            // A CPU respondeu em MC Protocol (só recusou o SD203): a conexão vale
+            // The CPU answered in MC Protocol (it only refused SD203): the connection is valid
         }
         catch
         {
@@ -71,7 +71,7 @@ public sealed class MitsubishiDriver : DriverBase, IDiagnosticsProvider, IFrameD
 
     private McAddress ParseAddress(string text) => McAddress.Parse(text, _series);
 
-    // ===================== Árvore =====================
+    // ===================== Tree =====================
 
     public override Task<IReadOnlyList<TagNode>> BrowseAsync(TagNode? parent = null, CancellationToken ct = default)
     {
@@ -120,7 +120,7 @@ public sealed class MitsubishiDriver : DriverBase, IDiagnosticsProvider, IFrameD
             ? McFrameDecoder.Decode(data, _series)
             : null;
 
-    // ===================== Leitura e escrita =====================
+    // ===================== Read and write =====================
 
     private static int WordCount(DataType type, int length) => type switch
     {
@@ -130,7 +130,7 @@ public sealed class MitsubishiDriver : DriverBase, IDiagnosticsProvider, IFrameD
         _ => 1
     };
 
-    /// <summary>Tipo padrão: bit para dispositivos de bit, Int16 (com sinal, padrão Mitsubishi) para palavras.</summary>
+    /// <summary>Default type: bit for bit devices, Int16 (signed, Mitsubishi default) for words.</summary>
     private static DataType Resolve(McAddress a, DataType requested) =>
         requested != DataType.Auto ? requested : a.Device.IsBit || a.IsWordBit ? DataType.Bool : DataType.Int16;
 
@@ -161,7 +161,7 @@ public sealed class MitsubishiDriver : DriverBase, IDiagnosticsProvider, IFrameD
 
         if (a.IsWordBit)
         {
-            // Bit de palavra: lê a palavra, muda só o bit e escreve de volta
+            // Bit of a word: reads the word, changes only the bit and writes it back
             var word = await client.ReadWordsAsync(a.Device, a.Number, 1, ct).ConfigureAwait(false);
             var current = (ushort)(word[0] | (word[1] << 8));
             var updated = ValueCodec.ParseBool(value) ? (ushort)(current | (1 << a.Bit)) : (ushort)(current & ~(1 << a.Bit));
@@ -179,8 +179,8 @@ public sealed class MitsubishiDriver : DriverBase, IDiagnosticsProvider, IFrameD
     }
 
     /// <summary>
-    /// Mitsubishi guarda cada palavra em little-endian e valores de 32/64 bits com a palavra baixa primeiro
-    /// (D100 = parte baixa, D101 = parte alta): o bloco inteiro é little-endian.
+    /// Mitsubishi stores each word little-endian and 32/64-bit values with the low word first
+    /// (D100 = low part, D101 = high part): the whole block is little-endian.
     /// </summary>
     public static object Decode(byte[] bytes, DataType type, int length)
     {
@@ -221,7 +221,7 @@ public sealed class MitsubishiDriver : DriverBase, IDiagnosticsProvider, IFrameD
         }
     }
 
-    // ===================== Estado da CPU =====================
+    // ===================== CPU state =====================
 
     protected override bool SupportsHealthCheck => !_healthUnsupported;
 
@@ -241,7 +241,7 @@ public sealed class MitsubishiDriver : DriverBase, IDiagnosticsProvider, IFrameD
         }
         catch (McException)
         {
-            _healthUnsupported = true; // esta CPU não deixa ler o SD203: para de consultar
+            _healthUnsupported = true; // this CPU does not allow reading SD203: stop querying
             return null;
         }
     }

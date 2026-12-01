@@ -6,8 +6,8 @@ using FieldProbe.Core;
 namespace FieldProbe.Drivers.Mitsubishi;
 
 /// <summary>
-/// Cliente MC Protocol (SLMP) em frame 3E binário sobre TCP.
-/// Atende Q/L, iQ-R e iQ-F (FX5) com a porta configurada como "MC Protocol / SLMP", código Binário.
+/// MC Protocol (SLMP) client with binary 3E frames over TCP.
+/// Supports Q/L, iQ-R and iQ-F (FX5) with the port configured as "MC Protocol / SLMP", Binary code.
 /// </summary>
 public sealed class McClient : IDisposable
 {
@@ -17,7 +17,7 @@ public sealed class McClient : IDisposable
     public const ushort SubWord = 0x0000;
     public const ushort SubBit = 0x0001;
 
-    /// <summary>Limites por pedido (os menores entre as séries suportadas).</summary>
+    /// <summary>Per-request limits (the smallest among the supported series).</summary>
     public const int MaxWordPoints = 960;
     public const int MaxBitPoints = 3584;
 
@@ -41,7 +41,7 @@ public sealed class McClient : IDisposable
         _series = series;
     }
 
-    /// <summary>Frame bruto (TX/RX) + descrição, para o log.</summary>
+    /// <summary>Raw frame (TX/RX) + description, for the log.</summary>
     public event Action<FrameDirection, byte[], string>? Frame;
 
     public bool IsConnected => _tcp?.Connected == true && _stream is not null;
@@ -80,7 +80,7 @@ public sealed class McClient : IDisposable
 
     // ===================== Comandos =====================
 
-    /// <summary>Lê <paramref name="words"/> palavras de 16 bits (bytes na ordem do CLP: little-endian).</summary>
+    /// <summary>Reads <paramref name="words"/> 16-bit words (bytes in PLC order: little-endian).</summary>
     public async Task<byte[]> ReadWordsAsync(McDevice device, int number, int words, CancellationToken ct)
     {
         if (words is < 1 or > MaxWordPoints) throw new ArgumentOutOfRangeException(nameof(words), R.F("Mc.De1APalavrasPor", MaxWordPoints));
@@ -90,7 +90,7 @@ public sealed class McClient : IDisposable
         return data[..(words * 2)];
     }
 
-    /// <summary>Lê <paramref name="count"/> pontos de bit (2 pontos por byte: bit alto = primeiro ponto).</summary>
+    /// <summary>Reads <paramref name="count"/> bit points (2 points per byte: high nibble = first point).</summary>
     public async Task<bool[]> ReadBitsAsync(McDevice device, int number, int count, CancellationToken ct)
     {
         if (count is < 1 or > MaxBitPoints) throw new ArgumentOutOfRangeException(nameof(count), R.F("Mc.De1ABitsPor", MaxBitPoints));
@@ -128,7 +128,7 @@ public sealed class McClient : IDisposable
         return TransactAsync(CmdBatchWrite, SubBit, body, R.F("Mc.Escrita", Name(device, number), text), ct);
     }
 
-    /// <summary>Lê o nome do modelo da CPU (comando 0101). Algumas CPUs/módulos não suportam.</summary>
+    /// <summary>Reads the CPU model name (command 0101). Some CPUs/modules do not support it.</summary>
     public async Task<(string Model, ushort Code)> ReadCpuModelAsync(CancellationToken ct)
     {
         var data = await TransactAsync(CmdReadCpuModel, 0x0000, Array.Empty<byte>(), R.T("Mc.LeituraDoModeloDaCPU"), ct).ConfigureAwait(false);
@@ -140,7 +140,7 @@ public sealed class McClient : IDisposable
 
     private string Name(McDevice device, int number) => device.Symbol + McAddress.FormatNumber(device, number, _series);
 
-    /// <summary>Nº do dispositivo (3 bytes) + código (1 byte) + quantidade de pontos (2 bytes).</summary>
+    /// <summary>Device number (3 bytes) + code (1 byte) + point count (2 bytes).</summary>
     private static byte[] DeviceBlock(McDevice device, int number, int points)
     {
         var block = new byte[6];
@@ -154,7 +154,7 @@ public sealed class McClient : IDisposable
 
     // ===================== Frame 3E =====================
 
-    /// <summary>Monta o pedido 3E binário (subcabeçalho 50 00).</summary>
+    /// <summary>Builds the binary 3E request (subheader 50 00).</summary>
     public byte[] BuildRequest(ushort command, ushort subcommand, byte[] body)
     {
         var timer = (ushort)Math.Clamp(_timeoutMs / 250, 1, 0xFFFF);
@@ -162,9 +162,9 @@ public sealed class McClient : IDisposable
         frame[0] = 0x50;
         frame[1] = 0x00;
         frame[2] = _network;
-        frame[3] = _station;                                        // nº do PC (0xFF = CPU acessada)
-        BinaryPrimitives.WriteUInt16LittleEndian(frame.AsSpan(4), 0x03FF); // módulo de destino: CPU
-        frame[6] = 0x00;                                             // estação do módulo (multidrop)
+        frame[3] = _station;                                        // PC number (0xFF = accessed CPU)
+        BinaryPrimitives.WriteUInt16LittleEndian(frame.AsSpan(4), 0x03FF); // target module: CPU
+        frame[6] = 0x00;                                             // module station (multidrop)
         BinaryPrimitives.WriteUInt16LittleEndian(frame.AsSpan(7), (ushort)(6 + body.Length));
         BinaryPrimitives.WriteUInt16LittleEndian(frame.AsSpan(9), timer);
         BinaryPrimitives.WriteUInt16LittleEndian(frame.AsSpan(11), command);
@@ -188,7 +188,7 @@ public sealed class McClient : IDisposable
                 Frame?.Invoke(FrameDirection.Tx, request, description);
                 await stream.WriteAsync(request, cts.Token).ConfigureAwait(false);
 
-                // Resposta: D0 00 | rede | PC | módulo (2) | estação | comprimento (2) | end code (2) | dados
+                // Reply: D0 00 | network | PC | module (2) | station | length (2) | end code (2) | data
                 var header = new byte[9];
                 await stream.ReadExactlyAsync(header, cts.Token).ConfigureAwait(false);
                 if (header[0] != 0xD0 || header[1] != 0x00)

@@ -2,7 +2,7 @@ using FieldProbe.Core;
 
 namespace FieldProbe.Drivers.Mitsubishi;
 
-/// <summary>Explica byte a byte um pacote MC Protocol (SLMP) frame 3E binário: pedido (50 00) ou resposta (D0 00).</summary>
+/// <summary>Explains an MC Protocol (SLMP) binary 3E frame byte by byte: request (50 00) or reply (D0 00).</summary>
 public static class McFrameDecoder
 {
     public static DecodedFrame Decode(byte[] data, McSeries series) => FrameDecoding.Run("Mitsubishi MC 3E", data, c =>
@@ -103,7 +103,7 @@ public static class McFrameDecoder
         if (size == 0) return;
 
         c.Layer(R.T("Mc.MCDadosLidos"));
-        // A resposta não diz o que foi pedido: mostra como palavras (e como texto, se for o modelo da CPU)
+        // The reply does not say what was requested: shown as words (and as text, if it is the CPU model)
         if (size >= 16 && size <= 18 && FrameCursor.Printable(c.Data.AsSpan(c.Position, 16)).Trim('·', ' ').Length >= 3)
         {
             c.Ascii(16, R.T("Mc.ModeloDaCPU"));

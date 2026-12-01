@@ -1,6 +1,6 @@
 namespace FieldProbe.Drivers.Mitsubishi;
 
-/// <summary>O CLP respondeu com código de término (end code) diferente de zero.</summary>
+/// <summary>The PLC replied with a non-zero end code.</summary>
 public sealed class McException : Exception
 {
     public McException(ushort endCode, string context)
@@ -11,7 +11,7 @@ public sealed class McException : Exception
 
     public ushort EndCode { get; }
 
-    /// <summary>Explicação dos códigos de erro mais comuns do MC Protocol (Q/L, iQ-R e iQ-F).</summary>
+    /// <summary>Explanation of the most common MC Protocol error codes (Q/L, iQ-R and iQ-F).</summary>
     public static string Describe(ushort code) => code switch
     {
         0x0000 => R.T("Mc.SemErro"),

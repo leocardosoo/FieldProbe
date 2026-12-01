@@ -28,6 +28,9 @@ public sealed class EtherNetIpDriver : DriverBase, IDiagnosticsProvider, IFrameD
     /// <summary>Tags com erro permanente (não existe, índice, Path): próxima tentativa só depois do prazo.</summary>
     private readonly Dictionary<string, (DateTime Until, string Message)> _failedTags = new(StringComparer.OrdinalIgnoreCase);
 
+    /// <summary>Tipo real (código CIP) de cada tag lido em "Auto": REAL e DINT têm o mesmo tamanho, só o tipo os distingue.</summary>
+    private readonly Dictionary<string, FpDataType> _autoTypes = new(StringComparer.OrdinalIgnoreCase);
+
     public override string ProtocolName => Protocol;
 
     public override bool IsConnected => _connected;
@@ -71,6 +74,7 @@ public sealed class EtherNetIpDriver : DriverBase, IDiagnosticsProvider, IFrameD
         _connected = false;
         lock (_failedTags) _failedTags.Clear();
         lock (_lastProbe) _lastProbe.Clear();
+        lock (_autoTypes) _autoTypes.Clear();
         await _tagLock.WaitAsync().ConfigureAwait(false);
         try
         {
@@ -156,7 +160,10 @@ public sealed class EtherNetIpDriver : DriverBase, IDiagnosticsProvider, IFrameD
         {
             throw await FailAsync(ex, address.Address, ct).ConfigureAwait(false);
         }
-        return Decode(tag, address.DataType);
+        var type = address.DataType == FpDataType.Auto
+            ? await ResolveAutoTypeAsync(address.Address, tag.GetSize(), ct).ConfigureAwait(false)
+            : address.DataType;
+        return Decode(tag, type);
     }
 
     protected override async Task WriteCoreAsync(TagAddress address, object value, CancellationToken ct)
@@ -172,7 +179,12 @@ public sealed class EtherNetIpDriver : DriverBase, IDiagnosticsProvider, IFrameD
         }
 
         var size = tag.GetSize();
-        var type = address.DataType == FpDataType.Auto ? InferType(size, value) : address.DataType;
+        var type = address.DataType;
+        if (type == FpDataType.Auto)
+        {
+            type = await ResolveAutoTypeAsync(address.Address, size, ct).ConfigureAwait(false);
+            if (type == FpDataType.Auto) type = InferType(size, value);
+        }
         var inv = CultureInfo.InvariantCulture;
         var normalized = ValueCodec.Normalize(value);
 
@@ -223,13 +235,71 @@ public sealed class EtherNetIpDriver : DriverBase, IDiagnosticsProvider, IFrameD
             {
                 1 => tag.GetInt8(0),            // BOOL / SINT
                 2 => tag.GetInt16(0),           // INT
-                4 => tag.GetInt32(0),           // DINT (para REAL escolha Float32)
+                4 => tag.GetInt32(0),           // DINT (REAL é resolvido antes pelo tipo CIP)
                 8 => tag.GetInt64(0),           // LINT
                 88 => tag.GetString(0),         // STRING Logix
                 _ => "0x" + Convert.ToHexString(ReadRaw(tag, Math.Min(size, 64))) + (size > 64 ? "…" : string.Empty)
             }
         };
     }
+
+    /// <summary>
+    /// Descobre o tipo de um tag lido como "Auto". Só os tamanhos ambíguos (4 bytes: DINT/REAL/UDINT/DWORD;
+    /// 8 bytes: LINT/LREAL) precisam disso. Nos PLCs PCCC o tipo vem da letra do arquivo (F8:1 = REAL);
+    /// nos Logix, uma leitura CIP direta devolve o código do tipo. O resultado fica em cache até desconectar.
+    /// </summary>
+    private async Task<FpDataType> ResolveAutoTypeAsync(string name, int size, CancellationToken ct)
+    {
+        if (size is not (4 or 8)) return FpDataType.Auto;
+
+        if (CurrentPlcType is PlcType.Slc500 or PlcType.MicroLogix or PlcType.Plc5)
+            return name.TrimStart().StartsWith("F", StringComparison.OrdinalIgnoreCase) ? FpDataType.Float32 : FpDataType.Auto;
+
+        lock (_autoTypes)
+            if (_autoTypes.TryGetValue(name, out var cached)) return cached;
+
+        var type = FpDataType.Auto;
+        var s = Settings;
+        if (s is not null)
+        {
+            try
+            {
+                var path = CurrentPlcType == PlcType.Micro800 ? string.Empty : s.GetOption("Path", "1,0");
+                var result = await CipClient.ReadTagAsync(s.Host, s.Port > 0 ? s.Port : 44818, path, name,
+                    Math.Min(Math.Max(1000, s.TimeoutMs), 3000),
+                    (direction, data, description) => OnFrame(direction, data, description), ct).ConfigureAwait(false);
+                if (result.Status.IsSuccess && result.DataType is { } code)
+                {
+                    type = FromCipType(code);
+                    OnTrace(R.F("Eip.TipoDetectado", name, CipErrors.TypeName(code)), FrameDirection.Rx);
+                }
+            }
+            catch (Exception ex) when (ex is not OperationCanceledException || !ct.IsCancellationRequested)
+            {
+                OnTrace(R.F("Eip.DiagnosticoCIPIndisponivel", ErrorText.Of(ex)));
+            }
+        }
+
+        // guarda também o "não descobri", para não abrir uma conexão extra a cada ciclo
+        lock (_autoTypes) _autoTypes[name] = type;
+        return type;
+    }
+
+    /// <summary>Código de tipo elementar CIP → tipo do FieldProbe (Auto quando não há equivalente direto).</summary>
+    public static FpDataType FromCipType(ushort code) => (code & 0x00FF) switch
+    {
+        0xC1 => FpDataType.Bool,
+        0xC3 => FpDataType.Int16,   // INT
+        0xC4 => FpDataType.Int32,   // DINT
+        0xC5 => FpDataType.Int64,   // LINT
+        0xC6 => FpDataType.Byte,    // USINT
+        0xC7 => FpDataType.UInt16,  // UINT
+        0xC8 => FpDataType.UInt32,  // UDINT
+        0xCA => FpDataType.Float32, // REAL
+        0xCB => FpDataType.Float64, // LREAL
+        0xD3 => FpDataType.UInt32,  // DWORD / BOOL[32]
+        _ => FpDataType.Auto        // SINT, estruturas e outros: o Decode decide pelo tamanho
+    };
 
     private static FpDataType InferType(int size, object value) => size switch
     {
@@ -319,21 +389,7 @@ public sealed class EtherNetIpDriver : DriverBase, IDiagnosticsProvider, IFrameD
     {
         public bool IsStruct => (SymbolType & 0x8000) != 0;
 
-        public FpDataType DataType => (SymbolType & 0x00FF) switch
-        {
-            0xC1 => FpDataType.Bool,
-            0xC2 => FpDataType.Auto,    // SINT
-            0xC3 => FpDataType.Int16,   // INT
-            0xC4 => FpDataType.Int32,   // DINT
-            0xC5 => FpDataType.Int64,   // LINT
-            0xC6 => FpDataType.Byte,    // USINT
-            0xC7 => FpDataType.UInt16,  // UINT
-            0xC8 => FpDataType.UInt32,  // UDINT
-            0xCA => FpDataType.Float32, // REAL
-            0xCB => FpDataType.Float64, // LREAL
-            0xD3 => FpDataType.UInt32,  // DWORD / BOOL[32]
-            _ => FpDataType.Auto
-        };
+        public FpDataType DataType => FromCipType(SymbolType);
 
         public string TypeName => IsStruct ? "UDT" : (SymbolType & 0x00FF) switch
         {

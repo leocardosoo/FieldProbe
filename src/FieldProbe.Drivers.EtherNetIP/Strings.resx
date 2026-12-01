@@ -751,4 +751,7 @@
   <data name="Eip.Product" xml:space="preserve">
     <value>Produto: {0}</value>
   </data>
+  <data name="Eip.TipoDetectado" xml:space="preserve">
+    <value>Tipo de '{0}' detectado no controlador: {1}</value>
+  </data>
 </root>

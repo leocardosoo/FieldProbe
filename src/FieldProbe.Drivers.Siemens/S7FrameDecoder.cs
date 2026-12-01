@@ -2,7 +2,7 @@ using FieldProbe.Core;
 
 namespace FieldProbe.Drivers.Siemens;
 
-/// <summary>Explica byte a byte um pacote S7: TPKT · COTP · S7comm (Setup, Read/Write Var, leitura de SZL).</summary>
+/// <summary>Explains an S7 packet byte by byte: TPKT · COTP · S7comm (Setup, Read/Write Var, SZL read).</summary>
 public static class S7FrameDecoder
 {
     private static Dictionary<byte, string> Areas => new()
@@ -47,7 +47,7 @@ public static class S7FrameDecoder
             c.U16BE(R.T("S7.ReferenciaDeDestino"), FrameCursor.Hex16);
             c.U16BE(R.T("S7.ReferenciaDeOrigem"), FrameCursor.Hex16);
             c.U8(R.T("S7.Classe"), v => $"0x{v:X2}");
-            var end = 5 + cotpLength; // TPKT (4) + byte de comprimento (1) + COTP
+            var end = 5 + cotpLength; // TPKT (4) + length byte (1) + COTP
             while (c.Position + 2 <= end && c.Position + 2 <= c.Length)
             {
                 var code = c.PeekU8();
@@ -219,7 +219,7 @@ public static class S7FrameDecoder
         }
     }
 
-    /// <summary>Item de endereço do Read/Write Var (12 bytes: área, DB, byte.bit, tamanho).</summary>
+    /// <summary>Read/Write Var address item (12 bytes: area, DB, byte.bit, size).</summary>
     private static string DecodeItemAddress(FrameCursor c, int index)
     {
         var p = $"Item {index + 1}";
@@ -365,7 +365,7 @@ public static class S7FrameDecoder
         _ => R.F("S7.Classe0x", v)
     };
 
-    /// <summary>Valor lido em formatos comuns (1, 2 ou 4 bytes).</summary>
+    /// <summary>Value read in common formats (1, 2 or 4 bytes).</summary>
     private static string? ValuePreview(FrameCursor c, int bytes)
     {
         if (c.Remaining < bytes) return null;

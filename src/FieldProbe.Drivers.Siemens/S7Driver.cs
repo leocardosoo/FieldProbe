@@ -9,7 +9,7 @@ namespace FieldProbe.Drivers.Siemens;
 
 /// <summary>
 /// Driver Siemens S7 (S7-200/300/400/1200/1500) via S7netplus.
-/// Para S7-1200/1500: habilitar PUT/GET e usar DBs com acesso "não otimizado".
+/// For S7-1200/1500: enable PUT/GET and use DBs with "non-optimized" access.
 /// </summary>
 public sealed class S7Driver : DriverBase, IDiagnosticsProvider, IAddressScanner, IRemovableFolders, IFrameDecoder
 {
@@ -78,7 +78,7 @@ public sealed class S7Driver : DriverBase, IDiagnosticsProvider, IAddressScanner
 
     protected override bool SupportsHealthCheck => !_healthUnsupported;
 
-    /// <summary>Consulta o modo da CPU (RUN/STOP) por uma conexão de diagnóstico mantida aberta.</summary>
+    /// <summary>Queries the CPU mode (RUN/STOP) through a diagnostics connection kept open.</summary>
     protected override async Task<string?> CheckDeviceHealthAsync(CancellationToken ct)
     {
         var s = Settings;
@@ -98,7 +98,7 @@ public sealed class S7Driver : DriverBase, IDiagnosticsProvider, IAddressScanner
         }
         catch (S7SzlException)
         {
-            _healthUnsupported = true; // esta CPU não informa o modo por SZL: para de consultar
+            _healthUnsupported = true; // this CPU does not report its mode via SZL: stop querying
             return null;
         }
         catch
@@ -115,7 +115,7 @@ public sealed class S7Driver : DriverBase, IDiagnosticsProvider, IAddressScanner
         if (parent is not null)
             return Task.FromResult<IReadOnlyList<TagNode>>(parent.Children);
 
-        // S7 "clássico" não expõe símbolos: árvore sugerida com os DBs configurados.
+        // "Classic" S7 does not expose symbols: suggested tree with the configured DBs.
         var dbs = (Settings?.GetOption("DbList", string.Empty) ?? string.Empty)
             .Split(new[] { ',', ';', ' ' }, StringSplitOptions.RemoveEmptyEntries)
             .Select(x => int.TryParse(x, out var n) ? n : -1)
@@ -123,7 +123,7 @@ public sealed class S7Driver : DriverBase, IDiagnosticsProvider, IAddressScanner
             .Distinct()
             .ToList();
 
-        // Resultado de R.T("S7.ProcurarDBs"): tamanho de cada DB e DBs que existem mas recusam leitura
+        // Result of R.T("S7.ProcurarDBs"): size of each DB and DBs that exist but refuse reads
         var sizes = ParseSizes(Settings?.GetOption("DbSizes", string.Empty) ?? string.Empty);
         var locked = (Settings?.GetOption("DbLocked", string.Empty) ?? string.Empty)
             .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
@@ -144,7 +144,7 @@ public sealed class S7Driver : DriverBase, IDiagnosticsProvider, IAddressScanner
                 continue;
             }
 
-            // O CLP não informa as variáveis do DB: o usuário cria as dele (botão "+") com endereço e tipo do TIA Portal.
+            // The PLC does not report the DB's variables: the user creates their own ("+" button) with the TIA Portal address and type.
             var folder = new TagNode($"DB{db}")
             {
                 Subtitle = sizes.TryGetValue(db, out var size) ? $"{size} bytes" : null,
@@ -186,11 +186,11 @@ public sealed class S7Driver : DriverBase, IDiagnosticsProvider, IAddressScanner
         return sizes;
     }
 
-    /// <summary>Explica os bytes de um pacote do log (TPKT · COTP · S7comm).</summary>
+    /// <summary>Explains the bytes of a log packet (TPKT · COTP · S7comm).</summary>
     public DecodedFrame? DecodeFrame(byte[] data, FrameDirection direction) =>
         data.Length >= 7 && data[0] == 0x03 ? S7FrameDecoder.Decode(data, direction) : null;
 
-    // ===================== Remover DB da árvore =====================
+    // ===================== Remove DB from the tree =====================
 
     public bool CanRemoveFolder(string key) =>
         key.StartsWith("DB", StringComparison.OrdinalIgnoreCase) && int.TryParse(key[2..], out _);
@@ -234,7 +234,7 @@ public sealed class S7Driver : DriverBase, IDiagnosticsProvider, IAddressScanner
             s.GetIntOption("Rack", 0), s.GetIntOption("Slot", 1), s.TimeoutMs, ct,
             (direction, data, description) => OnFrame(direction, data, description)).ConfigureAwait(false);
 
-        // 1ª etapa: quais DBs existem (1 byte do início de cada um, em lote)
+        // Step 1: which DBs exist (1 byte from the start of each, in batches)
         var readable = new List<int>();
         var denied = new List<int>();
         var empty = new List<int>();
@@ -263,9 +263,9 @@ public sealed class S7Driver : DriverBase, IDiagnosticsProvider, IAddressScanner
         foreach (var db in empty)
             onFound(new AddressBlock("DB", db, 0, $"DB{db}", R.T("S7.ExisteMasNaoPermiteLeitura"), false));
 
-        // 2ª etapa: tamanho de cada DB legível (busca binária, todos os DBs juntos em cada rodada)
-        var low = readable.ToDictionary(db => db, _ => 0);        // último offset que leu
-        var high = readable.ToDictionary(db => db, _ => 65536);   // primeiro offset que falhou
+        // Step 2: size of each readable DB (binary search, all DBs together in each round)
+        var low = readable.ToDictionary(db => db, _ => 0);        // last offset that was read
+        var high = readable.ToDictionary(db => db, _ => 65536);   // first offset that failed
         var rounds = 0;
         while (true)
         {
@@ -317,7 +317,7 @@ public sealed class S7Driver : DriverBase, IDiagnosticsProvider, IAddressScanner
 
             if (type == FpDataType.String)
             {
-                // S7 STRING: [tamanho máximo][tamanho atual][caracteres...]
+                // S7 STRING: [max length][current length][characters...]
                 var max = Math.Clamp(address.Length, 1, 254);
                 var data = await plc.ReadBytesAsync(s7.Area, s7.Db, s7.ByteOffset, max + 2, ct).ConfigureAwait(false);
                 var actual = Math.Min(data[1], (byte)max);
@@ -399,7 +399,7 @@ public sealed class S7Driver : DriverBase, IDiagnosticsProvider, IAddressScanner
         return items;
     }
 
-    /// <summary>Identificação, modo RUN/STOP e buffer de diagnóstico, por uma conexão S7 separada (só leitura de SZL).</summary>
+    /// <summary>Identification, RUN/STOP mode and diagnostic buffer, over a separate S7 connection (SZL reads only).</summary>
     private async Task AddCpuDiagnosticsAsync(ConnectionSettings s, List<DiagnosticItem> items, CancellationToken ct)
     {
         S7SystemClient system;

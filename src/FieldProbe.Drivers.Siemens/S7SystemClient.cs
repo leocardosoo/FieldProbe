@@ -5,7 +5,7 @@ using FieldProbe.Core;
 
 namespace FieldProbe.Drivers.Siemens;
 
-/// <summary>Identificação da CPU (SZL 0x0011 e 0x001C).</summary>
+/// <summary>CPU identification (SZL 0x0011 and 0x001C).</summary>
 public sealed record S7Identity(string? TypeName, string? OrderNumber, string? Firmware, string? SerialNumber, string? PlcName)
 {
     public override string ToString()
@@ -28,10 +28,10 @@ public enum S7CpuMode
     Hold
 }
 
-/// <summary>Um evento do buffer de diagnóstico da CPU.</summary>
+/// <summary>An event from the CPU diagnostic buffer.</summary>
 public sealed record S7DiagnosticEvent(ushort EventId, DateTime? Timestamp, string Description, DiagnosticSeverity Severity);
 
-/// <summary>Erro devolvido pela CPU numa leitura de SZL (ex.: lista não suportada).</summary>
+/// <summary>Error returned by the CPU on an SZL read (e.g. list not supported).</summary>
 public sealed class S7SzlException : Exception
 {
     public S7SzlException(ushort szlId, byte returnCode)
@@ -46,9 +46,9 @@ public sealed class S7SzlException : Exception
 }
 
 /// <summary>
-/// Conexão S7 própria (ISO-on-TCP) para ler as listas de sistema da CPU (SZL): identificação, modo de operação
-/// e buffer de diagnóstico. É o mesmo tipo de leitura que o TIA Portal faz em "Online &amp; Diagnostics":
-/// não lê nem escreve dados de processo e não depende do acesso PUT/GET.
+/// Dedicated S7 connection (ISO-on-TCP) to read the CPU system lists (SZL): identification, operating mode
+/// and diagnostic buffer. It is the same kind of read TIA Portal does in "Online &amp; Diagnostics":
+/// it reads and writes no process data and does not depend on PUT/GET access.
 /// </summary>
 public sealed class S7SystemClient : IAsyncDisposable
 {
@@ -65,7 +65,7 @@ public sealed class S7SystemClient : IAsyncDisposable
         _log = log;
     }
 
-    /// <summary>Abre a conexão (COTP + Setup Communication). Lança exceção se a CPU recusar o rack/slot.</summary>
+    /// <summary>Opens the connection (COTP + Setup Communication). Throws if the CPU refuses the rack/slot.</summary>
     public static async Task<S7SystemClient> ConnectAsync(
         string host, int port, int rack, int slot, int timeoutMs, CancellationToken ct,
         Action<FrameDirection, byte[], string>? log = null)
@@ -76,7 +76,7 @@ public sealed class S7SystemClient : IAsyncDisposable
         {
             using (var cts = client.Timeout(ct))
                 await tcp.ConnectAsync(host, port > 0 ? port : 102, cts.Token).ConfigureAwait(false);
-            client._stream = tcp.GetStream(); // só depois de conectado
+            client._stream = tcp.GetStream(); // only after connecting
 
             byte destination = (byte)((rack & 0x07) * 32 + (slot & 0x1F));
             byte[] cr =
@@ -84,8 +84,8 @@ public sealed class S7SystemClient : IAsyncDisposable
                 0x03, 0x00, 0x00, 0x16,                     // TPKT (22 bytes)
                 0x11, 0xE0, 0x00, 0x00, 0x00, 0x01, 0x00,   // COTP Connection Request
                 0xC0, 0x01, 0x0A,                           // TPDU size 1024
-                0xC1, 0x02, 0x01, 0x00,                     // TSAP de origem
-                0xC2, 0x02, 0x01, destination               // TSAP de destino: PG, rack/slot
+                0xC1, 0x02, 0x01, 0x00,                     // Source TSAP
+                0xC2, 0x02, 0x01, destination               // Destination TSAP: PG, rack/slot
             };
             var cc = await client.ExchangeAsync(cr, $"COTP Connection Request (rack {rack} / slot {slot})", ct).ConfigureAwait(false);
             if (cc.Length < 2 || cc[1] != 0xD0)
@@ -95,7 +95,7 @@ public sealed class S7SystemClient : IAsyncDisposable
             {
                 0x03, 0x00, 0x00, 0x19, 0x02, 0xF0, 0x80,       // TPKT + COTP DT
                 0x32, 0x01, 0x00, 0x00, 0x00, 0x00,             // S7 job
-                0x00, 0x08, 0x00, 0x00,                         // parâmetros: 8 bytes, dados: 0
+                0x00, 0x08, 0x00, 0x00,                         // parameters: 8 bytes, data: 0
                 0xF0, 0x00, 0x00, 0x01, 0x00, 0x01, 0x01, 0xE0  // Setup Communication, PDU 480
             };
             var response = await client.ExchangeAsync(setup, "S7 Setup Communication", ct).ConfigureAwait(false);
@@ -117,9 +117,9 @@ public sealed class S7SystemClient : IAsyncDisposable
         return ValueTask.CompletedTask;
     }
 
-    // ===================== Informações de alto nível =====================
+    // ===================== High-level information =====================
 
-    /// <summary>Modelo, código de pedido, firmware, série e nome (null se a CPU não informar nada).</summary>
+    /// <summary>Model, order code, firmware, serial and name (null if the CPU reports nothing).</summary>
     public async Task<S7Identity?> ReadIdentityAsync(CancellationToken ct)
     {
         string? orderNumber = null, firmware = null;
@@ -149,20 +149,20 @@ public sealed class S7SystemClient : IAsyncDisposable
         }
         catch (Exception ex) when (ex is S7SzlException or InvalidDataException)
         {
-            // CPUs antigas não têm a SZL 0x001C
+            // older CPUs do not have SZL 0x001C
         }
 
         if (orderNumber is null && firmware is null && typeName is null) return null;
         return new S7Identity(NullIfEmpty(typeName), NullIfEmpty(orderNumber), firmware, NullIfEmpty(serial), NullIfEmpty(plcName));
     }
 
-    /// <summary>Modo de operação atual da CPU (SZL 0x0424).</summary>
+    /// <summary>Current CPU operating mode (SZL 0x0424).</summary>
     public async Task<S7CpuMode> ReadCpuModeAsync(CancellationToken ct)
     {
         var records = await ReadSzlAsync(0x0424, 0x0000, ct).ConfigureAwait(false);
         if (records.Count == 0 || records[0].Length < 4) return S7CpuMode.Unknown;
 
-        // Registro: evento (2) · ae (1) · bzu-id (1): bits 0-3 = modo atual
+        // Record: event (2) · ae (1) · bzu-id (1): bits 0-3 = current mode
         return (records[0][3] & 0x0F) switch
         {
             0x08 or 0x09 => S7CpuMode.Run,
@@ -173,10 +173,10 @@ public sealed class S7SystemClient : IAsyncDisposable
         };
     }
 
-    /// <summary>Últimos eventos do buffer de diagnóstico (SZL 0x01A0, índice = quantidade).</summary>
+    /// <summary>Latest diagnostic buffer events (SZL 0x01A0, index = count).</summary>
     public async Task<IReadOnlyList<S7DiagnosticEvent>> ReadDiagnosticBufferAsync(int maxEntries, CancellationToken ct)
     {
-        var count = (ushort)Math.Clamp(maxEntries, 1, 20); // 20 bytes por evento: cabe numa PDU de 480
+        var count = (ushort)Math.Clamp(maxEntries, 1, 20); // 20 bytes per event: fits in a 480-byte PDU
         var events = new List<S7DiagnosticEvent>();
         foreach (var record in await ReadSzlAsync(0x01A0, count, ct).ConfigureAwait(false))
         {
@@ -197,20 +197,20 @@ public sealed class S7SystemClient : IAsyncDisposable
         _ => R.T("S7.Desconhecido")
     };
 
-    // ===================== Teste de existência de DBs =====================
+    // ===================== DB existence test =====================
 
-    /// <summary>Máximo de itens por pedido Read Var: cabe mesmo numa PDU de 240 bytes.</summary>
+    /// <summary>Maximum items per Read Var request: fits even in a 240-byte PDU.</summary>
     public const int MaxProbeItems = 18;
 
-    /// <summary>Códigos de retorno por item do S7 (Read Var).</summary>
+    /// <summary>S7 per-item return codes (Read Var).</summary>
     public const byte ReturnOk = 0xFF;
     public const byte ReturnAccessDenied = 0x03;
     public const byte ReturnOutOfRange = 0x05;
     public const byte ReturnNotExist = 0x0A;
 
     /// <summary>
-    /// Lê 1 byte de cada posição (DB, offset) num único pedido e devolve o código de retorno de cada item:
-    /// 0xFF = existe e leu · 0x0A = DB não existe · 0x05 = offset além do fim · 0x03 = acesso negado.
+    /// Reads 1 byte from each position (DB, offset) in a single request and returns each item's return code:
+    /// 0xFF = exists and was read · 0x0A = DB does not exist · 0x05 = offset past the end · 0x03 = access denied.
     /// </summary>
     public async Task<byte[]> ProbeDbBytesAsync(IReadOnlyList<(int Db, int Offset)> items, CancellationToken ct)
     {
@@ -222,10 +222,10 @@ public sealed class S7SystemClient : IAsyncDisposable
             var bitAddress = offset * 8;
             parameters.AddRange(new byte[]
             {
-                0x12, 0x0A, 0x10, 0x02,                     // item de variável · transporte BYTE
+                0x12, 0x0A, 0x10, 0x02,                     // variable item · BYTE transport
                 0x00, 0x01,                                 // 1 byte
-                (byte)(db >> 8), (byte)db,                  // número do DB
-                0x84,                                       // área DB
+                (byte)(db >> 8), (byte)db,                  // DB number
+                0x84,                                       // DB area
                 (byte)(bitAddress >> 16), (byte)(bitAddress >> 8), (byte)bitAddress
             });
         }
@@ -241,7 +241,7 @@ public sealed class S7SystemClient : IAsyncDisposable
 
         var body = await ExchangeAsync(request.ToArray(), R.F("S7.ReadVarTesteDeDB", items.Count), ct).ConfigureAwait(false);
 
-        const int h = 3; // depois do COTP DT
+        const int h = 3; // after COTP DT
         if (body.Length < h + 12 || body[h] != 0x32 || body[h + 1] != 0x03)
             throw new InvalidDataException(R.T("S7.RespostaS7InesperadaAoRead"));
         if (body[h + 10] != 0x00)
@@ -263,9 +263,9 @@ public sealed class S7SystemClient : IAsyncDisposable
         return codes;
     }
 
-    // ===================== Leitura de SZL =====================
+    // ===================== SZL read =====================
 
-    /// <summary>Lê uma SZL e devolve os registros.</summary>
+    /// <summary>Reads an SZL and returns the records.</summary>
     public async Task<List<byte[]>> ReadSzlAsync(ushort szlId, ushort index, CancellationToken ct)
     {
         var reference = _pduRef++;
@@ -273,14 +273,14 @@ public sealed class S7SystemClient : IAsyncDisposable
         {
             0x03, 0x00, 0x00, 0x21, 0x02, 0xF0, 0x80,               // TPKT (33 bytes) + COTP DT
             0x32, 0x07, 0x00, 0x00, (byte)(reference >> 8), (byte)reference, // S7 userdata
-            0x00, 0x08, 0x00, 0x08,                                 // parâmetros: 8 bytes, dados: 8
+            0x00, 0x08, 0x00, 0x08,                                 // parameters: 8 bytes, data: 8
             0x00, 0x01, 0x12, 0x04, 0x11, 0x44, 0x01, 0x00,         // CPU functions · Read SZL
-            0xFF, 0x09, 0x00, 0x04,                                 // dados: 4 bytes
+            0xFF, 0x09, 0x00, 0x04,                                 // data: 4 bytes
             (byte)(szlId >> 8), (byte)szlId, (byte)(index >> 8), (byte)index
         };
         var body = await ExchangeAsync(request, R.F("S7.ReadSZL0xIndice0x", szlId, index), ct).ConfigureAwait(false);
 
-        // body = COTP DT (3) + cabeçalho S7 userdata (10) + parâmetros + dados
+        // body = COTP DT (3) + S7 userdata header (10) + parameters + data
         const int s7 = 3;
         if (body.Length < s7 + 10 || body[s7] != 0x32 || body[s7 + 1] != 0x07)
             throw new InvalidDataException(R.T("S7.RespostaS7Inesperada"));
@@ -327,9 +327,9 @@ public sealed class S7SystemClient : IAsyncDisposable
         return cts;
     }
 
-    // ===================== Buffer de diagnóstico =====================
+    // ===================== Diagnostic buffer =====================
 
-    /// <summary>DATE_AND_TIME em BCD: AA MM DD hh mm ss mmm(3 dígitos) + dia da semana.</summary>
+    /// <summary>DATE_AND_TIME in BCD: YY MM DD hh mm ss mmm (3 digits) + weekday.</summary>
     private static DateTime? ParseDateAndTime(ReadOnlySpan<byte> bcd)
     {
         static int Bcd(byte b) => (b >> 4) * 10 + (b & 0x0F);
@@ -365,7 +365,7 @@ public sealed class S7SystemClient : IAsyncDisposable
         [0x2943] = R.T("S7.Ev.IoWrite")
     };
 
-    /// <summary>Descrição do evento: texto conhecido ou a classe do evento (4 bits mais altos do ID).</summary>
+    /// <summary>Event description: known text or the event class (top 4 bits of the ID).</summary>
     public static string DescribeEvent(ushort id)
     {
         if (KnownEvents.TryGetValue(id, out var known)) return $"{known} (ID 0x{id:X4})";

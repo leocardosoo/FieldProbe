@@ -6,11 +6,11 @@ using S7Area = S7.Net.DataType;
 namespace FieldProbe.Drivers.Siemens;
 
 /// <summary>
-/// Endereço absoluto S7. Exemplos:
-///   DB1.DBX0.0  DB1.DBB2  DB1.DBW4  DB1.DBD6        (bloco de dados)
+/// Absolute S7 address. Examples:
+///   DB1.DBX0.0  DB1.DBB2  DB1.DBW4  DB1.DBD6        (data block)
 ///   M10.0  MB10  MW10  MD10                          (marcadores)
 ///   I0.0 / E0.0  IB0  IW0  ID0                       (entradas)
-///   Q0.0 / A0.0  QB0  QW0  QD0                       (saídas)
+///   Q0.0 / A0.0  QB0  QW0  QD0                       (outputs)
 /// </summary>
 public sealed record S7Address(S7Area Area, int Db, int ByteOffset, int Bit, char Size)
 {
@@ -19,7 +19,7 @@ public sealed record S7Address(S7Area Area, int Db, int ByteOffset, int Bit, cha
 
     public bool IsBit => Size == 'X';
 
-    /// <summary>Tipo sugerido pelo tamanho: X→Bool, B→Byte, W→Int16 (INT), D→Float32 (REAL).</summary>
+    /// <summary>Type suggested by size: X→Bool, B→Byte, W→Int16 (INT), D→Float32 (REAL).</summary>
     public FpDataType DefaultType => Size switch
     {
         'X' => FpDataType.Bool,

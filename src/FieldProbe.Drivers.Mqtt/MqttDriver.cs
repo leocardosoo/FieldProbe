@@ -8,14 +8,14 @@ using FieldProbe.Core.Codec;
 namespace FieldProbe.Drivers.Mqtt;
 
 /// <summary>
-/// Driver MQTT 3.1.1. Descobre tópicos automaticamente, monta a árvore pela hierarquia "/",
-/// monitora por notificação nativa e extrai campos de payload JSON com "tópico|campo.subcampo".
+/// MQTT 3.1.1 driver. Discovers topics automatically, builds the tree from the "/" hierarchy,
+/// monitors through native notification and extracts JSON payload fields with "topic|field.subfield".
 /// </summary>
 public sealed class MqttDriver : DriverBase, IDiagnosticsProvider, IFrameDecoder
 {
     public const string Protocol = "MQTT";
 
-    /// <summary>Explica os bytes de um pacote MQTT do log.</summary>
+    /// <summary>Explains the bytes of an MQTT log packet.</summary>
     public DecodedFrame? DecodeFrame(byte[] data, FrameDirection direction) =>
         data.Length >= 2 ? MqttFrameDecoder.Decode(data) : null;
 
@@ -44,7 +44,7 @@ public sealed class MqttDriver : DriverBase, IDiagnosticsProvider, IFrameDecoder
 
     private int Qos => Settings?.GetIntOption("Qos", 0) ?? 0;
 
-    // ----- Conexão -----
+    // ----- Connection -----
 
     protected override async Task OpenAsync(ConnectionSettings settings, CancellationToken ct)
     {
@@ -71,7 +71,7 @@ public sealed class MqttDriver : DriverBase, IDiagnosticsProvider, IFrameDecoder
 
         _connection = connection;
 
-        // Tópico de descoberta + inscrições específicas que não estão cobertas por ele.
+        // Discovery topic + specific subscriptions not covered by it.
         var filters = new List<string>();
         if (DiscoveryFilter.Length > 0) filters.Add(DiscoveryFilter);
         lock (_subscribersLock)
@@ -119,13 +119,13 @@ public sealed class MqttDriver : DriverBase, IDiagnosticsProvider, IFrameDecoder
                 }
                 catch
                 {
-                    // nova tentativa no próximo ciclo
+                    // retry on the next cycle
                 }
             }
         }, token);
     }
 
-    /// <summary>Sem broker não chegam mensagens: todos os itens monitorados passam a Bad até a próxima mensagem.</summary>
+    /// <summary>Without a broker no messages arrive: all monitored items go Bad until the next message.</summary>
     private void NotifyConnectionLost(string reason)
     {
         List<Subscriber> subscribers;
@@ -139,7 +139,7 @@ public sealed class MqttDriver : DriverBase, IDiagnosticsProvider, IFrameDecoder
             }
             catch
             {
-                // um item com problema não impede os outros
+                // one problematic item does not block the others
             }
         }
     }
@@ -182,11 +182,11 @@ public sealed class MqttDriver : DriverBase, IDiagnosticsProvider, IFrameDecoder
         }
         catch
         {
-            // erro do consumidor não derruba o driver
+            // a consumer error does not bring the driver down
         }
     }
 
-    // ----- Navegação -----
+    // ----- Browsing -----
 
     public override Task<IReadOnlyList<TagNode>> BrowseAsync(TagNode? parent = null, CancellationToken ct = default)
     {
@@ -256,7 +256,7 @@ public sealed class MqttDriver : DriverBase, IDiagnosticsProvider, IFrameDecoder
         public Dictionary<string, TrieNode> Children { get; } = new();
     }
 
-    // ----- Leitura / escrita / monitoramento -----
+    // ----- Read / write / monitoring -----
 
     protected override Task<object?> ReadCoreAsync(TagAddress address, CancellationToken ct)
     {
@@ -308,7 +308,7 @@ public sealed class MqttDriver : DriverBase, IDiagnosticsProvider, IFrameDecoder
             });
         }
 
-        // Valor atual (mensagem retida ou última recebida), se houver.
+        // Current value (retained message or last received), if any.
         var existing = _cache.Where(kv => TopicMatches(topic, kv.Key)).OrderByDescending(kv => kv.Value.Timestamp).FirstOrDefault();
         if (existing.Key is not null)
             Emit(subscriber, existing.Key, existing.Value);
@@ -351,7 +351,7 @@ public sealed class MqttDriver : DriverBase, IDiagnosticsProvider, IFrameDecoder
         return bar < 0 ? (address.Trim(), string.Empty) : (address[..bar].Trim(), address[(bar + 1)..].Trim());
     }
 
-    /// <summary>Decodifica o payload: texto, número, booleano ou campo JSON (caminho "a.b[0].c").</summary>
+    /// <summary>Decodes the payload: text, number, boolean or JSON field (path "a.b[0].c").</summary>
     internal static object? Decode(byte[] payload, string jsonPath, DataType type)
     {
         string text;
@@ -428,11 +428,11 @@ public sealed class MqttDriver : DriverBase, IDiagnosticsProvider, IFrameDecoder
 
     internal static bool IsWildcard(string topic) => topic.Contains('+') || topic.Contains('#');
 
-    /// <summary>Verifica se um tópico casa com um filtro MQTT (+ = um nível, # = todos os níveis seguintes).</summary>
+    /// <summary>Checks whether a topic matches an MQTT filter (+ = one level, # = all following levels).</summary>
     internal static bool TopicMatches(string filter, string topic)
     {
         if (filter.Length == 0) return false;
-        if (topic.StartsWith('$') && !filter.StartsWith('$')) return false; // tópicos de sistema não casam com curinga inicial
+        if (topic.StartsWith('$') && !filter.StartsWith('$')) return false; // system topics do not match a leading wildcard
 
         var f = filter.Split('/');
         var t = topic.Split('/');
@@ -445,7 +445,7 @@ public sealed class MqttDriver : DriverBase, IDiagnosticsProvider, IFrameDecoder
         return f.Length == t.Length;
     }
 
-    /// <summary>Se tudo que o filtro <paramref name="inner"/> recebe já chega pelo filtro <paramref name="outer"/>.</summary>
+    /// <summary>Whether everything the <paramref name="inner"/> filter receives already arrives through the <paramref name="outer"/> filter.</summary>
     private static bool TopicMatchesFilterCoverage(string outer, string inner)
     {
         if (outer.Length == 0) return false;
@@ -454,7 +454,7 @@ public sealed class MqttDriver : DriverBase, IDiagnosticsProvider, IFrameDecoder
         return outer == inner;
     }
 
-    // ----- Diagnóstico -----
+    // ----- Diagnostics -----
 
     public Task<IReadOnlyList<DiagnosticItem>> RunDiagnosticsAsync(CancellationToken ct = default)
     {

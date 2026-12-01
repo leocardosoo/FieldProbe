@@ -20,8 +20,8 @@ internal sealed record MqttOptions(
     int TimeoutMs);
 
 /// <summary>
-/// Cliente MQTT 3.1.1 implementado direto em socket (sem dependências), com TLS opcional.
-/// Suporta CONNECT, SUBSCRIBE/UNSUBSCRIBE, PUBLISH QoS 0/1 (recebe também QoS 2), PING e log de cada pacote.
+/// MQTT 3.1.1 client implemented directly on a socket (no dependencies), with optional TLS.
+/// Supports CONNECT, SUBSCRIBE/UNSUBSCRIBE, PUBLISH QoS 0/1 (also receives QoS 2), PING and logging of every packet.
 /// </summary>
 internal sealed class MqttConnection : IDisposable
 {
@@ -35,13 +35,13 @@ internal sealed class MqttConnection : IDisposable
     private int _packetId;
     private volatile bool _connected;
 
-    /// <summary>Pacote bruto + descrição.</summary>
+    /// <summary>Raw packet + description.</summary>
     public event Action<FrameDirection, byte[], string>? Frame;
 
-    /// <summary>Tópico, payload, flag retain.</summary>
+    /// <summary>Topic, payload, retain flag.</summary>
     public event Action<string, byte[], bool>? MessageReceived;
 
-    /// <summary>Motivo da queda (não é disparado em desconexão pedida pelo usuário).</summary>
+    /// <summary>Reason for the drop (not raised on a user-requested disconnect).</summary>
     public event Action<string>? ConnectionLost;
 
     public bool IsConnected => _connected && _tcp?.Connected == true;
@@ -249,7 +249,7 @@ internal sealed class MqttConnection : IDisposable
                 await stream.ReadExactlyAsync(one, ct).ConfigureAwait(false);
                 var header = one[0];
 
-                // Remaining Length (varint de até 4 bytes)
+                // Remaining Length (varint of up to 4 bytes)
                 var length = 0;
                 var multiplier = 1;
                 var lengthBytes = new List<byte>();
@@ -331,7 +331,7 @@ internal sealed class MqttConnection : IDisposable
                 break;
             }
 
-            case 6: // PUBREL (fluxo QoS 2 de recebimento)
+            case 6: // PUBREL (QoS 2 receive flow)
             {
                 var id = BinaryPrimitives.ReadUInt16BigEndian(body);
                 Frame?.Invoke(FrameDirection.Rx, raw, $"PUBREL id={id}");
@@ -363,7 +363,7 @@ internal sealed class MqttConnection : IDisposable
         }
         catch
         {
-            // a queda é tratada pelo loop de leitura
+            // the drop is handled by the read loop
         }
     }
 

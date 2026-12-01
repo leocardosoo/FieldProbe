@@ -3,7 +3,7 @@ using FieldProbe.Core;
 
 namespace FieldProbe.Drivers.Mqtt;
 
-/// <summary>Explica byte a byte um pacote MQTT 3.1.1: cabeçalho fixo, cabeçalho variável e payload.</summary>
+/// <summary>Explains an MQTT 3.1.1 packet byte by byte: fixed header, variable header and payload.</summary>
 public static class MqttFrameDecoder
 {
     private static readonly string[] Types =
@@ -24,7 +24,7 @@ public static class MqttFrameDecoder
         c.Field(1, R.T("Mqtt2.TipoEFlags"), $"0x{header:X2} = {Types[type]} · {flags}",
             type == 3 ? R.T("Mqtt.QoS0NoMaximoUma") : string.Empty);
 
-        // Comprimento restante: inteiro de tamanho variável (1 a 4 bytes, 7 bits por byte)
+        // Remaining length: variable-length integer (1 to 4 bytes, 7 bits per byte)
         var start = c.Position;
         var remaining = 0;
         var multiplier = 1;

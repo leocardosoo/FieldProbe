@@ -5,7 +5,7 @@ using FieldProbe.Core;
 
 namespace FieldProbe.Drivers.EtherNetIP;
 
-/// <summary>Identidade de um device EtherNet/IP (resposta ao comando ListIdentity 0x63).</summary>
+/// <summary>Identity of an EtherNet/IP device (reply to the ListIdentity command 0x63).</summary>
 public sealed record EipIdentity(
     ushort VendorId,
     ushort DeviceType,
@@ -24,7 +24,7 @@ public sealed record EipIdentity(
         _ => $"Vendor {VendorId}"
     };
 
-    /// <summary>Atributo State do objeto Identity.</summary>
+    /// <summary>State attribute of the Identity object.</summary>
     public string StateText => State switch
     {
         0 => R.T("Eip.State.Nonexistent"),
@@ -37,7 +37,7 @@ public sealed record EipIdentity(
         _ => R.F("Eip.Codigo", State)
     };
 
-    /// <summary>Palavra de Status do objeto Identity, bit a bit (ODVA, Volume 1, objeto Identity).</summary>
+    /// <summary>Status word of the Identity object, bit by bit (ODVA, Volume 1, Identity object).</summary>
     public string StatusText
     {
         get
@@ -85,7 +85,7 @@ public sealed record EipIdentity(
     };
 }
 
-/// <summary>Implementação direta do ListIdentity (encapsulamento EtherNet/IP, TCP 44818).</summary>
+/// <summary>Direct implementation of ListIdentity (EtherNet/IP encapsulation, TCP 44818).</summary>
 public static class ListIdentity
 {
     public static async Task<EipIdentity> QueryAsync(
@@ -100,7 +100,7 @@ public static class ListIdentity
             await tcp.ConnectAsync(host, port, cts.Token).ConfigureAwait(false);
             var stream = tcp.GetStream();
 
-            // Cabeçalho de encapsulamento (24 bytes, little-endian): comando 0x0063, demais campos zerados.
+            // Encapsulation header (24 bytes, little-endian): command 0x0063, other fields zeroed.
             var request = new byte[24];
             BinaryPrimitives.WriteUInt16LittleEndian(request, 0x0063);
             log?.Invoke(FrameDirection.Tx, request, "EtherNet/IP ListIdentity (0x63)");
@@ -123,7 +123,7 @@ public static class ListIdentity
         }
     }
 
-    /// <summary>Interpreta o item CIP Identity (tipo 0x0C) da resposta.</summary>
+    /// <summary>Parses the CIP Identity item (type 0x0C) of the reply.</summary>
     public static EipIdentity Parse(ReadOnlySpan<byte> data)
     {
         if (data.Length < 2) throw new InvalidDataException(R.T("Eip.RespostaListIdentityVazia"));
@@ -136,7 +136,7 @@ public static class ListIdentity
         pos += 4;
         if (itemType != 0x000C || data.Length < pos + itemLength) throw new InvalidDataException(R.F("Eip.ItemInesperado0x", itemType));
 
-        // Versão do protocolo (2) + sockaddr (16, big-endian) = 18 bytes antes da identidade.
+        // Protocol version (2) + sockaddr (16, big-endian) = 18 bytes before the identity.
         pos += 18;
         var vendor = BinaryPrimitives.ReadUInt16LittleEndian(data[pos..]);
         var deviceType = BinaryPrimitives.ReadUInt16LittleEndian(data[(pos + 2)..]);

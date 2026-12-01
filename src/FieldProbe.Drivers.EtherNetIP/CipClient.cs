@@ -6,7 +6,7 @@ using FieldProbe.Core;
 
 namespace FieldProbe.Drivers.EtherNetIP;
 
-/// <summary>Status de uma resposta CIP: General Status (1 byte) + Extended Status (0 ou mais palavras).</summary>
+/// <summary>Status of a CIP reply: General Status (1 byte) + Extended Status (0 or more words).</summary>
 public sealed record CipStatus(byte General, IReadOnlyList<ushort> Extended)
 {
     public bool IsSuccess => General == 0x00;
@@ -20,20 +20,20 @@ public sealed record CipStatus(byte General, IReadOnlyList<ushort> Extended)
     public override string ToString() => $"CIP {Code}: {Description}";
 }
 
-/// <summary>Resultado de uma leitura CIP direta (Read Tag).</summary>
+/// <summary>Result of a direct CIP read (Read Tag).</summary>
 public sealed record CipReadResult(CipStatus Status, ushort? DataType, byte[] Data);
 
 /// <summary>
-/// Cliente CIP mínimo (EtherNet/IP explícito, sem conexão): RegisterSession + Read Tag (0x4C),
-/// encaminhado pelo Path com Unconnected Send (0x52) quando há backplane (ControlLogix/CompactLogix).
-/// Usado para obter o General/Extended Status exato que o controlador devolve, que a libplctag não expõe.
+/// Minimal CIP client (explicit EtherNet/IP, unconnected): RegisterSession + Read Tag (0x4C),
+/// routed through the Path with Unconnected Send (0x52) when there is a backplane (ControlLogix/CompactLogix).
+/// Used to get the exact General/Extended Status the controller returns, which libplctag does not expose.
 /// </summary>
 public static class CipClient
 {
     private const ushort CmdRegisterSession = 0x0065;
     private const ushort CmdSendRRData = 0x006F;
 
-    /// <summary>Abre uma sessão EtherNet/IP e devolve o session handle (teste rápido de conectividade).</summary>
+    /// <summary>Opens an EtherNet/IP session and returns the session handle (quick connectivity test).</summary>
     public static async Task<uint> RegisterSessionAsync(string host, int port, int timeoutMs,
         Action<FrameDirection, byte[], string>? log, CancellationToken ct)
     {
@@ -43,7 +43,7 @@ public static class CipClient
         return await RegisterAsync(tcp.GetStream(), log, cts.Token).ConfigureAwait(false);
     }
 
-    /// <summary>Lê um tag pelo nome simbólico e devolve o status CIP exato (sucesso ou erro).</summary>
+    /// <summary>Reads a tag by its symbolic name and returns the exact CIP status (success or error).</summary>
     public static async Task<CipReadResult> ReadTagAsync(string host, int port, string path, string tagName, int timeoutMs,
         Action<FrameDirection, byte[], string>? log, CancellationToken ct)
     {
@@ -63,9 +63,9 @@ public static class CipClient
         return ParseReply(reply);
     }
 
-    // ===================== Montagem das mensagens =====================
+    // ===================== Building the messages =====================
 
-    /// <summary>Read Tag (0x4C): caminho simbólico ANSI (0x91) + índices de array + quantidade de elementos = 1.</summary>
+    /// <summary>Read Tag (0x4C): ANSI symbolic path (0x91) + array indexes + element count = 1.</summary>
     public static byte[] BuildReadTag(string tagName)
     {
         var path = BuildSymbolicPath(tagName);
@@ -76,7 +76,7 @@ public static class CipClient
         return message.ToArray();
     }
 
-    /// <summary>Converte "Program:Main.Tag[3].Membro" em segmentos simbólicos/elemento. Um ".N" final (bit) é ignorado.</summary>
+    /// <summary>Converts "Program:Main.Tag[3].Member" into symbolic/element segments. A trailing ".N" (bit) is ignored.</summary>
     public static byte[] BuildSymbolicPath(string tagName)
     {
         var bytes = new List<byte>();
@@ -84,7 +84,7 @@ public static class CipClient
         for (var p = 0; p < parts.Length; p++)
         {
             var part = parts[p];
-            if (p > 0 && part.Length > 0 && part.All(char.IsDigit)) break; // acesso a bit: lê a palavra inteira
+            if (p > 0 && part.Length > 0 && part.All(char.IsDigit)) break; // bit access: reads the whole word
 
             var bracket = part.IndexOf('[');
             var name = bracket >= 0 ? part[..bracket] : part;
@@ -126,7 +126,7 @@ public static class CipClient
         return bytes.ToArray();
     }
 
-    /// <summary>Path no formato do libplctag ("1,0" = backplane, slot 0) em segmentos de porta.</summary>
+    /// <summary>Path in libplctag format ("1,0" = backplane, slot 0) as port segments.</summary>
     public static byte[] ParseRoutePath(string? path)
     {
         if (string.IsNullOrWhiteSpace(path)) return Array.Empty<byte>();
@@ -134,19 +134,19 @@ public static class CipClient
         foreach (var item in path.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
         {
             if (!byte.TryParse(item, NumberStyles.Integer, CultureInfo.InvariantCulture, out var value))
-                return Array.Empty<byte>(); // endereço IP ou formato não suportado: envia direto
+                return Array.Empty<byte>(); // IP address or unsupported format: send directly
             bytes.Add(value);
         }
         if (bytes.Count % 2 == 1) bytes.Add(0x00);
         return bytes.ToArray();
     }
 
-    /// <summary>Unconnected Send (0x52) ao Connection Manager, levando a mensagem até a CPU pelo Path.</summary>
+    /// <summary>Unconnected Send (0x52) to the Connection Manager, carrying the message to the CPU through the Path.</summary>
     public static byte[] BuildUnconnectedSend(byte[] embedded, byte[] route)
     {
         var message = new List<byte>
         {
-            0x52, 0x02, 0x20, 0x06, 0x24, 0x01, // serviço + caminho: classe 0x06 (Connection Manager), instância 1
+            0x52, 0x02, 0x20, 0x06, 0x24, 0x01, // service + path: class 0x06 (Connection Manager), instance 1
             0x0A, 0x0E                          // prioridade/time tick e timeout ticks
         };
         message.Add((byte)embedded.Length);
@@ -163,7 +163,7 @@ public static class CipClient
 
     private static async Task<uint> RegisterAsync(NetworkStream stream, Action<FrameDirection, byte[], string>? log, CancellationToken ct)
     {
-        var data = new byte[] { 0x01, 0x00, 0x00, 0x00 }; // versão do protocolo 1, opções 0
+        var data = new byte[] { 0x01, 0x00, 0x00, 0x00 }; // protocol version 1, options 0
         var (header, _) = await ExchangeAsync(stream, Encapsulate(CmdRegisterSession, 0, data), "EtherNet/IP RegisterSession", log, ct)
             .ConfigureAwait(false);
         return BinaryPrimitives.ReadUInt32LittleEndian(header.AsSpan(4));
@@ -173,7 +173,7 @@ public static class CipClient
         Action<FrameDirection, byte[], string>? log, CancellationToken ct)
     {
         var data = new byte[16 + cip.Length];
-        // interface handle (4) = 0 · timeout (2) = 10 · 2 itens: endereço nulo + dados não conectados (0x00B2)
+        // interface handle (4) = 0 · timeout (2) = 10 · 2 items: null address + unconnected data (0x00B2)
         BinaryPrimitives.WriteUInt16LittleEndian(data.AsSpan(4), 10);
         BinaryPrimitives.WriteUInt16LittleEndian(data.AsSpan(6), 2);
         BinaryPrimitives.WriteUInt16LittleEndian(data.AsSpan(12), 0x00B2);
@@ -182,7 +182,7 @@ public static class CipClient
 
         var (_, payload) = await ExchangeAsync(stream, Encapsulate(CmdSendRRData, session, data), description, log, ct).ConfigureAwait(false);
 
-        // payload: interface (4) + timeout (2) + nº de itens (2) + itens (tipo 2, tamanho 2, dados)
+        // payload: interface (4) + timeout (2) + item count (2) + items (type 2, length 2, data)
         if (payload.Length < 8) throw new InvalidDataException(R.T("Eip.RespostaSendRRDataMuitoCurta"));
         var count = BinaryPrimitives.ReadUInt16LittleEndian(payload.AsSpan(6));
         var pos = 8;
@@ -226,7 +226,7 @@ public static class CipClient
         return (header, data);
     }
 
-    /// <summary>Resposta CIP: serviço|0x80, reservado, General Status, tamanho do Extended (palavras), Extended, dados.</summary>
+    /// <summary>CIP reply: service|0x80, reserved, General Status, Extended size (words), Extended, data.</summary>
     public static CipReadResult ParseReply(byte[] reply)
     {
         if (reply.Length < 4) throw new InvalidDataException(R.T("Eip.RespostaCIPMuitoCurta"));
@@ -242,7 +242,7 @@ public static class CipClient
 
         ushort? dataType = reply.Length >= pos + 2 ? BinaryPrimitives.ReadUInt16LittleEndian(reply.AsSpan(pos)) : null;
         var start = pos + 2;
-        if (dataType == 0x02A0) start += 2; // estrutura: tipo 0x02A0 + handle da estrutura
+        if (dataType == 0x02A0) start += 2; // structure: type 0x02A0 + structure handle
         var data = start <= reply.Length ? reply.AsSpan(start).ToArray() : Array.Empty<byte>();
         return new CipReadResult(status, dataType, data);
     }
@@ -255,7 +255,7 @@ public static class CipClient
     }
 }
 
-/// <summary>Tradução dos códigos de erro CIP (ODVA, Volume 1, Apêndice B) e dos códigos estendidos mais comuns.</summary>
+/// <summary>Translation of CIP error codes (ODVA, Volume 1, Appendix B) and the most common extended codes.</summary>
 public static class CipErrors
 {
     private static Dictionary<byte, string> General => new()
@@ -325,7 +325,7 @@ public static class CipErrors
         return R.F("Eip.Estendido0x", text, ext);
     }
 
-    /// <summary>Mensagem curta e prática para o usuário, com o código CIP no fim.</summary>
+    /// <summary>Short, practical message for the user, with the CIP code at the end.</summary>
     public static string Hint(CipStatus status, string tagName)
     {
         var ext = status.FirstExtended;
@@ -346,7 +346,7 @@ public static class CipErrors
         return $"{text} [CIP {status.Code}]";
     }
 
-    /// <summary>Erros que não mudam sozinhos: não adianta tentar de novo a cada ciclo.</summary>
+    /// <summary>Errors that do not change on their own: retrying every cycle is pointless.</summary>
     public static bool IsPermanent(CipStatus status) => (status.General, status.FirstExtended) switch
     {
         (0x04 or 0x05 or 0x0F or 0x26, _) => true,
@@ -368,7 +368,7 @@ public static class CipErrors
         _ => R.F("Eip.EncapsulamentoEtherNetIPStatus0x", status)
     };
 
-    /// <summary>Nome do tipo de dado CIP/Logix.</summary>
+    /// <summary>CIP/Logix data type name.</summary>
     public static string TypeName(ushort type) => type switch
     {
         0x00C1 => "BOOL",

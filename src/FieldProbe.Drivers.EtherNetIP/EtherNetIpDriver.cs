@@ -10,11 +10,11 @@ namespace FieldProbe.Drivers.EtherNetIP;
 
 /// <summary>
 /// Driver EtherNet/IP (CIP) via libplctag: ControlLogix/CompactLogix, Micro800, MicroLogix, SLC 500, PLC-5 e Omron NJ/NX.
-/// Navega os tags do controlador (ControlLogix/CompactLogix) e identifica o device com ListIdentity.
+/// Browses the controller tags (ControlLogix/CompactLogix) and identifies the device with ListIdentity.
 /// </summary>
 public sealed class EtherNetIpDriver : DriverBase, IDiagnosticsProvider, IFrameDecoder
 {
-    /// <summary>Explica os bytes de um pacote do log (encapsulamento EtherNet/IP · CPF · CIP).</summary>
+    /// <summary>Explains the bytes of a log packet (EtherNet/IP encapsulation · CPF · CIP).</summary>
     public DecodedFrame? DecodeFrame(byte[] data, FrameDirection direction) =>
         data.Length >= 24 ? EipFrameDecoder.Decode(data, direction) : null;
 
@@ -25,10 +25,10 @@ public sealed class EtherNetIpDriver : DriverBase, IDiagnosticsProvider, IFrameD
     private bool _connected;
     private EipIdentity? _identity;
 
-    /// <summary>Tags com erro permanente (não existe, índice, Path): próxima tentativa só depois do prazo.</summary>
+    /// <summary>Tags with a permanent error (does not exist, index, Path): next attempt only after the delay.</summary>
     private readonly Dictionary<string, (DateTime Until, string Message)> _failedTags = new(StringComparer.OrdinalIgnoreCase);
 
-    /// <summary>Tipo real (código CIP) de cada tag lido em "Auto": REAL e DINT têm o mesmo tamanho, só o tipo os distingue.</summary>
+    /// <summary>Real type (CIP code) of each tag read as "Auto": REAL and DINT have the same size, only the type tells them apart.</summary>
     private readonly Dictionary<string, FpDataType> _autoTypes = new(StringComparer.OrdinalIgnoreCase);
 
     public override string ProtocolName => Protocol;
@@ -50,7 +50,7 @@ public sealed class EtherNetIpDriver : DriverBase, IDiagnosticsProvider, IFrameD
 
     protected override async Task OpenAsync(ConnectionSettings settings, CancellationToken ct)
     {
-        // libplctag conecta sob demanda; validamos o device com ListIdentity (também testa a porta 44818).
+        // libplctag connects on demand; we validate the device with ListIdentity (which also tests port 44818).
         try
         {
             _identity = await ListIdentity.QueryAsync(settings.Host, settings.Port > 0 ? settings.Port : 44818, settings.TimeoutMs,
@@ -63,7 +63,7 @@ public sealed class EtherNetIpDriver : DriverBase, IDiagnosticsProvider, IFrameD
         }
         catch (Exception ex)
         {
-            // Alguns devices não respondem ListIdentity por TCP: seguimos e deixamos a leitura de tags validar.
+            // Some devices do not answer ListIdentity over TCP: we go on and let the tag reads validate.
             OnTrace(R.F("Eip.ListIdentityIndisponivelSeguindoSemIdentificacao", ErrorText.Of(ex)));
         }
         _connected = true;
@@ -117,7 +117,7 @@ public sealed class EtherNetIpDriver : DriverBase, IDiagnosticsProvider, IFrameD
             if (CurrentPlcType is PlcType.ControlLogix or PlcType.Omron || (path.Length > 0 && CurrentPlcType is not PlcType.Micro800))
                 tag.Path = path;
 
-            // PLCs PCCC (SLC/MicroLogix/PLC-5) exigem o tamanho do elemento.
+            // PCCC PLCs (SLC/MicroLogix/PLC-5) require the element size.
             if (CurrentPlcType is PlcType.Slc500 or PlcType.MicroLogix or PlcType.Plc5)
                 tag.ElementSize = type switch
                 {
@@ -146,7 +146,7 @@ public sealed class EtherNetIpDriver : DriverBase, IDiagnosticsProvider, IFrameD
         }
     }
 
-    // ----- Leitura / escrita -----
+    // ----- Read / write -----
 
     protected override async Task<object?> ReadCoreAsync(TagAddress address, CancellationToken ct)
     {
@@ -235,7 +235,7 @@ public sealed class EtherNetIpDriver : DriverBase, IDiagnosticsProvider, IFrameD
             {
                 1 => tag.GetInt8(0),            // BOOL / SINT
                 2 => tag.GetInt16(0),           // INT
-                4 => tag.GetInt32(0),           // DINT (REAL é resolvido antes pelo tipo CIP)
+                4 => tag.GetInt32(0),           // DINT (REAL is resolved earlier from the CIP type)
                 8 => tag.GetInt64(0),           // LINT
                 88 => tag.GetString(0),         // STRING Logix
                 _ => "0x" + Convert.ToHexString(ReadRaw(tag, Math.Min(size, 64))) + (size > 64 ? "…" : string.Empty)
@@ -244,9 +244,9 @@ public sealed class EtherNetIpDriver : DriverBase, IDiagnosticsProvider, IFrameD
     }
 
     /// <summary>
-    /// Descobre o tipo de um tag lido como "Auto". Só os tamanhos ambíguos (4 bytes: DINT/REAL/UDINT/DWORD;
-    /// 8 bytes: LINT/LREAL) precisam disso. Nos PLCs PCCC o tipo vem da letra do arquivo (F8:1 = REAL);
-    /// nos Logix, uma leitura CIP direta devolve o código do tipo. O resultado fica em cache até desconectar.
+    /// Finds the type of a tag read as "Auto". Only the ambiguous sizes (4 bytes: DINT/REAL/UDINT/DWORD;
+    /// 8 bytes: LINT/LREAL) need this. On PCCC PLCs the type comes from the file letter (F8:1 = REAL);
+    /// on Logix, a direct CIP read returns the type code. The result is cached until disconnecting.
     /// </summary>
     private async Task<FpDataType> ResolveAutoTypeAsync(string name, int size, CancellationToken ct)
     {
@@ -280,12 +280,12 @@ public sealed class EtherNetIpDriver : DriverBase, IDiagnosticsProvider, IFrameD
             }
         }
 
-        // guarda também o "não descobri", para não abrir uma conexão extra a cada ciclo
+        // also caches the "could not find out", so as not to open an extra connection every cycle
         lock (_autoTypes) _autoTypes[name] = type;
         return type;
     }
 
-    /// <summary>Código de tipo elementar CIP → tipo do FieldProbe (Auto quando não há equivalente direto).</summary>
+    /// <summary>Elementary CIP type code → FieldProbe type (Auto when there is no direct equivalent).</summary>
     public static FpDataType FromCipType(ushort code) => (code & 0x00FF) switch
     {
         0xC1 => FpDataType.Bool,
@@ -298,7 +298,7 @@ public sealed class EtherNetIpDriver : DriverBase, IDiagnosticsProvider, IFrameD
         0xCA => FpDataType.Float32, // REAL
         0xCB => FpDataType.Float64, // LREAL
         0xD3 => FpDataType.UInt32,  // DWORD / BOOL[32]
-        _ => FpDataType.Auto        // SINT, estruturas e outros: o Decode decide pelo tamanho
+        _ => FpDataType.Auto        // SINT, structures and others: Decode decides by size
     };
 
     private static FpDataType InferType(int size, object value) => size switch
@@ -318,7 +318,7 @@ public sealed class EtherNetIpDriver : DriverBase, IDiagnosticsProvider, IFrameD
         return bytes;
     }
 
-    // ----- Navegação (lista de tags do controlador) -----
+    // ----- Browsing (controller tag list) -----
 
     public override async Task<IReadOnlyList<TagNode>> BrowseAsync(TagNode? parent = null, CancellationToken ct = default)
     {
@@ -331,7 +331,7 @@ public sealed class EtherNetIpDriver : DriverBase, IDiagnosticsProvider, IFrameD
         }
 
         await EnsureConnectedAsync(ct).ConfigureAwait(false);
-        var program = parent?.Key; // "Program:Nome" para tags de programa
+        var program = parent?.Key; // "Program:Name" for program tags
         var listing = program is null ? "@tags" : $"{program}.@tags";
 
         Tag tag;
@@ -408,7 +408,7 @@ public sealed class EtherNetIpDriver : DriverBase, IDiagnosticsProvider, IFrameD
         };
     }
 
-    /// <summary>Formato do pseudo-tag @tags do libplctag: id(4) tipo(2) tamanho(2) dims(3x4) nomeLen(2) nome.</summary>
+    /// <summary>Format of libplctag's @tags pseudo-tag: id(4) type(2) size(2) dims(3x4) nameLen(2) name.</summary>
     private static List<TagEntry> ParseTagList(byte[] buffer)
     {
         var entries = new List<TagEntry>();
@@ -429,7 +429,7 @@ public sealed class EtherNetIpDriver : DriverBase, IDiagnosticsProvider, IFrameD
         return entries;
     }
 
-    // ----- Diagnóstico -----
+    // ----- Diagnostics -----
 
     public async Task<IReadOnlyList<DiagnosticItem>> RunDiagnosticsAsync(CancellationToken ct = default)
     {
@@ -470,20 +470,20 @@ public sealed class EtherNetIpDriver : DriverBase, IDiagnosticsProvider, IFrameD
     }
 
     /// <summary>
-    /// Explica a falha com o código CIP exato: repete a leitura do tag por uma mensagem CIP própria
-    /// (Read Tag) e traduz o General/Extended Status devolvido pelo controlador.
-    /// Permanent = erro que não se resolve sozinho (tag inexistente, índice, Path...): espaça as novas tentativas.
+    /// Explains the failure with the exact CIP code: repeats the tag read with our own CIP message
+    /// (Read Tag) and translates the General/Extended Status returned by the controller.
+    /// Permanent = an error that does not resolve on its own (missing tag, index, Path...): spaces out retries.
     /// </summary>
     private async Task<(string Message, bool Permanent)> ExplainAsync(Exception ex, string tagName, CancellationToken ct)
     {
         var basic = Explain(ex, tagName);
         var s = Settings;
         if (s is null || CurrentPlcType is PlcType.Slc500 or PlcType.MicroLogix or PlcType.Plc5)
-            return (basic, false); // PLCs PCCC não usam Read Tag simbólico
+            return (basic, false); // PCCC PLCs do not use symbolic Read Tag
 
         lock (_lastProbe)
         {
-            // erros passageiros (rede, timeout): no máximo uma consulta CIP extra a cada 15 s por tag
+            // transient errors (network, timeout): at most one extra CIP query every 15 s per tag
             if (_lastProbe.TryGetValue(tagName, out var last) && DateTime.UtcNow - last < TimeSpan.FromSeconds(15))
                 return (basic, false);
             _lastProbe[tagName] = DateTime.UtcNow;
@@ -511,7 +511,7 @@ public sealed class EtherNetIpDriver : DriverBase, IDiagnosticsProvider, IFrameD
         }
     }
 
-    /// <summary>Lança a falha explicada e, se for permanente, guarda para não recriar o tag a cada ciclo.</summary>
+    /// <summary>Throws the explained failure and, if permanent, remembers it so the tag is not recreated every cycle.</summary>
     private async Task<Exception> FailAsync(Exception ex, string tagName, CancellationToken ct)
     {
         if (ex is TagFailedException) return new InvalidOperationException(ErrorText.Of(ex));
@@ -533,7 +533,7 @@ public sealed class EtherNetIpDriver : DriverBase, IDiagnosticsProvider, IFrameD
 
     protected override bool SupportsHealthCheck => true;
 
-    /// <summary>Consulta o objeto Identity (ListIdentity): falha grave do controlador vira qualidade Bad nas leituras.</summary>
+    /// <summary>Queries the Identity object (ListIdentity): a major controller fault becomes Bad quality on reads.</summary>
     protected override async Task<string?> CheckDeviceHealthAsync(CancellationToken ct)
     {
         var s = Settings;

@@ -3,7 +3,7 @@ using FieldProbe.Core;
 
 namespace FieldProbe.Drivers.EtherNetIP;
 
-/// <summary>Explica byte a byte um pacote EtherNet/IP: encapsulamento · itens CPF · mensagem CIP.</summary>
+/// <summary>Explains an EtherNet/IP packet byte by byte: encapsulation · CPF items · CIP message.</summary>
 public static class EipFrameDecoder
 {
     public static DecodedFrame Decode(byte[] data, FrameDirection direction) => FrameDecoding.Run("EtherNet/IP", data, c =>
@@ -82,7 +82,7 @@ public static class EipFrameDecoder
         }
     }
 
-    /// <summary>Mensagem CIP: serviço + caminho (pedido) ou serviço + status (resposta).</summary>
+    /// <summary>CIP message: service + path (request) or service + status (reply).</summary>
     private static void DecodeCip(FrameCursor c, int end, bool request, string title)
     {
         c.Layer(title + (request ? R.T("Eip.Pedido") : R.T("Eip.Resposta")));
@@ -124,7 +124,7 @@ public static class EipFrameDecoder
 
         if (code == 0x52 && path.Contains(R.T("Eip.Seg.Class") + " 0x06"))
         {
-            // Unconnected Send ao Connection Manager: traz outra mensagem CIP dentro
+            // Unconnected Send to the Connection Manager: carries another CIP message inside
             c.U8(R.T("Eip.TickDeTempo"), v => $"{v}");
             c.U8(R.T("Eip.TimeoutEmTicks"), v => $"{v}");
             var embedded = c.U16LE(R.T("Eip.TamanhoDaMensagemEmbutida"), v => $"{v} bytes");

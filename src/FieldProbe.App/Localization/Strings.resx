@@ -2522,4 +2522,7 @@ valor: {1} {2}</value>
   <data name="Log.Kind.Alarm" xml:space="preserve">
     <value>ALARME</value>
   </data>
+  <data name="Scan.S7CpuAccepted" xml:space="preserve">
+    <value>Siemens S7 · CPU aceitou conexão</value>
+  </data>
 </root>

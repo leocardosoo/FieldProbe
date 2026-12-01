@@ -2,6 +2,7 @@ using System.Buffers.Binary;
 using System.IO;
 using System.Net.Sockets;
 using System.Text;
+using FieldProbe.App.Localization;
 using FieldProbe.Drivers.Mitsubishi;
 using FieldProbe.Drivers.Omron;
 using FieldProbe.Drivers.Siemens;
@@ -182,7 +183,7 @@ public static class Probes
                     // modo indisponível
                 }
 
-                var text = identity ?? "Siemens S7 · CPU aceitou conexão";
+                var text = identity ?? Loc.T("Scan.S7CpuAccepted");
                 return $"{text}{(mode is null ? string.Empty : $" · {mode}")} · rack 0 / slot {slot}";
             }
         }

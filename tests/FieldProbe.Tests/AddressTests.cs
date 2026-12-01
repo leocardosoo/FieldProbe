@@ -5,7 +5,7 @@ using FieldProbe.Drivers.Siemens;
 
 namespace FieldProbe.Tests;
 
-/// <summary>Interpretação de endereços de cada protocolo (o que o usuário digita no campo Endereço).</summary>
+/// <summary>Address parsing for each protocol (what the user types in the Address field).</summary>
 public class AddressTests
 {
     // ----- Modbus -----
@@ -57,8 +57,8 @@ public class AddressTests
     }
 
     [Theory]
-    [InlineData("DB1.DBX0")]      // bit sem o número do bit
-    [InlineData("DB1.DBW0.1")]    // ".bit" só em endereços X
+    [InlineData("DB1.DBX0")]      // bit without the bit number
+    [InlineData("DB1.DBW0.1")]    // ".bit" only on X addresses
     [InlineData("XYZ")]
     public void S7_endereco_invalido_da_erro(string text)
     {
@@ -127,9 +127,9 @@ public class AddressTests
     }
 
     [Theory]
-    [InlineData("D40000")]   // além de D32767
-    [InlineData("T0.01")]    // temporizador não tem bit
-    [InlineData("D100.16")]  // bit vai de 00 a 15
+    [InlineData("D40000")]   // beyond D32767
+    [InlineData("T0.01")]    // timers have no bit
+    [InlineData("D100.16")]  // bit goes from 00 to 15
     public void Omron_endereco_invalido_da_erro(string text)
     {
         Assert.Throws<FormatException>(() => FinsAddress.Parse(text));

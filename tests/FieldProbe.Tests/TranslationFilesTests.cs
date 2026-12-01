@@ -5,9 +5,9 @@ using System.Xml.Linq;
 namespace FieldProbe.Tests;
 
 /// <summary>
-/// Consistência dos arquivos de tradução de todos os projetos (app, Core e drivers):
-/// cada chave existe nos dois idiomas, com os mesmos {0}, {1}... e formatos válidos.
-/// Uma tradução com placeholder faltando só quebraria em tempo de execução, então o teste pega antes.
+/// Consistency of the translation files of every project (app, Core and drivers):
+/// each key exists in both languages, with the same {0}, {1}... and valid formats.
+/// A translation with a missing placeholder would only break at runtime, so the test catches it earlier.
 /// </summary>
 public class TranslationFilesTests
 {
@@ -40,8 +40,8 @@ public class TranslationFilesTests
     }
 
     /// <summary>
-    /// O compilador de recursos ignora maiúsculas/minúsculas nas chaves: "X.Palavras" e "X.PalavraS"
-    /// colidem e uma delas é descartada sem erro (o texto errado aparece em tempo de execução).
+    /// The resource compiler ignores case in keys: "X.Palavras" and "X.PalavraS"
+    /// collide and one of them is silently dropped (the wrong text shows up at runtime).
     /// </summary>
     [Theory]
     [MemberData(nameof(ResourcePairs))]

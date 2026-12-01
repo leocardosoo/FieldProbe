@@ -3,7 +3,7 @@ using FieldProbe.Core.Codec;
 
 namespace FieldProbe.Tests;
 
-/// <summary>Conversão de valores entre registradores de 16 bits e tipos (base de todos os drivers de registrador).</summary>
+/// <summary>Value conversion between 16-bit registers and types (the basis of every register driver).</summary>
 public class ValueCodecTests
 {
     [Theory]
@@ -29,7 +29,7 @@ public class ValueCodecTests
     [Fact]
     public void Int32_negativo_ABCD_igual_ao_simulador()
     {
-        // tools/modbus_sim.py: IR:6-7 = Int32 -123456 em ABCD
+        // tools/modbus_sim.py: IR:6-7 = Int32 -123456 in ABCD
         var registers = ValueCodec.ToRegisters(-123456, DataType.Int32, ByteOrder.ABCD);
         Assert.Equal(new ushort[] { 0xFFFE, 0x1DC0 }, registers);
         Assert.Equal(-123456, Convert.ToInt32(ValueCodec.FromRegisters(registers, DataType.Int32, ByteOrder.ABCD)));

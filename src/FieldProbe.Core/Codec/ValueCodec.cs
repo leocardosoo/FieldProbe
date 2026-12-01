@@ -5,14 +5,14 @@ using System.Text;
 namespace FieldProbe.Core.Codec;
 
 /// <summary>
-/// Conversões entre bytes/registradores e valores tipados, reutilizadas pelos drivers.
-/// Modbus usa registradores de 16 bits com ordem configurável; Siemens S7 é big-endian puro.
+/// Conversions between bytes/registers and typed values, reused by the drivers.
+/// Modbus uses 16-bit registers with configurable order; Siemens S7 is pure big-endian.
 /// </summary>
 public static class ValueCodec
 {
     private static readonly CultureInfo Inv = CultureInfo.InvariantCulture;
 
-    /// <summary>Tamanho em bytes de um tipo (strings: <paramref name="length"/> bytes).</summary>
+    /// <summary>Size in bytes of a type (strings: <paramref name="length"/> bytes).</summary>
     public static int ByteSize(DataType type, int length = 1) => type switch
     {
         DataType.Bool or DataType.Byte => 1,
@@ -23,7 +23,7 @@ public static class ValueCodec
         _ => 2
     };
 
-    // ===================== Big-endian (S7 e base para Modbus) =====================
+    // ===================== Big-endian (S7 and the basis for Modbus) =====================
 
     public static object DecodeBigEndian(ReadOnlySpan<byte> bytes, DataType type) => type switch
     {
@@ -91,9 +91,9 @@ public static class ValueCodec
         return bytes;
     }
 
-    // ===================== Registradores de 16 bits (Modbus) =====================
+    // ===================== 16-bit registers (Modbus) =====================
 
-    /// <summary>Quantidade de registradores. Strings: <paramref name="length"/> = nº de registradores (2 caracteres cada).</summary>
+    /// <summary>Number of registers. Strings: <paramref name="length"/> = number of registers (2 characters each).</summary>
     public static int RegisterCount(DataType type, int length = 1) => type switch
     {
         DataType.Bool or DataType.Byte or DataType.Int16 or DataType.UInt16 or DataType.Auto => 1,
@@ -138,8 +138,8 @@ public static class ValueCodec
     }
 
     /// <summary>
-    /// Word swap inverte a ordem dos registradores; byte swap troca os bytes dentro de cada registrador.
-    /// São involuções e comutam, então a mesma função serve para ler e escrever. Strings não sofrem word swap.
+    /// Word swap reverses the register order; byte swap swaps the bytes inside each register.
+    /// They are involutions and commute, so the same function works for reading and writing. Strings are not word-swapped.
     /// </summary>
     public static void ApplyOrder(byte[] bytes, ByteOrder order, bool isString)
     {
@@ -165,7 +165,7 @@ public static class ValueCodec
         }
     }
 
-    // ===================== Conversão de texto digitado =====================
+    // ===================== Conversion of typed text =====================
 
     public static bool ParseBool(object value)
     {
@@ -179,7 +179,7 @@ public static class ValueCodec
         };
     }
 
-    /// <summary>Converte o texto digitado para o tipo .NET informado (usado no OPC UA e EtherNet/IP).</summary>
+    /// <summary>Converts the typed text to the given .NET type (used in OPC UA and EtherNet/IP).</summary>
     public static object ConvertTo(object value, Type target)
     {
         if (target.IsInstanceOfType(value)) return value;
@@ -190,7 +190,7 @@ public static class ValueCodec
         return Convert.ChangeType(Normalize(value), target, Inv);
     }
 
-    /// <summary>Converte para o <see cref="DataType"/> pedido (MQTT, parsing de payload).</summary>
+    /// <summary>Converts to the requested <see cref="DataType"/> (MQTT, payload parsing).</summary>
     public static object ConvertTo(object value, DataType type) => type switch
     {
         DataType.Bool => ParseBool(value),
@@ -206,7 +206,7 @@ public static class ValueCodec
         _ => value
     };
 
-    /// <summary>Aceita vírgula como separador decimal ("12,5").</summary>
+    /// <summary>Accepts a comma as decimal separator ("12,5").</summary>
     public static object Normalize(object value) =>
         value is string s ? s.Trim().Replace(',', '.') : value;
 }

@@ -3,10 +3,10 @@ using System.Text;
 
 namespace FieldProbe.Core;
 
-/// <summary>Um campo do pacote: posição, tamanho, nome, valor interpretado e uma explicação curta.</summary>
+/// <summary>A packet field: position, size, name, interpreted value and a short explanation.</summary>
 public sealed record DecodedField(int Offset, int Length, string Name, string Value, string Note = "", int Level = 0);
 
-/// <summary>Camada do protocolo (ex.: "Modbus TCP · MBAP", "S7comm · Parâmetros").</summary>
+/// <summary>Protocol layer (e.g. "Modbus TCP · MBAP", "S7comm · Parameters").</summary>
 public sealed class DecodedLayer
 {
     public DecodedLayer(string name) => Name = name;
@@ -16,21 +16,21 @@ public sealed class DecodedLayer
     public List<DecodedField> Fields { get; } = new();
 }
 
-/// <summary>Pacote decodificado, camada por camada, para a janela "Decodificar pacote".</summary>
+/// <summary>Packet decoded layer by layer, for the "Decode packet" window.</summary>
 public sealed class DecodedFrame
 {
     public DecodedFrame(string protocol) => Protocol = protocol;
 
     public string Protocol { get; }
 
-    /// <summary>Resumo em uma linha (ex.: "Requisição · FC03 Read Holding Registers · HR:0, 4 registradores").</summary>
+    /// <summary>One-line summary (e.g. "Request · FC03 Read Holding Registers · HR:0, 4 registers").</summary>
     public string Summary { get; set; } = string.Empty;
 
     public List<DecodedLayer> Layers { get; } = new();
 
     public List<string> Warnings { get; } = new();
 
-    /// <summary>Texto para copiar (relatório do pacote).</summary>
+    /// <summary>Text to copy (packet report).</summary>
     public string ToReport(byte[] data)
     {
         var sb = new StringBuilder();
@@ -53,22 +53,22 @@ public sealed class DecodedFrame
     }
 }
 
-/// <summary>Drivers que sabem explicar os bytes do próprio tráfego (TX/RX do log).</summary>
+/// <summary>Drivers that can explain the bytes of their own traffic (log TX/RX).</summary>
 public interface IFrameDecoder
 {
-    /// <summary>Decodifica o pacote; nulo quando não reconhece o formato.</summary>
+    /// <summary>Decodes the packet; null when the format is not recognized.</summary>
     DecodedFrame? DecodeFrame(byte[] data, FrameDirection direction);
 }
 
-/// <summary>O pacote acabou antes do que o cabeçalho prometia.</summary>
+/// <summary>The packet ended earlier than the header promised.</summary>
 public sealed class TruncatedFrameException : Exception
 {
     public TruncatedFrameException(string message) : base(message) { }
 }
 
 /// <summary>
-/// Leitor sequencial que vai lendo o pacote e registrando cada campo na camada atual.
-/// Se faltar byte, lança <see cref="TruncatedFrameException"/> (o decodificador marca o pacote como incompleto).
+/// Sequential reader that walks through the packet, recording each field in the current layer.
+/// If a byte is missing, throws <see cref="TruncatedFrameException"/> (the decoder marks the packet as incomplete).
 /// </summary>
 public sealed class FrameCursor
 {
@@ -105,7 +105,7 @@ public sealed class FrameCursor
             throw new TruncatedFrameException(R.F("Core.OPacoteTerminaAntesDo", name, count, Math.Max(0, Remaining)));
     }
 
-    /// <summary>Registra um campo na posição atual e avança.</summary>
+    /// <summary>Records a field at the current position and advances.</summary>
     public void Field(int length, string name, string value, string note = "", int level = 0)
     {
         Ensure(length, name);
@@ -113,14 +113,14 @@ public sealed class FrameCursor
         Position += length;
     }
 
-    /// <summary>Registra um campo numa posição qualquer, sem mover o cursor.</summary>
+    /// <summary>Records a field at any position, without moving the cursor.</summary>
     public void AddAt(int offset, int length, string name, string value, string note = "", int level = 0)
     {
         if (_layer is null) Layer(R.T("Core.Pacote"));
         _layer!.Fields.Add(new DecodedField(offset, length, name, value, note, level));
     }
 
-    // ---------- espiar sem registrar ----------
+    // ---------- peek without recording ----------
     public byte PeekU8(int relative = 0)
     {
         Ensure(relative + 1, "byte");
@@ -180,7 +180,7 @@ public sealed class FrameCursor
         return v;
     }
 
-    /// <summary>Bloco de bytes (valor = hex, ou o texto informado).</summary>
+    /// <summary>Block of bytes (value = hex, or the given text).</summary>
     public byte[] Bytes(int count, string name, string? value = null, string note = "", int level = 0)
     {
         Ensure(count, name);
@@ -189,7 +189,7 @@ public sealed class FrameCursor
         return bytes;
     }
 
-    /// <summary>Texto ASCII de tamanho fixo.</summary>
+    /// <summary>Fixed-length ASCII text.</summary>
     public string Ascii(int count, string name, string note = "", int level = 0)
     {
         Ensure(count, name);
@@ -198,7 +198,7 @@ public sealed class FrameCursor
         return text;
     }
 
-    /// <summary>O resto do pacote, como um campo só.</summary>
+    /// <summary>The rest of the packet, as a single field.</summary>
     public void Rest(string name, string note = "", int level = 0)
     {
         if (Remaining > 0) Bytes(Remaining, name, null, note, level);
@@ -231,7 +231,7 @@ public sealed class FrameCursor
     public static string Hex32(uint v) => $"0x{v:X8}";
 }
 
-/// <summary>Executa um decodificador protegendo contra pacote truncado ou malformado.</summary>
+/// <summary>Runs a decoder, guarding against a truncated or malformed packet.</summary>
 public static class FrameDecoding
 {
     public static DecodedFrame Run(string protocol, byte[] data, Action<FrameCursor> decode)

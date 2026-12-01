@@ -1,7 +1,7 @@
 namespace FieldProbe.Core;
 
 /// <summary>
-/// Contrato de todo driver de protocolo. A interface gráfica conhece apenas este contrato.
+/// Contract of every protocol driver. The UI only knows this contract.
 /// </summary>
 public interface IProtocolDriver : IAsyncDisposable
 {
@@ -15,16 +15,16 @@ public interface IProtocolDriver : IAsyncDisposable
 
     Task DisconnectAsync();
 
-    /// <summary>Com <paramref name="parent"/> nulo retorna as raízes; senão, os filhos do nó (carregamento sob demanda).</summary>
+    /// <summary>With a null <paramref name="parent"/> returns the roots; otherwise, the node's children (on-demand loading).</summary>
     Task<IReadOnlyList<TagNode>> BrowseAsync(TagNode? parent = null, CancellationToken ct = default);
 
-    /// <summary>Nunca lança por falha de comunicação: retorna Quality.Bad com a mensagem.</summary>
+    /// <summary>Never throws on a communication failure: returns Quality.Bad with the message.</summary>
     Task<TagValue> ReadAsync(TagAddress address, CancellationToken ct = default);
 
-    /// <summary>Escreve um valor (texto digitado pelo usuário ou valor tipado). Lança em caso de falha.</summary>
+    /// <summary>Writes a value (text typed by the user or a typed value). Throws on failure.</summary>
     Task WriteAsync(TagAddress address, object value, CancellationToken ct = default);
 
-    /// <summary>Monitora um endereço (polling ou notificação nativa). Descartar o retorno encerra o monitoramento.</summary>
+    /// <summary>Monitors an address (polling or native notification). Disposing the result stops monitoring.</summary>
     IDisposable Subscribe(TagAddress address, int intervalMs, Action<TagValue> onValue);
 
     event EventHandler<RawFrame>? FrameLogged;
@@ -32,51 +32,51 @@ public interface IProtocolDriver : IAsyncDisposable
     event EventHandler<string>? StatusChanged;
 }
 
-/// <summary>Drivers que oferecem diagnóstico do device (identificação, segurança, etc.).</summary>
+/// <summary>Drivers that offer device diagnostics (identification, security, etc.).</summary>
 public interface IDiagnosticsProvider
 {
     Task<IReadOnlyList<DiagnosticItem>> RunDiagnosticsAsync(CancellationToken ct = default);
 }
 
-/// <summary>Drivers baseados em registradores (Modbus) que permitem ler valores brutos para o detector de tipo.</summary>
+/// <summary>Register-based drivers (Modbus) that can read raw values for the type detector.</summary>
 public interface IRegisterInspector
 {
     Task<ushort[]> ReadRawRegistersAsync(string address, int count, CancellationToken ct = default);
 }
 
-/// <summary>Bloco de endereços encontrado pela busca (ex.: DB10 com 6 bytes, ou HR:100–149).</summary>
-/// <param name="Area">Área ("DB", "HR", "IR", "CO", "DI").</param>
-/// <param name="Start">S7: número do DB · Modbus: primeiro endereço (offset 0-based).</param>
-/// <param name="Count">S7: tamanho em bytes · Modbus: quantidade de endereços.</param>
-/// <param name="Accessible">Falso quando o bloco existe mas recusa leitura (ex.: DB otimizado).</param>
+/// <summary>Address block found by the search (e.g. DB10 with 6 bytes, or HR:100–149).</summary>
+/// <param name="Area">Area ("DB", "HR", "IR", "CO", "DI").</param>
+/// <param name="Start">S7: DB number · Modbus: first address (0-based offset).</param>
+/// <param name="Count">S7: size in bytes · Modbus: number of addresses.</param>
+/// <param name="Accessible">False when the block exists but refuses reads (e.g. optimized DB).</param>
 public sealed record AddressBlock(string Area, int Start, int Count, string Title, string Detail, bool Accessible = true);
 
 /// <summary>
-/// Drivers sem navegação nativa (S7 PUT/GET, Modbus) que conseguem procurar quais endereços existem no equipamento.
-/// A busca é sempre iniciada pelo usuário e feita em lote, para não sobrecarregar o equipamento.
+/// Drivers without native browsing (S7 PUT/GET, Modbus) that can search which addresses exist on the device.
+/// The search is always started by the user and done in batches, so as not to overload the device.
 /// </summary>
 public interface IAddressScanner
 {
-    /// <summary>Título da janela (ex.: "Procurar DBs").</summary>
+    /// <summary>Window title (e.g. "Find DBs").</summary>
     string AddressScanTitle { get; }
 
-    /// <summary>Explicação curta do que será procurado e do formato da faixa.</summary>
+    /// <summary>Short explanation of what will be searched and the range format.</summary>
     string AddressScanHelp { get; }
 
-    /// <summary>Faixa sugerida (ex.: "1-1000" ou "0-999").</summary>
+    /// <summary>Suggested range (e.g. "1-1000" or "0-999").</summary>
     string DefaultScanRange { get; }
 
     Task ScanAddressesAsync(string range, IProgress<double>? progress, Action<AddressBlock> onFound, CancellationToken ct);
 
-    /// <summary>Grava os blocos escolhidos nas opções da conexão, para a árvore mostrar só o que existe.</summary>
+    /// <summary>Stores the chosen blocks in the connection options, so the tree shows only what exists.</summary>
     void ApplyScanResults(ConnectionSettings settings, IReadOnlyList<AddressBlock> selected);
 }
 
-/// <summary>Drivers em que o usuário pode tirar pastas da árvore (ex.: um DB do S7 que não interessa).</summary>
+/// <summary>Drivers where the user can remove folders from the tree (e.g. an S7 DB of no interest).</summary>
 public interface IRemovableFolders
 {
     bool CanRemoveFolder(string key);
 
-    /// <summary>Tira a pasta das opções da conexão (a árvore é recriada em seguida).</summary>
+    /// <summary>Removes the folder from the connection options (the tree is rebuilt right after).</summary>
     void RemoveFolder(ConnectionSettings settings, string key);
 }

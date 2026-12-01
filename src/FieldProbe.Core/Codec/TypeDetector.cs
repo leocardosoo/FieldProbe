@@ -3,7 +3,7 @@ using System.Text;
 
 namespace FieldProbe.Core.Codec;
 
-/// <summary>Uma forma possível de interpretar registradores brutos.</summary>
+/// <summary>One possible way to interpret raw registers.</summary>
 public sealed record TypeInterpretation(DataType Type, ByteOrder Order, string Value, bool Plausible, string Note, int Length = 1)
 {
     public string OrderText => Type is DataType.UInt16 or DataType.Int16 or DataType.String ? (Order == ByteOrder.ABCD ? "-" : Order.ToString()) : Order.ToString();
@@ -12,8 +12,8 @@ public sealed record TypeInterpretation(DataType Type, ByteOrder Order, string V
 }
 
 /// <summary>
-/// Mostra todas as interpretações de um conjunto de registradores (UInt16, Int16, Int32, Float32, Float64, String
-/// em todas as ordens de byte) e marca as "prováveis". Resolve o clássico "o valor veio estranho" do Modbus.
+/// Shows every interpretation of a set of registers (UInt16, Int16, Int32, Float32, Float64, String
+/// in every byte order) and flags the "likely" ones. Solves the classic Modbus "the value looks weird".
 /// </summary>
 public static class TypeDetector
 {

@@ -9,7 +9,7 @@ public enum OptionKind
     Bool
 }
 
-/// <summary>Descreve um campo de configuração específico do protocolo (gera o formulário de conexão).</summary>
+/// <summary>Describes a protocol-specific configuration field (generates the connection form).</summary>
 public sealed record DriverOption(
     string Key,
     string Label,
@@ -18,7 +18,7 @@ public sealed record DriverOption(
     IReadOnlyList<string>? Choices = null,
     string? Help = null);
 
-/// <summary>Metadados de um protocolo: como criar o driver e como configurar a conexão.</summary>
+/// <summary>Protocol metadata: how to create the driver and how to configure the connection.</summary>
 public sealed class DriverInfo
 {
     public required string Protocol { get; init; }
@@ -33,7 +33,7 @@ public sealed class DriverInfo
     public string AddressExample { get; init; } = string.Empty;
     public DataType DefaultDataType { get; init; } = DataType.Auto;
 
-    /// <summary>Se a ordem de bytes (ABCD/CDAB...) faz sentido neste protocolo.</summary>
+    /// <summary>Whether the byte order (ABCD/CDAB...) makes sense for this protocol.</summary>
     public bool SupportsByteOrder { get; init; }
 
     public IReadOnlyList<DriverOption> Options { get; init; } = Array.Empty<DriverOption>();

@@ -1,6 +1,6 @@
 namespace FieldProbe.Core;
 
-/// <summary>Tipos de dado. <see cref="Auto"/> deixa o driver decidir (tipo nativo do OPC UA, do tag, do payload...).</summary>
+/// <summary>Data types. <see cref="Auto"/> lets the driver decide (native OPC UA type, tag type, payload...).</summary>
 public enum DataType
 {
     Auto,
@@ -17,7 +17,7 @@ public enum DataType
 }
 
 /// <summary>
-/// Ordem dos bytes para valores de 32/64 bits em registradores de 16 bits (Modbus).
+/// Byte order for 32/64-bit values in 16-bit registers (Modbus).
 /// ABCD = big-endian, CDAB = word swap, BADC = byte swap, DCBA = little-endian.
 /// </summary>
 public enum ByteOrder
@@ -42,13 +42,13 @@ public enum FrameDirection
     Info
 }
 
-/// <summary>Configuração de uma conexão. Opções específicas do protocolo ficam em <see cref="Options"/>.</summary>
+/// <summary>Configuration of a connection. Protocol-specific options live in <see cref="Options"/>.</summary>
 public sealed class ConnectionSettings
 {
     public string Name { get; set; } = "Device";
     public string Protocol { get; set; } = string.Empty;
 
-    /// <summary>IP, hostname, URL de endpoint (OPC UA) ou porta COM (serial), conforme o protocolo.</summary>
+    /// <summary>IP, hostname, endpoint URL (OPC UA) or COM port (serial), depending on the protocol.</summary>
     public string Host { get; set; } = "127.0.0.1";
 
     public int Port { get; set; }
@@ -78,8 +78,8 @@ public sealed class ConnectionSettings
     };
 }
 
-/// <summary>Endereço de uma variável. O formato de <see cref="Address"/> depende do protocolo.</summary>
-/// <param name="Length">Strings: nº de caracteres/registradores.</param>
+/// <summary>Address of a variable. The format of <see cref="Address"/> depends on the protocol.</summary>
+/// <param name="Length">Strings: number of characters/registers.</param>
 public sealed record TagAddress(
     string Address,
     DataType DataType = DataType.Auto,
@@ -96,7 +96,7 @@ public sealed record TagValue(
     string? TypeName = null,
     bool DeviceFault = false);
 
-/// <summary>Nó da árvore de navegação.</summary>
+/// <summary>Browse tree node.</summary>
 public sealed class TagNode
 {
     public TagNode(string name, TagAddress? address = null)
@@ -107,30 +107,30 @@ public sealed class TagNode
 
     public string Name { get; }
 
-    /// <summary>Endereço quando o nó é uma variável legível. Nulo em pastas.</summary>
+    /// <summary>Address when the node is a readable variable. Null for folders.</summary>
     public TagAddress? Address { get; }
 
-    /// <summary>Identificador interno do driver (NodeId no OPC UA, caminho no MQTT...).</summary>
+    /// <summary>Driver's internal identifier (NodeId in OPC UA, path in MQTT...).</summary>
     public string? Key { get; init; }
 
     public string? Description { get; init; }
 
-    /// <summary>Texto secundário mostrado em cinza ao lado do nome (ex.: "DB1.DBD4 · Float32").</summary>
+    /// <summary>Secondary text shown in gray next to the name (e.g. "DB1.DBD4 · Float32").</summary>
     public string? Subtitle { get; init; }
 
     /// <summary>
-    /// Pasta que aceita variáveis criadas pelo usuário (botão "+"), para protocolos sem navegação de símbolos
-    /// (DB de S7, área Modbus). O valor identifica a pasta: "DB1", "M", "HR"...
+    /// Folder that accepts variables created by the user ("+" button), for protocols without symbol browsing
+    /// (S7 DB, Modbus area). The value identifies the folder: "DB1", "M", "HR"...
     /// </summary>
     public string? CustomFolder { get; init; }
 
-    /// <summary>Endereço sugerido ao criar uma variável nesta pasta (ex.: "DB1.DBD0").</summary>
+    /// <summary>Suggested address when creating a variable in this folder (e.g. "DB1.DBD0").</summary>
     public string? AddressHint { get; init; }
 
-    /// <summary>Variável criada pelo usuário (pode ser editada ou removida).</summary>
+    /// <summary>Variable created by the user (can be edited or removed).</summary>
     public bool IsCustom { get; init; }
 
-    /// <summary>Verdadeiro quando os filhos ainda não foram carregados e devem ser buscados com BrowseAsync(node).</summary>
+    /// <summary>True when the children have not been loaded yet and must be fetched with BrowseAsync(node).</summary>
     public bool HasLazyChildren { get; init; }
 
     public bool IsFolder => Address is null;
@@ -138,7 +138,7 @@ public sealed class TagNode
     public List<TagNode> Children { get; } = new();
 }
 
-/// <summary>Frame/trace de comunicação para o log. Data vazio quando a biblioteca não expõe bytes brutos.</summary>
+/// <summary>Communication frame/trace for the log. Data is empty when the library does not expose raw bytes.</summary>
 public sealed record RawFrame(DateTime Timestamp, FrameDirection Direction, byte[] Data, string? Description = null)
 {
     private const int MaxHexBytes = 512;
@@ -148,7 +148,7 @@ public sealed record RawFrame(DateTime Timestamp, FrameDirection Direction, byte
         : string.Join(" ", Data.Take(MaxHexBytes).Select(b => b.ToString("X2"))) + (Data.Length > MaxHexBytes ? $" ... (+{Data.Length - MaxHexBytes} bytes)" : string.Empty);
 }
 
-/// <summary>Resultado de diagnóstico (identificação do device, segurança, etc.).</summary>
+/// <summary>Diagnostics result (device identification, security, etc.).</summary>
 public sealed record DiagnosticItem(string Category, string Message, DiagnosticSeverity Severity = DiagnosticSeverity.Info);
 
 public enum DiagnosticSeverity

@@ -3,7 +3,7 @@ using System.Diagnostics;
 namespace FieldProbe.Core;
 
 /// <summary>
-/// Base comum: latência, estatísticas, eventos, subscription por polling e reconexão automática.
+/// Common base: latency, statistics, events, polling subscription and automatic reconnection.
 /// </summary>
 public abstract class DriverBase : IProtocolDriver
 {
@@ -17,10 +17,10 @@ public abstract class DriverBase : IProtocolDriver
 
     protected ConnectionSettings? Settings { get; private set; }
 
-    /// <summary>Falso quando o usuário desconectou; verdadeiro enquanto a sessão deve ser mantida.</summary>
+    /// <summary>False when the user disconnected; true while the session should be kept.</summary>
     protected bool SessionRequested { get; private set; }
 
-    /// <summary>Incrementado a cada (re)conexão; subscriptions nativas usam para se recriar.</summary>
+    /// <summary>Incremented on every (re)connection; native subscriptions use it to recreate themselves.</summary>
     public int ConnectionGeneration { get; private set; }
 
     public abstract string ProtocolName { get; }
@@ -35,7 +35,7 @@ public abstract class DriverBase : IProtocolDriver
 
     protected virtual bool AutoReconnect => Settings?.GetBoolOption("AutoReconnect", true) ?? true;
 
-    // ----- Implementação específica do protocolo -----
+    // ----- Protocol-specific implementation -----
 
     protected abstract Task OpenAsync(ConnectionSettings settings, CancellationToken ct);
 
@@ -47,20 +47,20 @@ public abstract class DriverBase : IProtocolDriver
 
     protected abstract Task WriteCoreAsync(TagAddress address, object value, CancellationToken ct);
 
-    // ----- Saúde do equipamento (CPU em STOP, falha grave) -----
+    // ----- Device health (CPU in STOP, major fault) -----
 
-    /// <summary>Verdadeiro se o driver sabe consultar o estado do equipamento.</summary>
+    /// <summary>True if the driver can query the device state.</summary>
     protected virtual bool SupportsHealthCheck => false;
 
-    /// <summary>Intervalo entre consultas de estado (feitas em segundo plano, junto com as leituras).</summary>
+    /// <summary>Interval between state queries (done in the background, along with the reads).</summary>
     protected virtual TimeSpan HealthCheckInterval => TimeSpan.FromSeconds(5);
 
-    /// <summary>Retorna a descrição da falha do equipamento, ou null se ele está rodando normalmente.</summary>
+    /// <summary>Returns the description of the device fault, or null if it is running normally.</summary>
     protected virtual Task<string?> CheckDeviceHealthAsync(CancellationToken ct) => Task.FromResult<string?>(null);
 
     /// <summary>
-    /// Falha atual do equipamento: enquanto houver, as leituras continuam mas saem com qualidade Bad,
-    /// porque os valores não são atualizados pelo programa (ex.: CPU em STOP).
+    /// Current device fault: while there is one, reads go on but come out with Bad quality,
+    /// because the values are not being updated by the program (e.g. CPU in STOP).
     /// </summary>
     public string? DeviceFault => _deviceFault;
 
@@ -88,7 +88,7 @@ public abstract class DriverBase : IProtocolDriver
             }
             catch
             {
-                // Consulta de estado é best-effort: falha de comunicação já aparece nas leituras.
+                // The state query is best-effort: a communication failure already shows up in the reads.
             }
             finally
             {
@@ -103,10 +103,10 @@ public abstract class DriverBase : IProtocolDriver
         _lastHealthCheck = DateTime.MinValue;
     }
 
-    /// <summary>Descrição do endpoint para mensagens de status.</summary>
+    /// <summary>Endpoint description for status messages.</summary>
     protected virtual string Endpoint(ConnectionSettings s) => s.Port > 0 ? $"{s.Host}:{s.Port}" : s.Host;
 
-    // ----- Conexão -----
+    // ----- Connection -----
 
     public async Task ConnectAsync(ConnectionSettings settings, CancellationToken ct = default)
     {
@@ -150,7 +150,7 @@ public abstract class DriverBase : IProtocolDriver
         OnStatus(R.T("Core.Desconectado"));
     }
 
-    /// <summary>Garante conexão ativa, reconectando (com intervalo mínimo) se a sessão caiu.</summary>
+    /// <summary>Ensures an active connection, reconnecting (with a minimum interval) if the session dropped.</summary>
     protected async Task EnsureConnectedAsync(CancellationToken ct)
     {
         if (IsConnected) return;
@@ -193,11 +193,11 @@ public abstract class DriverBase : IProtocolDriver
         }
         catch
         {
-            // Fechamento é best-effort.
+            // Closing is best-effort.
         }
     }
 
-    // ----- Leitura / escrita -----
+    // ----- Read / write -----
 
     public async Task<TagValue> ReadAsync(TagAddress address, CancellationToken ct = default)
     {
@@ -241,7 +241,7 @@ public abstract class DriverBase : IProtocolDriver
     protected void OnFrame(FrameDirection direction, byte[] data, string? description = null) =>
         FrameLogged?.Invoke(this, new RawFrame(DateTime.Now, direction, data, description));
 
-    /// <summary>Registro descritivo (sem bytes) para protocolos cuja biblioteca não expõe o tráfego bruto.</summary>
+    /// <summary>Descriptive record (no bytes) for protocols whose library does not expose the raw traffic.</summary>
     protected void OnTrace(string description, FrameDirection direction = FrameDirection.Info) =>
         FrameLogged?.Invoke(this, new RawFrame(DateTime.Now, direction, Array.Empty<byte>(), description));
 

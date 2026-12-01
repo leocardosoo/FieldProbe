@@ -3,18 +3,18 @@ using System.Net.Sockets;
 namespace FieldProbe.Core;
 
 /// <summary>
-/// Mensagem de erro para mostrar ao usuário.
-/// Erros de rede (SocketException) trazem o texto do próprio Windows, no idioma do sistema e não no do app
-/// (ex.: "Nenhuma conexão pôde ser feita porque a máquina de destino as recusou ativamente." com o app em inglês).
-/// Aqui esse trecho é trocado por um texto do FieldProbe, pelo código do erro, no idioma atual; o resto da mensagem
-/// (o contexto que o driver acrescentou) é mantido. Use no lugar de <c>ex.Message</c> sempre que a mensagem for exibida.
+/// Error message to show to the user.
+/// Network errors (SocketException) carry Windows' own text, in the system language rather than the app's
+/// (e.g. "Nenhuma conexão pôde ser feita porque a máquina de destino as recusou ativamente." with the app in English).
+/// Here that part is replaced by a FieldProbe text, based on the error code, in the current language; the rest of the message
+/// (the context the driver added) is kept. Use it instead of <c>ex.Message</c> whenever the message is displayed.
 /// </summary>
 public static class ErrorText
 {
-    /// <summary>Equivalente a <c>ex.Message</c>, com os erros de rede do Windows no idioma do app.</summary>
+    /// <summary>Equivalent to <c>ex.Message</c>, with Windows network errors in the app language.</summary>
     public static string Of(Exception ex) => Translate(ex, ex.Message);
 
-    /// <summary>Equivalente a <c>ex.GetBaseException().Message</c>, com os erros de rede do Windows no idioma do app.</summary>
+    /// <summary>Equivalent to <c>ex.GetBaseException().Message</c>, with Windows network errors in the app language.</summary>
     public static string OfBase(Exception ex) => Translate(ex, ex.GetBaseException().Message);
 
     private static string Translate(Exception ex, string message)

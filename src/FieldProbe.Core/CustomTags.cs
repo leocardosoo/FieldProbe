@@ -3,7 +3,7 @@ using System.Text.Json.Serialization;
 
 namespace FieldProbe.Core;
 
-/// <summary>Variável criada pelo usuário numa pasta da árvore (ex.: "Velocidade" = DB1.DBD4, Float32).</summary>
+/// <summary>Variable created by the user in a tree folder (e.g. "Speed" = DB1.DBD4, Float32).</summary>
 public sealed record CustomTag(
     string Folder,
     string Name,
@@ -17,7 +17,7 @@ public sealed record CustomTag(
     public string Summary => DataType == DataType.String ? $"{Address} · String[{Length}]" : $"{Address} · {DataType}";
 }
 
-/// <summary>Guarda as variáveis do usuário nas opções da conexão (vão junto no arquivo do projeto).</summary>
+/// <summary>Stores the user variables in the connection options (they go along in the project file).</summary>
 public static class CustomTags
 {
     public const string OptionKey = "CustomTags";
@@ -53,7 +53,7 @@ public static class CustomTags
         Description = $"{tag.Name}\n{tag.Summary}"
     };
 
-    /// <summary>Coloca na pasta as variáveis do usuário que pertencem a ela.</summary>
+    /// <summary>Puts the user variables that belong to the folder into it.</summary>
     public static void AddTo(TagNode folder, IEnumerable<CustomTag> tags)
     {
         if (folder.CustomFolder is null) return;

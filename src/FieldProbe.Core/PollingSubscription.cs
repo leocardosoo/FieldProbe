@@ -1,6 +1,6 @@
 namespace FieldProbe.Core;
 
-/// <summary>Subscription por polling para protocolos sem notificação nativa (Modbus, S7, EtherNet/IP).</summary>
+/// <summary>Polling subscription for protocols without native notification (Modbus, S7, EtherNet/IP).</summary>
 public sealed class PollingSubscription : IDisposable
 {
     private readonly CancellationTokenSource _cts = new();
@@ -31,7 +31,7 @@ public sealed class PollingSubscription : IDisposable
                 }
                 catch
                 {
-                    // Erro do consumidor não derruba o loop.
+                    // A consumer error does not bring the loop down.
                 }
             }
             while (await timer.WaitForNextTickAsync(ct).ConfigureAwait(false));

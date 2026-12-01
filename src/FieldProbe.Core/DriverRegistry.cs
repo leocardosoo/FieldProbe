@@ -1,6 +1,6 @@
 namespace FieldProbe.Core;
 
-/// <summary>Catálogo de protocolos disponíveis (registrados na inicialização do app).</summary>
+/// <summary>Catalog of available protocols (registered at app startup).</summary>
 public static class DriverRegistry
 {
     private static readonly List<Func<IEnumerable<DriverInfo>>> Providers = new();
@@ -9,8 +9,8 @@ public static class DriverRegistry
     static DriverRegistry() => Text.CultureChanged += (_, _) => Reload();
 
     /// <summary>
-    /// Registra quem fornece os metadados de um protocolo. O provedor é chamado de novo a cada troca
-    /// de idioma, para os rótulos, ajudas e descrições virem no idioma atual.
+    /// Registers who provides a protocol's metadata. The provider is called again on every language
+    /// change, so labels, help texts and descriptions come in the current language.
     /// </summary>
     public static void Register(Func<IEnumerable<DriverInfo>> provider)
     {

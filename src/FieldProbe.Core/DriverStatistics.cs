@@ -1,6 +1,6 @@
 namespace FieldProbe.Core;
 
-/// <summary>Estatísticas de comunicação de um driver (thread-safe).</summary>
+/// <summary>Communication statistics of a driver (thread-safe).</summary>
 public sealed class DriverStatistics
 {
     private readonly object _lock = new();

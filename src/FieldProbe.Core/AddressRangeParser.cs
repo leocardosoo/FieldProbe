@@ -2,7 +2,7 @@ using System.Globalization;
 
 namespace FieldProbe.Core;
 
-/// <summary>Interpreta faixas digitadas pelo usuário: "1-1000", "1-200, 500-600", "10" e, opcionalmente, "HR:0-99".</summary>
+/// <summary>Parses ranges typed by the user: "1-1000", "1-200, 500-600", "10" and, optionally, "HR:0-99".</summary>
 public static class AddressRangeParser
 {
     public sealed record Range(string? Prefix, int Start, int End)

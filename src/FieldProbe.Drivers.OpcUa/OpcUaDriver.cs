@@ -8,8 +8,8 @@ using FpDataType = FieldProbe.Core.DataType;
 namespace FieldProbe.Drivers.OpcUa;
 
 /// <summary>
-/// Driver OPC UA (cliente) baseado no Workstation.UaClient (MIT).
-/// Navegação sob demanda, leitura/escrita com tipo nativo, subscriptions nativas e diagnóstico de segurança.
+/// OPC UA driver (client) based on Workstation.UaClient (MIT).
+/// On-demand browsing, read/write with the native type, native subscriptions and security diagnostics.
 /// </summary>
 public sealed class OpcUaDriver : DriverBase, IDiagnosticsProvider
 {
@@ -27,7 +27,7 @@ public sealed class OpcUaDriver : DriverBase, IDiagnosticsProvider
 
     protected override string Endpoint(ConnectionSettings s) => NormalizeUrl(s);
 
-    // ----- Conexão -----
+    // ----- Connection -----
 
     protected override async Task OpenAsync(ConnectionSettings settings, CancellationToken ct)
     {
@@ -41,7 +41,7 @@ public sealed class OpcUaDriver : DriverBase, IDiagnosticsProvider
             ApplicationType = ApplicationType.Client
         };
 
-        // Certificado da aplicação é criado automaticamente nesta pasta na primeira conexão segura.
+        // The application certificate is created automatically in this folder on the first secure connection.
         var pki = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "FieldProbe", "pki");
         var store = new DirectoryStore(pki);
 
@@ -94,7 +94,7 @@ public sealed class OpcUaDriver : DriverBase, IDiagnosticsProvider
 
     internal void Trace(string message) => OnTrace(message);
 
-    // ----- Navegação -----
+    // ----- Browsing -----
 
     public override async Task<IReadOnlyList<TagNode>> BrowseAsync(TagNode? parent = null, CancellationToken ct = default)
     {
@@ -145,7 +145,7 @@ public sealed class OpcUaDriver : DriverBase, IDiagnosticsProvider
             .ToList();
     }
 
-    // ----- Leitura / escrita -----
+    // ----- Read / write -----
 
     protected override async Task<object?> ReadCoreAsync(TagAddress address, CancellationToken ct)
     {
@@ -167,7 +167,7 @@ public sealed class OpcUaDriver : DriverBase, IDiagnosticsProvider
         }
         else
         {
-            // Descobre o tipo nativo lendo o valor atual: o servidor exige o tipo exato.
+            // Finds the native type by reading the current value: the server requires the exact type.
             var current = await ReadDataValueAsync(address.Address).ConfigureAwait(false);
             if (current.Value is Array)
                 throw new NotSupportedException(R.T("OpcUa.EscritaDeArraysAindaNao"));
@@ -211,7 +211,7 @@ public sealed class OpcUaDriver : DriverBase, IDiagnosticsProvider
     public override IDisposable Subscribe(TagAddress address, int intervalMs, Action<TagValue> onValue) =>
         new OpcUaMonitoredItem(this, address, intervalMs, onValue);
 
-    // ----- Diagnóstico -----
+    // ----- Diagnostics -----
 
     public async Task<IReadOnlyList<DiagnosticItem>> RunDiagnosticsAsync(CancellationToken ct = default)
     {
@@ -268,7 +268,7 @@ public sealed class OpcUaDriver : DriverBase, IDiagnosticsProvider
         return items;
     }
 
-    // ----- Utilitários -----
+    // ----- Utilities -----
 
     private static string NormalizeUrl(ConnectionSettings settings)
     {
@@ -313,7 +313,7 @@ public sealed class OpcUaDriver : DriverBase, IDiagnosticsProvider
     }
 }
 
-/// <summary>Monitoramento nativo (Subscription + MonitoredItem), recriado automaticamente após reconexão.</summary>
+/// <summary>Native monitoring (Subscription + MonitoredItem), recreated automatically after reconnection.</summary>
 internal sealed class OpcUaMonitoredItem : IDisposable, IObserver<PublishResponse>
 {
     private readonly OpcUaDriver _driver;
@@ -440,7 +440,7 @@ internal sealed class OpcUaMonitoredItem : IDisposable, IObserver<PublishRespons
             }
             catch
             {
-                // ignora: a sessão pode já ter sido encerrada
+                // ignore: the session may already be closed
             }
         }
     }
@@ -498,7 +498,7 @@ internal sealed class OpcUaMonitoredItem : IDisposable, IObserver<PublishRespons
         }
         catch
         {
-            // erro do consumidor não derruba a subscription
+            // a consumer error does not bring the subscription down
         }
     }
 

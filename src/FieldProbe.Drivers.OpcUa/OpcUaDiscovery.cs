@@ -3,7 +3,7 @@ using Workstation.ServiceModel.Ua.Channels;
 
 namespace FieldProbe.Drivers.OpcUa;
 
-/// <summary>Informações que qualquer servidor OPC UA divulga sem login (serviço GetEndpoints).</summary>
+/// <summary>Information any OPC UA server discloses without login (GetEndpoints service).</summary>
 public sealed record OpcUaServerInfo(
     string? ApplicationName,
     string? ProductUri,
@@ -14,9 +14,9 @@ public sealed record OpcUaServerInfo(
 public static class OpcUaDiscovery
 {
     /// <summary>
-    /// Pede a lista de endpoints ao servidor. Não abre sessão nem precisa de certificado:
-    /// é o mesmo pedido que qualquer cliente OPC UA faz antes de conectar.
-    /// Retorna null se o servidor não responder.
+    /// Asks the server for its endpoint list. Opens no session and needs no certificate:
+    /// it is the same request any OPC UA client makes before connecting.
+    /// Returns null if the server does not answer.
     /// </summary>
     public static async Task<OpcUaServerInfo?> GetServerInfoAsync(string ip, int port, int timeoutMs, CancellationToken ct)
     {

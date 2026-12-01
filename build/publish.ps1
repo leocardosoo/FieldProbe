@@ -1,10 +1,10 @@
 ﻿<#
-  Gera a versão de distribuição do FieldProbe (Windows x64, self-contained: não exige .NET instalado).
+  Builds the FieldProbe distribution (Windows x64, self-contained: no .NET install required).
 
-  Uso (PowerShell, na raiz do repositório):
+  Usage (PowerShell, from the repository root):
       .\build\publish.ps1 -Version 1.0.0
 
-  Saída: artifacts\publish\  (depois rode o Inno Setup com build\installer.iss)
+  Output: artifacts\publish\  (then run Inno Setup with build\installer.iss)
 #>
 param(
     [string]$Version = "1.0.0"

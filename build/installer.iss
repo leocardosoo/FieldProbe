@@ -1,5 +1,5 @@
-﻿; Instalador do FieldProbe (Inno Setup 6 · https://jrsoftware.org/isinfo.php)
-; Compile depois de rodar build\publish.ps1:
+﻿; FieldProbe installer (Inno Setup 6 · https://jrsoftware.org/isinfo.php)
+; Build after running build\publish.ps1:
 ;     iscc build\installer.iss /DAppVersion=1.0.0
 
 #ifndef AppVersion
@@ -29,7 +29,7 @@ WizardStyle=modern
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 ChangesAssociations=yes
-; LicenseFile=..\docs\EULA.txt   ; habilite quando tiver o contrato de licença (EULA)
+; LicenseFile=..\docs\EULA.txt   ; enable once there is a license agreement (EULA)
 
 [Languages]
 Name: "brazilianportuguese"; MessagesFile: "compiler:Languages\BrazilianPortuguese.isl"

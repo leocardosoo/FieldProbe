@@ -7,8 +7,11 @@ Requer:  pip install asyncua
 Uso:
     python opcua_sim.py                 # opc.tcp://0.0.0.0:4840/fieldprobe/
     python opcua_sim.py --port 4841
+    python opcua_sim.py --seguro        # also offers Basic256Sha256 (Sign / SignAndEncrypt)
 
 Endpoint without security (SecurityPolicy None) and anonymous login, to make testing easy.
+With --seguro it also offers Basic256Sha256 (accepts any client certificate), to test
+FieldProbe's server certificate check (Tools > OPC UA certificates).
 FieldProbe diagnostics will flag exactly that as a risk — that is the expected behavior.
 
 Nodes created (namespace "urn:fieldprobe:simulator", usually ns=2):
@@ -70,6 +73,8 @@ async def setup_certificate(server, app_uri):
 async def main():
     parser = argparse.ArgumentParser(description=T("Servidor OPC UA simulado", "Simulated OPC UA server"))
     parser.add_argument("--port", type=int, default=4840)
+    parser.add_argument("--seguro", action="store_true",
+                        help=T("também oferece Basic256Sha256 (Sign e SignAndEncrypt)", "also offers Basic256Sha256 (Sign and SignAndEncrypt)"))
     args = parser.parse_args()
 
     server = Server()
@@ -78,7 +83,10 @@ async def main():
     server.set_server_name("FieldProbe OPC UA Simulator")
     app_uri = "urn:fieldprobe:simulator:server"
     await _maybe_await(server.set_application_uri(app_uri))
-    server.set_security_policy([ua.SecurityPolicyType.NoSecurity])
+    policies = [ua.SecurityPolicyType.NoSecurity]
+    if args.seguro:
+        policies += [ua.SecurityPolicyType.Basic256Sha256_SignAndEncrypt, ua.SecurityPolicyType.Basic256Sha256_Sign]
+    server.set_security_policy(policies)
     try:
         await setup_certificate(server, app_uri)
         print(T("Certificado do servidor carregado (pasta tools/opcua_sim_pki).", "Server certificate loaded (tools/opcua_sim_pki folder)."))

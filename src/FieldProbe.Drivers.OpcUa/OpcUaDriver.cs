@@ -1,4 +1,4 @@
-using System.Net;
+using System.Security.Cryptography.X509Certificates;
 using FieldProbe.Core;
 using FieldProbe.Core.Codec;
 using Workstation.ServiceModel.Ua;
@@ -18,6 +18,7 @@ public sealed class OpcUaDriver : DriverBase, IDiagnosticsProvider
     private const string PolicyPrefix = "http://opcfoundation.org/UA/SecurityPolicy#";
 
     private ClientSessionChannel? _channel;
+    private X509Certificate2? _serverCertificate;
 
     public override string ProtocolName => Protocol;
 
@@ -41,9 +42,12 @@ public sealed class OpcUaDriver : DriverBase, IDiagnosticsProvider
             ApplicationType = ApplicationType.Client
         };
 
-        // The application certificate is created automatically in this folder on the first secure connection
-        // (or generated in Tools > Certificate generator).
-        var store = new DirectoryStore(OpcUaCertificateStore.DefaultPkiPath);
+        // FieldProbe's certificate is created automatically in pki/own on the first secure connection
+        // (or generated in Tools > Certificate generator). The server's one is checked against pki/trusted.
+        // With policy None there is no encryption or signature: checking the certificate would only get in the way.
+        var verify = settings.GetBoolOption("VerifyServerCertificate", true) &&
+                     !policyName.Equals("None", StringComparison.OrdinalIgnoreCase);
+        var store = new TrustingCertificateStore(OpcUaCertificateStore.DefaultPkiPath, verify);
 
         var user = settings.GetOption("User", string.Empty);
         IUserIdentity identity = user.Length > 0
@@ -66,10 +70,16 @@ public sealed class OpcUaDriver : DriverBase, IDiagnosticsProvider
         catch (Exception ex)
         {
             await AbortQuietly(channel).ConfigureAwait(false);
+            if (store.Refusal is { } refusal)
+            {
+                OnTrace(R.F("OpcUa.CertificadoRecusadoTrace", OpcUaTrustList.DisplayName(refusal.Certificate), R.T($"OpcUa.Status.{refusal.Status}")), FrameDirection.Rx);
+                throw new ServerCertificateException(refusal, url, ExplainRefusal(refusal), ex);
+            }
             throw new InvalidOperationException(ExplainOpenError(ex), ex);
         }
 
         _channel = channel;
+        _serverCertificate = store.ServerCertificate ?? ServerCertificateFromEndpoint(channel.RemoteEndpoint);
         var endpoint = channel.RemoteEndpoint;
         OnTrace(R.F("OpcUa.SessaoAberta", endpoint?.EndpointUrl, ShortPolicy(endpoint?.SecurityPolicyUri), endpoint?.SecurityMode), FrameDirection.Rx);
     }
@@ -263,6 +273,29 @@ public sealed class OpcUaDriver : DriverBase, IDiagnosticsProvider
             items.Add(new(R.T("OpcUa.Server"), R.F("OpcUa.NaoFoiPossivelLerServerStatus", ErrorText.Of(ex)), DiagnosticSeverity.Warning));
         }
 
+        // ----- Certificates -----
+        var certCategory = R.T("OpcUa.Certificados");
+        if (_serverCertificate is { } server)
+        {
+            var status = OpcUaTrustList.Default.Evaluate(server).Status;
+            items.Add(new(certCategory, R.F("OpcUa.CertServidor", OpcUaTrustList.DisplayName(server),
+                OpcUaTrustList.IsSelfSigned(server) ? R.T("OpcUa.Autoassinado") : server.Issuer)));
+            items.Add(new(certCategory, R.F("OpcUa.CertImpressao", OpcUaTrustList.FormatThumbprint(server.Thumbprint))));
+            items.Add(ExpiryItem(certCategory, R.T("OpcUa.DoServidor"), server));
+            var verify = Settings?.GetBoolOption("VerifyServerCertificate", true) ?? true;
+            items.Add(status switch
+            {
+                ServerCertificateStatus.Trusted => new(certCategory, R.T("OpcUa.CertNaListaDeConfiaveis"), DiagnosticSeverity.Ok),
+                ServerCertificateStatus.AllowedOnce => new(certCategory, R.T("OpcUa.CertAceitoSoDestaVez"), DiagnosticSeverity.Warning),
+                _ when !verify || policy == "None" => new(certCategory, R.T("OpcUa.CertNaoVerificado"), DiagnosticSeverity.Warning),
+                _ => new(certCategory, R.T("OpcUa.CertNaoConfiavel"), DiagnosticSeverity.Warning)
+            });
+        }
+        using (var own = OpcUaCertificateStore.GetCurrent())
+        {
+            if (own is not null) items.Add(ExpiryItem(certCategory, R.T("OpcUa.DoFieldProbe"), own));
+        }
+
         items.Add(new("Namespaces", string.Join(" | ", channel.NamespaceUris.Select((uri, i) => $"ns={i}: {uri}"))));
         items.Add(new(R.T("OpcUa.Estatisticas"), Statistics.Snapshot().ToString()));
         return items;
@@ -283,6 +316,42 @@ public sealed class OpcUaDriver : DriverBase, IDiagnosticsProvider
 
     private static string ShortPolicy(string? uri) =>
         string.IsNullOrEmpty(uri) ? "-" : uri[(uri.LastIndexOf('#') + 1)..];
+
+    private static string ExplainRefusal(ServerCertificateDecision d)
+    {
+        var name = OpcUaTrustList.DisplayName(d.Certificate);
+        return d.Status switch
+        {
+            ServerCertificateStatus.Changed => R.F("OpcUa.CertificadoMudou", name),
+            ServerCertificateStatus.Expired => R.F("OpcUa.CertificadoConfiavelVencido", name, d.Certificate.NotAfter.ToString("d")),
+            ServerCertificateStatus.Rejected => R.F("OpcUa.CertificadoNaListaDeRecusados", name),
+            _ => R.F("OpcUa.CertificadoDesconhecido", name)
+        };
+    }
+
+    private static X509Certificate2? ServerCertificateFromEndpoint(EndpointDescription? endpoint)
+    {
+        try
+        {
+            return endpoint?.ServerCertificate is { Length: > 0 } raw ? new X509Certificate2(raw) : null;
+        }
+        catch (System.Security.Cryptography.CryptographicException)
+        {
+            return null;
+        }
+    }
+
+    /// <summary>Validity of a certificate as a diagnostic line: expired = critical, expiring soon = warning.</summary>
+    private static DiagnosticItem ExpiryItem(string category, string who, X509Certificate2 cert)
+    {
+        var days = OpcUaTrustList.DaysToExpiry(cert);
+        var until = cert.NotAfter.ToString("d");
+        if (!OpcUaTrustList.IsValidNow(cert))
+            return new(category, days < 0 ? R.F("OpcUa.CertVencido", who, until) : R.F("OpcUa.CertAindaNaoValido", who, cert.NotBefore.ToString("d")), DiagnosticSeverity.Critical);
+        if (days <= OpcUaTrustList.ExpiryWarningDays)
+            return new(category, R.F("OpcUa.CertVenceEm", who, days, until), DiagnosticSeverity.Warning);
+        return new(category, R.F("OpcUa.CertValidoAte", who, until), DiagnosticSeverity.Ok);
+    }
 
     private static string ExplainOpenError(Exception ex)
     {
@@ -526,6 +595,7 @@ public static class OpcUaDrivers
                 R.T("OpcUa.AutoEscolheOEndpointMais")),
             new DriverOption("User", R.T("OpcUa.Usuario"), OptionKind.Text, string.Empty, Help: R.T("OpcUa.VazioLoginAnonimo")),
             new DriverOption("Password", R.T("OpcUa.Password"), OptionKind.Password, string.Empty),
+            new DriverOption("VerifyServerCertificate", R.T("OpcUa.VerificarCertificado"), OptionKind.Bool, "true", Help: R.T("OpcUa.VerificarCertificadoAjuda")),
             new DriverOption("AutoReconnect", R.T("OpcUa.ReconexaoAutomatica"), OptionKind.Bool, "true")
         }
     };

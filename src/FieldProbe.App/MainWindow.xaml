@@ -63,6 +63,7 @@
                 <MenuItem Header="{l:T Main.ScannerDeRedeOT}" Command="{Binding OpenScannerCommand}" />
                 <MenuItem Header="{l:T Main.TelaDeTesteIHM}" Command="{Binding OpenHmiCommand}" />
                 <MenuItem Header="{l:T Main.RelatorioDeAuditoriaDeSeguranca}" Command="{Binding AuditReportCommand}" />
+                <MenuItem Header="{l:T Main.CertificadosOpcUa}" Command="{Binding CertificateManagerCommand}" />
                 <MenuItem Header="{l:T Main.GeradorDeCertificados}" Command="{Binding CertificatesCommand}" />
                 <Separator />
                 <MenuItem Header="{l:T Main.DetectarTipoModbus}" Command="{Binding DetectTypeCommand}" />

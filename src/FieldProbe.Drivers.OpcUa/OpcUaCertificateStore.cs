@@ -65,25 +65,10 @@ public static class OpcUaCertificateStore
         if (!Rdns(subject).SequenceEqual(Rdns(expected)))
             return $"The subject must be exactly '{expected.Name}' (it is '{subject.Name}').";
 
-        var san = certificate.Extensions.OfType<X509SubjectAlternativeNameExtension>().FirstOrDefault();
-        var uris = san is null ? Array.Empty<string>() : SanUris(san);
+        var uris = OpcUaTrustList.SanUris(certificate);
         if (!uris.Contains(applicationUri, StringComparer.Ordinal))
             return $"The subject alternative name must contain the URI '{applicationUri}'.";
         return null;
-    }
-
-    private static string[] SanUris(X509SubjectAlternativeNameExtension san)
-    {
-        var reader = new System.Formats.Asn1.AsnReader(san.RawData, System.Formats.Asn1.AsnEncodingRules.DER).ReadSequence();
-        var uris = new List<string>();
-        var uriTag = new System.Formats.Asn1.Asn1Tag(System.Formats.Asn1.TagClass.ContextSpecific, 6);
-        while (reader.HasData)
-        {
-            var tag = reader.PeekTag();
-            if (tag.HasSameClassAndValue(uriTag)) uris.Add(reader.ReadCharacterString(System.Formats.Asn1.UniversalTagNumber.IA5String, uriTag));
-            else reader.ReadEncodedValue();
-        }
-        return uris.ToArray();
     }
 
     /// <summary>

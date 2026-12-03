@@ -130,4 +130,85 @@
   <data name="OpcUa.Detail" xml:space="preserve">
     <value>Detail: {0}</value>
   </data>
+  <data name="OpcUa.CertificadoRecusadoTrace" xml:space="preserve">
+    <value>Server certificate '{0}' not accepted ({1})</value>
+  </data>
+  <data name="OpcUa.CertificadoDesconhecido" xml:space="preserve">
+    <value>The server presented an unknown certificate ('{0}'). Check it and decide whether to trust it (Tools › OPC UA certificates).</value>
+  </data>
+  <data name="OpcUa.CertificadoMudou" xml:space="preserve">
+    <value>The server's certificate CHANGED since the last connection ('{0}'). It may be a normal replacement or someone impersonating the server: check it before trusting it.</value>
+  </data>
+  <data name="OpcUa.CertificadoConfiavelVencido" xml:space="preserve">
+    <value>The server's certificate ('{0}') is in the trusted list, but it expired on {1}. Ask whoever runs the server to renew it.</value>
+  </data>
+  <data name="OpcUa.CertificadoNaListaDeRecusados" xml:space="preserve">
+    <value>The server's certificate ('{0}') is in the rejected list (Tools › OPC UA certificates).</value>
+  </data>
+  <data name="OpcUa.Certificados" xml:space="preserve">
+    <value>Certificates</value>
+  </data>
+  <data name="OpcUa.CertServidor" xml:space="preserve">
+    <value>Server: {0} · issuer: {1}</value>
+  </data>
+  <data name="OpcUa.Autoassinado" xml:space="preserve">
+    <value>self-signed</value>
+  </data>
+  <data name="OpcUa.CertImpressao" xml:space="preserve">
+    <value>Thumbprint (SHA-1): {0}</value>
+  </data>
+  <data name="OpcUa.DoServidor" xml:space="preserve">
+    <value>Server certificate</value>
+  </data>
+  <data name="OpcUa.DoFieldProbe" xml:space="preserve">
+    <value>FieldProbe certificate</value>
+  </data>
+  <data name="OpcUa.CertValidoAte" xml:space="preserve">
+    <value>{0}: valid until {1}</value>
+  </data>
+  <data name="OpcUa.CertVenceEm" xml:space="preserve">
+    <value>{0}: expires in {1} day(s) ({2})</value>
+  </data>
+  <data name="OpcUa.CertVencido" xml:space="preserve">
+    <value>{0}: EXPIRED since {1}</value>
+  </data>
+  <data name="OpcUa.CertAindaNaoValido" xml:space="preserve">
+    <value>{0}: only valid from {1} (check the clock)</value>
+  </data>
+  <data name="OpcUa.CertNaListaDeConfiaveis" xml:space="preserve">
+    <value>Server certificate is in the trusted list</value>
+  </data>
+  <data name="OpcUa.CertAceitoSoDestaVez" xml:space="preserve">
+    <value>Server certificate accepted only this time (not in the trusted list)</value>
+  </data>
+  <data name="OpcUa.CertNaoVerificado" xml:space="preserve">
+    <value>The server certificate is not checked on this connection (option off or policy None)</value>
+  </data>
+  <data name="OpcUa.CertNaoConfiavel" xml:space="preserve">
+    <value>Server certificate is not in the trusted list</value>
+  </data>
+  <data name="OpcUa.VerificarCertificado" xml:space="preserve">
+    <value>Verify server certificate</value>
+  </data>
+  <data name="OpcUa.VerificarCertificadoAjuda" xml:space="preserve">
+    <value>Asks before trusting a new server and warns if the certificate changes. Turn off only in the lab.</value>
+  </data>
+  <data name="OpcUa.Status.Trusted" xml:space="preserve">
+    <value>trusted</value>
+  </data>
+  <data name="OpcUa.Status.AllowedOnce" xml:space="preserve">
+    <value>accepted only this time</value>
+  </data>
+  <data name="OpcUa.Status.Unknown" xml:space="preserve">
+    <value>unknown</value>
+  </data>
+  <data name="OpcUa.Status.Changed" xml:space="preserve">
+    <value>certificate changed</value>
+  </data>
+  <data name="OpcUa.Status.Expired" xml:space="preserve">
+    <value>expired</value>
+  </data>
+  <data name="OpcUa.Status.Rejected" xml:space="preserve">
+    <value>in the rejected list</value>
+  </data>
 </root>

@@ -5,6 +5,7 @@ using FieldProbe.App.Localization;
 using FieldProbe.App.Mvvm;
 using FieldProbe.App.Services;
 using FieldProbe.Core;
+using FieldProbe.Drivers.OpcUa;
 
 namespace FieldProbe.App.ViewModels;
 
@@ -106,6 +107,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         DetectTypeCommand = new RelayCommand(DetectType, () => SelectedConnection is { IsOpen: true, Driver: IRegisterInspector } && IsRegisterAddress(ManualAddress));
         OpenScannerCommand = new RelayCommand(OpenScanner);
         CertificatesCommand = new RelayCommand(DialogService.ShowCertificates);
+        CertificateManagerCommand = new RelayCommand(DialogService.ShowCertificateManager);
         OpenHmiCommand = new RelayCommand(() => DialogService.ShowHmi(this));
         AuditReportCommand = new AsyncRelayCommand(GenerateAuditAsync, HandleError);
         AcknowledgeAlarmsCommand = new RelayCommand(AcknowledgeAlarms, () => Alarms.Any(a => !a.Acknowledged));
@@ -113,6 +115,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         Alarms.CollectionChanged += (_, _) => RaiseAlarmCounters(); // tab counter always up to date
 
         AddLog("FieldProbe", "INFO", Loc.F("Log.Started", AppInfo.Version, string.Join(", ", DriverRegistry.Protocols)));
+        CheckCertificateExpiry();
     }
 
     // ===================== Collections =====================
@@ -301,6 +304,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     public ICommand DetectTypeCommand { get; }
     public ICommand OpenScannerCommand { get; }
     public ICommand CertificatesCommand { get; }
+    public ICommand CertificateManagerCommand { get; }
 
     public ICommand OpenHmiCommand { get; }
     public ICommand AuditReportCommand { get; }
@@ -364,6 +368,38 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     // ===================== Log =====================
 
     public void AddLog(string source, string kind, string message) => Logs.Add(source, kind, message);
+
+    /// <summary>
+    /// On startup: warns in the log if FieldProbe's OPC UA certificate or a trusted server's certificate
+    /// has expired or expires within 30 days (an expired certificate silently stops secure connections).
+    /// </summary>
+    private void CheckCertificateExpiry()
+    {
+        try
+        {
+            using (var own = OpcUaCertificateStore.GetCurrent())
+            {
+                if (own is not null) WarnExpiry(Loc.T("CertWarn.DoFieldProbe"), own);
+            }
+            foreach (var trusted in OpcUaTrustList.Default.Trusted())
+                using (trusted)
+                    WarnExpiry(Loc.F("CertWarn.DoServidor", OpcUaTrustList.DisplayName(trusted)), trusted);
+        }
+        catch (Exception ex)
+        {
+            AddLog("OPC UA", "AVISO", Loc.F("CertWarn.FalhaAoVerificar", ErrorText.Of(ex)));
+        }
+
+        void WarnExpiry(string who, System.Security.Cryptography.X509Certificates.X509Certificate2 cert)
+        {
+            var days = OpcUaTrustList.DaysToExpiry(cert);
+            var date = cert.NotAfter.ToString("d", Loc.Culture);
+            if (days < 0)
+                AddLog("OPC UA", "ERRO", Loc.F("CertWarn.Vencido", who, date));
+            else if (days <= OpcUaTrustList.ExpiryWarningDays)
+                AddLog("OPC UA", "AVISO", Loc.F("CertWarn.VenceEm", who, days, date));
+        }
+    }
 
     private void HandleError(Exception ex)
     {

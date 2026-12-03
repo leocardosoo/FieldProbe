@@ -3,6 +3,9 @@ using System.Collections.ObjectModel;
 using System.Windows;
 using FieldProbe.App.Mvvm;
 using FieldProbe.Core;
+using FieldProbe.Drivers.OpcUa;
+using FieldProbe.App.Services;
+using FieldProbe.App.Views;
 
 namespace FieldProbe.App.ViewModels;
 
@@ -201,7 +204,7 @@ public sealed class ConnectionViewModel : ObservableObject
         _lastAttemptFailed = false;
         try
         {
-            await Driver.ConnectAsync(Settings);
+            await ConnectCheckingCertificateAsync();
             IsOpen = true;
             IsLinkUp = true;
             try
@@ -224,6 +227,38 @@ public sealed class ConnectionViewModel : ObservableObject
         finally
         {
             IsBusy = false;
+        }
+    }
+
+    /// <summary>
+    /// Connects; if the OPC UA server presents a certificate that is not trusted, asks the user
+    /// (trust always / only this time / reject) and, if accepted, tries once more.
+    /// </summary>
+    private async Task ConnectCheckingCertificateAsync()
+    {
+        try
+        {
+            await Driver.ConnectAsync(Settings);
+        }
+        catch (ServerCertificateException ex)
+        {
+            var choice = DialogService.AskServerCertificate(Name, ex);
+            var cert = ex.Decision.Certificate;
+            switch (choice)
+            {
+                case ServerCertificateChoice.TrustAlways:
+                    OpcUaTrustList.Default.Trust(cert);
+                    break;
+                case ServerCertificateChoice.OnlyThisTime:
+                    OpcUaTrustList.AllowOnce(cert);
+                    break;
+                case ServerCertificateChoice.Reject:
+                    OpcUaTrustList.Default.Reject(cert);
+                    throw;
+                default:
+                    throw;
+            }
+            await Driver.ConnectAsync(Settings);
         }
     }
 

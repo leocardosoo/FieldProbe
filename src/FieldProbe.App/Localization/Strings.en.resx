@@ -2681,4 +2681,196 @@ value: {1} {2}</value>
   <data name="Cert.ErroSenha" xml:space="preserve">
     <value>The passwords do not match.</value>
   </data>
+  <data name="Main.CertificadosOpcUa" xml:space="preserve">
+    <value>_OPC UA certificates...</value>
+  </data>
+  <data name="SrvCert.Titulo" xml:space="preserve">
+    <value>OPC UA server certificate</value>
+  </data>
+  <data name="SrvCert.TituloDesconhecido" xml:space="preserve">
+    <value>Unknown server certificate</value>
+  </data>
+  <data name="SrvCert.TituloMudou" xml:space="preserve">
+    <value>⚠ The server's certificate CHANGED</value>
+  </data>
+  <data name="SrvCert.TituloVencido" xml:space="preserve">
+    <value>⚠ Server certificate expired</value>
+  </data>
+  <data name="SrvCert.TituloRecusado" xml:space="preserve">
+    <value>Server certificate previously rejected</value>
+  </data>
+  <data name="SrvCert.ExplicaDesconhecido" xml:space="preserve">
+    <value>This is the first time FieldProbe sees this server. Check the data below (ideally compare the thumbprint with the one shown on the server itself) before trusting it.</value>
+  </data>
+  <data name="SrvCert.ExplicaMudou" xml:space="preserve">
+    <value>This server was already trusted, but now presented another certificate. It may be a normal renewal or someone impersonating the server (man-in-the-middle). Confirm with whoever runs the server before trusting it.</value>
+  </data>
+  <data name="SrvCert.ExplicaVencido" xml:space="preserve">
+    <value>The certificate is in the trusted list but out of its validity period. Ask whoever runs the server to renew it, or accept it only this time.</value>
+  </data>
+  <data name="SrvCert.ExplicaRecusado" xml:space="preserve">
+    <value>This certificate is in the rejected list. Move it to the trusted list only if you are sure the server is legitimate.</value>
+  </data>
+  <data name="SrvCert.CertificadoAnterior" xml:space="preserve">
+    <value>Previously trusted certificate</value>
+  </data>
+  <data name="SrvCert.Conexao" xml:space="preserve">
+    <value>Connection</value>
+  </data>
+  <data name="SrvCert.Nome" xml:space="preserve">
+    <value>Name (CN)</value>
+  </data>
+  <data name="SrvCert.Aplicacao" xml:space="preserve">
+    <value>Application URI</value>
+  </data>
+  <data name="SrvCert.Emissor" xml:space="preserve">
+    <value>Issuer</value>
+  </data>
+  <data name="SrvCert.Autoassinado" xml:space="preserve">
+    <value>self-signed</value>
+  </data>
+  <data name="SrvCert.Validade" xml:space="preserve">
+    <value>Validity</value>
+  </data>
+  <data name="SrvCert.Vencido" xml:space="preserve">
+    <value>EXPIRED</value>
+  </data>
+  <data name="SrvCert.AindaNaoValido" xml:space="preserve">
+    <value>not yet valid</value>
+  </data>
+  <data name="SrvCert.VenceEmDias" xml:space="preserve">
+    <value>expires in {0} day(s)</value>
+  </data>
+  <data name="SrvCert.Recusar" xml:space="preserve">
+    <value>Reject</value>
+  </data>
+  <data name="SrvCert.RecusarAjuda" xml:space="preserve">
+    <value>Puts it in the rejected list: next connections are blocked without asking.</value>
+  </data>
+  <data name="SrvCert.Cancelar" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="SrvCert.SoDestaVez" xml:space="preserve">
+    <value>Only this time</value>
+  </data>
+  <data name="SrvCert.SoDestaVezAjuda" xml:space="preserve">
+    <value>Accepts it until FieldProbe is closed, without saving it in the trusted list.</value>
+  </data>
+  <data name="SrvCert.ConfiarSempre" xml:space="preserve">
+    <value>Always trust</value>
+  </data>
+  <data name="SrvCert.ConfiarSempreAjuda" xml:space="preserve">
+    <value>Saves it in the trusted list: next connections do not ask again.</value>
+  </data>
+  <data name="SrvCert.MoverParaConfiaveis" xml:space="preserve">
+    <value>Move to trusted</value>
+  </data>
+  <data name="CertMgr.Titulo" xml:space="preserve">
+    <value>OPC UA certificates</value>
+  </data>
+  <data name="CertMgr.Confiaveis" xml:space="preserve">
+    <value>Trusted</value>
+  </data>
+  <data name="CertMgr.ConfiaveisN" xml:space="preserve">
+    <value>Trusted ({0})</value>
+  </data>
+  <data name="CertMgr.Recusados" xml:space="preserve">
+    <value>Rejected</value>
+  </data>
+  <data name="CertMgr.RecusadosN" xml:space="preserve">
+    <value>Rejected ({0})</value>
+  </data>
+  <data name="CertMgr.MeuCertificado" xml:space="preserve">
+    <value>FieldProbe certificate</value>
+  </data>
+  <data name="CertMgr.ConfiaveisAjuda" xml:space="preserve">
+    <value>OPC UA servers FieldProbe trusts. A new server asks for confirmation on the first connection; if the certificate of a server listed here changes, FieldProbe warns you.</value>
+  </data>
+  <data name="CertMgr.RecusadosAjuda" xml:space="preserve">
+    <value>Blocked certificates: connections to these servers are refused without asking.</value>
+  </data>
+  <data name="CertMgr.MeuCertificadoAjuda" xml:space="preserve">
+    <value>Certificate FieldProbe presents to OPC UA servers from this PC. The server must have this certificate (.der) in its trusted list.</value>
+  </data>
+  <data name="CertMgr.SemCertificadoProprio" xml:space="preserve">
+    <value>FieldProbe has no OPC UA certificate on this PC yet. It is created on the first secure connection, or generate one now.</value>
+  </data>
+  <data name="CertMgr.Nome" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="CertMgr.Aplicacao" xml:space="preserve">
+    <value>Application URI</value>
+  </data>
+  <data name="CertMgr.ValidoAte" xml:space="preserve">
+    <value>Valid until</value>
+  </data>
+  <data name="CertMgr.Situacao" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="CertMgr.Valido" xml:space="preserve">
+    <value>Valid</value>
+  </data>
+  <data name="CertMgr.Importar" xml:space="preserve">
+    <value>Import...</value>
+  </data>
+  <data name="CertMgr.FiltroCertificados" xml:space="preserve">
+    <value>Certificates (*.der;*.cer;*.crt;*.pem)|*.der;*.cer;*.crt;*.pem|All files (*.*)|*.*</value>
+  </data>
+  <data name="CertMgr.Importados" xml:space="preserve">
+    <value>{0} certificate(s) added to the trusted list.</value>
+  </data>
+  <data name="CertMgr.ImportadosParcial" xml:space="preserve">
+    <value>({0} imported before the error.)</value>
+  </data>
+  <data name="CertMgr.MoverParaRecusados" xml:space="preserve">
+    <value>Move to rejected</value>
+  </data>
+  <data name="CertMgr.Remover" xml:space="preserve">
+    <value>Remove</value>
+  </data>
+  <data name="CertMgr.ConfirmarRemover" xml:space="preserve">
+    <value>Remove '{0}' from the list? On the next connection FieldProbe will ask again.</value>
+  </data>
+  <data name="CertMgr.Exportar" xml:space="preserve">
+    <value>Export .der...</value>
+  </data>
+  <data name="CertMgr.AbrirPasta" xml:space="preserve">
+    <value>Open folder</value>
+  </data>
+  <data name="CertMgr.Confiar" xml:space="preserve">
+    <value>Trust</value>
+  </data>
+  <data name="CertMgr.GerarNovo" xml:space="preserve">
+    <value>Generate new...</value>
+  </data>
+  <data name="CertMgr.Fechar" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="CertMgr.Recusado" xml:space="preserve">
+    <value>'{0}' moved to the rejected list.</value>
+  </data>
+  <data name="CertMgr.Confiado" xml:space="preserve">
+    <value>'{0}' moved to the trusted list.</value>
+  </data>
+  <data name="CertMgr.Removido" xml:space="preserve">
+    <value>'{0}' removed.</value>
+  </data>
+  <data name="CertMgr.Exportado" xml:space="preserve">
+    <value>Exported to {0}</value>
+  </data>
+  <data name="CertWarn.DoFieldProbe" xml:space="preserve">
+    <value>FieldProbe's OPC UA certificate</value>
+  </data>
+  <data name="CertWarn.DoServidor" xml:space="preserve">
+    <value>The trusted certificate of server '{0}'</value>
+  </data>
+  <data name="CertWarn.Vencido" xml:space="preserve">
+    <value>{0} EXPIRED on {1}. Secure connections will fail: generate or request a new one (Tools › OPC UA certificates).</value>
+  </data>
+  <data name="CertWarn.VenceEm" xml:space="preserve">
+    <value>{0} expires in {1} day(s) ({2}). Renew it in time so secure connections do not stop (Tools › OPC UA certificates).</value>
+  </data>
+  <data name="CertWarn.FalhaAoVerificar" xml:space="preserve">
+    <value>Could not check the validity of the OPC UA certificates: {0}</value>
+  </data>
 </root>

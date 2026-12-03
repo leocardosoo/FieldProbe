@@ -80,6 +80,16 @@ public static class DialogService
 
     public static void ShowCertificates() => new CertificateWindow { Owner = Owner }.ShowDialog();
 
+    public static void ShowCertificateManager() => new CertificateManagerWindow { Owner = Owner }.ShowDialog();
+
+    /// <summary>Asks what to do with an OPC UA server certificate that is not trusted.</summary>
+    public static ServerCertificateChoice AskServerCertificate(string connectionName, FieldProbe.Drivers.OpcUa.ServerCertificateException error)
+    {
+        var active = Application.Current?.Windows.OfType<Window>().FirstOrDefault(w => w.IsActive) ?? Owner;
+        var dialog = new ServerCertificateDialog(connectionName, error) { Owner = active };
+        return dialog.ShowDialog() == true ? dialog.Choice : ServerCertificateChoice.Cancel;
+    }
+
     public static void ShowAbout() => new AboutWindow { Owner = Owner }.ShowDialog();
 
     public static bool Confirm(string message, string title = "FieldProbe") =>

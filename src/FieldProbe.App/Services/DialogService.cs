@@ -78,6 +78,8 @@ public static class DialogService
         return window;
     }
 
+    public static void ShowCertificates() => new CertificateWindow { Owner = Owner }.ShowDialog();
+
     public static void ShowAbout() => new AboutWindow { Owner = Owner }.ShowDialog();
 
     public static bool Confirm(string message, string title = "FieldProbe") =>

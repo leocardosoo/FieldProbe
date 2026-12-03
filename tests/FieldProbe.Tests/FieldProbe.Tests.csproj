@@ -27,6 +27,7 @@
     <ProjectReference Include="..\..\src\FieldProbe.Drivers.Mitsubishi\FieldProbe.Drivers.Mitsubishi.csproj" />
     <ProjectReference Include="..\..\src\FieldProbe.Drivers.Omron\FieldProbe.Drivers.Omron.csproj" />
     <ProjectReference Include="..\..\src\FieldProbe.Drivers.EtherNetIP\FieldProbe.Drivers.EtherNetIP.csproj" />
+    <ProjectReference Include="..\..\src\FieldProbe.Drivers.OpcUa\FieldProbe.Drivers.OpcUa.csproj" />
   </ItemGroup>
 
 </Project>

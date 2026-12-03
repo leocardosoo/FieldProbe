@@ -105,6 +105,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         EditWatchCommand = new RelayCommand(EditWatch, () => SelectedWatchItem is not null);
         DetectTypeCommand = new RelayCommand(DetectType, () => SelectedConnection is { IsOpen: true, Driver: IRegisterInspector } && IsRegisterAddress(ManualAddress));
         OpenScannerCommand = new RelayCommand(OpenScanner);
+        CertificatesCommand = new RelayCommand(DialogService.ShowCertificates);
         OpenHmiCommand = new RelayCommand(() => DialogService.ShowHmi(this));
         AuditReportCommand = new AsyncRelayCommand(GenerateAuditAsync, HandleError);
         AcknowledgeAlarmsCommand = new RelayCommand(AcknowledgeAlarms, () => Alarms.Any(a => !a.Acknowledged));
@@ -299,6 +300,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     public ICommand EditWatchCommand { get; }
     public ICommand DetectTypeCommand { get; }
     public ICommand OpenScannerCommand { get; }
+    public ICommand CertificatesCommand { get; }
 
     public ICommand OpenHmiCommand { get; }
     public ICommand AuditReportCommand { get; }

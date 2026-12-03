@@ -2525,4 +2525,160 @@ value: {1} {2}</value>
   <data name="Scan.S7CpuAccepted" xml:space="preserve">
     <value>Siemens S7 · CPU accepted the connection</value>
   </data>
+  <data name="Main.GeradorDeCertificados" xml:space="preserve">
+    <value>_Certificate generator...</value>
+  </data>
+  <data name="Cert.Titulo" xml:space="preserve">
+    <value>Certificate generator</value>
+  </data>
+  <data name="Cert.Tipo" xml:space="preserve">
+    <value>Certificate type</value>
+  </data>
+  <data name="Cert.TipoOpcUa" xml:space="preserve">
+    <value>OPC UA · application certificate</value>
+  </data>
+  <data name="Cert.TipoTlsServidor" xml:space="preserve">
+    <value>TLS · server (MQTT broker, HTTPS)</value>
+  </data>
+  <data name="Cert.TipoTlsCliente" xml:space="preserve">
+    <value>TLS · client (mutual TLS)</value>
+  </data>
+  <data name="Cert.TipoAssinatura" xml:space="preserve">
+    <value>Code signing (.exe, scripts)</value>
+  </data>
+  <data name="Cert.AjudaOpcUa" xml:space="preserve">
+    <value>Application certificate for secure OPC UA (Sign / SignAndEncrypt). With "Use in FieldProbe" checked, it becomes the certificate FieldProbe presents to servers from this PC; copy the .der to the OPC UA server's trusted list.</value>
+  </data>
+  <data name="Cert.AjudaTlsServidor" xml:space="preserve">
+    <value>For MQTT brokers (Mosquitto: .crt + .key), HTTPS or another TLS server. Put in Host names and IPs the addresses clients use to reach the server.</value>
+  </data>
+  <data name="Cert.AjudaTlsCliente" xml:space="preserve">
+    <value>For brokers that require a client certificate (mutual TLS). The broker must trust this certificate (.crt).</value>
+  </data>
+  <data name="Cert.AjudaAssinatura" xml:space="preserve">
+    <value>Self-signed, to sign the .exe or PowerShell scripts on servers with a restricted execution policy (signtool / Set-AuthenticodeSignature). On the target PCs, import the .der into "Trusted Root Certification Authorities" and "Trusted Publishers".</value>
+  </data>
+  <data name="Cert.Identificacao" xml:space="preserve">
+    <value>Identification</value>
+  </data>
+  <data name="Cert.UsarNoFieldProbe" xml:space="preserve">
+    <value>Use in FieldProbe (replaces this PC's current OPC UA certificate)</value>
+  </data>
+  <data name="Cert.UsarNoFieldProbeAjuda" xml:space="preserve">
+    <value>The name becomes CN=FieldProbe, DC=&lt;this PC&gt; and the URI urn:&lt;this PC&gt;:FieldProbe, which is what the OPC UA stack requires. The previous certificate goes to a backup folder.</value>
+  </data>
+  <data name="Cert.NomeCN" xml:space="preserve">
+    <value>Name (CN)</value>
+  </data>
+  <data name="Cert.Organizacao" xml:space="preserve">
+    <value>Organization (O)</value>
+  </data>
+  <data name="Cert.UriAplicacao" xml:space="preserve">
+    <value>Application URI</value>
+  </data>
+  <data name="Cert.Hostnames" xml:space="preserve">
+    <value>Host names (DNS)</value>
+  </data>
+  <data name="Cert.IPs" xml:space="preserve">
+    <value>IP addresses</value>
+  </data>
+  <data name="Cert.SeparadosPorVirgula" xml:space="preserve">
+    <value>Separated by commas.</value>
+  </data>
+  <data name="Cert.ChaveESaida" xml:space="preserve">
+    <value>Key, validity and files</value>
+  </data>
+  <data name="Cert.TamanhoChave" xml:space="preserve">
+    <value>Key size</value>
+  </data>
+  <data name="Cert.Validade" xml:space="preserve">
+    <value>Validity</value>
+  </data>
+  <data name="Cert.Anos" xml:space="preserve">
+    <value>{0} years</value>
+  </data>
+  <data name="Cert.Pasta" xml:space="preserve">
+    <value>Output folder</value>
+  </data>
+  <data name="Cert.EscolherPasta" xml:space="preserve">
+    <value>Folder to save the certificate in</value>
+  </data>
+  <data name="Cert.Senha" xml:space="preserve">
+    <value>Password (.pfx and .key)</value>
+  </data>
+  <data name="Cert.ConfirmarSenha" xml:space="preserve">
+    <value>Confirm password</value>
+  </data>
+  <data name="Cert.SenhaAjuda" xml:space="preserve">
+    <value>Creates .pfx (certificate + key), .der and .crt (certificate only, to trust it on the other side) and .key (private key). Without a password, the key is unprotected.</value>
+  </data>
+  <data name="Cert.InstalarWindows" xml:space="preserve">
+    <value>Also install in Windows (Current user › Personal)</value>
+  </data>
+  <data name="Cert.InstalarWindowsAjuda" xml:space="preserve">
+    <value>Available in certmgr.msc for signtool, IIS and other programs of this user.</value>
+  </data>
+  <data name="Cert.ExportarAtual" xml:space="preserve">
+    <value>Export current OPC UA certificate...</value>
+  </data>
+  <data name="Cert.ExportarAtualAjuda" xml:space="preserve">
+    <value>Saves the public part (.der) of the certificate FieldProbe uses today, to put in the OPC UA server's trusted list.</value>
+  </data>
+  <data name="Cert.AbrirPasta" xml:space="preserve">
+    <value>Open folder</value>
+  </data>
+  <data name="Cert.Fechar" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="Cert.Gerar" xml:space="preserve">
+    <value>Generate</value>
+  </data>
+  <data name="Cert.Gerando" xml:space="preserve">
+    <value>Generating the certificate...</value>
+  </data>
+  <data name="Cert.Gerado" xml:space="preserve">
+    <value>Certificate generated · thumbprint {0} · valid until {1}</value>
+  </data>
+  <data name="Cert.Arquivos" xml:space="preserve">
+    <value>Files in {0}: {1}</value>
+  </data>
+  <data name="Cert.AvisoSemSenha" xml:space="preserve">
+    <value>Warning: without a password, the private key (.pfx and .key) is not protected. Keep the files in a safe place.</value>
+  </data>
+  <data name="Cert.InstaladoFieldProbe" xml:space="preserve">
+    <value>It is now FieldProbe's OPC UA certificate on this PC.</value>
+  </data>
+  <data name="Cert.InstaladoFieldProbeBackup" xml:space="preserve">
+    <value>It is now FieldProbe's OPC UA certificate on this PC (the previous one went to {0}).</value>
+  </data>
+  <data name="Cert.ConfiarNoServidor" xml:space="preserve">
+    <value>On the OPC UA server, put the .der in the trusted certificates list (or accept it under "rejected").</value>
+  </data>
+  <data name="Cert.InstaladoWindows" xml:space="preserve">
+    <value>Installed in Windows under Current user › Personal.</value>
+  </data>
+  <data name="Cert.SemCertificadoAtual" xml:space="preserve">
+    <value>FieldProbe has no OPC UA certificate on this PC yet. It is created on the first secure connection, or generate one here with "Use in FieldProbe" checked.</value>
+  </data>
+  <data name="Cert.FiltroDer" xml:space="preserve">
+    <value>DER certificate (*.der)|*.der|Certificate (*.cer)|*.cer</value>
+  </data>
+  <data name="Cert.AtualExportado" xml:space="preserve">
+    <value>Exported to {0} · thumbprint {1} · valid until {2}</value>
+  </data>
+  <data name="Cert.ErroNome" xml:space="preserve">
+    <value>Enter the name (CN).</value>
+  </data>
+  <data name="Cert.ErroUri" xml:space="preserve">
+    <value>Invalid application URI (e.g. urn:SERVER:FieldProbe).</value>
+  </data>
+  <data name="Cert.ErroIp" xml:space="preserve">
+    <value>Invalid IP address: {0}</value>
+  </data>
+  <data name="Cert.ErroPasta" xml:space="preserve">
+    <value>Choose the output folder.</value>
+  </data>
+  <data name="Cert.ErroSenha" xml:space="preserve">
+    <value>The passwords do not match.</value>
+  </data>
 </root>

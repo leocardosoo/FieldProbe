@@ -37,13 +37,13 @@ public sealed class OpcUaDriver : DriverBase, IDiagnosticsProvider
         var description = new ApplicationDescription
         {
             ApplicationName = "FieldProbe",
-            ApplicationUri = $"urn:{Dns.GetHostName()}:FieldProbe",
+            ApplicationUri = OpcUaCertificateStore.ApplicationUri,
             ApplicationType = ApplicationType.Client
         };
 
-        // The application certificate is created automatically in this folder on the first secure connection.
-        var pki = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "FieldProbe", "pki");
-        var store = new DirectoryStore(pki);
+        // The application certificate is created automatically in this folder on the first secure connection
+        // (or generated in Tools > Certificate generator).
+        var store = new DirectoryStore(OpcUaCertificateStore.DefaultPkiPath);
 
         var user = settings.GetOption("User", string.Empty);
         IUserIdentity identity = user.Length > 0
